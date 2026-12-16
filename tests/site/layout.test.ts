@@ -7,7 +7,9 @@
  * words; on a computer the hero is the first screen, the whole example chat on it, with the story
  * showing under it (OSS8). The example chat stands at its last frame without motion and plays its
  * parts in order with it; a chapter's words stay put while its photographs pass; and the action
- * waits at the foot of the screen between the hero's and the closing's.
+ * waits at the foot of the screen between the hero's and the closing's. A browser that reads AVIF
+ * takes each photograph in it, at the width its screen needs, and the script brings every
+ * photograph in after load with no scrolling (OSS13).
  */
 import { execFileSync } from "node:child_process";
 import { randomUUID } from "node:crypto";
@@ -30,6 +32,7 @@ const types = new Map([
   [".css", "text/css"],
   [".js", "text/javascript"],
   [".webp", "image/webp"],
+  [".avif", "image/avif"],
   [".woff2", "font/woff2"],
   [".svg", "image/svg+xml"],
 ]);
@@ -474,6 +477,121 @@ describe("the landing page's layout", () => {
         })
       ).toBe("static");
       await phone.close();
+    },
+    120_000
+  );
+
+  // OSS13: two device pixels to a CSS pixel are all a photograph needs, so a computer at two takes
+  // the 1024 file and a phone at three the 828 (its hint says 70vw on purpose). On a short screen
+  // the column is narrower and the hint follows the height, so a laptop of 1280 by 720 at one
+  // device pixel takes the 480 file for its 420px column, not the 640 a fixed 34rem would ask
+  // for. All as AVIF. And with no scrolling at all, every photograph is there within ten seconds
+  // of load: the script brings them in ahead, one at a time.
+  it.skipIf(!haveChromium)(
+    "takes each photograph as AVIF at the width its screen needs, and has every one in within ten seconds of load with no scrolling",
+    async () => {
+      if (!browser) throw new Error("No Chromium.");
+      for (const [width, height, scale, file] of [
+        [1440, 900, 2, "1024"],
+        [1280, 720, 1, "480"],
+        [390, 844, 3, "828"],
+      ] as const) {
+        /* oxlint-disable-next-line eslint/no-await-in-loop -- One size at a time. */
+        const context = await browser.newContext({
+          viewport: { width, height },
+          deviceScaleFactor: scale,
+          isMobile: width < 600,
+          hasTouch: width < 600,
+        });
+        /* oxlint-disable-next-line eslint/no-await-in-loop -- One size at a time. */
+        const page = await context.newPage();
+        /* oxlint-disable-next-line eslint/no-await-in-loop -- One size at a time. */
+        await page.goto(`${origin}/`, { waitUntil: "load" });
+        /* oxlint-disable-next-line eslint/no-await-in-loop -- One size at a time. */
+        await page.waitForFunction(
+          () => {
+            const shots = [
+              ...document.querySelectorAll(".shot picture img"),
+            ].filter((image) => image instanceof HTMLImageElement);
+            return (
+              shots.length > 0 &&
+              shots.every((image) => image.complete && image.naturalWidth > 0)
+            );
+          },
+          undefined,
+          { timeout: 10_000 }
+        );
+        /* oxlint-disable-next-line eslint/no-await-in-loop -- One size at a time. */
+        const seen = await page.evaluate(() => {
+          const shot = document.querySelector<HTMLElement>("[data-shot]");
+          const image = shot?.querySelector("picture img");
+          return {
+            id: shot?.dataset.shot ?? "",
+            current:
+              image instanceof HTMLImageElement
+                ? new URL(image.currentSrc).pathname
+                : "",
+            scrolled: window.scrollY,
+          };
+        });
+        expect({
+          width,
+          current: seen.current,
+          scrolled: seen.scrolled,
+        }).toEqual({
+          width,
+          current: `/shots/${seen.id}-${file}.avif`,
+          scrolled: 0,
+        });
+        /* oxlint-disable-next-line eslint/no-await-in-loop -- One size at a time. */
+        await context.close();
+      }
+    },
+    120_000
+  );
+  // A reader who has asked to save data gets no photograph ahead of the scroll: the last ones are
+  // fetched only as they near them, as without the script (OSS13).
+  it.skipIf(!haveChromium)(
+    "brings no photograph in ahead of the scroll for a reader who saves data",
+    async () => {
+      if (!browser) throw new Error("No Chromium.");
+      const context = await browser.newContext({
+        viewport: { width: 390, height: 844 },
+        deviceScaleFactor: 3,
+        isMobile: true,
+        hasTouch: true,
+      });
+      await context.addInitScript(() => {
+        const saving = new EventTarget();
+        Object.defineProperty(saving, "saveData", { value: true });
+        Object.defineProperty(navigator, "connection", {
+          configurable: true,
+          get: () => saving,
+        });
+      });
+      const page = await context.newPage();
+      await page.goto(`${origin}/`, { waitUntil: "load" });
+      // Well past the second the bring-in would wait.
+      await page.waitForTimeout(2500);
+      const fetched = await page.evaluate(() =>
+        [...document.querySelectorAll(".shot picture img")].map(
+          (image) =>
+            image instanceof HTMLImageElement &&
+            image.complete &&
+            image.naturalWidth > 0
+        )
+      );
+      // On a phone the photographs are far below the first screen: the last three are beyond
+      // what a browser fetches by itself before any scroll.
+      expect(fetched.slice(-3)).toEqual([false, false, false]);
+      expect(
+        await page.evaluate(() =>
+          [...document.querySelectorAll(".shot picture img")].map((image) =>
+            image instanceof HTMLImageElement ? image.loading : ""
+          )
+        )
+      ).toEqual(["lazy", "lazy", "lazy", "lazy", "lazy"]);
+      await context.close();
     },
     120_000
   );

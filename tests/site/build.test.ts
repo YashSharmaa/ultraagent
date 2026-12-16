@@ -33,6 +33,15 @@ import { entityWords } from "../trust/entity-words";
 
 const name = controlPlane.product.name;
 const out = join(tmpdir(), `site-${randomUUID()}`);
+// The photographs' widths and size hint (OSS13), as the pictures' contract fixes them.
+const pictureWidths = [480, 640, 828, 1024];
+const pictureSizes =
+  "(min-width: 48rem) and (max-height: 34rem) 18rem, (min-width: 48rem) and (max-height: 55.5rem) calc((100vh - 10rem) * 0.75), (min-width: 48rem) 34rem, 70vw";
+const shotIds = siteCopy.story.chapters.flatMap((chapter) =>
+  chapter.shots.map((shot) => shot.id)
+);
+const escapeRegExp = (text: string) =>
+  text.replaceAll(/[.*+?^${}()|[\]\\]/gu, "\\$&");
 let printed = "";
 
 const read = (file: string) => readFileSync(join(out, file), "utf8");
@@ -134,11 +143,47 @@ describe("the site's build, for search and agents", () => {
     for (const page of landingSite.sitePages) {
       const paths =
         page.path === "/" ? ["/", "/index.html"] : [page.path, `/${page.file}`];
-      for (const path of paths)
+      for (const path of paths) {
         expect(blocks.get(path)?.join()).toMatch(
           /Cache-Control: .*no-transform/u
         );
+        // A page is always asked about again, never kept as immutable (OSS13).
+        expect(blocks.get(path)?.join()).not.toMatch(/immutable/u);
+      }
     }
+    // Every address the page names with a stamp is kept for a year and never asked about again,
+    // since a changed file gets a new stamp (OSS13); nothing else is.
+    const stampedCache = "Cache-Control: public, max-age=31536000, immutable";
+    for (const path of [
+      "/shots/*",
+      "/demo/*",
+      "/fonts/*",
+      "/style.css",
+      "/site.js",
+    ])
+      expect({ path, headers: blocks.get(path) }).toEqual({
+        path,
+        headers: [stampedCache],
+      });
+    expect(
+      [...blocks]
+        .filter(([, headers]) => headers.includes(stampedCache))
+        .map(([path]) => path)
+        .toSorted()
+    ).toEqual(["/demo/*", "/fonts/*", "/shots/*", "/site.js", "/style.css"]);
+    expect(everything.join()).not.toMatch(/Cache-Control/u);
+    // And each of those kinds is named by the home page only with its stamp.
+    const home = read("index.html");
+    const pictureAddresses = home.match(/\/(?:shots|demo)\/[\w.-]+\S*/gu) ?? [];
+    expect(pictureAddresses.length).toBeGreaterThan(shotIds.length * 9);
+    expect(
+      pictureAddresses.filter(
+        (address) =>
+          !/^\/(?:shots|demo)\/[\w.-]+\?v=[0-9a-f]{10}(?:"|$)/u.test(address)
+      )
+    ).toEqual([]);
+    expect(home).toMatch(/"\/style\.css\?v=[0-9a-f]{10}"/u);
+    expect(home).toMatch(/"\/site\.js\?v=[0-9a-f]{10}"/u);
   });
 
   it("lets every crawler in and points at a dated sitemap (SEO3)", () => {
@@ -312,15 +357,18 @@ describe("the site's build, for search and agents", () => {
     expect(texts.length).toBeGreaterThan(10);
     expect(texts.filter((file) => retired.test(read(file)))).toEqual([]);
     // The first paint is the hero's own files alone: none of the new pages or crawl files count,
-    // and no photograph of the story, which is fetched only as the reader reaches it (OSS8).
+    // and no photograph of the story, which is fetched apart from it (OSS8). Since OSS13 it counts
+    // what a current browser fetches for the hero: the poster as AVIF, never its WebP too (was the
+    // WebP, when there was no AVIF), and every photograph's stand-in, which is not lazy.
     const paint = [
       "index.html",
       "style.css",
       "site.js",
       "icon.svg",
-      "demo/poster.webp",
+      "demo/poster.avif",
       "fonts/ultra-display.woff2",
       "fonts/ultra-text.woff2",
+      ...shotIds.map((id) => `shots/${id}-lq.webp`),
     ].reduce((sum, file) => {
       const raw = readFileSync(join(out, file));
       return sum + Math.min(raw.length, gzipSync(raw, { level: 9 }).length);
@@ -334,27 +382,126 @@ describe("the site's build, for search and agents", () => {
     expect(existsSync(join(out, "plush.js"))).toBe(false);
   });
 
-  it("holds the page to two budgets: the first paint, and the story's photographs apart from it (cold audit 345, OSS8)", () => {
+  it("holds the page to its budgets: the first paint, and the story's photographs apart from it in each format (cold audit 345, OSS8, OSS13)", () => {
     // A second "whole page on a phone" budget measured the same bytes as the first paint, so there
-    // is none; the photographs are lazy, and are counted on their own.
-    expect(printed.match(/\(budget /gu) ?? []).toHaveLength(2);
+    // is none. The photographs are fetched apart from the first paint, and since OSS13 have one
+    // budget per format, the most one reader can fetch in it: the five at their largest (was one
+    // line for every file in the folder, 800 KB, when there were two widths in one format).
+    expect(printed.match(/\(budget /gu) ?? []).toHaveLength(4);
     expect(printed).toMatch(/ KB first paint \(budget 200\.0 KB\)/u);
-    expect(printed).toMatch(
-      / KB photographs, each fetched as it is reached \(budget 800\.0 KB\)/u
-    );
     expect(printed).not.toMatch(/on a phone, the whole page/u);
-    const photographs = filesUnder(join(out, "shots")).reduce((sum, path) => {
-      const raw = readFileSync(path);
+    for (const [format, budget] of [
+      ["AVIF", 200],
+      ["WebP", 410],
+    ] as const) {
+      const largest = shotIds.reduce((sum, id) => {
+        const raw = readFileSync(
+          join(out, "shots", `${id}-1024.${format.toLowerCase()}`)
+        );
+        return sum + Math.min(raw.length, gzipSync(raw, { level: 9 }).length);
+      }, 0);
+      const reported = new RegExp(
+        `([\\d.]+) KB photographs as ${format}, the five at their largest, each fetched apart from the first paint \\(budget ${String(budget)}\\.0 KB\\)`,
+        "u"
+      ).exec(printed)?.[1];
+      expect({ format, reported }).toEqual({
+        format,
+        reported: (largest / 1024).toFixed(1),
+      });
+      expect(largest).toBeLessThan(budget * 1024);
+    }
+    // What a phone takes has a budget of its own: the five at 828 wide, as AVIF. Without it the
+    // files every phone fetches could double and nothing would fail.
+    const phone = shotIds.reduce((sum, id) => {
+      const raw = readFileSync(join(out, "shots", `${id}-828.avif`));
       return sum + Math.min(raw.length, gzipSync(raw, { level: 9 }).length);
     }, 0);
-    expect(photographs).toBeLessThan(800 * 1024);
-    // Every photograph is lazy: the hero's own picture, the example video's poster, is the one
-    // that is not.
+    expect(
+      /([\d.]+) KB photographs as AVIF on a phone, the five at 828 wide, each fetched apart from the first paint \(budget 160\.0 KB\)/u.exec(
+        printed
+      )?.[1]
+    ).toBe((phone / 1024).toFixed(1));
+    expect(phone).toBeLessThan(160 * 1024);
+    // Every photograph is lazy, the first too, so none of them is part of the first paint or holds
+    // up the page's load event; a browser fetches the first at once on a computer, where its top
+    // shows, and the script brings them all in ahead. The hero's poster and the stand-ins are not
+    // lazy (OSS13: the stand-ins are new to this list, on purpose).
     const html = read("index.html");
     const pictures = html.match(/<img\b[^>]*>/gu) ?? [];
-    expect(pictures.filter((tag) => !tag.includes('loading="lazy"'))).toEqual([
-      expect.stringContaining('src="/demo/poster.webp?v='),
+    expect(
+      pictures
+        .filter((tag) => !tag.includes('loading="lazy"'))
+        .map(
+          (tag) =>
+            `${/ src="([^"?]+)/u.exec(tag)?.[1] ?? ""} ${/ loading="(\w+)"/u.exec(tag)?.[1] ?? "unsaid"}`
+        )
+    ).toEqual([
+      "/demo/poster.webp unsaid",
+      ...shotIds.map((id) => `/shots/${id}-lq.webp unsaid`),
     ]);
+    // Every file the page names is in the build.
+    const named = [
+      ...new Set(
+        Array.from(
+          html.matchAll(/\/((?:shots|demo)\/[\w.-]+)\?v=/gu),
+          (match) => match[1] ?? ""
+        )
+      ),
+    ];
+    expect(named.length).toBe(shotIds.length * 9 + 2);
+    expect(named.filter((file) => !existsSync(join(out, file)))).toEqual([]);
+  });
+
+  it("brings the photographs in ahead of the scroll a moment after the page starts, strictly one at a time, never when saving data (OSS13)", () => {
+    const script = read("site.js");
+    // It starts a second after the script does, or at the page's load if that comes first, so a
+    // file that stalls before the load event cannot hold the whole chain back.
+    expect(script).toContain('addEventListener("load", start');
+    expect(script).toMatch(/setTimeout\(start, 1000\)/u);
+    // It never gives up on one and starts the next beside it: one in flight at a time.
+    expect(script).not.toMatch(/10_000|10000/u);
+    expect(script).toContain('.shot picture img[loading="lazy"]');
+    expect(script).toContain('photograph.loading = "eager"');
+    expect(script).toContain("saveData");
+    // The script reads the connection's type as `String(link.effectiveType)`, since the DOM's types
+    // do not name it, so the call may follow a closing bracket.
+    expect(script).toMatch(/effectiveType\)?\.endsWith\("2g"\)/u);
+    // The next starts only when the one before has loaded or failed.
+    expect(script).toMatch(
+      /addEventListener\("load", move[\s\S]*addEventListener\("error", move/u
+    );
+  });
+
+  it("names each face by one stamped address, in the style sheet and in every page's preload (OSS13)", () => {
+    const css = read("style.css");
+    const inCss = all(
+      css,
+      /url\("(\/fonts\/[\w-]+\.woff2\?v=[0-9a-f]{10})"\)/gu
+    );
+    expect(inCss.toSorted()).toHaveLength(2);
+    for (const file of htmlOutputs) {
+      const preloaded = all(
+        read(file),
+        /href="(\/fonts\/[\w-]+\.woff2\?v=[0-9a-f]{10})"/gu
+      );
+      // A face a page preloads is named exactly as the style sheet names it, or a browser would
+      // fetch it twice; the home page preloads both (the 404 preloads none).
+      expect({
+        file,
+        strangers: preloaded.filter((address) => !inCss.includes(address)),
+      }).toEqual({ file, strangers: [] });
+      // And none is named without its stamp, which the year-long rule would then keep.
+      expect(read(file)).not.toMatch(/\/fonts\/[\w-]+\.woff2"/u);
+    }
+    expect(
+      all(
+        read("index.html"),
+        /href="(\/fonts\/[\w-]+\.woff2\?v=[0-9a-f]{10})"/gu
+      ).toSorted()
+    ).toEqual(inCss.toSorted());
+    expect(css).not.toMatch(/\/fonts\/[\w-]+\.woff2"/u);
+    for (const address of inCss)
+      expect(existsSync(join(out, address.split("?")[0] ?? ""))).toBe(true);
   });
 
   it("writes the same home-screen manifest the web app serves (cold audit copy-public-13)", async () => {
@@ -504,6 +651,11 @@ describe("the work-first words (SITE-1, ruling R9; the growth plan's hero, LND1;
     expect(demo).toMatch(
       /<img\s+src="\/demo\/poster\.webp\?v=[0-9a-f]{10}"\s+alt="[^"]+"\s+width="200"\s+height="356"/u
     );
+    // Since OSS13 a browser that reads AVIF takes the poster in it, and any other the WebP.
+    expect(demo).toMatch(
+      /<picture\s*><source\s+type="image\/avif"\s+srcset="\/demo\/poster\.avif\?v=[0-9a-f]{10}"\s*\/>\s*<img\b/u
+    );
+    expect(demo.match(/<picture\b/gu)).toHaveLength(1);
     // What only passes through the story (the dots, the steps) is hidden from a screen reader, and
     // from the still.
     expect(demo.match(/class="msg passing"/gu)).toHaveLength(2);
@@ -568,7 +720,8 @@ describe("the work-first words (SITE-1, ruling R9; the growth plan's hero, LND1;
       "footer",
     ]);
     // Each chapter: its heading, its paragraph, and a photograph for each of its shots, with
-    // words for a reader that cannot see it, its size said, two widths, and fetched lazily.
+    // words for a reader that cannot see it, its size said, four widths in two formats over a
+    // stand-in, and fetched lazily but for the page's first (OSS13).
     const chapters =
       html.match(/<section class="chapter"[\s\S]*?<\/section>/gu) ?? [];
     expect(chapters).toHaveLength(siteCopy.story.chapters.length);
@@ -582,21 +735,48 @@ describe("the work-first words (SITE-1, ruling R9; the growth plan's hero, LND1;
         chapter.shots.map((shot) => shot.id)
       );
       for (const shot of chapter.shots) {
-        expect(built).toContain(`<img src="/shots/${shot.id}-1024.webp?v=`);
-        expect(built).toMatch(
+        // Since OSS13: four widths (were 640 and 1024) in AVIF and WebP (was WebP alone), the
+        // hint 70vw on a phone (was 100vw) and, from a tablet up, the column as the style sheet
+        // sizes it, less on a short screen (was 34rem from 56rem), and a blurred stand-in under
+        // each. Every photograph is still lazy. Changed on purpose, so these replace the older
+        // expectations.
+        const figure =
           new RegExp(
-            `srcset="/shots/${shot.id}-640\\.webp\\?v=[0-9a-f]{10} 640w, /shots/${shot.id}-1024\\.webp\\?v=[0-9a-f]{10} 1024w"`,
+            `<figure class="shot" data-shot="${shot.id}">[\\s\\S]*?</figure>`,
+            "u"
+          ).exec(built)?.[0] ?? "";
+        const stamped = (file: string) =>
+          `/shots/${shot.id}-${file}\\?v=[0-9a-f]{10}`;
+        const srcset = (format: string) =>
+          pictureWidths
+            .map(
+              (width) =>
+                `${stamped(`${String(width)}\\.${format}`)} ${String(width)}w`
+            )
+            .join(", ");
+        const loading = "lazy";
+        expect(figure).toMatch(
+          new RegExp(
+            [
+              '^<figure class="shot" data-shot="[^"]+"><div class="frame">',
+              `<img class="lq" src="${stamped("lq\\.webp")}" alt="" aria-hidden="true" width="24" height="32" decoding="async" />`,
+              `<picture><source type="image/avif" srcset="${srcset("avif")}" sizes="${escapeRegExp(pictureSizes)}" />`,
+              `<img src="${stamped("1024\\.webp")}" srcset="${srcset("webp")}" sizes="${escapeRegExp(pictureSizes)}" width="1024" height="1365" alt="${escapeRegExp(asBuilt(shot.alt))}" loading="${loading}" decoding="async" /></picture>`,
+              `</div><figcaption>${escapeRegExp(asBuilt(shot.caption))}</figcaption></figure>$`,
+            ].join(""),
             "u"
           )
         );
-        expect(built).toContain(`alt="${asBuilt(shot.alt)}"`);
-        expect(built).toContain(
-          `<figcaption>${asBuilt(shot.caption)}</figcaption>`
-        );
-        for (const width of [640, 1024])
-          expect(
-            existsSync(join(out, "shots", `${shot.id}-${String(width)}.webp`))
-          ).toBe(true);
+        for (const file of [
+          ...pictureWidths.flatMap((width) =>
+            ["avif", "webp"].map((format) => `${String(width)}.${format}`)
+          ),
+          "lq.webp",
+        ])
+          expect({
+            file,
+            built: existsSync(join(out, "shots", `${shot.id}-${file}`)),
+          }).toEqual({ file, built: true });
       }
       // A chapter with two photographs names each; one with a single photograph has no list.
       expect(all(built, /<li data-point="([^"]+)"/gu)).toEqual(
@@ -677,12 +857,16 @@ describe("the work-first words (SITE-1, ruling R9; the growth plan's hero, LND1;
         made: z.string(),
         how: z.string(),
         model: z.string(),
+        size: z.string(),
         pictures: z.record(z.string(), z.string()),
       })
       .parse(
         JSON.parse(readFileSync("site/src/shots/provenance.json", "utf8"))
       );
     expect(provenance.how).toMatch(/made up/u);
+    // The sizes the build names, and the two formats (OSS13).
+    for (const named of [...pictureWidths.map(String), "AVIF", "WebP"])
+      expect(provenance.size).toContain(named);
     expect(Object.keys(provenance.pictures).toSorted()).toEqual(
       [
         ...siteCopy.story.chapters.flatMap((chapter) =>

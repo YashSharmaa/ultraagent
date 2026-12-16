@@ -138,13 +138,17 @@
                       </div>
                       <div class="clip" data-at="11000" data-as="playing">
                         <div class="screen">
-                          <img
-                            src="{{demoPoster}}"
-                            alt="{{demoPosterAlt}}"
-                            width="200"
-                            height="356"
-                            decoding="async"
-                          />
+                          <picture
+                            ><source
+                              type="image/avif"
+                              srcset="{{demoPosterAvif}}" />
+                            <img
+                              src="{{demoPoster}}"
+                              alt="{{demoPosterAlt}}"
+                              width="200"
+                              height="356"
+                              decoding="async"
+                          /></picture>
                           <span class="tag">{{demoMadeWithAi}}</span>
                           <span class="play" aria-hidden="true"
                             >{{playSvg}}</span

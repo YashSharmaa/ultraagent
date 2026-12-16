@@ -878,10 +878,17 @@ a {
 }
 
 .frame {
+  position: relative;
   aspect-ratio: 3 / 4;
   overflow: hidden;
   border-radius: 6px;
   background: #e6e6e6;
+}
+
+/* A photograph's <picture> lays out as its image alone, as the poster's does. */
+.frame picture,
+.screen picture {
+  display: contents;
 }
 
 .frame img {
@@ -889,6 +896,20 @@ a {
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+
+/* The stand-in (OSS13): the photograph at 24 by 32, a few hundred bytes, filling the frame under
+   it, blurred a little and scaled a little so its soft edges stay outside the frame. The
+   photograph, drawn over it, covers it once it arrives. */
+.frame .lq {
+  position: absolute;
+  inset: 0;
+  filter: blur(10px);
+  scale: 1.12;
+}
+
+.frame picture img {
+  position: relative;
 }
 
 .shot figcaption {
@@ -910,7 +931,9 @@ a {
       animation-range: entry 0% entry 85%;
     }
 
-    .frame img {
+    /* The photograph alone settles; its stand-in keeps its own scale, and the frame's clip holds
+       both. */
+    .frame picture img {
       animation: frame-settle linear both;
       animation-timeline: view();
       animation-range: entry 0% cover 42%;

@@ -2,7 +2,7 @@
   "made": "2026-12-16",
   "how": "Each photograph is an illustration made with the image model the product's own image adapter uses (adapters/image/openai-image), from a written description of the scene and the exact words of an example chat. Nobody in them exists, and every name and figure in the chats is made up. Each was read against its description before it was kept: every word on the screen is the word that was asked for.",
   "model": "gpt-image-2.6-flare",
-  "size": "1024x1536, cropped to three by four and saved as WebP at 1024 and 640 wide",
+  "size": "1024x1536, cropped to three by four (1024 by 1365) and saved as AVIF and as WebP at 480, 640, 828 and 1024 wide, with a stand-in of 24 by 32 in WebP; the poster cropped and saved at 200 by 356 in both formats",
   "pictures": {
     "research": "A hand holding a phone at a desk: a chat that compares three CRMs and links a page made for the person.",
     "data": "A hand holding a phone in a warehouse office: a chat that reads an orders file and answers with a small bar chart.",

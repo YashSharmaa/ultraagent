@@ -18,8 +18,9 @@
  * app's old address. Trust and Terms are no longer built. Since OSS8 the page tells a short story
  * below the hero: four chapters from `siteCopy.story`, each with its photographs (`site/src/shots`,
  * illustrations made with the image model the product uses; `provenance.json` there says how), then
- * the closing. A photograph is fetched only as the reader reaches it, so the photographs have a
- * budget of their own, apart from the first paint's.
+ * the closing. A photograph is fetched apart from the first paint (as the reader nears it, or once
+ * the page has loaded), so the photographs have budgets of their own, one per format (OSS13); the
+ * first paint counts the hero's poster and each photograph's small stand-in.
  *
  *   pnpm site:build                     build into site/dist
  *   pnpm site:build --out <folder>      build somewhere else (a preview)
@@ -27,6 +28,7 @@
 import { createHash } from "node:crypto";
 import {
   copyFileSync,
+  existsSync,
   mkdirSync,
   readFileSync,
   readdirSync,
@@ -53,9 +55,14 @@ const { values } = parseArgs({
 });
 const out = values.out;
 const firstPaintBudget = 200 * 1024;
-// Every photograph of the story at its largest size and its phone size together: none is part of
-// the first paint, since each is fetched lazily, at the one size the screen needs.
-const photographsBudget = 800 * 1024;
+// The photographs of the story, apart from the first paint, in each format the most one reader can
+// fetch: the five at their largest width (OSS13). A browser takes one format and one width each.
+// Each is what the five weighed when set (175.5 KB as AVIF, 387.6 KB as WebP), rounded up to the
+// next 10 KB, plus 20 KB.
+const photographsAvifBudget = 200 * 1024;
+const photographsWebpBudget = 410 * 1024;
+// What a phone takes: the five at 828 wide, as AVIF (135.6 KB when set, by the same rule).
+const photographsPhoneBudget = 160 * 1024;
 /**
  * The site's own ground, as `site/src/style.css` sets `--ground` (OSS7): the colour a browser
  * paints its bars with. `tests/site/build.test.ts` holds the two equal.
@@ -132,40 +139,74 @@ const demoCaptions = demo.video.captions
 const playSvg =
   '<svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 1.5v9l7.5-4.5z"/></svg>';
 
-// The photographs (OSS8): each in two widths, three by four, named `<shot>-<width>.webp`. Their
-// addresses carry a stamp of their own bytes, so a changed picture is seen at once and an
-// unchanged one stays cached.
+// The photographs (OSS8, OSS13): each three by four, in four widths and two formats, named
+// `<shot>-<width>.avif` and `<shot>-<width>.webp`, with a stand-in of 24 by 32, `<shot>-lq.webp`,
+// shown blurred in the frame until the photograph arrives. A browser that reads AVIF takes it, the
+// lighter of the two; any other takes the WebP. Their addresses carry a stamp of every picture's
+// bytes, so a changed picture is seen at once and an unchanged one stays cached.
 const pictureFolder = join(source, "shots");
-const posterFile = join(source, "demo/poster.webp");
+const posterFiles = ["demo/poster.avif", "demo/poster.webp"];
 const pictureFiles = readdirSync(pictureFolder)
-  .filter((file) => file.endsWith(".webp"))
+  .filter((file) => file.endsWith(".avif") || file.endsWith(".webp"))
   .toSorted();
-const pictureWidths = [640, 1024];
+const pictureWidths = [480, 640, 828, 1024];
+const pictureFormats = ["avif", "webp"] as const;
+const largest = Math.max(...pictureWidths);
+const shotIds = siteCopy.story.chapters.flatMap((chapter) =>
+  chapter.shots.map((shot) => shot.id)
+);
+// Every file the page names, there before anything is written; a missing one stops the build and
+// is named.
+const missingPictures = [
+  ...shotIds.flatMap((id) => [
+    ...pictureFormats.flatMap((format) =>
+      pictureWidths.map((width) => `shots/${id}-${String(width)}.${format}`)
+    ),
+    `shots/${id}-lq.webp`,
+  ]),
+  ...posterFiles,
+].filter((file) => !existsSync(join(source, file)));
+if (missingPictures.length > 0)
+  throw new Error(
+    `site/src: the page names pictures that are not there: ${missingPictures.join(", ")}`
+  );
 const pictureStampHash = createHash("sha256");
-for (const file of pictureFiles)
-  pictureStampHash.update(readFileSync(join(pictureFolder, file)));
-pictureStampHash.update(readFileSync(posterFile));
+for (const picture of [
+  ...pictureFiles.map((file) => `shots/${file}`),
+  ...posterFiles,
+]) {
+  pictureStampHash.update(picture);
+  pictureStampHash.update(readFileSync(join(source, picture)));
+}
 const pictureStamp = pictureStampHash.digest("hex").slice(0, 10);
 const pictureUrl = (path: string) => `${path}?v=${pictureStamp}`;
-// On a computer a photograph is its column, 34rem at most; on a phone, the screen less its gutters.
-const pictureSizes = "(min-width: 56rem) 34rem, 100vw";
+// From a tablet up a photograph is its column: 34rem at most, and less on a short screen, where
+// the style sheet keeps it no taller than the screen has room for (`--shot`), so the hint follows
+// the height the same way. On a phone it is nearly the screen's width, but the hint says 70vw on
+// purpose: a phone up to about 390 wide with three device pixels to a CSS pixel then takes the
+// 828 file and not the 1024, and two device pixels to one are all a photograph needs.
+const pictureSizes =
+  "(min-width: 48rem) and (max-height: 34rem) 18rem, (min-width: 48rem) and (max-height: 55.5rem) calc((100vh - 10rem) * 0.75), (min-width: 48rem) 34rem, 70vw";
+// Every photograph is lazy in the markup, the first too: a browser fetches one as the reader
+// nears it, which for the first is at once on a computer, where its top shows on the first
+// screen, and none of them holds up the page's load event. The page's script brings them all in
+// ahead of the scroll.
 
 function photograph(shot: { id: string; alt: string; caption: string }) {
-  for (const width of pictureWidths)
-    if (!pictureFiles.includes(`${shot.id}-${String(width)}.webp`))
-      throw new Error(
-        `site/src/shots: no ${shot.id}-${String(width)}.webp for the story`
-      );
-  const largest = Math.max(...pictureWidths);
-  const sources = pictureWidths
-    .map(
-      (width) =>
-        `${pictureUrl(`/shots/${shot.id}-${String(width)}.webp`)} ${String(width)}w`
-    )
-    .join(", ");
+  const srcset = (format: string) =>
+    pictureWidths
+      .map(
+        (width) =>
+          `${pictureUrl(`/shots/${shot.id}-${String(width)}.${format}`)} ${String(width)}w`
+      )
+      .join(", ");
   return [
     `<figure class="shot" data-shot="${shot.id}">`,
-    `<div class="frame"><img src="${pictureUrl(`/shots/${shot.id}-${String(largest)}.webp`)}" srcset="${sources}" sizes="${pictureSizes}" width="${String(largest)}" height="${String(Math.round((largest * 4) / 3))}" alt="${words(shot.alt)}" loading="lazy" decoding="async" /></div>`,
+    '<div class="frame">',
+    `<img class="lq" src="${pictureUrl(`/shots/${shot.id}-lq.webp`)}" alt="" aria-hidden="true" width="24" height="32" decoding="async" />`,
+    `<picture><source type="image/avif" srcset="${srcset("avif")}" sizes="${pictureSizes}" />`,
+    `<img src="${pictureUrl(`/shots/${shot.id}-${String(largest)}.webp`)}" srcset="${srcset("webp")}" sizes="${pictureSizes}" width="${String(largest)}" height="${String(Math.round((largest * 4) / 3))}" alt="${words(shot.alt)}" loading="lazy" decoding="async" /></picture>`,
+    "</div>",
     `<figcaption>${words(shot.caption)}</figcaption>`,
     "</figure>",
   ].join("");
@@ -363,6 +404,7 @@ const html = render("index.html", {
   demoVideoDetail: words(demo.video.detail),
   demoMadeWithAi: words(demo.video.madeWithAi),
   demoCaptions,
+  demoPosterAvif: pictureUrl("/demo/poster.avif"),
   demoPoster: pictureUrl("/demo/poster.webp"),
   demoPosterAlt: words(demo.video.posterAlt),
   playSvg,
@@ -445,9 +487,23 @@ rmSync(out, { recursive: true, force: true });
 mkdirSync(join(out, "fonts"), { recursive: true });
 // The site's own system since OSS7 (DESIGN.md, "The landing site"): its style sheet carries its
 // own faces and tokens, and no longer the app's world.
+// The two faces carry a stamp of their own bytes wherever they are named, in the style sheet and
+// in each page's preload (the same address in both, or a browser would fetch a face twice), so a
+// browser keeps them as it keeps every other stamped file (OSS13).
+const fonts = ["ultra-display.woff2", "ultra-text.woff2"];
+const fontStampHash = createHash("sha256");
+for (const font of fonts)
+  fontStampHash.update(readFileSync(join(root, "public/fonts", font)));
+const fontStamp = fontStampHash.digest("hex").slice(0, 10);
+const withFontStamps = (text: string) =>
+  fonts.reduce(
+    (stamped, font) =>
+      stamped.replaceAll(`"/fonts/${font}"`, `"/fonts/${font}?v=${fontStamp}"`),
+    text
+  );
 writeFileSync(
   join(out, "style.css"),
-  readFileSync(join(source, "style.css"), "utf8")
+  withFontStamps(readFileSync(join(source, "style.css"), "utf8"))
 );
 // The icons and the share picture, from the brand kit (`pnpm brand:render`), at the addresses a
 // browser and a link preview look for; and the manifest a phone reads to put the page on its home
@@ -490,12 +546,14 @@ writeFileSync(
     2
   )}\n`
 );
-// The story's photographs and the example video's poster, as they are (OSS8).
+// The story's photographs, their stand-ins and the example video's poster, as they are (OSS8,
+// OSS13): every AVIF and WebP in the folder, and the poster in both formats.
 mkdirSync(join(out, "shots"), { recursive: true });
 mkdirSync(join(out, "demo"), { recursive: true });
 for (const file of pictureFiles)
   copyFileSync(join(pictureFolder, file), join(out, "shots", file));
-copyFileSync(posterFile, join(out, "demo/poster.webp"));
+for (const file of posterFiles)
+  copyFileSync(join(source, file), join(out, file));
 // The one script is TypeScript, checked with the rest of the repository; the browser gets it with
 // the types stripped and nothing else changed. It imports nothing.
 writeFileSync(
@@ -504,7 +562,7 @@ writeFileSync(
     mode: "strip",
   })
 );
-for (const font of ["ultra-display.woff2", "ultra-text.woff2"]) {
+for (const font of fonts) {
   copyFileSync(join(root, "public/fonts", font), join(out, "fonts", font));
 }
 // A browser or an edge may keep a file for hours (the domain's edge told browsers four hours
@@ -520,10 +578,12 @@ const stamp = stampHash.digest("hex").slice(0, 10);
 for (const [file, page] of pages) {
   writeFileSync(
     join(out, file),
-    stampedFiles.reduce(
-      (text, stamped) =>
-        text.replaceAll(`"/${stamped}"`, `"/${stamped}?v=${stamp}"`),
-      page
+    withFontStamps(
+      stampedFiles.reduce(
+        (text, stamped) =>
+          text.replaceAll(`"/${stamped}"`, `"/${stamped}?v=${stamp}"`),
+        page
+      )
     )
   );
 }
@@ -583,6 +643,18 @@ writeFileSync(join(out, indexNowFile), landingSite.indexNowKey);
 // script the policy would block.
 const pageCache =
   "Cache-Control: public, max-age=0, must-revalidate, no-transform";
+// Every address the page names with a stamp (the photographs, the poster, the two faces, the style
+// sheet and the script) is kept by a browser for a year and never asked about again (OSS13): a changed file gets
+// a new stamp, so a new address, and the page, which always revalidates, names the new one. A
+// returning reader then fetches none of them, and no stalled check can hold a photograph back.
+const stampedCache = "Cache-Control: public, max-age=31536000, immutable";
+const stampedPaths = [
+  "/shots/*",
+  "/demo/*",
+  "/fonts/*",
+  "/style.css",
+  "/site.js",
+];
 const noindex = "X-Robots-Tag: noindex";
 // Until the site is opened by hand, every path says noindex; after, only the copies below do.
 function siteWideRobots(indexable: boolean) {
@@ -605,6 +677,7 @@ const headerBlocks: [string, string[]][] = [
       : [page.path, `/${page.file}`]
     ).map((path) => [path, [pageCache]])
   ),
+  ...stampedPaths.map((path): [string, string[]] => [path, [stampedCache]]),
   ["/llms.txt", [noindex]],
   [`/${indexNowFile}`, [noindex]],
   ["https://:project.pages.dev/*", [noindex]],
@@ -663,35 +736,81 @@ const offPaint = new Set([
   "_redirects",
   indexNowFile,
 ]);
+// What a current browser fetches with the first paint from the picture folders: the poster as AVIF
+// (the WebP is for a browser that cannot read AVIF, and is never fetched beside it), and every
+// photograph's stand-in, which is not lazy.
+const paintPictures = new Set([
+  "demo/poster.avif",
+  ...shotIds.map((id) => `shots/${id}-lq.webp`),
+]);
+// The most one reader can fetch of the photographs in each format: the five at their largest.
+const largestPhotographs = (format: string) =>
+  new Set(shotIds.map((id) => `shots/${id}-${String(largest)}.${format}`));
+const largestAvif = largestPhotographs("avif");
+const largestWebp = largestPhotographs("webp");
+const phoneAvif = new Set(shotIds.map((id) => `shots/${id}-828.avif`));
 const lines: string[] = [];
 let firstPaint = 0;
-let photographs = 0;
+let photographsAvif = 0;
+let photographsWebp = 0;
+let photographsPhone = 0;
 for (const path of filesUnder(out).toSorted()) {
   const at = relative(out, path);
   const bytes = sent(path);
   lines.push(`${String(bytes).padStart(8)}  ${at}`);
   if (at.startsWith("brand/") || offPaint.has(at)) continue;
-  // A photograph of the story is fetched as the reader reaches it, never with the first paint.
-  if (at.startsWith("shots/")) {
-    photographs += bytes;
+  // A photograph of the story is fetched as the reader nears it, or a moment after the page starts,
+  // never with the first paint; its stand-in and the hero's poster are part of it.
+  if (at.startsWith("shots/") || at.startsWith("demo/")) {
+    if (paintPictures.has(at)) firstPaint += bytes;
+    if (largestAvif.has(at)) photographsAvif += bytes;
+    if (largestWebp.has(at)) photographsWebp += bytes;
+    if (phoneAvif.has(at)) photographsPhone += bytes;
     continue;
   }
   firstPaint += bytes;
 }
 const kb = (bytes: number) => `${(bytes / 1024).toFixed(1)} KB`;
+const budgets = [
+  {
+    bytes: firstPaint,
+    budget: firstPaintBudget,
+    line: "first paint",
+    over: "the first paint is over its budget",
+  },
+  {
+    bytes: photographsAvif,
+    budget: photographsAvifBudget,
+    line: "photographs as AVIF, the five at their largest, each fetched apart from the first paint",
+    over: "the photographs as AVIF are over their budget",
+  },
+  {
+    bytes: photographsWebp,
+    budget: photographsWebpBudget,
+    line: "photographs as WebP, the five at their largest, each fetched apart from the first paint",
+    over: "the photographs as WebP are over their budget",
+  },
+  {
+    bytes: photographsPhone,
+    budget: photographsPhoneBudget,
+    line: "photographs as AVIF on a phone, the five at 828 wide, each fetched apart from the first paint",
+    over: "the photographs a phone takes are over their budget",
+  },
+];
 process.stdout.write(
   `${lines.join("\n")}\n` +
-    `${kb(firstPaint)} first paint (budget ${kb(firstPaintBudget)})\n` +
-    `${kb(photographs)} photographs, each fetched as it is reached (budget ${kb(photographsBudget)})\n`
+    budgets
+      .map(
+        ({ bytes, budget, line }) =>
+          `${kb(bytes)} ${line} (budget ${kb(budget)})\n`
+      )
+      .join("")
 );
 process.stdout.write(
   `site: ${name} -> ${relative(root, out) || out}, the code at ${landingSite.repository}\n`
 );
-if (firstPaint > firstPaintBudget) {
-  process.stderr.write("site: the first paint is over its 200 KB budget\n");
-  process.exitCode = 1;
-}
-if (photographs > photographsBudget) {
-  process.stderr.write("site: the photographs are over their 800 KB budget\n");
-  process.exitCode = 1;
-}
+for (const { bytes, budget, over } of budgets)
+  if (bytes > budget) {
+    process.stderr.write(`site: ${over} (${kb(bytes)} of ${kb(budget)})\n`);
+    process.exitCode = 1;
+  }
