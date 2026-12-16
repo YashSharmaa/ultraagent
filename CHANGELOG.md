@@ -14,3 +14,6 @@
 - The landing page's five photographs were remade to read as real: candid snapshots, with the chat on
   each phone the product's own screen and mark placed onto the picture. `site/src/shots/provenance.json`
   says how each was made, and the page still says they are illustrations made with AI.
+- Security: vite moves from 8.3.5 to 8.3.7 in the lockfile, the release that fixes a critical advisory for
+  its development server (GHSA-p4f5-76q4-ffq7), with the fixed bundler under it. If you run a copy, pull
+  and run `pnpm install`.
