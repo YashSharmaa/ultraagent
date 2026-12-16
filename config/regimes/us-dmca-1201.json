@@ -1,0 +1,64 @@
+{
+  "id": "us-dmca-1201",
+  "name": "DMCA section 1201 and the BOTS Act, as applied to CAPTCHA, bot challenges and ticket limits",
+  "jurisdictions": ["US"],
+  "subnational": [],
+  "type": "access",
+  "status": "in_force",
+  "appliesWhen": "Any automatic bypass of a CAPTCHA or JavaScript challenge by our browser, and any agent ticket purchase that gets around an issuer's posted limits or queue rules. Reddit v. SerpApi treated such a challenge as an access control at the pleading stage, and treated the party that set the parameters and ran the queries as a direct circumventor. So a vendor's built-in solver is our exposure if we turn it on. Courts differ, and this is not a final ruling.",
+  "applicabilityConfidence": "medium",
+  "effectiveDates": [
+    {
+      "what": "Reddit v. SerpApi, S.D.N.Y., denied dismissal of the 1201(a) claims at the pleading stage",
+      "date": "2026-07-31",
+      "source": "https://www.loeb.com/en/insights/publications/2026/08/reddit-v-serpapi-llc"
+    }
+  ],
+  "obligations": [
+    {
+      "id": "no-captcha-solving",
+      "category": "security",
+      "summary": "Section 1201(a)(1) bars circumventing a technological measure that controls access to a protected work. A challenge system counted as one even though humans can read the same content. Bypass through proxies and fake user agents was plausibly circumvention.",
+      "requirement": "No CAPTCHA solver, stealth patches, rotating residential proxies or fake browser identity in any browser adapter by default. A challenge hands off to the user with a live link. A contract test shows the solver and stealth flags are off in every adapter. Changing this needs counsel, per decision 14.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "browser-no-captcha-solver",
+      "blocksLive": true,
+      "source": "https://www.loeb.com/en/insights/publications/2026/08/reddit-v-serpapi-llc",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "ticketing-no-automated-purchase",
+      "category": "sector",
+      "summary": "The BOTS Act makes it unlawful to circumvent a security measure, access control or other control a ticket issuer uses to enforce posted purchase limits or ordering rules. Acting for one user does not change the text (a reading).",
+      "requirement": "Ticketing domains are discovery and deep link only in the US. The agent never queues, retries or buys on a ticket site.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "domain-policy-ticketing-deeplink",
+      "blocksLive": true,
+      "source": "https://www.law.cornell.edu/uscode/text/15/45c",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "unmet"
+      }
+    }
+  ],
+  "retention": {
+    "minimum": null,
+    "maximum": null,
+    "notes": "No fixed period."
+  },
+  "penalties": "1201: statutory damages of $200 to $2,500 per act of circumvention (17 USC 1203), and criminal penalties for wilful commercial violations under 1204 (general knowledge, not read here). BOTS Act: treated as an FTC rule violation, up to $53,088 per violation, and state attorney general suits.",
+  "notes": "Merged with earlier seeds written as us-dmca-1201 and us-bots-act, keeping their obligation ids, so it also covers the BOTS Act. Google v. SerpApi was dismissed and then amended."
+}

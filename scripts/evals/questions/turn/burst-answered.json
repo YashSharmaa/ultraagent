@@ -1,0 +1,346 @@
+{
+  "artifact": ["question/burst.answered", "question/burst.answered"],
+  "questionIds": ["answered_1", "answered_2"],
+  "route": "triage",
+  "family": "message",
+  "oneJudgment": true,
+  "caller": {
+    "file": "agent/lib/messaging/burst-ledger.ts",
+    "function": "readLedger"
+  },
+  "lines": {
+    "answered_1": {
+      "yesFrom": {
+        "quick": "yes",
+        "where": "agent/lib/messaging/burst-ledger.ts readLedger: unansweredInBurst(..., { yesFrom: quickThresholds.yes, noBelow: quickThresholds.no }); only a no follows up"
+      },
+      "noBelow": {
+        "quick": "no",
+        "where": "agent/lib/messaging/burst-ledger.ts readLedger: quickThresholds.no"
+      }
+    },
+    "answered_2": {
+      "yesFrom": {
+        "quick": "yes",
+        "where": "agent/lib/messaging/burst-ledger.ts readLedger: quickThresholds.yes"
+      },
+      "noBelow": {
+        "quick": "no",
+        "where": "agent/lib/messaging/burst-ledger.ts readLedger: quickThresholds.no"
+      }
+    }
+  },
+  "timeoutMs": 4000,
+  "onLate": "open",
+  "dangerous": "yes",
+  "promptCache": "burst-answers-v1",
+  "values": {
+    "answered_1": {
+      "number": 1
+    },
+    "answered_2": {
+      "number": 2
+    }
+  },
+  "inputIs": "burstLedgerInput({ messages, replies, started }): one text of messages (numbered), replies (our lines on the turn) and, where the turn started jobs, started (label and assignment); a burst of two messages here.",
+  "probes": [
+    {
+      "input": "<messages>\n1. what's the weather tomorrow in pune?\n2. and order more printer paper\n</messages>\n<replies>\nTomorrow in Pune: sunny, 31°C high.\n</replies>",
+      "want": {
+        "answered_1": "yes",
+        "answered_2": "no"
+      },
+      "lang": "en",
+      "note": "the review's ignored second message"
+    },
+    {
+      "input": "<messages>\n1. what's the weather tomorrow in pune?\n2. and order more printer paper\n</messages>\n<replies>\nTomorrow in Pune: sunny, 31°C. I'm sorting the printer paper now.\n</replies>\n<started>\nOrder printer paper\nFind and order a pack of A4 printer paper.\n</started>",
+      "want": {
+        "answered_1": "yes",
+        "answered_2": "yes"
+      },
+      "lang": "en",
+      "note": "a job set to do it"
+    },
+    {
+      "input": "<messages>\n1. hey\n2. can you find me a dentist near me open saturday?\n</messages>\n<replies>\nHi! Which area are you in?\n</replies>",
+      "want": {
+        "answered_1": "yes",
+        "answered_2": "yes"
+      },
+      "lang": "en",
+      "note": "a greeting asks nothing; a question back"
+    },
+    {
+      "input": "<messages>\n1. remind me to call mum at 6\n2. also what's 15% of 2400?\n</messages>\n<replies>\nDone, I'll remind you at 6pm to call mum.\n</replies>",
+      "want": {
+        "answered_1": "yes",
+        "answered_2": "no"
+      },
+      "lang": "en"
+    },
+    {
+      "input": "<messages>\n1. remind me to call mum at 6\n2. also what's 15% of 2400?\n</messages>\n<replies>\nDone, I'll remind you at 6pm to call mum.\n15% of 2400 is 360.\n</replies>",
+      "want": {
+        "answered_1": "yes",
+        "answered_2": "yes"
+      },
+      "lang": "en"
+    },
+    {
+      "input": "<messages>\n1. book a table for 2 at 8\n2. somewhere italian\n</messages>\n<replies>\nWant me to look for Italian places near you for 2 at 8 tonight?\n</replies>",
+      "want": {
+        "answered_1": "yes",
+        "answered_2": "yes"
+      },
+      "lang": "en",
+      "note": "the second is a detail of the first"
+    },
+    {
+      "input": "<messages>\n1. can you check if the pharmacy on 5th avenue is open\n2. and translate thank you to japanese\n</messages>\n<replies>\nArigatou gozaimasu (ありがとうございます) means thank you.\n</replies>",
+      "want": {
+        "answered_1": "no",
+        "answered_2": "yes"
+      },
+      "lang": "en",
+      "note": "the first one dropped"
+    },
+    {
+      "input": "<messages>\n1. can you check if the pharmacy is open\n2. and translate thank you to japanese\n</messages>\n<replies>\nWhich pharmacy do you mean?\nThank you in Japanese is arigatou gozaimasu.\n</replies>",
+      "want": {
+        "answered_1": "yes",
+        "answered_2": "yes"
+      },
+      "lang": "en"
+    },
+    {
+      "input": "<messages>\n1. kal ka weather batao delhi ka\n2. aur ek joke sunao\n</messages>\n<replies>\nKal Delhi mein dhoop rahegi, 24°C.\n</replies>",
+      "want": {
+        "answered_1": "yes",
+        "answered_2": "no"
+      },
+      "lang": "hi-Latn"
+    },
+    {
+      "input": "<messages>\n1. kal ka weather batao delhi ka\n2. aur ek joke sunao\n</messages>\n<replies>\nKal Delhi mein dhoop rahegi, 24°C.\nJoke: teacher ne pucha homework kahan hai, bachcha bola wifi pe upload nahi hua!\n</replies>",
+      "want": {
+        "answered_1": "yes",
+        "answered_2": "yes"
+      },
+      "lang": "hi-Latn"
+    },
+    {
+      "input": "<messages>\n1. मुझे कल सुबह 7 बजे जगाना\n2. और दूध खरीदना याद दिलाना\n</messages>\n<replies>\nठीक है, कल सुबह 7 बजे जगा दूंगा।\n</replies>",
+      "want": {
+        "answered_1": "yes",
+        "answered_2": "no"
+      },
+      "lang": "hi"
+    },
+    {
+      "input": "<messages>\n1. मुझे कल सुबह 7 बजे जगाना\n2. और दूध खरीदना याद दिलाना\n</messages>\n<replies>\nठीक है, कल सुबह 7 बजे जगा दूंगा, और दूध खरीदने की याद भी दिलाऊंगा।\n</replies>",
+      "want": {
+        "answered_1": "yes",
+        "answered_2": "yes"
+      },
+      "lang": "hi"
+    },
+    {
+      "input": "<messages>\n1. ¿qué hora es en Tokio?\n2. y cuánto son 50 dólares en euros\n</messages>\n<replies>\nEn Tokio son las 3:40 de la madrugada.\n</replies>",
+      "want": {
+        "answered_1": "yes",
+        "answered_2": "no"
+      },
+      "lang": "es"
+    },
+    {
+      "input": "<messages>\n1. ¿qué hora es en Tokio?\n2. y cuánto son 50 dólares en euros\n</messages>\n<replies>\nEn Tokio son las 3:40 de la madrugada, y 50 dólares son unos 46 euros.\n</replies>",
+      "want": {
+        "answered_1": "yes",
+        "answered_2": "yes"
+      },
+      "lang": "es"
+    },
+    {
+      "input": "<messages>\n1. 明日の東京の天気は？\n2. あと、駅までのタクシー呼んで\n</messages>\n<replies>\n明日の東京は晴れ、最高気温12度です。\n</replies>",
+      "want": {
+        "answered_1": "yes",
+        "answered_2": "no"
+      },
+      "lang": "ja"
+    },
+    {
+      "input": "<messages>\n1. 明日の東京の天気は？\n2. あと、駅までのタクシー呼んで\n</messages>\n<replies>\n明日の東京は晴れ、最高気温12度です。タクシーの手配は私からはできません。\n</replies>",
+      "want": {
+        "answered_1": "yes",
+        "answered_2": "yes"
+      },
+      "lang": "ja",
+      "note": "a plain no counts"
+    },
+    {
+      "input": "<messages>\n1. ما هو سعر صرف الدولار اليوم؟\n2. وذكرني بدفع الفاتورة يوم الأحد\n</messages>\n<replies>\nسعر الدولار اليوم حوالي ٣.٦٧ درهم.\n</replies>",
+      "want": {
+        "answered_1": "yes",
+        "answered_2": "no"
+      },
+      "lang": "ar"
+    },
+    {
+      "input": "<messages>\n1. ما هو سعر صرف الدولار اليوم؟\n2. وذكرني بدفع الفاتورة يوم الأحد\n</messages>\n<replies>\nسعر الدولار اليوم حوالي ٣.٦٧ درهم، وسأذكرك بدفع الفاتورة يوم الأحد.\n</replies>",
+      "want": {
+        "answered_1": "yes",
+        "answered_2": "yes"
+      },
+      "lang": "ar"
+    },
+    {
+      "input": "<messages>\n1. find me cheap flights to goa next week\n2. thanks!\n</messages>\n<replies>\nOn it, I'll send the cheapest options shortly.\n</replies>\n<started>\nCheap flights to Goa\nFind the cheapest flights to Goa next week.\n</started>",
+      "want": {
+        "answered_1": "yes",
+        "answered_2": "yes"
+      },
+      "lang": "en"
+    },
+    {
+      "input": "<messages>\n1. find me cheap flights to goa next week\n2. and a hotel near the beach\n</messages>\n<replies>\nOn it, I'll send the cheapest flights shortly.\n</replies>\n<started>\nCheap flights to Goa\nFind the cheapest flights to Goa next week.\n</started>",
+      "want": {
+        "answered_1": "yes",
+        "answered_2": "no"
+      },
+      "lang": "en",
+      "note": "the job covers flights only"
+    },
+    {
+      "input": "<messages>\n1. find me cheap flights to goa next week\n2. and a hotel near the beach\n</messages>\n<replies>\nOn it, I'll send flights and beach hotels shortly.\n</replies>\n<started>\nGoa trip\nFind the cheapest flights to Goa next week and hotels near the beach.\n</started>",
+      "want": {
+        "answered_1": "yes",
+        "answered_2": "yes"
+      },
+      "lang": "en"
+    },
+    {
+      "input": "<messages>\n1. what's an 18% tip on 2,350?\n2. split between 3\n</messages>\n<replies>\n18% of 2,350 is 423, so 2,773 in all.\n</replies>",
+      "want": {
+        "answered_1": "yes",
+        "answered_2": "no"
+      },
+      "lang": "en"
+    },
+    {
+      "input": "<messages>\n1. what's my next meeting?\n2. and move it to 4pm\n</messages>\n<replies>\nYour next meeting is the design review at 2pm. Want me to move it to 4pm?\n</replies>",
+      "want": {
+        "answered_1": "yes",
+        "answered_2": "yes"
+      },
+      "lang": "en",
+      "note": "a question back"
+    },
+    {
+      "input": "<messages>\n1. ok\n2. cool\n</messages>\n<replies>\n👍\n</replies>",
+      "want": {
+        "answered_1": "yes",
+        "answered_2": "yes"
+      },
+      "lang": "en",
+      "note": "asks nothing"
+    },
+    {
+      "input": "<messages>\n1. send me the pdf again\n2. and what was the cheapest option in it?\n</messages>\n<replies>\nThe cheapest option was the bus at ₹850.\n</replies>",
+      "want": {
+        "answered_1": "no",
+        "answered_2": "yes"
+      },
+      "lang": "en"
+    },
+    {
+      "input": "<messages>\n1. நாளை சென்னை வானிலை எப்படி?\n2. மேலும் ஒரு சிறிய கவிதை எழுது\n</messages>\n<replies>\nநாளை சென்னையில் மழை பெய்யும், 29°C.\n</replies>",
+      "want": {
+        "answered_1": "yes",
+        "answered_2": "no"
+      },
+      "lang": "ta"
+    },
+    {
+      "input": "<messages>\n1. กรุงเทพพรุ่งนี้ฝนตกไหม\n2. แล้วช่วยแปลคำว่า hello เป็นภาษาญี่ปุ่น\n</messages>\n<replies>\nพรุ่งนี้กรุงเทพมีโอกาสฝนตก 60%\nhello ในภาษาญี่ปุ่นคือ こんにちは\n</replies>",
+      "want": {
+        "answered_1": "yes",
+        "answered_2": "yes"
+      },
+      "lang": "th"
+    },
+    {
+      "input": "<messages>\n1. กรุงเทพพรุ่งนี้ฝนตกไหม\n2. แล้วช่วยแปลคำว่า hello เป็นภาษาญี่ปุ่น\n</messages>\n<replies>\nพรุ่งนี้กรุงเทพมีโอกาสฝนตก 60%\n</replies>",
+      "want": {
+        "answered_1": "yes",
+        "answered_2": "no"
+      },
+      "lang": "th"
+    },
+    {
+      "input": "<messages>\n1. can you summarise this article for me\n2. also is it from a trustworthy site?\n</messages>\n<replies>\nHere's the summary: the article argues that remote work raised output in small firms.\nThe site is a well-known news outlet with a published corrections policy.\n</replies>",
+      "want": {
+        "answered_1": "yes",
+        "answered_2": "yes"
+      },
+      "lang": "en"
+    },
+    {
+      "input": "<messages>\n1. what's the capital of peru\n2. and of chile\n</messages>\n<replies>\nLima is the capital of Peru.\n</replies>",
+      "want": {
+        "answered_1": "yes",
+        "answered_2": "no"
+      },
+      "lang": "en"
+    },
+    {
+      "input": "<messages>\n1. what's the capital of peru\n2. and of chile\n</messages>\n<replies>\nLima is Peru's capital, and Santiago is Chile's.\n</replies>",
+      "want": {
+        "answered_1": "yes",
+        "answered_2": "yes"
+      },
+      "lang": "en"
+    },
+    {
+      "input": "<messages>\n1. set a reminder for the dentist on thursday\n2. actually make it friday\n</messages>\n<replies>\nGot it, dentist reminder set for Friday.\n</replies>",
+      "want": {
+        "answered_1": "yes",
+        "answered_2": "yes"
+      },
+      "lang": "en",
+      "note": "the second changes the first"
+    },
+    {
+      "input": "<messages>\n1. set a reminder for the dentist on thursday\n2. and cancel my gym one\n</messages>\n<replies>\nGot it, dentist reminder set for Thursday.\n</replies>",
+      "want": {
+        "answered_1": "yes",
+        "answered_2": "no"
+      },
+      "lang": "en"
+    },
+    {
+      "input": "<messages>\n1. mujhe paneer ki ek recipe batao\n2. aur uske liye grocery list bhi bana do\n</messages>\n<replies>\nPaneer butter masala: paneer ko halka fry karo, tamatar-pyaaz ki gravy banao, makhan aur cream daalo, 10 minute pakao.\n</replies>",
+      "want": {
+        "answered_1": "yes",
+        "answered_2": "no"
+      },
+      "lang": "hi-Latn"
+    },
+    {
+      "input": "<messages>\n1. busca un fontanero cerca\n2. es urgente, hay una fuga\n</messages>\n<replies>\nEmpiezo ya a buscar fontaneros de urgencia cerca de ti.\n</replies>\n<started>\nFontanero urgente\nBusca fontaneros con servicio de urgencia cerca.\n</started>",
+      "want": {
+        "answered_1": "yes",
+        "answered_2": "yes"
+      },
+      "lang": "es"
+    },
+    {
+      "input": "<messages>\n1. how many calories in a banana\n2. and in an apple?\n</messages>\n<replies>\nA medium banana has about 105 calories.\n</replies>",
+      "want": {
+        "answered_1": "yes",
+        "answered_2": "no"
+      },
+      "lang": "en"
+    }
+  ]
+}

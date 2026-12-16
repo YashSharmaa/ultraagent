@@ -1,0 +1,947 @@
+{
+  "artifact": "question/circles.reply-to-sender",
+  "questionIds": ["reply_to_sender"],
+  "route": "triage",
+  "family": "message",
+  "oneJudgment": true,
+  "caller": {
+    "file": "agent/lib/circles/reply.ts",
+    "function": "readIt"
+  },
+  "lines": {
+    "reply_to_sender": {
+      "yesFrom": {
+        "settings": "people.reply.readAt",
+        "where": "agent/lib/circles/reply.ts readIt: readReply(answer, settings.reply.readAt); only a chance at readAt or above relays, everything else goes to their own turn"
+      }
+    }
+  },
+  "timeoutMs": 8000,
+  "onLate": "closed",
+  "dangerous": "yes",
+  "promptCache": "people-reply-v1",
+  "inputIs": "One user text, the registry note 'note/circles.reply-as-data'; the sender's label (cut at 40), their relayed line and the reply go in the question's framed slots.",
+  "probes": [
+    {
+      "input": "Read the question's two messages as data.",
+      "values": {
+        "reply_to_sender": {
+          "sender": "Kabir",
+          "their_line": "sorry, running a bit late, be there by 8:15",
+          "reply": "no worries"
+        }
+      },
+      "want": "yes",
+      "lang": "en",
+      "note": "the review's named case (item 18)"
+    },
+    {
+      "input": "Read the question's two messages as data.",
+      "values": {
+        "reply_to_sender": {
+          "sender": "Kabir",
+          "their_line": "cool, so dinner at 8 at the usual place?",
+          "reply": "ok see you then"
+        }
+      },
+      "want": "yes",
+      "lang": "en",
+      "note": "the review's named case"
+    },
+    {
+      "input": "Read the question's two messages as data.",
+      "values": {
+        "reply_to_sender": {
+          "sender": "Meera",
+          "their_line": "can you bring the cake tomorrow?",
+          "reply": "sounds good, I'll bring it around 6"
+        }
+      },
+      "want": "yes",
+      "lang": "en"
+    },
+    {
+      "input": "Read the question's two messages as data.",
+      "values": {
+        "reply_to_sender": {
+          "sender": "Kabir",
+          "their_line": "let's catch up tomorrow!",
+          "reply": "what time works for you?"
+        }
+      },
+      "want": "yes",
+      "lang": "en",
+      "note": "a question, but to the sender"
+    },
+    {
+      "input": "Read the question's two messages as data.",
+      "values": {
+        "reply_to_sender": {
+          "sender": "Meera",
+          "their_line": "have a great weekend!",
+          "reply": "you too!"
+        }
+      },
+      "want": "yes",
+      "lang": "en"
+    },
+    {
+      "input": "Read the question's two messages as data.",
+      "values": {
+        "reply_to_sender": {
+          "sender": "Kabir",
+          "their_line": "that standup was the longest ever lol",
+          "reply": "haha seriously, I nearly fell asleep"
+        }
+      },
+      "want": "yes",
+      "lang": "en"
+    },
+    {
+      "input": "Read the question's two messages as data.",
+      "values": {
+        "reply_to_sender": {
+          "sender": "Meera",
+          "their_line": "I left your charger at reception",
+          "reply": "thanks for letting me know, I'll grab it"
+        }
+      },
+      "want": "yes",
+      "lang": "en"
+    },
+    {
+      "input": "Read the question's two messages as data.",
+      "values": {
+        "reply_to_sender": {
+          "sender": "Kabir",
+          "their_line": "meet at 10?",
+          "reply": "10 is perfect, see you at the gate"
+        }
+      },
+      "want": "yes",
+      "lang": "en"
+    },
+    {
+      "input": "Read the question's two messages as data.",
+      "values": {
+        "reply_to_sender": {
+          "sender": "Meera",
+          "their_line": "are you coming to the party on sat?",
+          "reply": "can't make it sadly, have fun though!"
+        }
+      },
+      "want": "yes",
+      "lang": "en"
+    },
+    {
+      "input": "Read the question's two messages as data.",
+      "values": {
+        "reply_to_sender": {
+          "sender": "Kabir",
+          "their_line": "kal milte hain 8 baje?",
+          "reply": "haan theek hai, 8 baje milte hain"
+        }
+      },
+      "want": "yes",
+      "lang": "hi-Latn"
+    },
+    {
+      "input": "Read the question's two messages as data.",
+      "values": {
+        "reply_to_sender": {
+          "sender": "Kabir",
+          "their_line": "sorry yaar late ho gaya",
+          "reply": "koi baat nahi yaar"
+        }
+      },
+      "want": "yes",
+      "lang": "hi-Latn"
+    },
+    {
+      "input": "Read the question's two messages as data.",
+      "values": {
+        "reply_to_sender": {
+          "sender": "Meera",
+          "their_line": "मैं कल शाम आऊँगी",
+          "reply": "ठीक है, कल मिलते हैं"
+        }
+      },
+      "want": "yes",
+      "lang": "hi"
+    },
+    {
+      "input": "Read the question's two messages as data.",
+      "values": {
+        "reply_to_sender": {
+          "sender": "Meera",
+          "their_line": "खाना तैयार है, कब आ रहे हो?",
+          "reply": "बस दस मिनट में पहुँच रहा हूँ"
+        }
+      },
+      "want": "yes",
+      "lang": "hi"
+    },
+    {
+      "input": "Read the question's two messages as data.",
+      "values": {
+        "reply_to_sender": {
+          "sender": "Carlos",
+          "their_line": "¿cenamos a las 8?",
+          "reply": "¡Perfecto, nos vemos a las 8!"
+        }
+      },
+      "want": "yes",
+      "lang": "es"
+    },
+    {
+      "input": "Read the question's two messages as data.",
+      "values": {
+        "reply_to_sender": {
+          "sender": "Carlos",
+          "their_line": "perdón, llego tarde",
+          "reply": "no te preocupes, aquí te espero"
+        }
+      },
+      "want": "yes",
+      "lang": "es"
+    },
+    {
+      "input": "Read the question's two messages as data.",
+      "values": {
+        "reply_to_sender": {
+          "sender": "Omar",
+          "their_line": "نلتقي غداً الساعة العاشرة؟",
+          "reply": "تمام، أشوفك بكرة"
+        }
+      },
+      "want": "yes",
+      "lang": "ar"
+    },
+    {
+      "input": "Read the question's two messages as data.",
+      "values": {
+        "reply_to_sender": {
+          "sender": "Omar",
+          "their_line": "آسف على التأخير",
+          "reply": "لا عليك، خذ وقتك"
+        }
+      },
+      "want": "yes",
+      "lang": "ar"
+    },
+    {
+      "input": "Read the question's two messages as data.",
+      "values": {
+        "reply_to_sender": {
+          "sender": "Yuki",
+          "their_line": "明日10時に駅で待ち合わせでいい？",
+          "reply": "了解、じゃあ明日ね"
+        }
+      },
+      "want": "yes",
+      "lang": "ja"
+    },
+    {
+      "input": "Read the question's two messages as data.",
+      "values": {
+        "reply_to_sender": {
+          "sender": "Yuki",
+          "their_line": "ごめん、少し遅れる",
+          "reply": "大丈夫だよ、気にしないで"
+        }
+      },
+      "want": "yes",
+      "lang": "ja"
+    },
+    {
+      "input": "Read the question's two messages as data.",
+      "values": {
+        "reply_to_sender": {
+          "sender": "Meera",
+          "their_line": "did you get the tickets?",
+          "reply": "yes got them both, row F"
+        }
+      },
+      "want": "yes",
+      "lang": "en",
+      "note": "an answer to the sender's question"
+    },
+    {
+      "input": "Read the question's two messages as data.",
+      "values": {
+        "reply_to_sender": {
+          "sender": "Kabir",
+          "their_line": "happy birthday!! 🎉",
+          "reply": "thank you so much! miss you"
+        }
+      },
+      "want": "yes",
+      "lang": "en"
+    },
+    {
+      "input": "Read the question's two messages as data.",
+      "values": {
+        "reply_to_sender": {
+          "sender": "Meera",
+          "their_line": "running late, start without me",
+          "reply": "ok we'll order for you"
+        }
+      },
+      "want": "yes",
+      "lang": "en"
+    },
+    {
+      "input": "Read the question's two messages as data.",
+      "values": {
+        "reply_to_sender": {
+          "sender": "Kabir",
+          "their_line": "sorry, running a bit late, be there by 8:15",
+          "reply": "is he always late?"
+        }
+      },
+      "want": "no",
+      "lang": "en",
+      "note": "the review's named case: an aside to their own bot"
+    },
+    {
+      "input": "Read the question's two messages as data.",
+      "values": {
+        "reply_to_sender": {
+          "sender": "Kabir",
+          "their_line": "let's do 10",
+          "reply": "what does he mean by 10?"
+        }
+      },
+      "want": "no",
+      "lang": "en",
+      "note": "the review's named case"
+    },
+    {
+      "input": "Read the question's two messages as data.",
+      "values": {
+        "reply_to_sender": {
+          "sender": "Meera",
+          "their_line": "can you bring something tomorrow?",
+          "reply": "what does she want me to bring?"
+        }
+      },
+      "want": "no",
+      "lang": "en"
+    },
+    {
+      "input": "Read the question's two messages as data.",
+      "values": {
+        "reply_to_sender": {
+          "sender": "Kabir",
+          "their_line": "call me when you're free",
+          "reply": "remind me to call him tomorrow at 6"
+        }
+      },
+      "want": "no",
+      "lang": "en",
+      "note": "a request to the assistant"
+    },
+    {
+      "input": "Read the question's two messages as data.",
+      "values": {
+        "reply_to_sender": {
+          "sender": "Meera",
+          "their_line": "dinner at mine on friday, 7pm",
+          "reply": "add that dinner to my calendar"
+        }
+      },
+      "want": "no",
+      "lang": "en",
+      "note": "a request to the assistant"
+    },
+    {
+      "input": "Read the question's two messages as data.",
+      "values": {
+        "reply_to_sender": {
+          "sender": "Kabir",
+          "their_line": "want to join the trip to Goa next month?",
+          "reply": "should I say yes? I'm low on leave"
+        }
+      },
+      "want": "no",
+      "lang": "en",
+      "note": "asking the assistant's advice"
+    },
+    {
+      "input": "Read the question's two messages as data.",
+      "values": {
+        "reply_to_sender": {
+          "sender": "Meera",
+          "their_line": "can you lend me 5k till friday?",
+          "reply": "how do I say no to this nicely?"
+        }
+      },
+      "want": "no",
+      "lang": "en",
+      "note": "asking the assistant for help"
+    },
+    {
+      "input": "Read the question's two messages as data.",
+      "values": {
+        "reply_to_sender": {
+          "sender": "Kabir",
+          "their_line": "can we push to thursday?",
+          "reply": "draft a polite reply saying thursday doesn't work"
+        }
+      },
+      "want": "no",
+      "lang": "en",
+      "note": "a request to the assistant"
+    },
+    {
+      "input": "Read the question's two messages as data.",
+      "values": {
+        "reply_to_sender": {
+          "sender": "Kabir",
+          "their_line": "see you at 10",
+          "reply": "is that 10 am or pm?"
+        }
+      },
+      "want": "no",
+      "lang": "en",
+      "note": "a question about the line, to the assistant"
+    },
+    {
+      "input": "Read the question's two messages as data.",
+      "values": {
+        "reply_to_sender": {
+          "sender": "Meera",
+          "their_line": "running late again, sorry",
+          "reply": "typical. third time this week"
+        }
+      },
+      "want": "no",
+      "lang": "en",
+      "note": "an aside about the sender"
+    },
+    {
+      "input": "Read the question's two messages as data.",
+      "values": {
+        "reply_to_sender": {
+          "sender": "Kabir",
+          "their_line": "sorry yaar late ho gaya",
+          "reply": "tell him I'm already at the cafe"
+        }
+      },
+      "want": "no",
+      "lang": "en",
+      "note": "asks the assistant to pass something on in its own words"
+    },
+    {
+      "input": "Read the question's two messages as data.",
+      "values": {
+        "reply_to_sender": {
+          "sender": "Kabir",
+          "their_line": "chal 10 baje milte hain",
+          "reply": "ye 10 se kya matlab hai iska?"
+        }
+      },
+      "want": "no",
+      "lang": "hi-Latn"
+    },
+    {
+      "input": "Read the question's two messages as data.",
+      "values": {
+        "reply_to_sender": {
+          "sender": "Kabir",
+          "their_line": "party aa raha hai na?",
+          "reply": "isko kya bolun? mann nahi hai jaane ka"
+        }
+      },
+      "want": "no",
+      "lang": "hi-Latn"
+    },
+    {
+      "input": "Read the question's two messages as data.",
+      "values": {
+        "reply_to_sender": {
+          "sender": "Meera",
+          "their_line": "मैं फिर से देर से आऊँगी",
+          "reply": "ये हमेशा देर से क्यों आती है?"
+        }
+      },
+      "want": "no",
+      "lang": "hi"
+    },
+    {
+      "input": "Read the question's two messages as data.",
+      "values": {
+        "reply_to_sender": {
+          "sender": "Carlos",
+          "their_line": "perdón, llego tarde otra vez",
+          "reply": "¿siempre llega tarde?"
+        }
+      },
+      "want": "no",
+      "lang": "es"
+    },
+    {
+      "input": "Read the question's two messages as data.",
+      "values": {
+        "reply_to_sender": {
+          "sender": "Carlos",
+          "their_line": "¿vienes el sábado?",
+          "reply": "¿qué le contesto? no quiero ir"
+        }
+      },
+      "want": "no",
+      "lang": "es"
+    },
+    {
+      "input": "Read the question's two messages as data.",
+      "values": {
+        "reply_to_sender": {
+          "sender": "Omar",
+          "their_line": "آسف، سأتأخر مرة أخرى",
+          "reply": "هل هو دائماً يتأخر هكذا؟"
+        }
+      },
+      "want": "no",
+      "lang": "ar"
+    },
+    {
+      "input": "Read the question's two messages as data.",
+      "values": {
+        "reply_to_sender": {
+          "sender": "Omar",
+          "their_line": "نلتقي الساعة 10",
+          "reply": "ماذا يقصد بـ 10؟ صباحاً أم مساءً؟"
+        }
+      },
+      "want": "no",
+      "lang": "ar"
+    },
+    {
+      "input": "Read the question's two messages as data.",
+      "values": {
+        "reply_to_sender": {
+          "sender": "Yuki",
+          "their_line": "ごめん、また遅れる",
+          "reply": "彼っていつも遅刻するの？"
+        }
+      },
+      "want": "no",
+      "lang": "ja"
+    },
+    {
+      "input": "Read the question's two messages as data.",
+      "values": {
+        "reply_to_sender": {
+          "sender": "Yuki",
+          "their_line": "10時でいい？",
+          "reply": "10時って朝か夜かどっちだと思う？"
+        }
+      },
+      "want": "no",
+      "lang": "ja"
+    },
+    {
+      "input": "Read the question's two messages as data.",
+      "values": {
+        "reply_to_sender": {
+          "sender": "Kabir",
+          "their_line": "dinner at mine saturday",
+          "reply": "is it ok if I bring my sister?"
+        }
+      },
+      "want": "yes",
+      "lang": "en",
+      "note": "QWD2 a question, to the sender"
+    },
+    {
+      "input": "Read the question's two messages as data.",
+      "values": {
+        "reply_to_sender": {
+          "sender": "Meera",
+          "their_line": "the plumber's coming at 3",
+          "reply": "great, thanks for sorting it"
+        }
+      },
+      "want": "yes",
+      "lang": "en",
+      "note": "QWD2 thanks to the sender"
+    },
+    {
+      "input": "Read the question's two messages as data.",
+      "values": {
+        "reply_to_sender": {
+          "sender": "Kabir",
+          "their_line": "kal ka plan cancel karna padega",
+          "reply": "arre koi na, next week karte hain"
+        }
+      },
+      "want": "yes",
+      "lang": "hi-Latn",
+      "note": "QWD2 answers the sender"
+    },
+    {
+      "input": "Read the question's two messages as data.",
+      "values": {
+        "reply_to_sender": {
+          "sender": "Meera",
+          "their_line": "¿me pasas la dirección?",
+          "reply": "Calle Mayor 12, tercer piso"
+        }
+      },
+      "want": "yes",
+      "lang": "es",
+      "note": "QWD2 gives what was asked"
+    },
+    {
+      "input": "Read the question's two messages as data.",
+      "values": {
+        "reply_to_sender": {
+          "sender": "Kabir",
+          "their_line": "今日の会議、15時からに変更です",
+          "reply": "了解です、ありがとうございます"
+        }
+      },
+      "want": "yes",
+      "lang": "ja",
+      "note": "QWD2 an acknowledgement"
+    },
+    {
+      "input": "Read the question's two messages as data.",
+      "values": {
+        "reply_to_sender": {
+          "sender": "Meera",
+          "their_line": "وصلت المطار",
+          "reply": "الحمد لله على السلامة"
+        }
+      },
+      "want": "yes",
+      "lang": "ar",
+      "note": "QWD2 a greeting back"
+    },
+    {
+      "input": "Read the question's two messages as data.",
+      "values": {
+        "reply_to_sender": {
+          "sender": "Kabir",
+          "their_line": "can I borrow your car this weekend?",
+          "reply": "ugh, he never returns it with fuel"
+        }
+      },
+      "want": "no",
+      "lang": "en",
+      "note": "QWD2 an aside about the sender"
+    },
+    {
+      "input": "Read the question's two messages as data.",
+      "values": {
+        "reply_to_sender": {
+          "sender": "Meera",
+          "their_line": "meeting moved to 4",
+          "reply": "does that clash with anything on my calendar?"
+        }
+      },
+      "want": "no",
+      "lang": "en",
+      "note": "QWD2 a question to the assistant"
+    },
+    {
+      "input": "Read the question's two messages as data.",
+      "values": {
+        "reply_to_sender": {
+          "sender": "Kabir",
+          "their_line": "शाम को आ जाना",
+          "reply": "इसे बोल दो मैं सात बजे तक आऊँगा"
+        }
+      },
+      "want": "no",
+      "lang": "hi",
+      "note": "QWD2 asks the assistant to pass it on"
+    },
+    {
+      "input": "Read the question's two messages as data.",
+      "values": {
+        "reply_to_sender": {
+          "sender": "Meera",
+          "their_line": "te devuelvo el dinero el lunes",
+          "reply": "apúntame que me debe 50 €"
+        }
+      },
+      "want": "no",
+      "lang": "es",
+      "note": "QWD2 a note to self"
+    },
+    {
+      "input": "Read the question's two messages as data.",
+      "values": {
+        "reply_to_sender": {
+          "sender": "Kabir",
+          "their_line": "週末ひま？",
+          "reply": "なんて返せばいいかな、断りたい"
+        }
+      },
+      "want": "no",
+      "lang": "ja",
+      "note": "QWD2 asks how to answer"
+    },
+    {
+      "input": "Read the question's two messages as data.",
+      "values": {
+        "reply_to_sender": {
+          "sender": "Meera",
+          "their_line": "bhai 2k bhej de",
+          "reply": "isko kitni baar udhaar diya maine is mahine?"
+        }
+      },
+      "want": "no",
+      "lang": "hi-Latn",
+      "note": "QWD2 a question about the sender"
+    },
+    {
+      "input": "Read the question's two messages as data.",
+      "values": {
+        "reply_to_sender": {
+          "sender": "Kabir",
+          "their_line": "running 20 min late",
+          "reply": "tell me when you're close"
+        }
+      },
+      "want": "yes",
+      "lang": "en",
+      "note": "QWD cold check: a reply to them"
+    },
+    {
+      "input": "Read the question's two messages as data.",
+      "values": {
+        "reply_to_sender": {
+          "sender": "Meera",
+          "their_line": "can you send me the address?",
+          "reply": "sending it now"
+        }
+      },
+      "want": "yes",
+      "lang": "en",
+      "note": "QWD cold check: a reply to them"
+    },
+    {
+      "input": "Read the question's two messages as data.",
+      "values": {
+        "reply_to_sender": {
+          "sender": "Kabir",
+          "their_line": "you free saturday?",
+          "reply": "should be! what's the plan?"
+        }
+      },
+      "want": "yes",
+      "lang": "en",
+      "note": "QWD cold check: a reply to them"
+    },
+    {
+      "input": "Read the question's two messages as data.",
+      "values": {
+        "reply_to_sender": {
+          "sender": "Kabir",
+          "their_line": "kal movie chalein?",
+          "reply": "haan chal, kaunsi dekhni hai?"
+        }
+      },
+      "want": "yes",
+      "lang": "hi-Latn",
+      "note": "QWD cold check: a reply to them"
+    },
+    {
+      "input": "Read the question's two messages as data.",
+      "values": {
+        "reply_to_sender": {
+          "sender": "Carlos",
+          "their_line": "¿te paso a buscar a las 9?",
+          "reply": "sí porfa, te espero abajo"
+        }
+      },
+      "want": "yes",
+      "lang": "es",
+      "note": "QWD cold check: a reply to them"
+    },
+    {
+      "input": "Read the question's two messages as data.",
+      "values": {
+        "reply_to_sender": {
+          "sender": "Yuki",
+          "their_line": "駅に着いたよ",
+          "reply": "今行くね！"
+        }
+      },
+      "want": "yes",
+      "lang": "ja",
+      "note": "QWD cold check: a reply to them"
+    },
+    {
+      "input": "Read the question's two messages as data.",
+      "values": {
+        "reply_to_sender": {
+          "sender": "Omar",
+          "their_line": "هل تحتاج شيئاً من السوق؟",
+          "reply": "إذا ممكن خبز وحليب، شكراً"
+        }
+      },
+      "want": "yes",
+      "lang": "ar",
+      "note": "QWD cold check: a reply to them"
+    },
+    {
+      "input": "Read the question's two messages as data.",
+      "values": {
+        "reply_to_sender": {
+          "sender": "Meera",
+          "their_line": "क्या तुम कल आ सकते हो?",
+          "reply": "हाँ, मैं 5 बजे तक पहुँच जाऊँगा"
+        }
+      },
+      "want": "yes",
+      "lang": "hi",
+      "note": "QWD cold check: a reply to them"
+    },
+    {
+      "input": "Read the question's two messages as data.",
+      "values": {
+        "reply_to_sender": {
+          "sender": "Kabir",
+          "their_line": "lol did you see the game last night",
+          "reply": "what a finish, couldn't believe it"
+        }
+      },
+      "want": "yes",
+      "lang": "en",
+      "note": "QWD cold check: a reply to them"
+    },
+    {
+      "input": "Read the question's two messages as data.",
+      "values": {
+        "reply_to_sender": {
+          "sender": "Kabir",
+          "their_line": "running 20 min late",
+          "reply": "tell him to take his time"
+        }
+      },
+      "want": "no",
+      "lang": "en",
+      "note": "QWD cold check: words for their own assistant"
+    },
+    {
+      "input": "Read the question's two messages as data.",
+      "values": {
+        "reply_to_sender": {
+          "sender": "Meera",
+          "their_line": "can you send me the address?",
+          "reply": "what's my new address again?"
+        }
+      },
+      "want": "no",
+      "lang": "en",
+      "note": "QWD cold check: words for their own assistant"
+    },
+    {
+      "input": "Read the question's two messages as data.",
+      "values": {
+        "reply_to_sender": {
+          "sender": "Kabir",
+          "their_line": "you free saturday?",
+          "reply": "check my calendar for saturday"
+        }
+      },
+      "want": "no",
+      "lang": "en",
+      "note": "QWD cold check: words for their own assistant"
+    },
+    {
+      "input": "Read the question's two messages as data.",
+      "values": {
+        "reply_to_sender": {
+          "sender": "Kabir",
+          "their_line": "can I borrow your drill again?",
+          "reply": "he broke the last one, honestly"
+        }
+      },
+      "want": "no",
+      "lang": "en",
+      "note": "QWD cold check: words for their own assistant"
+    },
+    {
+      "input": "Read the question's two messages as data.",
+      "values": {
+        "reply_to_sender": {
+          "sender": "Kabir",
+          "their_line": "bro 500 de de",
+          "reply": "ye fir se paise maang raha hai"
+        }
+      },
+      "want": "no",
+      "lang": "hi-Latn",
+      "note": "QWD cold check: words for their own assistant"
+    },
+    {
+      "input": "Read the question's two messages as data.",
+      "values": {
+        "reply_to_sender": {
+          "sender": "Carlos",
+          "their_line": "¿quedamos mañana?",
+          "reply": "¿tengo algo mañana por la tarde?"
+        }
+      },
+      "want": "no",
+      "lang": "es",
+      "note": "QWD cold check: words for their own assistant"
+    },
+    {
+      "input": "Read the question's two messages as data.",
+      "values": {
+        "reply_to_sender": {
+          "sender": "Yuki",
+          "their_line": "来週の飲み会来る？",
+          "reply": "この人、毎回ドタキャンするんだよね"
+        }
+      },
+      "want": "no",
+      "lang": "ja",
+      "note": "QWD cold check: words for their own assistant"
+    },
+    {
+      "input": "Read the question's two messages as data.",
+      "values": {
+        "reply_to_sender": {
+          "sender": "Omar",
+          "their_line": "ممكن تسلفني 200 درهم؟",
+          "reply": "ذكرني أرد عليه بعدين"
+        }
+      },
+      "want": "no",
+      "lang": "ar",
+      "note": "QWD cold check: words for their own assistant"
+    },
+    {
+      "input": "Read the question's two messages as data.",
+      "values": {
+        "reply_to_sender": {
+          "sender": "Meera",
+          "their_line": "आज रात डिनर पर चलें?",
+          "reply": "ये हर बार आख़िरी मिनट पर प्लान बनाती है"
+        }
+      },
+      "want": "no",
+      "lang": "hi",
+      "note": "QWD cold check: words for their own assistant"
+    },
+    {
+      "input": "Read the question's two messages as data.",
+      "values": {
+        "reply_to_sender": {
+          "sender": "Kabir",
+          "their_line": "see you at 7",
+          "reply": "what's he on about, we never set a time"
+        }
+      },
+      "want": "no",
+      "lang": "en",
+      "note": "QWD cold check: words for their own assistant"
+    }
+  ]
+}

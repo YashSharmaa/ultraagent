@@ -1,0 +1,83 @@
+{
+  "id": "in-ecommerce-rules",
+  "name": "Consumer Protection (E-Commerce) Rules 2020",
+  "jurisdictions": ["IN"],
+  "subnational": [],
+  "type": "consumer",
+  "status": "in_force",
+  "appliesWhen": "Reach an entity not established in India that systematically offers goods or services to consumers in India (r2(2)). 'E-commerce entity' means anyone who owns or manages a digital facility for electronic commerce. Whether an agent placing orders is one, or a marketplace, is open.",
+  "applicabilityConfidence": "medium",
+  "effectiveDates": [
+    {
+      "what": "Rules notified",
+      "date": "2020-07-23",
+      "source": "https://taxguru.in/wp-content/uploads/2020/07/Consumer-Protection-E-Commerce-Rules-2020.pdf"
+    }
+  ],
+  "obligations": [
+    {
+      "id": "entity-status-decision",
+      "category": "registration",
+      "summary": "Rule 4(1)(a) asks an e-commerce entity to be an Indian company, a foreign company under Companies Act s2(42), or a listed office. The rule also requires a nodal person or senior designated functionary resident in India.",
+      "requirement": "Counsel decides whether we are an e-commerce entity and whether r4(1) forces a local person or form before public launch.",
+      "deadline": "Before public launch",
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": true,
+      "source": "https://taxguru.in/wp-content/uploads/2020/07/Consumer-Protection-E-Commerce-Rules-2020.pdf",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "grievance-officer",
+      "category": "representative",
+      "summary": "Name a grievance officer on the platform. Acknowledge a complaint within 48 hours and resolve it within one month (r4(4), (5)).",
+      "requirement": "If in scope: named officer on /trust, 48-hour and one-month timers.",
+      "deadline": "48 hours; 1 month",
+      "kind": "automatable",
+      "suggestedControl": "rights.request_timer",
+      "blocksLive": true,
+      "source": "https://taxguru.in/wp-content/uploads/2020/07/Consumer-Protection-E-Commerce-Rules-2020.pdf",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "platform-identity-disclosure",
+      "category": "disclosure",
+      "summary": "Display legal name, headquarters and branch addresses, website details and grievance contact clearly on the platform (r4(2)).",
+      "requirement": "Trust page and a chat answer.",
+      "deadline": null,
+      "kind": "document",
+      "suggestedControl": "trust.entity_details",
+      "blocksLive": false,
+      "source": "https://taxguru.in/wp-content/uploads/2020/07/Consumer-Protection-E-Commerce-Rules-2020.pdf",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "unmet"
+      }
+    }
+  ],
+  "retention": {
+    "minimum": null,
+    "maximum": null,
+    "notes": ""
+  },
+  "penalties": "Enforced under the Consumer Protection Act 2019. Amounts not re-read.",
+  "notes": "Read from a taxguru copy of the gazette, the original gazette not fetched. The rule text has two clauses labelled (a) in that copy. CCPA dark-pattern guidelines may also apply: not read in this run."
+}

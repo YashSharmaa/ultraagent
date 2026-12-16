@@ -1,0 +1,45 @@
+{
+  "id": "il-spam",
+  "name": "Communications (Telecommunications and Broadcasting) Law, section 30A (Spam Law)",
+  "jurisdictions": ["IL"],
+  "subnational": [],
+  "type": "marketing",
+  "status": "in_force",
+  "appliesWhen": "Applies to advertisements sent to recipients in Israel by email, SMS, fax and automatic dialling. A vendor blog says a 2020 Supreme Court decision covers WhatsApp: unverified. Treat all our channels as covered.",
+  "applicabilityConfidence": "medium",
+  "effectiveDates": [
+    {
+      "what": "Enacted, in force later in 2008",
+      "date": "2008-05-27",
+      "source": "https://www.law.co.il/en/news/2008/05/27/knesset-approves-israeli-anti-spam-law/"
+    }
+  ],
+  "obligations": [
+    {
+      "id": "advert-prior-consent",
+      "category": "marketing",
+      "summary": "Prior consent before any advertisement, with narrow customer exceptions. Sender and opt-out must be stated (general knowledge for the latter).",
+      "requirement": "Promotional off without written opt-in. Opt-out at once.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "promo.written_optin_gate",
+      "blocksLive": true,
+      "source": "https://www.law.co.il/en/news/2008/05/27/knesset-approves-israeli-anti-spam-law/",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    }
+  ],
+  "retention": {
+    "minimum": null,
+    "maximum": null,
+    "notes": ""
+  },
+  "penalties": "Statutory damages up to NIS 1,000 per message. Class actions are possible, and a Haifa District Court awarded about NIS 200M in one class case (Pearl Cohen, 2019).",
+  "notes": "Sources are older but consistent. Current statutory text was not read."
+}

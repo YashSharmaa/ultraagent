@@ -1,0 +1,183 @@
+{
+  "id": "id-pdp-law",
+  "name": "Personal Data Protection Law (Law 27 of 2022) and Government Regulation 33 of 2026",
+  "jurisdictions": ["ID"],
+  "subnational": [],
+  "type": "privacy",
+  "status": "in_force",
+  "appliesWhen": "Reaches entities whose processing has legal consequences in Indonesia or that target Indonesian data subjects, including from regional hubs (Nusantara DFDL on GR 33). Law in force since 2022, transition ended October 2024. GR 33/2026 was signed 2026-07-16 and takes effect 2027-01-16. The authority (Lembaga) is not yet in place.",
+  "applicabilityConfidence": "high",
+  "effectiveDates": [
+    {
+      "what": "GR 33/2026 enacted",
+      "date": "2026-07-16",
+      "source": "https://www.hlc.com/en/publications/indonesias-personal-data-protection-law-implementing-regulation-arrives-quietly"
+    },
+    {
+      "what": "GR 33/2026 effective",
+      "date": "2027-01-16",
+      "source": "https://www.hlc.com/en/publications/indonesias-personal-data-protection-law-implementing-regulation-arrives-quietly"
+    }
+  ],
+  "obligations": [
+    {
+      "id": "cross-border-tiers",
+      "category": "cross_border",
+      "summary": "GR 33 Arts 160 to 174 set a sequence: adequacy list, then binding safeguards, then explicit consent. The list and instruments do not exist yet. Consent is limited to non-recurring transfers of a limited number of data subjects, with a risk assessment and disclosure to the authority. Art 223 lets processing continue while Lembaga rules are pending if not in conflict, which is a floor and not a safe harbour.",
+      "requirement": "Continuous flows to OpenAI and US vendors have no clean route from 2027-01-16 unless the US trade commitment becomes an adequacy decision or SCCs appear. Written local counsel route sign-off before launch. Prior plan of 'consent as the fallback' is not enough on this text (a reading).",
+      "deadline": "From 2027-01-16",
+      "kind": "legal_action",
+      "suggestedControl": "transfer.id_route_signoff",
+      "blocksLive": true,
+      "source": "https://www.nusantaradfdl.com/insights/indonesia-personal-data-protection-law-gr-33-2026/",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": "2027-01-16",
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "explicit-consent",
+      "category": "consent",
+      "summary": "Consent must be free, specific and unambiguous, preceded by information, and captured through a linked mechanism. Offers of goods or services must disclose third-party recipients and how to withdraw (Arts 32 to 35).",
+      "requirement": "Indonesian-language consent step with a recorded version.",
+      "deadline": "From 2027-01-16",
+      "kind": "automatable",
+      "suggestedControl": "consent.ledger",
+      "blocksLive": true,
+      "source": "https://www.hlc.com/en/publications/indonesias-personal-data-protection-law-implementing-regulation-arrives-quietly",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": false,
+      "inForceFrom": "2027-01-16",
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "unmet",
+        "supportedBy": "consent.ledger",
+        "note": "The flow and its wording are in English only for now, and this asks for more than that."
+      }
+    },
+    {
+      "id": "dpia-before-processing",
+      "category": "record_keeping",
+      "summary": "DPIA before processing where Art 120 triggers apply. The elucidation names AI, machine learning and smart technology, and automated decisions with legal or significant effects. No numeric large-scale threshold.",
+      "requirement": "DPIA for the agent, reviewed when risk changes.",
+      "deadline": "Before processing, from 2027-01-16",
+      "kind": "document",
+      "suggestedControl": "trust.pia_register",
+      "blocksLive": true,
+      "source": "https://www.hlc.com/en/publications/indonesias-personal-data-protection-law-implementing-regulation-arrives-quietly",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": "2027-01-16",
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "breach-72-hours",
+      "category": "breach",
+      "summary": "Notify data subjects and the authority in writing within 72 hours, with the clock starting once a failure is established with certainty on reasonable grounds (Arts 114 on). Keep documentation and a response team.",
+      "requirement": "Incident clock for ID. Until Lembaga exists, counsel names the recipient, likely Komdigi.",
+      "deadline": "72 hours",
+      "kind": "automatable",
+      "suggestedControl": "incident.clock.id",
+      "blocksLive": true,
+      "source": "https://www.nusantaradfdl.com/insights/indonesia-personal-data-protection-law-gr-33-2026/",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      },
+      "clocks": [
+        {
+          "to": "The data protection authority, which counsel names until Lembaga exists",
+          "amount": 72,
+          "unit": "hours",
+          "words": "In writing within 72 hours of the failure being established",
+          "from": "discovery"
+        },
+        {
+          "to": "Affected people",
+          "amount": 72,
+          "unit": "hours",
+          "words": "In writing within 72 hours of the failure being established",
+          "from": "discovery"
+        }
+      ]
+    },
+    {
+      "id": "dpo",
+      "category": "representative",
+      "summary": "Appoint a DPO if any one trigger is met, such as large-scale regular monitoring or large-scale specific data, per Constitutional Court decision 151/2024 and Arts 140 to 147.",
+      "requirement": "Assume yes for an agent holding mail and chat. Name a DPO.",
+      "deadline": null,
+      "kind": "document",
+      "suggestedControl": "trust.dpo_contact",
+      "blocksLive": true,
+      "source": "https://www.nusantaradfdl.com/insights/indonesia-personal-data-protection-law-gr-33-2026/",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "ropa-and-retention-policy",
+      "category": "retention",
+      "summary": "Processing register with at least 13 items and a written retention policy with at least 10 further items, including period, research de-identification and destruction method.",
+      "requirement": "Export the data inventory and retention schedule in this format.",
+      "deadline": "From 2027-01-16",
+      "kind": "document",
+      "suggestedControl": "retention.schedule",
+      "blocksLive": true,
+      "source": "https://www.hlc.com/en/publications/indonesias-personal-data-protection-law-implementing-regulation-arrives-quietly",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": "2027-01-16",
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "childrens-data-specific",
+      "category": "age",
+      "summary": "Children's data is specific personal data and needs special protection.",
+      "requirement": "Keep 18+. See id-pp-tunas.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "gate.age18",
+      "blocksLive": true,
+      "source": "https://www.dlapiperdataprotection.com/index.html?t=law&c=ID",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "automated",
+        "control": "age.stop_on_signal"
+      }
+    }
+  ],
+  "retention": {
+    "minimum": null,
+    "maximum": null,
+    "notes": "Period set in a written retention policy under GR 33."
+  },
+  "penalties": "Administrative fine up to 2% of annual revenue, via an authority not yet formed. Criminal provisions exist for false data and unlawful use.",
+  "notes": "The implementing rule is no longer pending, and consent as a fallback is too weak. GR number: Hogan Lovells body says 33/2026, its tags say 36. Regulation text itself not read, and articles come from two firm notes. US-Indonesia Agreement on Reciprocal Trade of 2026-02-19 commits Indonesia to recognise the US as adequate, ratification and any adequacy decision pending (AHP search extract, not read in full)."
+}

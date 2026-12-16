@@ -1,0 +1,78 @@
+{
+  "id": "us-wiretap-sca",
+  "name": "Wiretap Act, Stored Communications Act and California Invasion of Privacy Act",
+  "jurisdictions": ["US"],
+  "subnational": [],
+  "type": "privacy",
+  "status": "in_force",
+  "appliesWhen": "Federal law allows interception with one party's consent, so a user's consent mostly covers the agent reading the user's own messages. California's statutes need all parties for reading in transit or recording phone calls, and carry $5,000 per violation with no need for actual damages. Third parties in a user's email and calls did not consent.",
+  "applicabilityConfidence": "medium",
+  "effectiveDates": [],
+  "obligations": [
+    {
+      "id": "no-call-recording",
+      "category": "consent",
+      "summary": "Recording or intercepting a cellular call without the consent of all parties is an offence in California, with a private claim of $5,000 per violation.",
+      "requirement": "Voice calls are off. If turned on: announce at the start, get consent, and do not record by default.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "voice-calls-off",
+      "blocksLive": true,
+      "source": "https://california.public.law/codes/penal_code_section_632.7",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel",
+        "supportedBy": "tools.no_voice_calls"
+      }
+    },
+    {
+      "id": "third-party-content-exposure",
+      "category": "consent",
+      "summary": "California's section 631 reaches someone reading a message in transit without all parties' consent. Vendors that can use content for their own purposes are the argued theory in current software suits (general knowledge, not verified in this pass).",
+      "requirement": "Get counsel's view on reading third-party messages and email through a model vendor. Keep no-training and store false as the factual answer, and read after delivery rather than in transit where possible.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": true,
+      "source": "https://california.public.law/codes/penal_code_section_631",
+      "retrieved": "2026-11-04",
+      "confidence": "low",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "legal-process-policy",
+      "category": "disclosure",
+      "summary": "A provider of communication or remote computing services may not knowingly divulge stored contents except under listed exceptions, including consent of a party or subscriber.",
+      "requirement": "Written policy for government and civil requests, a single owner, and a log. Treat the product as if the statute applies.",
+      "deadline": null,
+      "kind": "document",
+      "suggestedControl": "legal-request-policy",
+      "blocksLive": false,
+      "source": "https://www.law.cornell.edu/uscode/text/18/2702",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    }
+  ],
+  "retention": {
+    "minimum": null,
+    "maximum": null,
+    "notes": "No retention period."
+  },
+  "penalties": "California: greater of $5,000 per violation or three times actual damages (Penal Code 637.2). Federal civil remedies under 18 USC 2520 not read.",
+  "notes": "Federal one-party rule: 18 USC 2511(2)(d). Whether we are a service provider under the SCA for a user's own connected accounts is a counsel question."
+}

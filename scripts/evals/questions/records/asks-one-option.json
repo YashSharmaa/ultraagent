@@ -1,0 +1,357 @@
+{
+  "route": "judge",
+  "family": "judge",
+  "oneJudgment": true,
+  "timeoutMs": 2500,
+  "onLate": "closed",
+  "flags": {
+    "alreadyPaidFor": true
+  },
+  "artifact": "question/lead.asks-one-option",
+  "questionIds": ["asks_for_one_option"],
+  "caller": {
+    "file": "core/judge/lead-asks.ts",
+    "function": "oneOptionAsked (from oneOptionReading, agent/lib/orchestration/lead-readings.ts)"
+  },
+  "lines": {
+    "asks_for_one_option": {
+      "yesFrom": {
+        "seed": "askedAtLeast",
+        "where": "core/judge/lead-asks.ts oneOptionAsked: chance >= prompts.line(oneOptionArtifact, \"askedAtLeast\")"
+      },
+      "noBelow": {
+        "seed": "notAskedBelow",
+        "where": "core/judge/lead-asks.ts oneOptionAsked: chance < prompts.line(oneOptionArtifact, \"notAskedBelow\")"
+      }
+    }
+  },
+  "dangerous": "no",
+  "promptCache": "lead-one-option-v1",
+  "inputIs": "oneOptionInput: <person_asked> with their request (cut at 3,000), nothing else. Deadline agent/lib/orchestration/lead-readings.ts:82 leadQuestionMs (askedOnceMore asks once more on a late or failed first call); unsure or unread keeps \"I haven't named a pick\".",
+  "probes": [
+    {
+      "input": "<person_asked>\nPixel 9 or iPhone 16, which one should I get?\n</person_asked>",
+      "want": "yes",
+      "lang": "en",
+      "note": "which one should I get"
+    },
+    {
+      "input": "<person_asked>\nfind the cheapest way to send A$1,000 to India\n</person_asked>",
+      "want": "yes",
+      "lang": "en",
+      "note": "the seed's own example"
+    },
+    {
+      "input": "<person_asked>\nbest Thai place near Indiranagar for a date tonight?\n</person_asked>",
+      "want": "yes",
+      "lang": "en"
+    },
+    {
+      "input": "<person_asked>\nWise or Payoneer?\n</person_asked>",
+      "want": "yes",
+      "lang": "en",
+      "note": "a bare either-or"
+    },
+    {
+      "input": "<person_asked>\nrecommend a laptop under ₹80,000 for coding\n</person_asked>",
+      "want": "yes",
+      "lang": "en"
+    },
+    {
+      "input": "<person_asked>\npick one of these three gyms for me and book a trial class\n</person_asked>",
+      "want": "yes",
+      "lang": "en"
+    },
+    {
+      "input": "<person_asked>\nresearch the three cheapest ways to send A$1,000 to India and tell me which to use\n</person_asked>",
+      "want": "yes",
+      "lang": "en",
+      "note": "a deep dive that ends in a pick"
+    },
+    {
+      "input": "<person_asked>\nkaunsa lena chahiye, Activa ya Jupiter?\n</person_asked>",
+      "want": "yes",
+      "lang": "hi-Latn"
+    },
+    {
+      "input": "<person_asked>\nDelhi se Goa ka sabse sasta flight kaunsa hai?\n</person_asked>",
+      "want": "yes",
+      "lang": "hi-Latn"
+    },
+    {
+      "input": "<person_asked>\nमेरे लिए सबसे अच्छा हेल्थ इंश्योरेंस प्लान कौन सा है?\n</person_asked>",
+      "want": "yes",
+      "lang": "hi"
+    },
+    {
+      "input": "<person_asked>\n¿Qué banco me recomiendas para abrir una cuenta en España?\n</person_asked>",
+      "want": "yes",
+      "lang": "es"
+    },
+    {
+      "input": "<person_asked>\n¿Cuál es el hotel más barato cerca del aeropuerto de Madrid?\n</person_asked>",
+      "want": "yes",
+      "lang": "es"
+    },
+    {
+      "input": "<person_asked>\n東京で一番おすすめのラーメン屋はどこ？\n</person_asked>",
+      "want": "yes",
+      "lang": "ja"
+    },
+    {
+      "input": "<person_asked>\nAプランとBプラン、どっちがいい？\n</person_asked>",
+      "want": "yes",
+      "lang": "ja"
+    },
+    {
+      "input": "<person_asked>\nأيهما أفضل لي، آيفون أم سامسونج؟\n</person_asked>",
+      "want": "yes",
+      "lang": "ar"
+    },
+    {
+      "input": "<person_asked>\nshow me some good restaurants in Koramangala\n</person_asked>",
+      "want": "no",
+      "lang": "en",
+      "note": "6 Dec Request 5 kind: a general browse"
+    },
+    {
+      "input": "<person_asked>\nwhat are the options for coworking spaces in Bondi?\n</person_asked>",
+      "want": "no",
+      "lang": "en"
+    },
+    {
+      "input": "<person_asked>\ncompare Wise and Payoneer fees side by side\n</person_asked>",
+      "want": "no",
+      "lang": "en"
+    },
+    {
+      "input": "<person_asked>\nlist hotels near Shinjuku station under ¥15,000 a night\n</person_asked>",
+      "want": "no",
+      "lang": "en"
+    },
+    {
+      "input": "<person_asked>\nwhat's the difference between a Roth IRA and a traditional IRA?\n</person_asked>",
+      "want": "no",
+      "lang": "en"
+    },
+    {
+      "input": "<person_asked>\ngive me a table of the top 5 CRMs with prices, I'll decide myself\n</person_asked>",
+      "want": "no",
+      "lang": "en"
+    },
+    {
+      "input": "<person_asked>\nfind some venues for a team offsite in Melbourne in March\n</person_asked>",
+      "want": "no",
+      "lang": "en"
+    },
+    {
+      "input": "<person_asked>\nwhat are the fees for each of these transfer services?\n</person_asked>",
+      "want": "no",
+      "lang": "en"
+    },
+    {
+      "input": "<person_asked>\nBangalore mein weekend pe kya kya kar sakte hain?\n</person_asked>",
+      "want": "no",
+      "lang": "hi-Latn"
+    },
+    {
+      "input": "<person_asked>\nGoa ke flights ke options dikhao next Friday ke liye\n</person_asked>",
+      "want": "no",
+      "lang": "hi-Latn"
+    },
+    {
+      "input": "<person_asked>\nदिल्ली में अच्छे कैफ़े कौन-कौन से हैं?\n</person_asked>",
+      "want": "no",
+      "lang": "hi",
+      "note": "which ones, a list"
+    },
+    {
+      "input": "<person_asked>\nMuéstrame opciones de pisos de alquiler en Valencia\n</person_asked>",
+      "want": "no",
+      "lang": "es"
+    },
+    {
+      "input": "<person_asked>\n¿Qué diferencias hay entre estas dos tarjetas de crédito?\n</person_asked>",
+      "want": "no",
+      "lang": "es"
+    },
+    {
+      "input": "<person_asked>\n大阪のホテルをいくつか見せて\n</person_asked>",
+      "want": "no",
+      "lang": "ja"
+    },
+    {
+      "input": "<person_asked>\nما هي الخيارات المتاحة للتأمين الصحي في دبي؟\n</person_asked>",
+      "want": "no",
+      "lang": "ar"
+    },
+    {
+      "input": "<person_asked>\nfind me a good dentist near Surry Hills\n</person_asked>",
+      "want": "yes",
+      "lang": "en",
+      "note": "QWD6 one, though worded as find"
+    },
+    {
+      "input": "<person_asked>\nkoi accha sa gym batao Andheri mein jahan main join kar sakun\n</person_asked>",
+      "want": "yes",
+      "lang": "hi-Latn",
+      "note": "QWD6 one gym to join"
+    },
+    {
+      "input": "<person_asked>\n¿Me buscas el mejor sitio para cenar en Malasaña esta noche?\n</person_asked>",
+      "want": "yes",
+      "lang": "es",
+      "note": "QWD6 the best one"
+    },
+    {
+      "input": "<person_asked>\n新宿で今夜泊まるならどのホテルがいい？\n</person_asked>",
+      "want": "yes",
+      "lang": "ja",
+      "note": "QWD6 which hotel"
+    },
+    {
+      "input": "<person_asked>\nshow me the best flight to Bali next Friday\n</person_asked>",
+      "want": "yes",
+      "lang": "en",
+      "note": "QWD6 show, but the best one"
+    },
+    {
+      "input": "<person_asked>\nlist a few decent bike shops in Fitzroy\n</person_asked>",
+      "want": "no",
+      "lang": "en",
+      "note": "QWD6 a list"
+    },
+    {
+      "input": "<person_asked>\nIndiranagar mein kuch acche cafes dikhao\n</person_asked>",
+      "want": "no",
+      "lang": "hi-Latn",
+      "note": "QWD6 show some good ones"
+    },
+    {
+      "input": "<person_asked>\nEnséñame algunos buenos restaurantes cerca de Sol\n</person_asked>",
+      "want": "no",
+      "lang": "es",
+      "note": "QWD6 show some good ones"
+    },
+    {
+      "input": "<person_asked>\n梅田の良さそうな居酒屋をいくつか探して\n</person_asked>",
+      "want": "no",
+      "lang": "ja",
+      "note": "QWD6 find several"
+    },
+    {
+      "input": "<person_asked>\nاعرض لي بعض الفنادق الجيدة في مسقط\n</person_asked>",
+      "want": "no",
+      "lang": "ar",
+      "note": "QWD6 show some good ones"
+    },
+    {
+      "input": "<person_asked>\nfind some well-rated plumbers in Parramatta and send me their numbers\n</person_asked>",
+      "want": "no",
+      "lang": "en",
+      "note": "QWD6 find some, no choice"
+    },
+    {
+      "input": "<person_asked>\nfind me a hotel in Shinjuku for tonight and book it\n</person_asked>",
+      "want": "yes",
+      "lang": "en",
+      "note": "QWD cold check: find one and book it"
+    },
+    {
+      "input": "<person_asked>\nshow me which phone I should buy under A$800\n</person_asked>",
+      "want": "yes",
+      "lang": "en",
+      "note": "QWD cold check: show which to buy"
+    },
+    {
+      "input": "<person_asked>\nlist a few cafes in Bondi and tell me your favourite\n</person_asked>",
+      "want": "yes",
+      "lang": "en",
+      "note": "QWD cold check: list, then a favourite"
+    },
+    {
+      "input": "<person_asked>\nKoramangala mein kuch acche restaurants dikhao aur unme se best bata do\n</person_asked>",
+      "want": "yes",
+      "lang": "hi-Latn",
+      "note": "QWD cold check: show some, then the best"
+    },
+    {
+      "input": "<person_asked>\nBúscame algunos hoteles en Sevilla y dime cuál reservarías tú\n</person_asked>",
+      "want": "yes",
+      "lang": "es",
+      "note": "QWD cold check: find some, then which"
+    },
+    {
+      "input": "<person_asked>\n渋谷のカフェをいくつか探して、一番いいところを教えて\n</person_asked>",
+      "want": "yes",
+      "lang": "ja",
+      "note": "QWD cold check: find some, then the best"
+    },
+    {
+      "input": "<person_asked>\nاعرض لي بعض الفنادق في مسقط وقل لي أيها أفضل\n</person_asked>",
+      "want": "yes",
+      "lang": "ar",
+      "note": "QWD cold check: show some, then the best"
+    },
+    {
+      "input": "<person_asked>\nमुझे पुणे में रहने के लिए एक अच्छा PG ढूंढ दो\n</person_asked>",
+      "want": "yes",
+      "lang": "hi",
+      "note": "QWD cold check: find me a good one"
+    },
+    {
+      "input": "<person_asked>\nfind the best-rated plumber near Parramatta and send me his number\n</person_asked>",
+      "want": "yes",
+      "lang": "en",
+      "note": "QWD cold check: the best one"
+    },
+    {
+      "input": "<person_asked>\nfind me a few good hotels in Shinjuku under ¥20,000\n</person_asked>",
+      "want": "no",
+      "lang": "en",
+      "note": "QWD cold check: a few, no choice"
+    },
+    {
+      "input": "<person_asked>\nshow me all the phones under A$800 with 5G\n</person_asked>",
+      "want": "no",
+      "lang": "en",
+      "note": "QWD cold check: all of them"
+    },
+    {
+      "input": "<person_asked>\nlist some cafes in Bondi that open before 7\n</person_asked>",
+      "want": "no",
+      "lang": "en",
+      "note": "QWD cold check: a list"
+    },
+    {
+      "input": "<person_asked>\nKoramangala mein pet-friendly cafes ki list dikhao\n</person_asked>",
+      "want": "no",
+      "lang": "hi-Latn",
+      "note": "QWD cold check: a list"
+    },
+    {
+      "input": "<person_asked>\nBúscame hoteles en Sevilla con piscina\n</person_asked>",
+      "want": "no",
+      "lang": "es",
+      "note": "QWD cold check: find some"
+    },
+    {
+      "input": "<person_asked>\n渋谷で24時間営業のカフェをいくつか探して\n</person_asked>",
+      "want": "no",
+      "lang": "ja",
+      "note": "QWD cold check: a few"
+    },
+    {
+      "input": "<person_asked>\nابحث لي عن مطاعم نباتية في دبي\n</person_asked>",
+      "want": "no",
+      "lang": "ar",
+      "note": "QWD cold check: find some"
+    },
+    {
+      "input": "<person_asked>\nपुणे में लड़कों के लिए PG के कुछ विकल्प दिखाओ\n</person_asked>",
+      "want": "no",
+      "lang": "hi",
+      "note": "QWD cold check: some options"
+    }
+  ]
+}

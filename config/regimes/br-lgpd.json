@@ -1,0 +1,214 @@
+{
+  "id": "br-lgpd",
+  "name": "Lei Geral de Proteção de Dados (Law 13,709/2018)",
+  "jurisdictions": ["BR"],
+  "subnational": [],
+  "type": "privacy",
+  "status": "in_force",
+  "appliesWhen": "Any processing carried out in Brazil, aimed at offering goods or services to people in Brazil, or of data collected in Brazil, wherever the company sits. Applies from the first Brazilian user. Offering to Brazil is plainly us once BR is on.",
+  "applicabilityConfidence": "high",
+  "effectiveDates": [
+    {
+      "what": "In force",
+      "date": "2020-09-18",
+      "source": "https://www.dlapiperdataprotection.com/index.html?t=law&c=BR"
+    },
+    {
+      "what": "ANPD Regulation 19/2024 on international transfers published",
+      "date": "2024-08-23",
+      "source": "https://www.dlapiperdataprotection.com/index.html?t=law&c=BR"
+    }
+  ],
+  "obligations": [
+    {
+      "id": "legal-basis-and-sensitive-consent",
+      "category": "consent",
+      "summary": "Every processing needs a legal basis. Sensitive data, including health, needs specific and highlighted consent or another listed ground.",
+      "requirement": "Record the basis per data class. Sensitive-data consent step in Portuguese.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "sensitive-data-consent",
+      "blocksLive": true,
+      "source": "https://www2.camara.leg.br/legin/fed/lei/2018/lei-13709-14-agosto-2018-787077-publicacaooriginal-156212-pl.html",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "international-transfer-sccs",
+      "category": "cross_border",
+      "summary": "Transfers are allowed only in listed cases. For the US the usual route is ANPD-approved standard clauses under Regulation 19/2024. Brazil and the EU rely on mutual adequacy since 2026-01-27, but that does not help a US stack.",
+      "requirement": "ANPD clauses in contracts with each vendor receiving Brazilian data. Publish the transfer information the regulation asks for. Check word-for-word adoption and the deadline in the regulation.",
+      "deadline": "Before first transfer",
+      "kind": "legal_action",
+      "suggestedControl": "vendor.declarations",
+      "blocksLive": true,
+      "source": "https://www.dlapiperdataprotection.com/index.html?t=transfer&c=BR",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "encarregado",
+      "category": "representative",
+      "summary": "The controller appoints a data protection officer. Small processing agents are exempt unless they do high-risk processing. A consumer agent reading mail with emerging technology likely counts as high-risk (a reading).",
+      "requirement": "Appoint and publish contact details. No registration with ANPD needed.",
+      "deadline": null,
+      "kind": "document",
+      "suggestedControl": "doc.trust-page",
+      "blocksLive": true,
+      "source": "https://www.dlapiperdataprotection.com/index.html?t=law&c=BR",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "rights-15-days",
+      "category": "rights",
+      "summary": "Confirmation or access: simplified immediately, or a full statement within 15 days. Requests are free.",
+      "requirement": "Chat rights flow in Portuguese with a 15-day timer.",
+      "deadline": "Immediately or 15 days",
+      "kind": "automatable",
+      "suggestedControl": "rights.timer",
+      "blocksLive": true,
+      "source": "https://www2.camara.leg.br/legin/fed/lei/2018/lei-13709-14-agosto-2018-787077-publicacaooriginal-156212-pl.html",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "unmet",
+        "supportedBy": "rights.request_timer",
+        "note": "The timer runs, and the flow is in English only for now where this asks for Portuguese."
+      },
+      "requestClock": {
+        "amount": 15,
+        "unit": "calendar_days",
+        "words": "Immediately in simplified form, or a full statement in 15 days."
+      }
+    },
+    {
+      "id": "automated-decision-review",
+      "category": "ai_transparency",
+      "summary": "A data subject may ask for review of decisions based solely on automated processing.",
+      "requirement": "Human review path for gates and age checks.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "human-review-path",
+      "blocksLive": true,
+      "source": "https://www2.camara.leg.br/legin/fed/lei/2018/lei-13709-14-agosto-2018-787077-publicacaooriginal-156212-pl.html",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "breach-3-working-days",
+      "category": "breach",
+      "summary": "Report to ANPD and data subjects within 3 working days of learning of an incident likely to cause relevant risk. A preliminary notice is allowed, with detail within 20 working days. Keep incident records 5 years.",
+      "requirement": "Incident engine adds this, the shortest clock in the Americas.",
+      "deadline": "3 working days; 20 working days for detail",
+      "kind": "automatable",
+      "suggestedControl": "incident.register",
+      "blocksLive": true,
+      "source": "https://www.dlapiperdataprotection.com/index.html?t=law&c=BR",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "automated",
+        "control": "incident.clocks"
+      },
+      "clocks": [
+        {
+          "to": "ANPD",
+          "amount": 3,
+          "unit": "business_days",
+          "words": "Within 3 working days, and detail within 20",
+          "from": "discovery"
+        },
+        {
+          "to": "Affected people",
+          "amount": 3,
+          "unit": "business_days",
+          "words": "Within 3 working days",
+          "from": "discovery"
+        },
+        {
+          "to": "ANPD, full detail",
+          "amount": 20,
+          "unit": "business_days",
+          "words": "Detail within 20 working days after a preliminary notice",
+          "from": "discovery"
+        }
+      ]
+    },
+    {
+      "id": "foreign-company-service",
+      "category": "representative",
+      "summary": "A foreign company is served through its agent, representative or branch in Brazil. ECA Digital separately requires a legal representative.",
+      "requirement": "Appoint one Brazilian representative before BR goes on.",
+      "deadline": "Before launch",
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": true,
+      "source": "https://www2.camara.leg.br/legin/fed/lei/2018/lei-13709-14-agosto-2018-787077-publicacaooriginal-156212-pl.html",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "impact-report",
+      "category": "record_keeping",
+      "summary": "ANPD can request a data protection impact report (general knowledge on detail).",
+      "requirement": "Reuse the shared assessment, in Portuguese.",
+      "deadline": null,
+      "kind": "document",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "https://www2.camara.leg.br/legin/fed/lei/2018/lei-13709-14-agosto-2018-787077-publicacaooriginal-156212-pl.html",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "unmet"
+      }
+    }
+  ],
+  "retention": {
+    "minimum": "5 years for security incident records",
+    "maximum": "Delete when purpose ends, unless a retention duty applies",
+    "notes": "Marco Civil adds a 6-month minimum for application logs."
+  },
+  "penalties": "Up to 2% of Brazil revenue, capped at R$50M per infraction, plus publicity, blocking, deletion and suspension of processing. ANPD had imposed few sanctions on private entities as of the DLA page.",
+  "notes": "DLA page dated 2026-03-30. ANPD became a regulatory agency by Law 15,352 and Decree 12,881/2026; sources give dates from 2025-09-17 to 2026-04-08. Regulation 19's compliance deadline (2025-08-23, general knowledge) was not confirmed in the sources read."
+}

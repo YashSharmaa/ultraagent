@@ -1,0 +1,69 @@
+{
+  "id": "tr-iys",
+  "name": "Law No. 6563 on Electronic Commerce, Regulation on Commercial Communications, and the Message Management System (IYS)",
+  "jurisdictions": ["TR"],
+  "subnational": [],
+  "type": "marketing",
+  "status": "in_force",
+  "appliesWhen": "Applies to service providers sending commercial electronic messages to recipients in Türkiye, including non-residents. IYS tracks SMS, email and voice calls. A 2020 note reports a non-binding Ministry view that push and in-app messages are outside. WhatsApp and Telegram are not settled by anything read here: treat them as covered (a reading). Applies only if we send promotional messages.",
+  "applicabilityConfidence": "medium",
+  "effectiveDates": [
+    {
+      "what": "Registration deadline for non-resident service providers",
+      "date": "2020-09-01",
+      "source": "https://www.legal500.com/intelligence/turkey/media-telecoms-it-entertainment/electronic-commercial-messages-in-turkey-faqs-on-registration-requirement-before-the-commercial-electronic-message-management-system-for-non-%E2%80%93-resident-service-providers"
+    },
+    {
+      "what": "2026 fine schedule in force (Official Gazette 33118)",
+      "date": "2026-01-01",
+      "source": "https://www.erdem-erdem.av.tr/en/insights/administrative-fines-under-the-electronic-commerce-law-updated-for-2026"
+    }
+  ],
+  "obligations": [
+    {
+      "id": "promo-off-until-iys",
+      "category": "marketing",
+      "summary": "Commercial messages need opt-in recorded in IYS, with the burden of proof on the sender. Permission not uploaded to IYS is invalid. Keep informational messages free of promotional content.",
+      "requirement": "Promotional messages off in Türkiye by config. If opened: IYS registration with apostilled documents, upload each consent, then check IYS before each send.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "promo.off_until_registered",
+      "blocksLive": true,
+      "source": "https://www.legal500.com/intelligence/turkey/media-telecoms-it-entertainment/electronic-commercial-messages-in-turkey-faqs-on-registration-requirement-before-the-commercial-electronic-message-management-system-for-non-%E2%80%93-resident-service-providers",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "opt-out-3-days",
+      "category": "marketing",
+      "summary": "Rejection must be honoured within 3 working days and must be free and easy.",
+      "requirement": "Our opt-out is immediate. Write it back to IYS once registered.",
+      "deadline": "3 working days",
+      "kind": "automatable",
+      "suggestedControl": "promo.opt_out_immediate",
+      "blocksLive": true,
+      "source": "https://www.dlapiperdataprotection.com/index.html?t=law&c=TR",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "unmet"
+      }
+    }
+  ],
+  "retention": {
+    "minimum": null,
+    "maximum": null,
+    "notes": ""
+  },
+  "penalties": "2026: sending without consent TRY 2,859 to 14,309. Opt-out failures TRY 5,723 to 42,930. Up to ten times for bulk sends, per a 2020 note on the same structure.",
+  "notes": "The separate consent under KVKK is not replaced by IYS. One search extract says WhatsApp promotion falls under IYS, from a page not re-identified, and a 2026 Turkish note lists instant messaging only as a channel to check against consent scope. Not confirmed. Ask counsel before any promotional message on the WhatsApp AI lane."
+}

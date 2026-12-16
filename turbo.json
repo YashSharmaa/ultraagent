@@ -1,0 +1,174 @@
+{
+  "$schema": "https://turborepo.dev/schema.json",
+  "tasks": {
+    "build:app": {
+      "dependsOn": ["^build:app"],
+      "env": [
+        "ANTHROPIC_API_KEY",
+        "AUDIT_*",
+        "AWS_ACCESS_KEY_ID",
+        "AWS_REGION",
+        "AWS_SECRET_ACCESS_KEY",
+        "AZURE_OPENAI_*",
+        "BETTER_AUTH_*",
+        "BLOB_*",
+        "BRAVE_SEARCH_API_KEY",
+        "CONTROL_PLANE_OVERRIDES",
+        "DATABASE_URL",
+        "EGRESS_TRACE_PROXY",
+        "EGRESS_HELPER_PROXY",
+        "EVE_TELEMETRY_DISABLED",
+        "EVE_NEXT_*",
+        "*_CONNECTOR_UID",
+        "JINA_API_KEY",
+        "KERNEL_*",
+        "LINQ_*",
+        "LINK_*",
+        "MESSAGING_SWEEP_SECRET",
+        "OPENAI_API_KEY",
+        "OPENROUTER_API_KEY",
+        "TYPESAFE_API_KEY",
+        "OPS_ACCESS_TOKEN",
+        "STRIPE_PUBLISHABLE_KEY",
+        "NODE_ENV",
+        "SECRET_ENCRYPTION_KEY",
+        "SESSION_WORDS_KEY",
+        "SIMULATOR_WEBHOOK_SECRET",
+        "SUBJECT_HASH_KEY",
+        "TELEGRAM_*",
+        "TELEMETRY_*",
+        "VERCEL",
+        "VERCEL_*",
+        "WHATSAPP_*",
+        "WORKFLOW_POSTGRES_*"
+      ],
+      "outputs": [".next/**", "!.next/cache/**", "next-env.d.ts"]
+    },
+    "db:migrate": {
+      "cache": false,
+      "env": ["DATABASE_URL_UNPOOLED"],
+      "inputs": ["$TURBO_DEFAULT$", ".env*"]
+    },
+    "dev:app": {
+      "cache": false,
+      "passThroughEnv": [
+        "ANTHROPIC_API_KEY",
+        "AUDIT_*",
+        "AWS_ACCESS_KEY_ID",
+        "AWS_REGION",
+        "AWS_SECRET_ACCESS_KEY",
+        "AZURE_OPENAI_*",
+        "BETTER_AUTH_*",
+        "BLOB_*",
+        "BRAVE_SEARCH_API_KEY",
+        "CONTROL_PLANE_OVERRIDES",
+        "DATABASE_URL",
+        "EGRESS_TRACE_PROXY",
+        "EGRESS_HELPER_PROXY",
+        "EVE_TELEMETRY_DISABLED",
+        "*_CONNECTOR_UID",
+        "JINA_API_KEY",
+        "KERNEL_*",
+        "LINQ_*",
+        "LINK_*",
+        "MESSAGING_SWEEP_SECRET",
+        "OPENAI_API_KEY",
+        "OPENROUTER_API_KEY",
+        "TYPESAFE_API_KEY",
+        "OPS_ACCESS_TOKEN",
+        "STRIPE_PUBLISHABLE_KEY",
+        "NODE_ENV",
+        "SECRET_ENCRYPTION_KEY",
+        "SESSION_WORDS_KEY",
+        "SIMULATOR_WEBHOOK_SECRET",
+        "SUBJECT_HASH_KEY",
+        "TELEGRAM_*",
+        "TELEMETRY_*",
+        "VERCEL",
+        "VERCEL_*",
+        "WHATSAPP_*",
+        "WORKFLOW_POSTGRES_*"
+      ],
+      "persistent": true
+    },
+    "check:brand": {
+      "outputs": []
+    },
+    "check:licences": {
+      "outputs": []
+    },
+    "check:vendor-strings": {
+      "outputs": []
+    },
+    "check:controls": {
+      "dependsOn": ["test:app"],
+      "outputs": []
+    },
+    "ctl:doctor": {
+      "cache": false,
+      "outputs": []
+    },
+    "format:check": {
+      "outputs": []
+    },
+    "knip": {
+      "outputs": []
+    },
+    "lint:app": {
+      "dependsOn": ["types:generate"],
+      "outputs": []
+    },
+    "start:app": {
+      "cache": false,
+      "passThroughEnv": [
+        "ANTHROPIC_API_KEY",
+        "AUDIT_*",
+        "AWS_ACCESS_KEY_ID",
+        "AWS_REGION",
+        "AWS_SECRET_ACCESS_KEY",
+        "AZURE_OPENAI_*",
+        "BETTER_AUTH_*",
+        "BLOB_*",
+        "BRAVE_SEARCH_API_KEY",
+        "CONTROL_PLANE_OVERRIDES",
+        "DATABASE_URL",
+        "EGRESS_TRACE_PROXY",
+        "EGRESS_HELPER_PROXY",
+        "EVE_TELEMETRY_DISABLED",
+        "*_CONNECTOR_UID",
+        "JINA_API_KEY",
+        "KERNEL_*",
+        "LINQ_*",
+        "LINK_*",
+        "MESSAGING_SWEEP_SECRET",
+        "OPENAI_API_KEY",
+        "OPENROUTER_API_KEY",
+        "TYPESAFE_API_KEY",
+        "OPS_ACCESS_TOKEN",
+        "STRIPE_PUBLISHABLE_KEY",
+        "NODE_ENV",
+        "SECRET_ENCRYPTION_KEY",
+        "SESSION_WORDS_KEY",
+        "SIMULATOR_WEBHOOK_SECRET",
+        "SUBJECT_HASH_KEY",
+        "TELEGRAM_*",
+        "TELEMETRY_*",
+        "VERCEL",
+        "VERCEL_*",
+        "WHATSAPP_*",
+        "WORKFLOW_POSTGRES_*"
+      ],
+      "persistent": true
+    },
+    "test:app": {
+      "outputs": []
+    },
+    "types:generate": {
+      "outputs": [".next/types/**", "next-env.d.ts"]
+    },
+    "types:check:app": {
+      "dependsOn": ["types:generate"],
+      "outputs": ["*.tsbuildinfo"]
+    }
+  }
+}

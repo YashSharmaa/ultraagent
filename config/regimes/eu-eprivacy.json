@@ -1,0 +1,107 @@
+{
+  "id": "eu-eprivacy",
+  "name": "ePrivacy Directive 2002/58/EC, as implemented nationally",
+  "jurisdictions": ["EU", "IS", "LI", "NO"],
+  "subnational": [],
+  "type": "telecom",
+  "status": "in_force",
+  "appliesWhen": "National law implementing the Directive. Art 13 reaches anyone sending direct marketing by electronic mail, which includes SMS and stored messages, to EU recipients. Art 5(3) reaches any page or app that stores or reads on a device in the EU. Art 5(1) protects communications on public services against interception by non-users. It applies at launch. Art 13 can apply earlier to a promotional message sent to an EU recipient (a reading).",
+  "applicabilityConfidence": "medium",
+  "effectiveDates": [
+    {
+      "what": "Directive as amended",
+      "date": "2009-12-19",
+      "source": "https://eur-lex.europa.eu/eli/dir/2002/58/2009-12-19/eng"
+    },
+    {
+      "what": "Digital Omnibus: Council keeps cookie rules in ePrivacy with new consent exemptions. Not law.",
+      "date": "2026-10-21",
+      "source": "https://www.consilium.europa.eu/en/press/press-releases/2026/10/21/digital-rulebook-council-agrees-position-to-simplify-data-protection-privacy-and-cyber-reporting-rules/"
+    }
+  ],
+  "obligations": [
+    {
+      "id": "art13-promo-optin",
+      "category": "marketing",
+      "summary": "Direct marketing by electronic mail needs prior consent, except the existing-customer rule for own similar products with an easy opt-out at collection and in each message.",
+      "requirement": "Promotional messages off unless a written opt-in row exists. Each one names the sender and says how to stop. Opt-out works in plain language and takes effect at once.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "promo.written_optin_gate",
+      "blocksLive": true,
+      "source": "https://eur-lex.europa.eu/eli/dir/2002/58/2009-12-19/eng",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "art13-third-party-messages",
+      "category": "marketing",
+      "summary": "A message the agent sends to someone else on a user's behalf must not promote anything of ours. This one matters while the EU is held, because recipients in the EU exist regardless (a reading).",
+      "requirement": "Output guard blocks promotional content in third-party messages in every market. Log counts.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "output.guard_third_party_no_promo",
+      "blocksLive": false,
+      "source": "https://eur-lex.europa.eu/eli/dir/2002/58/2009-12-19/eng",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "art5-3-device-access",
+      "category": "consent",
+      "summary": "Storing or reading information on a user's device needs consent unless strictly necessary for the service asked for. The EDPB applies this to virtual assistants.",
+      "requirement": "Hand-off pages (OAuth, payment, consent) use no analytics or tracking cookies. Any later change passes a consent step.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "web.no_tracking_default",
+      "blocksLive": true,
+      "source": "https://www.edpb.europa.eu/system/files/2021-07/edpb_guidelines_202102_on_vva_v2.0_adopted_en.pdf",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "unmet"
+      }
+    },
+    {
+      "id": "art5-1-mailbox-confidentiality",
+      "category": "consent",
+      "summary": "Interception or surveillance of communications by persons other than users is barred without the consent of the users concerned. Reading a user's mail at the user's request is likely on the user's side, but the other party gave no consent, and some national rules are criminal (a reading, general knowledge on national law).",
+      "requirement": "Counsel opinion for the launch Member States before any mailbox or messaging connector opens in the EU.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": true,
+      "source": "https://eur-lex.europa.eu/eli/dir/2002/58/2009-12-19/eng",
+      "retrieved": "2026-11-04",
+      "confidence": "low",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    }
+  ],
+  "retention": {
+    "minimum": null,
+    "maximum": null,
+    "notes": ""
+  },
+  "penalties": "Set nationally. PECR-style maximums do not exist at EU level. Germany and others carry criminal rules for communications secrecy (general knowledge, not re-read).",
+  "notes": "We are unlikely to be a number-independent interpersonal communications service ourselves, since people talk to an agent and not through us (a reading). The EECC's extension of ePrivacy to such services is general knowledge, not re-read."
+}

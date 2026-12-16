@@ -1,0 +1,51 @@
+{
+  // The prompt registry's lint, on its own (design 5.2, decision PRG18): every reading an error
+  // since every batch landed (the registry release, PRG197 and PRG211), as in the root
+  // `.oxlintrc.jsonc`, which `pnpm lint:app` reads.
+  "$schema": "../../../node_modules/oxlint/configuration_schema.json",
+  "plugins": [],
+  "categories": {},
+  "jsPlugins": ["./index.ts"],
+  "rules": {
+    // An error since every batch landed (the registry release, PRG197 and PRG211): what is left
+    // stands by name in `unregisteredTextLeft`, each with its row.
+    "local-registry/no-unregistered-model-text": "error",
+    "local-registry/no-written-system-message": "error",
+    // An error here as in the root config since batch 1 ended (decision PRG83).
+    "local-registry/no-unregistered-question": "error",
+    // Registered text, or a snapshot, made outside the registry: an error here as in the root
+    // config (decision PRG85).
+    "local-registry/no-registered-text-mint": "error",
+    // Words written in code into a seed's trusted slot, which would reach the model as the
+    // seed's own (decision PRG96).
+    "local-registry/no-written-trusted-slot": "error",
+    // A turn's note written in code, an error here as in the root config (decision PRG155).
+    "local-registry/no-written-turn-note": "error",
+    // Slot text made outside its named data source, or from words written in code (PRG101).
+    "local-registry/no-written-slot-text": "error",
+    // Words a model reads written in an adapter's, a port's or the composition's code (batch 6's
+    // cold check, decision PRG200): an error here as in the root config.
+    "local-registry/no-written-adapter-words": "error",
+    // Words written in code in a message sent into a running session (registry batch 7, PRG221).
+    "local-registry/no-written-session-message": "error",
+    // Framed words made outside the places their kind of words come in (registry batch 7b, PRG237).
+    "local-registry/framed-sources": "error",
+    // TypeScript's unsound features, closed by name in code that ships (registry batch 7b, PRG247).
+    "local-registry/no-type-escape": "error",
+    // The model's sinks no type reaches yet, held to lists that only shrink (batch 7b, PRG248).
+    "local-registry/no-unlisted-model-sink": "error",
+    // The roads to one of eve's brands with no cast, closed by name (batch 7b's cold check, PRG257).
+    "local-registry/no-brand-forgery": "error",
+    // A table that keeps words a model reads, written outside its store (its fixes' cold check).
+    "local-registry/table-writers": "error",
+    // Function's own call, apply and bind, and the narrowings to Function (the convergence cold
+    // check on batch 7b, H1; PRG281).
+    "local-registry/no-loose-call": "error",
+    // A value said to be any type from a string, and a delivery hook that replaces a message (the
+    // convergence cold check on batch 7b, H2; PRG282).
+    "local-registry/no-as-is": "error",
+    // A definition module's default export, a definer's own result, unchanged (the convergence
+    // cold check on batch 7b, H3; PRG285).
+    "local-registry/definition-modules": "error"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "id": "ae-telemarketing",
+  "name": "Cabinet Resolution No. 56 of 2024 on Telemarketing, and Resolution No. 57 of 2024 on penalties",
+  "jurisdictions": ["AE"],
+  "subnational": [],
+  "type": "marketing",
+  "status": "in_force",
+  "appliesWhen": "Art 3: 'all companies licensed in the State, including those located in free zones'. The definition of telemarketing includes marketing text messages and marketing messages through social media applications. So it binds a UAE-licensed company, and a foreign company with no UAE licence is not literally within Art 3 (a reading). It would bind us if we open a UAE entity.",
+  "applicabilityConfidence": "medium",
+  "effectiveDates": [
+    {
+      "what": "Effective",
+      "date": "2024-08-27",
+      "source": "https://www.clydeco.com/en/insights/2024/07/uae-tightens-telemarketing-regulations-what-you-ne"
+    }
+  ],
+  "obligations": [
+    {
+      "id": "art4-5-promo-rules",
+      "category": "marketing",
+      "summary": "Licensed companies need prior approval, local numbers, a channel where consumers ask for marketing, respect for the Do Not Call Register, records and call rules, with marketing only from 9:00 to 18:00.",
+      "requirement": "Promotional messages off in the UAE. If a UAE entity opens, comply in full, and use the 9-to-6 window for any promotional send anyway.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "promo.written_optin_gate",
+      "blocksLive": false,
+      "source": "https://uaelegislation.gov.ae/en/legislations/2519/download",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    }
+  ],
+  "retention": {
+    "minimum": null,
+    "maximum": null,
+    "notes": ""
+  },
+  "penalties": "First breach for contacting a number on the Register: AED 50,000, per Resolution 57 as reported.",
+  "notes": "A common summary says 'Marketing via social messaging needs consent (Cabinet Decision 56/2024)'; the text is narrower. Art 4 says companies create a channel for interested consumers and market only to them, and Art 3 limits scope to State-licensed companies. Clyde & Co's summary describes phone calls only, while the definition covers messages. PDPL Art 17 still gives a right to stop direct marketing."
+}

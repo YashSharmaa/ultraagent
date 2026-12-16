@@ -1,0 +1,52 @@
+#cloud-config
+# A cell droplet's first boot, on Ubuntu 24.04 (decision DK12): Docker, its compose plugin and its
+# builder from Ubuntu's own archive (decision HX201, the packages the hosting rehearsal and the CI
+# runner's machines run), the systemd cgroup driver the services' slices need (OV30), the journal kept
+# by time for the infrastructure-log period (docs/deployment.md, "Logs"), no core files, swap for the
+# image's build, and security updates on their own. It carries no secret: the metadata service hands
+# this file to anything on the droplet that asks over plain HTTP (S-NET-3). The repository and its
+# keys arrive afterwards, over SSH.
+package_update: true
+package_upgrade: true
+packages:
+  - docker.io
+  - docker-compose-v2
+  - docker-buildx
+  - git
+  - unattended-upgrades
+# For the image's build: `eve build` reached 7.5 GB resident (decision HS2), and an update builds
+# beside the running stack. Every container's swap limit equals its memory limit (ST1), so nothing
+# that serves people swaps.
+swap:
+  filename: /swapfile
+  size: 8589934592
+  maxsize: 8589934592
+write_files:
+  - path: /etc/docker/daemon.json
+    permissions: "0644"
+    content: |
+      {"exec-opts": ["native.cgroupdriver=systemd"], "live-restore": true, "log-driver": "journald", "default-ulimits": {"core": {"Name": "core", "Soft": 0, "Hard": 0}}}
+  - path: /etc/systemd/journald.conf.d/oi-retention.conf
+    permissions: "0644"
+    content: |
+      # 180 days, compressed: the infrastructure-log period. SystemMaxUse is the disk's ceiling, not
+      # the retention: raise it until 180 days fit. India's floor rises to 365 days from 2027-05-13
+      # (C5).
+      [Journal]
+      Storage=persistent
+      Compress=yes
+      MaxRetentionSec=180day
+      SystemMaxUse=8G
+  # A crash writes no core file anywhere on the host: a turn's or a browser's memory holds what
+  # people said and typed.
+  - path: /etc/sysctl.d/90-oi-no-core.conf
+    permissions: "0644"
+    content: |
+      kernel.core_pattern=|/bin/false
+      fs.suid_dumpable=0
+runcmd:
+  - [sysctl, --system]
+  - [systemctl, restart, systemd-journald]
+  - [systemctl, enable, --now, docker]
+  - [systemctl, restart, docker]
+  - [systemctl, enable, --now, unattended-upgrades]

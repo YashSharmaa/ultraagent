@@ -1,0 +1,39 @@
+{
+  "id": "local-law-unreviewed",
+  "name": "Placeholder: local law not yet reviewed",
+  "jurisdictions": ["*"],
+  "subnational": [],
+  "type": "sector",
+  "status": "in_force",
+  "appliesWhen": "Not a law. Attached to every market with no researched regime, so an empty list can never read as no obligations.",
+  "applicabilityConfidence": "high",
+  "effectiveDates": [],
+  "obligations": [
+    {
+      "id": "local-counsel-review",
+      "category": "sector",
+      "summary": "Nobody has reviewed this market's privacy, marketing, AI, child safety or telecom rules for this product.",
+      "requirement": "Replace this placeholder with real regime files after local counsel or a research pass, and record who did it and when.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": true,
+      "source": "https://www.dlapiperdataprotection.com/",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    }
+  ],
+  "retention": {
+    "minimum": null,
+    "maximum": null,
+    "notes": ""
+  },
+  "penalties": "",
+  "notes": "A fail-closed guard. Remove it from a market as soon as that market has real regimes. Its presence keeps the market out of live."
+}

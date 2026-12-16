@@ -1,0 +1,96 @@
+{
+  "id": "us-can-spam",
+  "name": "CAN-SPAM Act and FTC rule",
+  "jurisdictions": ["US"],
+  "subnational": [],
+  "type": "marketing",
+  "status": "in_force",
+  "appliesWhen": "Commercial email from us, and email the agent sends where the primary purpose is advertising a product or service. Transactional and relationship messages are outside most duties but cannot carry false routing information. A user's own correspondence drafted by the agent is not commercial on its face (a reading). Adding our own promotion to an agent email could make us a sender.",
+  "applicabilityConfidence": "medium",
+  "effectiveDates": [],
+  "obligations": [
+    {
+      "id": "primary-purpose-check",
+      "category": "marketing",
+      "summary": "The primary purpose decides whether an email is commercial. If the subject line suggests an ad, or transactional content is not mainly at the start, it is treated as commercial.",
+      "requirement": "Classify every outbound email by purpose. Agent email carries no promotion of our product in the body or footer. Block a commercial classification unless the sending rules below are met.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "outbound-purpose-classifier",
+      "blocksLive": false,
+      "source": "https://www.ftc.gov/business-guidance/resources/can-spam-act-compliance-guide-business",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "commercial-email-contents",
+      "category": "marketing",
+      "summary": "Commercial email must have accurate headers and subject, be identified as an ad, carry a valid postal address and offer an opt-out that works for at least 30 days.",
+      "requirement": "Any company marketing email uses a template with these fields. Off at launch. Hiring an email vendor does not remove the duty.",
+      "deadline": null,
+      "kind": "document",
+      "suggestedControl": "marketing-email-template",
+      "blocksLive": false,
+      "source": "https://www.ftc.gov/business-guidance/resources/can-spam-act-compliance-guide-business",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "unmet"
+      }
+    },
+    {
+      "id": "opt-out-10-business-days",
+      "category": "marketing",
+      "summary": "Honour an email opt-out within 10 business days.",
+      "requirement": "Feed email opt-outs into the same consent ledger as channel opt-outs.",
+      "deadline": "10 business days",
+      "kind": "automatable",
+      "suggestedControl": "natural-language-opt-out",
+      "blocksLive": false,
+      "source": "https://www.ftc.gov/business-guidance/resources/can-spam-act-compliance-guide-business",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "unmet"
+      }
+    },
+    {
+      "id": "no-incentive-to-forward",
+      "category": "marketing",
+      "summary": "A seller that offers money, discounts or similar benefits for forwarding an email may take on sender duties.",
+      "requirement": "No referral reward tied to the agent emailing a user's contacts.",
+      "deadline": null,
+      "kind": "document",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "https://www.ftc.gov/business-guidance/resources/can-spam-act-compliance-guide-business",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "unmet"
+      }
+    }
+  ],
+  "retention": {
+    "minimum": null,
+    "maximum": null,
+    "notes": "No retention period. Keep opt-out records as long as mail may be sent."
+  },
+  "penalties": "Up to $53,088 per email (FTC figure, unchanged for 2026 per the FTC's 2026 notice). More than one party can be liable.",
+  "notes": "No obligation blocks launch while company marketing email is off and the agent's mail carries no promotion. FTC's guide page was last edited January 2024 and quotes the figure; the 2026 notice is from a search extract."
+}

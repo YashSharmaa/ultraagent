@@ -1,0 +1,86 @@
+{
+  "id": "us-wa-hb2225",
+  "name": "Washington HB 2225, AI companion chatbots",
+  "jurisdictions": ["US"],
+  "subnational": ["US-WA"],
+  "type": "ai",
+  "status": "future",
+  "appliesWhen": "An AI system with a natural language interface giving adaptive, human-like responses that is able to sustain a relationship across multiple interactions, for users in the state. Excludes a bot used only for operational, productivity, research or customer service purposes only if it does not sustain a relationship across interactions and generate outputs likely to elicit emotional responses. No commerce exclusion. A memory-based agent is likely covered (a reading).",
+  "applicabilityConfidence": "high",
+  "effectiveDates": [
+    {
+      "what": "Act takes effect",
+      "date": "2027-01-01",
+      "source": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Session%20Laws/House/2225-S.SL.pdf"
+    }
+  ],
+  "obligations": [
+    {
+      "id": "disclosure-start-and-3-hours",
+      "category": "ai_transparency",
+      "summary": "Clear and conspicuous disclosure at the beginning of the interaction and at least every 3 hours of continued interaction. Reasonable measures so the bot never claims to be human, including when asked, or contradicts the disclosure.",
+      "requirement": "Disclosure engine plus output guard.",
+      "deadline": "2027-01-01",
+      "kind": "automatable",
+      "suggestedControl": "disclosure.engine",
+      "blocksLive": true,
+      "source": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Session%20Laws/House/2225-S.SL.pdf",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": false,
+      "inForceFrom": "2027-01-01",
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "automated",
+        "control": "disclosure.engine"
+      }
+    },
+    {
+      "id": "crisis-protocol-public-counts",
+      "category": "content_safety",
+      "summary": "No deployment without a protocol for suicidal ideation and self-harm, including eating disorders, with referrals. Publish the protocol on the website and the number of crisis referrals in the preceding calendar year.",
+      "requirement": "Crisis protocol covers eating disorders. /trust shows the protocol and last year's count.",
+      "deadline": "2027-01-01",
+      "kind": "automatable",
+      "suggestedControl": "ai.crisis-counters",
+      "blocksLive": true,
+      "source": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Session%20Laws/House/2225-S.SL.pdf",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": false,
+      "inForceFrom": "2027-01-01",
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "automated",
+        "control": "crisis.counters"
+      }
+    },
+    {
+      "id": "minors-manipulation",
+      "category": "age",
+      "summary": "If a user is known to be a minor or the bot is directed to minors: hourly notice, no sexual content, and no listed manipulative techniques such as prompting return for emotional support or guilt on leaving.",
+      "requirement": "Minor signal ends the session. The guard blocks those techniques for everyone.",
+      "deadline": "2027-01-01",
+      "kind": "automatable",
+      "suggestedControl": "age.gate_18_stop_on_signal",
+      "blocksLive": true,
+      "source": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Session%20Laws/House/2225-S.SL.pdf",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": false,
+      "inForceFrom": "2027-01-01",
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "automated",
+        "control": "age.stop_on_signal"
+      }
+    }
+  ],
+  "retention": {
+    "minimum": null,
+    "maximum": null,
+    "notes": ""
+  },
+  "penalties": "Per se Consumer Protection Act violation: private suit for actual damages and fees, trebling capped at $25,000, plus attorney general.",
+  "notes": "Act read directly. The private right makes this one of the higher exposures among the state chatbot laws."
+}

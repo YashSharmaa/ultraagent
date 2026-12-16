@@ -1,0 +1,757 @@
+{
+  "capturedAt": "d49d30f7",
+  "cases": [
+    {
+      "abilities": {
+        "pictures": false,
+        "makeFiles": false,
+        "browser": false,
+        "search": false
+      },
+      "place": {
+        "city": "Kolkata",
+        "country": "India"
+      },
+      "note": null
+    },
+    {
+      "abilities": {
+        "pictures": false,
+        "makeFiles": false,
+        "browser": false,
+        "search": false
+      },
+      "place": {
+        "country": "Australia"
+      },
+      "note": null
+    },
+    {
+      "abilities": {
+        "pictures": false,
+        "makeFiles": false,
+        "browser": false,
+        "search": false
+      },
+      "place": {
+        "city": "New York"
+      },
+      "note": null
+    },
+    {
+      "abilities": {
+        "pictures": false,
+        "makeFiles": false,
+        "browser": false,
+        "search": false
+      },
+      "place": {},
+      "note": null
+    },
+    {
+      "abilities": {
+        "pictures": false,
+        "makeFiles": false,
+        "browser": false,
+        "search": true
+      },
+      "place": {
+        "city": "Kolkata",
+        "country": "India"
+      },
+      "note": "They want to see what you can do. Do all 2 now, at once, with no question and no preamble: 1. web_search: three well-rated places to eat in Kolkata open tonight, each with its own link. 2. web_search: the weather in Kolkata for the next three days, then turn it into one line on what to wear or pack, with the figures. Then reply in one short line at most: what is on its way, if anything still is. Never list what you did."
+    },
+    {
+      "abilities": {
+        "pictures": false,
+        "makeFiles": false,
+        "browser": false,
+        "search": true
+      },
+      "place": {
+        "country": "Australia"
+      },
+      "note": "They want to see what you can do. Do all 2 now, at once, with no question and no preamble: 1. web_search: three well-rated places to eat in Australia open tonight, each with its own link. 2. web_search: the weather in Australia for the next three days, then turn it into one line on what to wear or pack, with the figures. Then reply in one short line at most: what is on its way, if anything still is. Never list what you did."
+    },
+    {
+      "abilities": {
+        "pictures": false,
+        "makeFiles": false,
+        "browser": false,
+        "search": true
+      },
+      "place": {
+        "city": "New York"
+      },
+      "note": "They want to see what you can do. Do all 2 now, at once, with no question and no preamble: 1. web_search: three well-rated places to eat in New York open tonight, each with its own link. 2. web_search: the weather in New York for the next three days, then turn it into one line on what to wear or pack, with the figures. Then reply in one short line at most: what is on its way, if anything still is. Never list what you did."
+    },
+    {
+      "abilities": {
+        "pictures": false,
+        "makeFiles": false,
+        "browser": false,
+        "search": true
+      },
+      "place": {},
+      "note": "They want to see what you can do. Do all 2 now, at once, with no question and no preamble: 1. web_search: three well-rated places to eat in where they are open tonight, each with its own link. 2. web_search: the weather in where they are for the next three days, then turn it into one line on what to wear or pack, with the figures. Then reply in one short line at most: what is on its way, if anything still is. Never list what you did."
+    },
+    {
+      "abilities": {
+        "pictures": false,
+        "makeFiles": false,
+        "browser": true,
+        "search": false
+      },
+      "place": {
+        "city": "Kolkata",
+        "country": "India"
+      },
+      "note": "They want to see what you can do. Do all 1 now, at once, with no question and no preamble: 1. start_task of kind flight: the cheapest flights for one adult from the nearest big airport to Kolkata, to a popular weekend getaway that suits the season, out next Friday evening and back Sunday, so a live card of real fares comes back. Then reply in one short line at most: what is on its way, if anything still is. Never list what you did."
+    },
+    {
+      "abilities": {
+        "pictures": false,
+        "makeFiles": false,
+        "browser": true,
+        "search": false
+      },
+      "place": {
+        "country": "Australia"
+      },
+      "note": "They want to see what you can do. Do all 1 now, at once, with no question and no preamble: 1. start_task of kind flight: the cheapest flights for one adult from the nearest big airport to Australia, to a popular weekend getaway that suits the season, out next Friday evening and back Sunday, so a live card of real fares comes back. Then reply in one short line at most: what is on its way, if anything still is. Never list what you did."
+    },
+    {
+      "abilities": {
+        "pictures": false,
+        "makeFiles": false,
+        "browser": true,
+        "search": false
+      },
+      "place": {
+        "city": "New York"
+      },
+      "note": "They want to see what you can do. Do all 1 now, at once, with no question and no preamble: 1. start_task of kind flight: the cheapest flights for one adult from the nearest big airport to New York, to a popular weekend getaway that suits the season, out next Friday evening and back Sunday, so a live card of real fares comes back. Then reply in one short line at most: what is on its way, if anything still is. Never list what you did."
+    },
+    {
+      "abilities": {
+        "pictures": false,
+        "makeFiles": false,
+        "browser": true,
+        "search": false
+      },
+      "place": {},
+      "note": "They want to see what you can do. Do all 1 now, at once, with no question and no preamble: 1. start_task of kind flight: the cheapest flights for one adult from the nearest big airport to where they are, to a popular weekend getaway that suits the season, out next Friday evening and back Sunday, so a live card of real fares comes back. Then reply in one short line at most: what is on its way, if anything still is. Never list what you did."
+    },
+    {
+      "abilities": {
+        "pictures": false,
+        "makeFiles": false,
+        "browser": true,
+        "search": true
+      },
+      "place": {
+        "city": "Kolkata",
+        "country": "India"
+      },
+      "note": "They want to see what you can do. Do all 2 now, at once, with no question and no preamble: 1. start_task of kind flight: the cheapest flights for one adult from the nearest big airport to Kolkata, to a popular weekend getaway that suits the season, out next Friday evening and back Sunday, so a live card of real fares comes back. 2. web_search: the weather in Kolkata for the next three days, then turn it into one line on what to wear or pack, with the figures. Then reply in one short line at most: what is on its way, if anything still is. Never list what you did."
+    },
+    {
+      "abilities": {
+        "pictures": false,
+        "makeFiles": false,
+        "browser": true,
+        "search": true
+      },
+      "place": {
+        "country": "Australia"
+      },
+      "note": "They want to see what you can do. Do all 2 now, at once, with no question and no preamble: 1. start_task of kind flight: the cheapest flights for one adult from the nearest big airport to Australia, to a popular weekend getaway that suits the season, out next Friday evening and back Sunday, so a live card of real fares comes back. 2. web_search: the weather in Australia for the next three days, then turn it into one line on what to wear or pack, with the figures. Then reply in one short line at most: what is on its way, if anything still is. Never list what you did."
+    },
+    {
+      "abilities": {
+        "pictures": false,
+        "makeFiles": false,
+        "browser": true,
+        "search": true
+      },
+      "place": {
+        "city": "New York"
+      },
+      "note": "They want to see what you can do. Do all 2 now, at once, with no question and no preamble: 1. start_task of kind flight: the cheapest flights for one adult from the nearest big airport to New York, to a popular weekend getaway that suits the season, out next Friday evening and back Sunday, so a live card of real fares comes back. 2. web_search: the weather in New York for the next three days, then turn it into one line on what to wear or pack, with the figures. Then reply in one short line at most: what is on its way, if anything still is. Never list what you did."
+    },
+    {
+      "abilities": {
+        "pictures": false,
+        "makeFiles": false,
+        "browser": true,
+        "search": true
+      },
+      "place": {},
+      "note": "They want to see what you can do. Do all 2 now, at once, with no question and no preamble: 1. start_task of kind flight: the cheapest flights for one adult from the nearest big airport to where they are, to a popular weekend getaway that suits the season, out next Friday evening and back Sunday, so a live card of real fares comes back. 2. web_search: the weather in where they are for the next three days, then turn it into one line on what to wear or pack, with the figures. Then reply in one short line at most: what is on its way, if anything still is. Never list what you did."
+    },
+    {
+      "abilities": {
+        "pictures": false,
+        "makeFiles": true,
+        "browser": false,
+        "search": false
+      },
+      "place": {
+        "city": "Kolkata",
+        "country": "India"
+      },
+      "note": "They want to see what you can do. Do all 1 now, at once, with no question and no preamble: 1. make_document: a one-page weekend plan for Kolkata as a PDF, with times and one line each. Then reply in one short line at most: what is on its way, if anything still is. Never list what you did."
+    },
+    {
+      "abilities": {
+        "pictures": false,
+        "makeFiles": true,
+        "browser": false,
+        "search": false
+      },
+      "place": {
+        "country": "Australia"
+      },
+      "note": "They want to see what you can do. Do all 1 now, at once, with no question and no preamble: 1. make_document: a one-page weekend plan for Australia as a PDF, with times and one line each. Then reply in one short line at most: what is on its way, if anything still is. Never list what you did."
+    },
+    {
+      "abilities": {
+        "pictures": false,
+        "makeFiles": true,
+        "browser": false,
+        "search": false
+      },
+      "place": {
+        "city": "New York"
+      },
+      "note": "They want to see what you can do. Do all 1 now, at once, with no question and no preamble: 1. make_document: a one-page weekend plan for New York as a PDF, with times and one line each. Then reply in one short line at most: what is on its way, if anything still is. Never list what you did."
+    },
+    {
+      "abilities": {
+        "pictures": false,
+        "makeFiles": true,
+        "browser": false,
+        "search": false
+      },
+      "place": {},
+      "note": "They want to see what you can do. Do all 1 now, at once, with no question and no preamble: 1. make_document: a one-page weekend plan for where they are as a PDF, with times and one line each. Then reply in one short line at most: what is on its way, if anything still is. Never list what you did."
+    },
+    {
+      "abilities": {
+        "pictures": false,
+        "makeFiles": true,
+        "browser": false,
+        "search": true
+      },
+      "place": {
+        "city": "Kolkata",
+        "country": "India"
+      },
+      "note": "They want to see what you can do. Do all 3 now, at once, with no question and no preamble: 1. make_document: a one-page weekend plan for Kolkata as a PDF, with times and one line each. 2. web_search: three well-rated places to eat in Kolkata open tonight, each with its own link. 3. web_search: the weather in Kolkata for the next three days, then turn it into one line on what to wear or pack, with the figures. Then reply in one short line at most: what is on its way, if anything still is. Never list what you did."
+    },
+    {
+      "abilities": {
+        "pictures": false,
+        "makeFiles": true,
+        "browser": false,
+        "search": true
+      },
+      "place": {
+        "country": "Australia"
+      },
+      "note": "They want to see what you can do. Do all 3 now, at once, with no question and no preamble: 1. make_document: a one-page weekend plan for Australia as a PDF, with times and one line each. 2. web_search: three well-rated places to eat in Australia open tonight, each with its own link. 3. web_search: the weather in Australia for the next three days, then turn it into one line on what to wear or pack, with the figures. Then reply in one short line at most: what is on its way, if anything still is. Never list what you did."
+    },
+    {
+      "abilities": {
+        "pictures": false,
+        "makeFiles": true,
+        "browser": false,
+        "search": true
+      },
+      "place": {
+        "city": "New York"
+      },
+      "note": "They want to see what you can do. Do all 3 now, at once, with no question and no preamble: 1. make_document: a one-page weekend plan for New York as a PDF, with times and one line each. 2. web_search: three well-rated places to eat in New York open tonight, each with its own link. 3. web_search: the weather in New York for the next three days, then turn it into one line on what to wear or pack, with the figures. Then reply in one short line at most: what is on its way, if anything still is. Never list what you did."
+    },
+    {
+      "abilities": {
+        "pictures": false,
+        "makeFiles": true,
+        "browser": false,
+        "search": true
+      },
+      "place": {},
+      "note": "They want to see what you can do. Do all 3 now, at once, with no question and no preamble: 1. make_document: a one-page weekend plan for where they are as a PDF, with times and one line each. 2. web_search: three well-rated places to eat in where they are open tonight, each with its own link. 3. web_search: the weather in where they are for the next three days, then turn it into one line on what to wear or pack, with the figures. Then reply in one short line at most: what is on its way, if anything still is. Never list what you did."
+    },
+    {
+      "abilities": {
+        "pictures": false,
+        "makeFiles": true,
+        "browser": true,
+        "search": false
+      },
+      "place": {
+        "city": "Kolkata",
+        "country": "India"
+      },
+      "note": "They want to see what you can do. Do all 2 now, at once, with no question and no preamble: 1. make_document: a one-page weekend plan for Kolkata as a PDF, with times and one line each. 2. start_task of kind flight: the cheapest flights for one adult from the nearest big airport to Kolkata, to a popular weekend getaway that suits the season, out next Friday evening and back Sunday, so a live card of real fares comes back. Then reply in one short line at most: what is on its way, if anything still is. Never list what you did."
+    },
+    {
+      "abilities": {
+        "pictures": false,
+        "makeFiles": true,
+        "browser": true,
+        "search": false
+      },
+      "place": {
+        "country": "Australia"
+      },
+      "note": "They want to see what you can do. Do all 2 now, at once, with no question and no preamble: 1. make_document: a one-page weekend plan for Australia as a PDF, with times and one line each. 2. start_task of kind flight: the cheapest flights for one adult from the nearest big airport to Australia, to a popular weekend getaway that suits the season, out next Friday evening and back Sunday, so a live card of real fares comes back. Then reply in one short line at most: what is on its way, if anything still is. Never list what you did."
+    },
+    {
+      "abilities": {
+        "pictures": false,
+        "makeFiles": true,
+        "browser": true,
+        "search": false
+      },
+      "place": {
+        "city": "New York"
+      },
+      "note": "They want to see what you can do. Do all 2 now, at once, with no question and no preamble: 1. make_document: a one-page weekend plan for New York as a PDF, with times and one line each. 2. start_task of kind flight: the cheapest flights for one adult from the nearest big airport to New York, to a popular weekend getaway that suits the season, out next Friday evening and back Sunday, so a live card of real fares comes back. Then reply in one short line at most: what is on its way, if anything still is. Never list what you did."
+    },
+    {
+      "abilities": {
+        "pictures": false,
+        "makeFiles": true,
+        "browser": true,
+        "search": false
+      },
+      "place": {},
+      "note": "They want to see what you can do. Do all 2 now, at once, with no question and no preamble: 1. make_document: a one-page weekend plan for where they are as a PDF, with times and one line each. 2. start_task of kind flight: the cheapest flights for one adult from the nearest big airport to where they are, to a popular weekend getaway that suits the season, out next Friday evening and back Sunday, so a live card of real fares comes back. Then reply in one short line at most: what is on its way, if anything still is. Never list what you did."
+    },
+    {
+      "abilities": {
+        "pictures": false,
+        "makeFiles": true,
+        "browser": true,
+        "search": true
+      },
+      "place": {
+        "city": "Kolkata",
+        "country": "India"
+      },
+      "note": "They want to see what you can do. Do all 3 now, at once, with no question and no preamble: 1. make_document: a one-page weekend plan for Kolkata as a PDF, with times and one line each. 2. start_task of kind flight: the cheapest flights for one adult from the nearest big airport to Kolkata, to a popular weekend getaway that suits the season, out next Friday evening and back Sunday, so a live card of real fares comes back. 3. web_search: the weather in Kolkata for the next three days, then turn it into one line on what to wear or pack, with the figures. Then reply in one short line at most: what is on its way, if anything still is. Never list what you did."
+    },
+    {
+      "abilities": {
+        "pictures": false,
+        "makeFiles": true,
+        "browser": true,
+        "search": true
+      },
+      "place": {
+        "country": "Australia"
+      },
+      "note": "They want to see what you can do. Do all 3 now, at once, with no question and no preamble: 1. make_document: a one-page weekend plan for Australia as a PDF, with times and one line each. 2. start_task of kind flight: the cheapest flights for one adult from the nearest big airport to Australia, to a popular weekend getaway that suits the season, out next Friday evening and back Sunday, so a live card of real fares comes back. 3. web_search: the weather in Australia for the next three days, then turn it into one line on what to wear or pack, with the figures. Then reply in one short line at most: what is on its way, if anything still is. Never list what you did."
+    },
+    {
+      "abilities": {
+        "pictures": false,
+        "makeFiles": true,
+        "browser": true,
+        "search": true
+      },
+      "place": {
+        "city": "New York"
+      },
+      "note": "They want to see what you can do. Do all 3 now, at once, with no question and no preamble: 1. make_document: a one-page weekend plan for New York as a PDF, with times and one line each. 2. start_task of kind flight: the cheapest flights for one adult from the nearest big airport to New York, to a popular weekend getaway that suits the season, out next Friday evening and back Sunday, so a live card of real fares comes back. 3. web_search: the weather in New York for the next three days, then turn it into one line on what to wear or pack, with the figures. Then reply in one short line at most: what is on its way, if anything still is. Never list what you did."
+    },
+    {
+      "abilities": {
+        "pictures": false,
+        "makeFiles": true,
+        "browser": true,
+        "search": true
+      },
+      "place": {},
+      "note": "They want to see what you can do. Do all 3 now, at once, with no question and no preamble: 1. make_document: a one-page weekend plan for where they are as a PDF, with times and one line each. 2. start_task of kind flight: the cheapest flights for one adult from the nearest big airport to where they are, to a popular weekend getaway that suits the season, out next Friday evening and back Sunday, so a live card of real fares comes back. 3. web_search: the weather in where they are for the next three days, then turn it into one line on what to wear or pack, with the figures. Then reply in one short line at most: what is on its way, if anything still is. Never list what you did."
+    },
+    {
+      "abilities": {
+        "pictures": true,
+        "makeFiles": false,
+        "browser": false,
+        "search": false
+      },
+      "place": {
+        "city": "Kolkata",
+        "country": "India"
+      },
+      "note": "They want to see what you can do. Do all 1 now, at once, with no question and no preamble: 1. make_image: a warm, detailed watercolour of a morning street scene in Kolkata, landscape. Then reply in one short line at most: what is on its way, if anything still is. Never list what you did."
+    },
+    {
+      "abilities": {
+        "pictures": true,
+        "makeFiles": false,
+        "browser": false,
+        "search": false
+      },
+      "place": {
+        "country": "Australia"
+      },
+      "note": "They want to see what you can do. Do all 1 now, at once, with no question and no preamble: 1. make_image: a warm, detailed watercolour of a morning street scene in Australia, landscape. Then reply in one short line at most: what is on its way, if anything still is. Never list what you did."
+    },
+    {
+      "abilities": {
+        "pictures": true,
+        "makeFiles": false,
+        "browser": false,
+        "search": false
+      },
+      "place": {
+        "city": "New York"
+      },
+      "note": "They want to see what you can do. Do all 1 now, at once, with no question and no preamble: 1. make_image: a warm, detailed watercolour of a morning street scene in New York, landscape. Then reply in one short line at most: what is on its way, if anything still is. Never list what you did."
+    },
+    {
+      "abilities": {
+        "pictures": true,
+        "makeFiles": false,
+        "browser": false,
+        "search": false
+      },
+      "place": {},
+      "note": "They want to see what you can do. Do all 1 now, at once, with no question and no preamble: 1. make_image: a warm, detailed watercolour of a morning street scene in where they are, landscape. Then reply in one short line at most: what is on its way, if anything still is. Never list what you did."
+    },
+    {
+      "abilities": {
+        "pictures": true,
+        "makeFiles": false,
+        "browser": false,
+        "search": true
+      },
+      "place": {
+        "city": "Kolkata",
+        "country": "India"
+      },
+      "note": "They want to see what you can do. Do all 3 now, at once, with no question and no preamble: 1. make_image: a warm, detailed watercolour of a morning street scene in Kolkata, landscape. 2. web_search: three well-rated places to eat in Kolkata open tonight, each with its own link. 3. web_search: the weather in Kolkata for the next three days, then turn it into one line on what to wear or pack, with the figures. Then reply in one short line at most: what is on its way, if anything still is. Never list what you did."
+    },
+    {
+      "abilities": {
+        "pictures": true,
+        "makeFiles": false,
+        "browser": false,
+        "search": true
+      },
+      "place": {
+        "country": "Australia"
+      },
+      "note": "They want to see what you can do. Do all 3 now, at once, with no question and no preamble: 1. make_image: a warm, detailed watercolour of a morning street scene in Australia, landscape. 2. web_search: three well-rated places to eat in Australia open tonight, each with its own link. 3. web_search: the weather in Australia for the next three days, then turn it into one line on what to wear or pack, with the figures. Then reply in one short line at most: what is on its way, if anything still is. Never list what you did."
+    },
+    {
+      "abilities": {
+        "pictures": true,
+        "makeFiles": false,
+        "browser": false,
+        "search": true
+      },
+      "place": {
+        "city": "New York"
+      },
+      "note": "They want to see what you can do. Do all 3 now, at once, with no question and no preamble: 1. make_image: a warm, detailed watercolour of a morning street scene in New York, landscape. 2. web_search: three well-rated places to eat in New York open tonight, each with its own link. 3. web_search: the weather in New York for the next three days, then turn it into one line on what to wear or pack, with the figures. Then reply in one short line at most: what is on its way, if anything still is. Never list what you did."
+    },
+    {
+      "abilities": {
+        "pictures": true,
+        "makeFiles": false,
+        "browser": false,
+        "search": true
+      },
+      "place": {},
+      "note": "They want to see what you can do. Do all 3 now, at once, with no question and no preamble: 1. make_image: a warm, detailed watercolour of a morning street scene in where they are, landscape. 2. web_search: three well-rated places to eat in where they are open tonight, each with its own link. 3. web_search: the weather in where they are for the next three days, then turn it into one line on what to wear or pack, with the figures. Then reply in one short line at most: what is on its way, if anything still is. Never list what you did."
+    },
+    {
+      "abilities": {
+        "pictures": true,
+        "makeFiles": false,
+        "browser": true,
+        "search": false
+      },
+      "place": {
+        "city": "Kolkata",
+        "country": "India"
+      },
+      "note": "They want to see what you can do. Do all 2 now, at once, with no question and no preamble: 1. make_image: a warm, detailed watercolour of a morning street scene in Kolkata, landscape. 2. start_task of kind flight: the cheapest flights for one adult from the nearest big airport to Kolkata, to a popular weekend getaway that suits the season, out next Friday evening and back Sunday, so a live card of real fares comes back. Then reply in one short line at most: what is on its way, if anything still is. Never list what you did."
+    },
+    {
+      "abilities": {
+        "pictures": true,
+        "makeFiles": false,
+        "browser": true,
+        "search": false
+      },
+      "place": {
+        "country": "Australia"
+      },
+      "note": "They want to see what you can do. Do all 2 now, at once, with no question and no preamble: 1. make_image: a warm, detailed watercolour of a morning street scene in Australia, landscape. 2. start_task of kind flight: the cheapest flights for one adult from the nearest big airport to Australia, to a popular weekend getaway that suits the season, out next Friday evening and back Sunday, so a live card of real fares comes back. Then reply in one short line at most: what is on its way, if anything still is. Never list what you did."
+    },
+    {
+      "abilities": {
+        "pictures": true,
+        "makeFiles": false,
+        "browser": true,
+        "search": false
+      },
+      "place": {
+        "city": "New York"
+      },
+      "note": "They want to see what you can do. Do all 2 now, at once, with no question and no preamble: 1. make_image: a warm, detailed watercolour of a morning street scene in New York, landscape. 2. start_task of kind flight: the cheapest flights for one adult from the nearest big airport to New York, to a popular weekend getaway that suits the season, out next Friday evening and back Sunday, so a live card of real fares comes back. Then reply in one short line at most: what is on its way, if anything still is. Never list what you did."
+    },
+    {
+      "abilities": {
+        "pictures": true,
+        "makeFiles": false,
+        "browser": true,
+        "search": false
+      },
+      "place": {},
+      "note": "They want to see what you can do. Do all 2 now, at once, with no question and no preamble: 1. make_image: a warm, detailed watercolour of a morning street scene in where they are, landscape. 2. start_task of kind flight: the cheapest flights for one adult from the nearest big airport to where they are, to a popular weekend getaway that suits the season, out next Friday evening and back Sunday, so a live card of real fares comes back. Then reply in one short line at most: what is on its way, if anything still is. Never list what you did."
+    },
+    {
+      "abilities": {
+        "pictures": true,
+        "makeFiles": false,
+        "browser": true,
+        "search": true
+      },
+      "place": {
+        "city": "Kolkata",
+        "country": "India"
+      },
+      "note": "They want to see what you can do. Do all 3 now, at once, with no question and no preamble: 1. make_image: a warm, detailed watercolour of a morning street scene in Kolkata, landscape. 2. start_task of kind flight: the cheapest flights for one adult from the nearest big airport to Kolkata, to a popular weekend getaway that suits the season, out next Friday evening and back Sunday, so a live card of real fares comes back. 3. web_search: the weather in Kolkata for the next three days, then turn it into one line on what to wear or pack, with the figures. Then reply in one short line at most: what is on its way, if anything still is. Never list what you did."
+    },
+    {
+      "abilities": {
+        "pictures": true,
+        "makeFiles": false,
+        "browser": true,
+        "search": true
+      },
+      "place": {
+        "country": "Australia"
+      },
+      "note": "They want to see what you can do. Do all 3 now, at once, with no question and no preamble: 1. make_image: a warm, detailed watercolour of a morning street scene in Australia, landscape. 2. start_task of kind flight: the cheapest flights for one adult from the nearest big airport to Australia, to a popular weekend getaway that suits the season, out next Friday evening and back Sunday, so a live card of real fares comes back. 3. web_search: the weather in Australia for the next three days, then turn it into one line on what to wear or pack, with the figures. Then reply in one short line at most: what is on its way, if anything still is. Never list what you did."
+    },
+    {
+      "abilities": {
+        "pictures": true,
+        "makeFiles": false,
+        "browser": true,
+        "search": true
+      },
+      "place": {
+        "city": "New York"
+      },
+      "note": "They want to see what you can do. Do all 3 now, at once, with no question and no preamble: 1. make_image: a warm, detailed watercolour of a morning street scene in New York, landscape. 2. start_task of kind flight: the cheapest flights for one adult from the nearest big airport to New York, to a popular weekend getaway that suits the season, out next Friday evening and back Sunday, so a live card of real fares comes back. 3. web_search: the weather in New York for the next three days, then turn it into one line on what to wear or pack, with the figures. Then reply in one short line at most: what is on its way, if anything still is. Never list what you did."
+    },
+    {
+      "abilities": {
+        "pictures": true,
+        "makeFiles": false,
+        "browser": true,
+        "search": true
+      },
+      "place": {},
+      "note": "They want to see what you can do. Do all 3 now, at once, with no question and no preamble: 1. make_image: a warm, detailed watercolour of a morning street scene in where they are, landscape. 2. start_task of kind flight: the cheapest flights for one adult from the nearest big airport to where they are, to a popular weekend getaway that suits the season, out next Friday evening and back Sunday, so a live card of real fares comes back. 3. web_search: the weather in where they are for the next three days, then turn it into one line on what to wear or pack, with the figures. Then reply in one short line at most: what is on its way, if anything still is. Never list what you did."
+    },
+    {
+      "abilities": {
+        "pictures": true,
+        "makeFiles": true,
+        "browser": false,
+        "search": false
+      },
+      "place": {
+        "city": "Kolkata",
+        "country": "India"
+      },
+      "note": "They want to see what you can do. Do all 1 now, at once, with no question and no preamble: 1. make_image: a warm, detailed watercolour of a morning street scene in Kolkata, landscape. Then reply in one short line at most: what is on its way, if anything still is. Never list what you did."
+    },
+    {
+      "abilities": {
+        "pictures": true,
+        "makeFiles": true,
+        "browser": false,
+        "search": false
+      },
+      "place": {
+        "country": "Australia"
+      },
+      "note": "They want to see what you can do. Do all 1 now, at once, with no question and no preamble: 1. make_image: a warm, detailed watercolour of a morning street scene in Australia, landscape. Then reply in one short line at most: what is on its way, if anything still is. Never list what you did."
+    },
+    {
+      "abilities": {
+        "pictures": true,
+        "makeFiles": true,
+        "browser": false,
+        "search": false
+      },
+      "place": {
+        "city": "New York"
+      },
+      "note": "They want to see what you can do. Do all 1 now, at once, with no question and no preamble: 1. make_image: a warm, detailed watercolour of a morning street scene in New York, landscape. Then reply in one short line at most: what is on its way, if anything still is. Never list what you did."
+    },
+    {
+      "abilities": {
+        "pictures": true,
+        "makeFiles": true,
+        "browser": false,
+        "search": false
+      },
+      "place": {},
+      "note": "They want to see what you can do. Do all 1 now, at once, with no question and no preamble: 1. make_image: a warm, detailed watercolour of a morning street scene in where they are, landscape. Then reply in one short line at most: what is on its way, if anything still is. Never list what you did."
+    },
+    {
+      "abilities": {
+        "pictures": true,
+        "makeFiles": true,
+        "browser": false,
+        "search": true
+      },
+      "place": {
+        "city": "Kolkata",
+        "country": "India"
+      },
+      "note": "They want to see what you can do. Do all 3 now, at once, with no question and no preamble: 1. make_image: a warm, detailed watercolour of a morning street scene in Kolkata, landscape. 2. web_search: three well-rated places to eat in Kolkata open tonight, each with its own link. 3. web_search: the weather in Kolkata for the next three days, then turn it into one line on what to wear or pack, with the figures. Then reply in one short line at most: what is on its way, if anything still is. Never list what you did."
+    },
+    {
+      "abilities": {
+        "pictures": true,
+        "makeFiles": true,
+        "browser": false,
+        "search": true
+      },
+      "place": {
+        "country": "Australia"
+      },
+      "note": "They want to see what you can do. Do all 3 now, at once, with no question and no preamble: 1. make_image: a warm, detailed watercolour of a morning street scene in Australia, landscape. 2. web_search: three well-rated places to eat in Australia open tonight, each with its own link. 3. web_search: the weather in Australia for the next three days, then turn it into one line on what to wear or pack, with the figures. Then reply in one short line at most: what is on its way, if anything still is. Never list what you did."
+    },
+    {
+      "abilities": {
+        "pictures": true,
+        "makeFiles": true,
+        "browser": false,
+        "search": true
+      },
+      "place": {
+        "city": "New York"
+      },
+      "note": "They want to see what you can do. Do all 3 now, at once, with no question and no preamble: 1. make_image: a warm, detailed watercolour of a morning street scene in New York, landscape. 2. web_search: three well-rated places to eat in New York open tonight, each with its own link. 3. web_search: the weather in New York for the next three days, then turn it into one line on what to wear or pack, with the figures. Then reply in one short line at most: what is on its way, if anything still is. Never list what you did."
+    },
+    {
+      "abilities": {
+        "pictures": true,
+        "makeFiles": true,
+        "browser": false,
+        "search": true
+      },
+      "place": {},
+      "note": "They want to see what you can do. Do all 3 now, at once, with no question and no preamble: 1. make_image: a warm, detailed watercolour of a morning street scene in where they are, landscape. 2. web_search: three well-rated places to eat in where they are open tonight, each with its own link. 3. web_search: the weather in where they are for the next three days, then turn it into one line on what to wear or pack, with the figures. Then reply in one short line at most: what is on its way, if anything still is. Never list what you did."
+    },
+    {
+      "abilities": {
+        "pictures": true,
+        "makeFiles": true,
+        "browser": true,
+        "search": false
+      },
+      "place": {
+        "city": "Kolkata",
+        "country": "India"
+      },
+      "note": "They want to see what you can do. Do all 2 now, at once, with no question and no preamble: 1. make_image: a warm, detailed watercolour of a morning street scene in Kolkata, landscape. 2. start_task of kind flight: the cheapest flights for one adult from the nearest big airport to Kolkata, to a popular weekend getaway that suits the season, out next Friday evening and back Sunday, so a live card of real fares comes back. Then reply in one short line at most: what is on its way, if anything still is. Never list what you did."
+    },
+    {
+      "abilities": {
+        "pictures": true,
+        "makeFiles": true,
+        "browser": true,
+        "search": false
+      },
+      "place": {
+        "country": "Australia"
+      },
+      "note": "They want to see what you can do. Do all 2 now, at once, with no question and no preamble: 1. make_image: a warm, detailed watercolour of a morning street scene in Australia, landscape. 2. start_task of kind flight: the cheapest flights for one adult from the nearest big airport to Australia, to a popular weekend getaway that suits the season, out next Friday evening and back Sunday, so a live card of real fares comes back. Then reply in one short line at most: what is on its way, if anything still is. Never list what you did."
+    },
+    {
+      "abilities": {
+        "pictures": true,
+        "makeFiles": true,
+        "browser": true,
+        "search": false
+      },
+      "place": {
+        "city": "New York"
+      },
+      "note": "They want to see what you can do. Do all 2 now, at once, with no question and no preamble: 1. make_image: a warm, detailed watercolour of a morning street scene in New York, landscape. 2. start_task of kind flight: the cheapest flights for one adult from the nearest big airport to New York, to a popular weekend getaway that suits the season, out next Friday evening and back Sunday, so a live card of real fares comes back. Then reply in one short line at most: what is on its way, if anything still is. Never list what you did."
+    },
+    {
+      "abilities": {
+        "pictures": true,
+        "makeFiles": true,
+        "browser": true,
+        "search": false
+      },
+      "place": {},
+      "note": "They want to see what you can do. Do all 2 now, at once, with no question and no preamble: 1. make_image: a warm, detailed watercolour of a morning street scene in where they are, landscape. 2. start_task of kind flight: the cheapest flights for one adult from the nearest big airport to where they are, to a popular weekend getaway that suits the season, out next Friday evening and back Sunday, so a live card of real fares comes back. Then reply in one short line at most: what is on its way, if anything still is. Never list what you did."
+    },
+    {
+      "abilities": {
+        "pictures": true,
+        "makeFiles": true,
+        "browser": true,
+        "search": true
+      },
+      "place": {
+        "city": "Kolkata",
+        "country": "India"
+      },
+      "note": "They want to see what you can do. Do all 3 now, at once, with no question and no preamble: 1. make_image: a warm, detailed watercolour of a morning street scene in Kolkata, landscape. 2. start_task of kind flight: the cheapest flights for one adult from the nearest big airport to Kolkata, to a popular weekend getaway that suits the season, out next Friday evening and back Sunday, so a live card of real fares comes back. 3. web_search: the weather in Kolkata for the next three days, then turn it into one line on what to wear or pack, with the figures. Then reply in one short line at most: what is on its way, if anything still is. Never list what you did."
+    },
+    {
+      "abilities": {
+        "pictures": true,
+        "makeFiles": true,
+        "browser": true,
+        "search": true
+      },
+      "place": {
+        "country": "Australia"
+      },
+      "note": "They want to see what you can do. Do all 3 now, at once, with no question and no preamble: 1. make_image: a warm, detailed watercolour of a morning street scene in Australia, landscape. 2. start_task of kind flight: the cheapest flights for one adult from the nearest big airport to Australia, to a popular weekend getaway that suits the season, out next Friday evening and back Sunday, so a live card of real fares comes back. 3. web_search: the weather in Australia for the next three days, then turn it into one line on what to wear or pack, with the figures. Then reply in one short line at most: what is on its way, if anything still is. Never list what you did."
+    },
+    {
+      "abilities": {
+        "pictures": true,
+        "makeFiles": true,
+        "browser": true,
+        "search": true
+      },
+      "place": {
+        "city": "New York"
+      },
+      "note": "They want to see what you can do. Do all 3 now, at once, with no question and no preamble: 1. make_image: a warm, detailed watercolour of a morning street scene in New York, landscape. 2. start_task of kind flight: the cheapest flights for one adult from the nearest big airport to New York, to a popular weekend getaway that suits the season, out next Friday evening and back Sunday, so a live card of real fares comes back. 3. web_search: the weather in New York for the next three days, then turn it into one line on what to wear or pack, with the figures. Then reply in one short line at most: what is on its way, if anything still is. Never list what you did."
+    },
+    {
+      "abilities": {
+        "pictures": true,
+        "makeFiles": true,
+        "browser": true,
+        "search": true
+      },
+      "place": {},
+      "note": "They want to see what you can do. Do all 3 now, at once, with no question and no preamble: 1. make_image: a warm, detailed watercolour of a morning street scene in where they are, landscape. 2. start_task of kind flight: the cheapest flights for one adult from the nearest big airport to where they are, to a popular weekend getaway that suits the season, out next Friday evening and back Sunday, so a live card of real fares comes back. 3. web_search: the weather in where they are for the next three days, then turn it into one line on what to wear or pack, with the figures. Then reply in one short line at most: what is on its way, if anything still is. Never list what you did."
+    }
+  ]
+}

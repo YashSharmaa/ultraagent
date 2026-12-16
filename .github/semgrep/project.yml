@@ -1,0 +1,88 @@
+# Our own Semgrep rules: the few unsafe shapes this codebase must never hold, written here and ours,
+# so they carry no licence but the repository's (decision EV12). Each is narrow on purpose: a finding
+# is fixed, or recorded in triage.json with its reason, and the list there only shrinks.
+rules:
+  - id: tls-checks-switched-off
+    languages: [typescript, javascript]
+    severity: ERROR
+    message: >-
+      Certificate checks are switched off here. Every call this code makes to a vendor or a page
+      goes over TLS that is checked; a test that needs a local certificate trusts that certificate
+      instead.
+    metadata:
+      category: security
+      confidence: HIGH
+      cwe: "CWE-295: Improper Certificate Validation"
+    pattern-either:
+      - pattern: |
+          { ..., rejectUnauthorized: false, ... }
+      - pattern: process.env.NODE_TLS_REJECT_UNAUTHORIZED = $VALUE
+      - pattern: process.env["NODE_TLS_REJECT_UNAUTHORIZED"] = $VALUE
+
+  - id: code-from-a-string
+    languages: [typescript, javascript]
+    severity: ERROR
+    message: >-
+      This runs code made from a string. No tool runs a script a model wrote (AGENTS.md), and the
+      one place model-written code runs is the code agent's own machine, through the compute port.
+    metadata:
+      category: security
+      confidence: HIGH
+      cwe: "CWE-95: Eval Injection"
+    pattern-either:
+      - pattern: eval($CODE)
+      - pattern: new Function(...)
+      - pattern: Function(...)
+      - pattern: $VM.runInThisContext(...)
+      - pattern: $VM.runInNewContext(...)
+      - pattern: $VM.runInContext(...)
+      - pattern: new $VM.Script(...)
+
+  - id: shell-from-a-string
+    languages: [typescript, javascript]
+    severity: ERROR
+    message: >-
+      A shell command built from a string can carry whatever was put in it. Run the program with
+      its arguments as an array (`execFile` or `spawn` without `shell`).
+    metadata:
+      category: security
+      confidence: HIGH
+      cwe: "CWE-78: OS Command Injection"
+    pattern-either:
+      - patterns:
+          - pattern-either:
+              - patterns:
+                  - pattern-inside: |
+                      import { $FN } from "$MOD";
+                      ...
+                  - pattern: $FN($COMMAND, ...)
+              - patterns:
+                  - pattern-inside: |
+                      import * as $CP from "$MOD";
+                      ...
+                  - pattern: $CP.$FN($COMMAND, ...)
+              - patterns:
+                  - pattern-inside: |
+                      import $CP from "$MOD";
+                      ...
+                  - pattern: $CP.$FN($COMMAND, ...)
+          - metavariable-regex:
+              metavariable: $MOD
+              regex: ^(node:)?child_process$
+          - metavariable-regex:
+              metavariable: $FN
+              regex: ^(exec|execSync)$
+          - metavariable-pattern:
+              metavariable: $COMMAND
+              pattern-either:
+                - pattern: |
+                    `...${$X}...`
+                - pattern: $A + $B
+      - pattern: |
+          $CP.spawn($CMD, $ARGS, { ..., shell: true, ... })
+      - pattern: |
+          $CP.execFile($CMD, $ARGS, { ..., shell: true, ... })
+      - pattern: |
+          spawn($CMD, $ARGS, { ..., shell: true, ... })
+      - pattern: |
+          execFile($CMD, $ARGS, { ..., shell: true, ... })

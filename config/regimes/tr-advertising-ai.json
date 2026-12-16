@@ -1,0 +1,45 @@
+{
+  "id": "tr-advertising-ai",
+  "name": "Regulation on Commercial Advertisements and Unfair Commercial Practices, 2026 AI amendment",
+  "jurisdictions": ["TR"],
+  "subnational": [],
+  "type": "ai",
+  "status": "in_force",
+  "appliesWhen": "Applies to commercial advertising directed at consumers in Türkiye. It would reach our own ads and any promotional message, and arguably sponsored recommendations (a reading). A one-to-one assistant reply that advertises nothing is outside on one reading.",
+  "applicabilityConfidence": "medium",
+  "effectiveDates": [
+    {
+      "what": "AI amendment effective",
+      "date": "2026-08-01",
+      "source": "https://intelligence.dlapiper.com/artificial-intelligence/?t=01-law&c=TR"
+    }
+  ],
+  "obligations": [
+    {
+      "id": "ai-use-disclosure-in-ads",
+      "category": "ai_transparency",
+      "summary": "Disclose AI use that may influence consumers, or AI characters that cannot be told apart from real people. AI replicas that falsely imply endorsement are banned.",
+      "requirement": "Ad review: label AI in Turkish ads. Agent persona never presented as a real person. Disclosure engine stays on.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "disclosure.engine",
+      "blocksLive": true,
+      "source": "https://intelligence.dlapiper.com/artificial-intelligence/?t=01-law&c=TR",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    }
+  ],
+  "retention": {
+    "minimum": null,
+    "maximum": null,
+    "notes": ""
+  },
+  "penalties": "Advertising Board sanctions under Law 6502. Not verified on this pass.",
+  "notes": "Source is DLA's AI tracker, updated 2026-07-03. The regulation's text was not read. Earlier reports mention it without the date. Pending bills would amend Laws 5651, 5846 and 6698 and create an AI Law: proposals only. The consumer law on distance contracts (Law 6502) was not researched."
+}

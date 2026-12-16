@@ -1,0 +1,23 @@
+Impeccable
+Copyright 2025 Paul Bakaus
+https://github.com/pbakaus/impeccable
+
+Licensed under the Apache License, Version 2.0; the full text is in licenses/apache-2.0.txt.
+
+Taken from the tag skill-v4.9.1, commit acb4cfe14470b1fdf51e855431af618d936b7db8
+(tag object 08b89e5f78a6f72c93c9c9a6e6f7d9e55cd0d6d5), read on 2026-11-15.
+
+Used here: wording from skill/SKILL.src.md (the modes, "the brief wins", "refinement
+preserves"), skill/reference/craft-floor.md, typeset.md, layout.md, colorize.md, operate.md,
+adapt.md (print), harden.md (long and foreign text), animate.md, visualize.md, bolder.md,
+quieter.md, distill.md and clarify.md.
+
+Changed by us: rewritten for documents, decks, sheets, pages, charts and images made in a chat,
+with web, CSS, browser, live-mode, hook and command material removed, and Impeccable's engine,
+CLI and concept-seed not used. Each changed file says so in its first comment line, beginning
+"Adapted from Impeccable". The changed files are:
+  agent/skills/design.md and design-{slides,docs,sheets,pages,charts,images,refine}.md
+  agent/subagents/code-agent/skills/design/SKILL.md and references/ (byte-identical copies)
+
+Impeccable's own NOTICE says skill/reference/ios.md and android.md are distilled from
+ehmo/platform-design-skills (MIT). We take neither file.

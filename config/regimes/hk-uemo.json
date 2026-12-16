@@ -1,0 +1,39 @@
+{
+  "id": "hk-uemo",
+  "name": "Unsolicited Electronic Messages Ordinance (Cap. 593)",
+  "jurisdictions": ["HK"],
+  "subnational": [],
+  "type": "marketing",
+  "status": "in_force",
+  "appliesWhen": "Sets Do-Not-Call registers for fax, short messages and pre-recorded calls. Whether it reaches instant messaging was not verified. Not a launch market.",
+  "applicabilityConfidence": "low",
+  "effectiveDates": [],
+  "obligations": [
+    {
+      "id": "if-ever-served",
+      "category": "marketing",
+      "summary": "Check registers and honour unsubscribes before commercial electronic messages.",
+      "requirement": "Promotional off. Re-read when a route exists.",
+      "deadline": null,
+      "kind": "document",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "https://www.dlapiperdataprotection.com/index.html?t=law&c=HK",
+      "retrieved": "2026-11-04",
+      "confidence": "low",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    }
+  ],
+  "retention": {
+    "minimum": null,
+    "maximum": null,
+    "notes": ""
+  },
+  "penalties": "",
+  "notes": "e-Legislation and OFCA pages did not load. Only DLA's mention was read."
+}

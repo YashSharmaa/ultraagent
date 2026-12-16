@@ -1,0 +1,40 @@
+{
+  "id": "ca-criminal-code-342-1",
+  "name": "Criminal Code s 342.1, unauthorized use of computer",
+  "jurisdictions": ["CA"],
+  "subnational": [],
+  "type": "access",
+  "status": "in_force",
+  "appliesWhen": "Reaches our browser using a Canadian consumer account. The offence needs conduct that is fraudulent and without colour of right, which reads as a higher bar than the US text. A reading, not confirmed.",
+  "applicabilityConfidence": "medium",
+  "effectiveDates": [],
+  "obligations": [
+    {
+      "id": "keep-colour-of-right-evidence",
+      "category": "record_keeping",
+      "summary": "The offence requires acting fraudulently and without colour of right.",
+      "requirement": "Keep the user's per-site approval and the agent's identity on record, and apply the stop-on-revocation control from us-cfaa.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "domain-policy-table",
+      "blocksLive": false,
+      "source": "https://laws-lois.justice.gc.ca/eng/acts/c-46/section-342.1.html",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel",
+        "supportedBy": "account_automation.gate"
+      }
+    }
+  ],
+  "retention": {
+    "minimum": null,
+    "maximum": null,
+    "notes": ""
+  },
+  "penalties": "Up to 10 years on indictment, or summary conviction.",
+  "notes": "Ontario's Ticket Sales Act 2017 could not be read (page rendered empty), so ticket bots in Canada stay open. Keep the US ticketing rule from us-dmca-1201 in Canada."
+}

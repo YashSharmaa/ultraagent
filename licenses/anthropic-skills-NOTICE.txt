@@ -1,0 +1,13 @@
+Anthropic skills (internal-comms)
+Copyright Anthropic, PBC
+https://github.com/anthropics/skills
+
+Licensed under the Apache License, Version 2.0; the full text is in licenses/apache-2.0.txt.
+
+Used here: the shapes of the internal-comms skill's 3P update (Progress, Plans, Problems) and
+its FAQ (questions a reader would ask, each answered), read on 2026-11-15. No text is copied.
+
+Changed by us: applied to a sales call's digest, with the call's day, account, owner, stage and
+next step in a header, Progress taken from a note's summary, Plans from its action items and
+next steps, and Problems from its risks and blockers. The changed file is core/teams/calls.ts,
+whose first comment says so (field round 2, B10, decision CDT5).

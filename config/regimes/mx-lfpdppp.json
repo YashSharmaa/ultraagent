@@ -1,0 +1,155 @@
+{
+  "id": "mx-lfpdppp",
+  "name": "Federal Law on Protection of Personal Data Held by Private Parties (2025)",
+  "jurisdictions": ["MX"],
+  "subnational": [],
+  "type": "privacy",
+  "status": "in_force",
+  "appliesWhen": "DLA's summary: processing by a controller established in Mexico, by a processor anywhere for a Mexican controller, by a non-Mexican controller where Mexican law applies through an agreement or international convention, or within Mexico for a foreign controller unless only in transit. On that text, a US controller with no Mexican establishment and no means in Mexico may be outside its direct reach (a reading). Treat as applying: the cost is low, and Mexican consumer law and partners will expect it.",
+  "applicabilityConfidence": "low",
+  "effectiveDates": [
+    {
+      "what": "New law enacted, replacing the 2010 law",
+      "date": "2025-03-20",
+      "source": "https://www.dlapiperdataprotection.com/index.html?t=law&c=MX"
+    }
+  ],
+  "obligations": [
+    {
+      "id": "aviso-de-privacidad",
+      "category": "disclosure",
+      "summary": "A privacy notice must be available before processing.",
+      "requirement": "Spanish notice on /trust, linked from the first-run page.",
+      "deadline": "Before processing",
+      "kind": "document",
+      "suggestedControl": "doc.trust-page",
+      "blocksLive": true,
+      "source": "https://www.dlapiperdataprotection.com/index.html?t=electronic-marketing&c=MX",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "consent-tiers",
+      "category": "consent",
+      "summary": "Consent is generally implied from notice without objection. Financial or asset data needs express consent. Sensitive data needs express written consent.",
+      "requirement": "Sensitive-data consent step in chat, and treat bank or card facts as needing express consent. Counsel confirms chat counts as written.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "sensitive-data-consent",
+      "blocksLive": true,
+      "source": "https://www.dlapiperdataprotection.com/index.html?t=electronic-marketing&c=MX",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "remission-vs-transfer",
+      "category": "cross_border",
+      "summary": "A communication to a processor (remission) needs no notice or consent, if the processor follows instructions, keeps data confidential and deletes after. A transfer to a third party must be disclosed, with exceptions such as contract necessity in the person's interest.",
+      "requirement": "Vendors under processor contracts. Merchants we pass booking details to are third parties, so name that in the notice.",
+      "deadline": null,
+      "kind": "document",
+      "suggestedControl": "vendor.declarations",
+      "blocksLive": true,
+      "source": "https://www.dlapiperdataprotection.com/index.html?t=transfer&c=MX",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "breach-immediate",
+      "category": "breach",
+      "summary": "On a breach significantly affecting property or moral rights, notify affected people immediately once confirmed, with the nature, data, recommended steps, fixes and how to learn more.",
+      "requirement": "Incident engine adds this with no regulator step unless counsel says otherwise.",
+      "deadline": "Immediately on confirmation",
+      "kind": "automatable",
+      "suggestedControl": "incident.register",
+      "blocksLive": true,
+      "source": "https://www.dlapiperdataprotection.com/index.html?t=breach-notification&c=MX",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      },
+      "clocks": [
+        {
+          "to": "Affected people",
+          "amount": null,
+          "unit": null,
+          "words": "Immediately once confirmed",
+          "from": "discovery"
+        }
+      ]
+    },
+    {
+      "id": "arco-rights",
+      "category": "rights",
+      "summary": "Access, rectification, cancellation and opposition rights, exercised through the controller, then the Ministry (20 business days to respond under the 2010 law, general knowledge; new law not read).",
+      "requirement": "Chat rights flow in Spanish with a 20-business-day timer until counsel confirms.",
+      "deadline": "20 business days, to be confirmed",
+      "kind": "automatable",
+      "suggestedControl": "rights.timer",
+      "blocksLive": true,
+      "source": "https://www.dlapiperdataprotection.com/index.html?t=enforcement&c=MX",
+      "retrieved": "2026-11-04",
+      "confidence": "low",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel",
+        "supportedBy": "rights.request_timer"
+      },
+      "requestClock": {
+        "amount": 20,
+        "unit": "business_days",
+        "words": "20 business days, to be confirmed under the 2025 law."
+      }
+    },
+    {
+      "id": "read-the-2025-law",
+      "category": "sector",
+      "summary": "The statute could not be read: the Chamber's and Official Gazette's sites were unreachable, and DLA's page mixes a 2024 date with 2025 content.",
+      "requirement": "Mexican counsel confirms scope, article numbering, the status of the 2011 Regulations and INAI guidance under the new Ministry before MX moves off waitlist.",
+      "deadline": "Before public launch",
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": true,
+      "source": "https://www.dlapiperdataprotection.com/index.html?t=law&c=MX",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    }
+  ],
+  "retention": {
+    "minimum": null,
+    "maximum": "Delete when no longer needed (general principle)",
+    "notes": "DLA: old Regulations and INAI guidance remain in use until replaced."
+  },
+  "penalties": "Fines in UMA units, doubled for sensitive data. Crimes: 3 months to 3 years for breaching security for profit, 6 months to 5 years for deceptive processing, doubled for sensitive data (DLA, page predates the law, so verify).",
+  "notes": "Regulator is the Ministry of Anti-Corruption and Good Governance after INAI was dissolved. No AI law; DLA (2026-07-04) says the Monreal bill is not expected to advance in 2026."
+}

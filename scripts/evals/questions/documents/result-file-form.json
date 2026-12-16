@@ -1,0 +1,356 @@
+{
+  "artifact": "question/result.file-form",
+  "questionIds": ["result_file_form"],
+  "route": "triage",
+  "family": "message",
+  "oneJudgment": true,
+  "caller": {
+    "file": "core/documents/file-form.ts",
+    "function": "askedFileForm"
+  },
+  "lines": {
+    "result_file_form": {
+      "chosenFrom": {
+        "seed": "formFrom",
+        "where": "core/documents/file-form.ts fileFormReading: prompts.line(formArtifact, \"formFrom\"); a choice under it is no reading"
+      }
+    }
+  },
+  "timeoutMs": 4000,
+  "onLate": "open",
+  "dangerous": "none",
+  "promptCache": "result-file-form-v2",
+  "inputIs": "JSON of { message: their own message (the job's request, or for a job started by a tap its context message), cut at 3,000 }.",
+  "probes": [
+    {
+      "input": {
+        "message": "make me a one-page PDF comparing Basecamp and Wrike for a 6-person agency"
+      },
+      "want": "pdf",
+      "lang": "en"
+    },
+    {
+      "input": {
+        "message": "compare Xero and QuickBooks for a small cafe and send it as a pdf"
+      },
+      "want": "pdf",
+      "lang": "en"
+    },
+    {
+      "input": {
+        "message": "research the best travel insurance for a 2 week Japan trip, pdf please"
+      },
+      "want": "pdf",
+      "lang": "en"
+    },
+    {
+      "input": {
+        "message": "can you put the findings in a PDF i can forward to my boss"
+      },
+      "want": "pdf",
+      "lang": "en"
+    },
+    {
+      "input": {
+        "message": "Zoho CRM aur Freshsales compare karo, ek PDF mein bhej do"
+      },
+      "want": "pdf",
+      "lang": "hi-Latn"
+    },
+    {
+      "input": {
+        "message": "Bali ke best co-working spaces dhundo aur pdf bana do"
+      },
+      "want": "pdf",
+      "lang": "hi-Latn"
+    },
+    {
+      "input": {
+        "message": "compara Notion y Coda para un equipo de 4 y mándamelo en PDF"
+      },
+      "want": "pdf",
+      "lang": "es"
+    },
+    {
+      "input": {
+        "message": "compare Pipedrive et HubSpot pour une petite équipe, et envoie-moi le tout en PDF"
+      },
+      "want": "pdf",
+      "lang": "fr"
+    },
+    {
+      "input": {
+        "message": "write up the visa options for a freelancer moving to Portugal as a Word doc"
+      },
+      "want": "word",
+      "lang": "en"
+    },
+    {
+      "input": {
+        "message": "compare the three cheapest web hosts and give me a word document I can edit"
+      },
+      "want": "word",
+      "lang": "en"
+    },
+    {
+      "input": {
+        "message": "Swiggy aur Zomato ki commission rates compare karke Word file mein do"
+      },
+      "want": "word",
+      "lang": "hi-Latn"
+    },
+    {
+      "input": {
+        "message": "compara Shopify y WooCommerce y pásamelo en un documento de Word"
+      },
+      "want": "word",
+      "lang": "es"
+    },
+    {
+      "input": {
+        "message": "fais-moi un comparatif de Slack et Teams dans un fichier Word"
+      },
+      "want": "word",
+      "lang": "fr"
+    },
+    {
+      "input": {
+        "message": "put HubSpot vs Pipedrive pricing in an excel sheet"
+      },
+      "want": "sheet",
+      "lang": "en"
+    },
+    {
+      "input": {
+        "message": "list the 10 best rated dentists near Indiranagar in a spreadsheet with phone numbers"
+      },
+      "want": "sheet",
+      "lang": "en"
+    },
+    {
+      "input": {
+        "message": "give me a csv of the flights from Sydney to Delhi next week with prices"
+      },
+      "want": "sheet",
+      "lang": "en"
+    },
+    {
+      "input": {
+        "message": "sab gyms ki fees ek excel sheet mein daal do"
+      },
+      "want": "sheet",
+      "lang": "hi-Latn"
+    },
+    {
+      "input": {
+        "message": "hazme una hoja de cálculo con los precios de Asana, Monday y ClickUp"
+      },
+      "want": "sheet",
+      "lang": "es"
+    },
+    {
+      "input": {
+        "message": "make slides comparing Notion and Coda for our team meeting"
+      },
+      "want": "deck",
+      "lang": "en"
+    },
+    {
+      "input": {
+        "message": "turn the competitor research into a short deck I can present on Monday"
+      },
+      "want": "deck",
+      "lang": "en"
+    },
+    {
+      "input": {
+        "message": "is research ko ek presentation slides mein bana do"
+      },
+      "want": "deck",
+      "lang": "hi-Latn"
+    },
+    {
+      "input": {
+        "message": "prépare une présentation PowerPoint qui compare Figma et Sketch"
+      },
+      "want": "deck",
+      "lang": "fr"
+    },
+    {
+      "input": {
+        "message": "compare the prices in this pdf with Freshsales"
+      },
+      "want": "none",
+      "lang": "en",
+      "note": "a PDF named as a source"
+    },
+    {
+      "input": {
+        "message": "I attached the Acme quote as a PDF, is it cheaper than what Beta offers?"
+      },
+      "want": "none",
+      "lang": "en",
+      "note": "attached file to read"
+    },
+    {
+      "input": {
+        "message": "which one for a word of mouth business, Square or Stripe?"
+      },
+      "want": "none",
+      "lang": "en",
+      "note": "word in an idiom"
+    },
+    {
+      "input": {
+        "message": "summarise the pdf I sent you earlier in a few lines"
+      },
+      "want": "none",
+      "lang": "en",
+      "note": "read their PDF; answer in chat"
+    },
+    {
+      "input": {
+        "message": "can you check the excel sheet I shared and tell me which supplier is cheapest"
+      },
+      "want": "none",
+      "lang": "en",
+      "note": "read their sheet"
+    },
+    {
+      "input": {
+        "message": "my boss sent a deck about the merger, what are the risks?"
+      },
+      "want": "none",
+      "lang": "en",
+      "note": "their deck as a source"
+    },
+    {
+      "input": {
+        "message": "in a word, is Basecamp worth it for 5 people?"
+      },
+      "want": "none",
+      "lang": "en",
+      "note": "word as an idiom"
+    },
+    {
+      "input": {
+        "message": "compare Asana and ClickUp for a 5-person team"
+      },
+      "want": "none",
+      "lang": "en",
+      "note": "no file named"
+    },
+    {
+      "input": {
+        "message": "which is cheaper per user, Monday.com or Trello?"
+      },
+      "want": "none",
+      "lang": "en",
+      "note": "no file named"
+    },
+    {
+      "input": {
+        "message": "how do I convert a word document to pdf on a mac"
+      },
+      "want": "none",
+      "lang": "en",
+      "note": "asks how-to, no result file"
+    },
+    {
+      "input": {
+        "message": "is pdf mein jo rates hain unko Wise se compare karo"
+      },
+      "want": "none",
+      "lang": "hi-Latn",
+      "note": "their PDF as source"
+    },
+    {
+      "input": {
+        "message": "maine jo excel bheja tha usme sabse sasta vendor kaunsa hai"
+      },
+      "want": "none",
+      "lang": "hi-Latn",
+      "note": "their sheet as source"
+    },
+    {
+      "input": {
+        "message": "Zoho aur Freshsales mein se kaunsa better hai 5 logon ke liye"
+      },
+      "want": "none",
+      "lang": "hi-Latn",
+      "note": "no file named"
+    },
+    {
+      "input": {
+        "message": "slides wala doc dekh ke batao kya missing hai"
+      },
+      "want": "none",
+      "lang": "hi-Latn",
+      "note": "their slides as source"
+    },
+    {
+      "input": {
+        "message": "compara los precios de este PDF con los de Holded"
+      },
+      "want": "none",
+      "lang": "es",
+      "note": "their PDF as source"
+    },
+    {
+      "input": {
+        "message": "¿cuál es mejor para un equipo pequeño, Notion o Coda?"
+      },
+      "want": "none",
+      "lang": "es",
+      "note": "no file named"
+    },
+    {
+      "input": {
+        "message": "revisa la hoja de Excel que te mandé y dime qué proveedor conviene"
+      },
+      "want": "none",
+      "lang": "es",
+      "note": "their sheet as source"
+    },
+    {
+      "input": {
+        "message": "en una palabra, ¿vale la pena Wrike?"
+      },
+      "want": "none",
+      "lang": "es",
+      "note": "word as an idiom, Spanish"
+    },
+    {
+      "input": {
+        "message": "compare les tarifs dans ce PDF avec ceux de Qonto"
+      },
+      "want": "none",
+      "lang": "fr",
+      "note": "their PDF as source"
+    },
+    {
+      "input": {
+        "message": "lis le fichier Word que je t'ai envoyé et dis-moi s'il manque quelque chose"
+      },
+      "want": "none",
+      "lang": "fr",
+      "note": "their Word file as source"
+    },
+    {
+      "input": {
+        "message": "quel outil est le moins cher pour 5 personnes, Trello ou Asana ?"
+      },
+      "want": "none",
+      "lang": "fr",
+      "note": "no file named"
+    },
+    {
+      "input": {
+        "message": "j'ai une présentation PowerPoint de leur offre, est-ce que le prix est correct ?"
+      },
+      "want": "none",
+      "lang": "fr",
+      "note": "their deck as source"
+    }
+  ]
+}

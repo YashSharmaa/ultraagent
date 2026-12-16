@@ -1,0 +1,8 @@
+{
+  "name": "video-bundle",
+  "private": true,
+  "description": "The video bundle (B6, MMV4): installed with npm ci --ignore-scripts --omit=dev",
+  "dependencies": {
+    "hyperframes": "0.9.56"
+  }
+}

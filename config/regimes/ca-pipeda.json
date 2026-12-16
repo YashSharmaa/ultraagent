@@ -1,0 +1,227 @@
+{
+  "id": "ca-pipeda",
+  "name": "Personal Information Protection and Electronic Documents Act, with Alberta and BC PIPAs",
+  "jurisdictions": ["CA"],
+  "subnational": [],
+  "type": "privacy",
+  "status": "in_force",
+  "appliesWhen": "Commercial activity crossing provincial or national borders, and commercial activity in provinces without a substantially similar law. Alberta, BC and Québec have their own laws for activity inside them. Foreign organisations are reached where there is a real and substantial connection: BC and Alberta courts upheld orders against Clearview AI, a US company. Applies from the first Canadian user.",
+  "applicabilityConfidence": "high",
+  "effectiveDates": [],
+  "obligations": [
+    {
+      "id": "express-consent-training",
+      "category": "consent",
+      "summary": "The OPC's joint findings on OpenAI (2026-05-06) say express consent should have been obtained to use chat interactions for training, and express consent is generally needed where data is sensitive or outside reasonable expectations.",
+      "requirement": "No training on user content, attested and re-checked every 90 days. Any future training is opt-in, and off by default. Sensitive content gets express consent in chat.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "no-training-attestation",
+      "blocksLive": true,
+      "source": "https://www.priv.gc.ca/en/opc-actions-and-decisions/investigations/investigations-into-businesses/2026/pipeda-2026-002-overview/",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "unmet",
+        "supportedBy": "attestation.no_training",
+        "note": "The training attestation is enforced. Express consent for sensitive content is not built."
+      }
+    },
+    {
+      "id": "cross-border-notice",
+      "category": "cross_border",
+      "summary": "A transfer for processing is a use, not a disclosure, so it needs no separate consent if used for the same purpose. People must be told in plain terms, best at collection, that data may be processed abroad and may be reachable by foreign authorities.",
+      "requirement": "First-run consent page and privacy notice say data is processed in the United States by named vendors, and may be accessible to foreign courts and authorities.",
+      "deadline": "At collection",
+      "kind": "document",
+      "suggestedControl": "doc.trust-page",
+      "blocksLive": true,
+      "source": "https://www.priv.gc.ca/en/privacy-topics/airports-and-borders/gl_dab_090127/",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "unmet"
+      }
+    },
+    {
+      "id": "processor-comparable-protection",
+      "category": "cross_border",
+      "summary": "The organisation stays accountable. By contract it must ensure protection generally equivalent to what would apply otherwise, and should keep audit rights.",
+      "requirement": "DPA with each vendor. Record contract and audit right in the adapter declaration.",
+      "deadline": null,
+      "kind": "document",
+      "suggestedControl": "vendor.declarations",
+      "blocksLive": true,
+      "source": "https://www.priv.gc.ca/en/privacy-topics/airports-and-borders/gl_dab_090127/",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "unmet"
+      }
+    },
+    {
+      "id": "breach-rrosh",
+      "category": "breach",
+      "summary": "Report to the OPC and notify individuals as soon as feasible after determining a breach creates a real risk of significant harm. Keep a record of every breach, whether or not reported, for two years.",
+      "requirement": "Incident engine adds this. Breach register for all incidents, kept 24 months.",
+      "deadline": "As soon as feasible; records 2 years",
+      "kind": "automatable",
+      "suggestedControl": "incident.register",
+      "blocksLive": true,
+      "source": "https://laws-lois.justice.gc.ca/eng/acts/P-8.6/FullText.html",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "automated",
+        "control": "incident.clocks"
+      },
+      "clocks": [
+        {
+          "to": "Office of the Privacy Commissioner of Canada",
+          "amount": null,
+          "unit": null,
+          "words": "As soon as feasible after determining a real risk of significant harm",
+          "from": "discovery"
+        },
+        {
+          "to": "Affected people",
+          "amount": null,
+          "unit": null,
+          "words": "As soon as feasible after determining a real risk of significant harm",
+          "from": "discovery"
+        }
+      ]
+    },
+    {
+      "id": "retention-before-launch",
+      "category": "retention",
+      "summary": "The joint findings fault launching before setting a retention and deletion policy and accuracy levels. Personal information is kept only as long as necessary.",
+      "requirement": "Published retention schedule per data class, in force before launch. Purge job tested.",
+      "deadline": "Before launch",
+      "kind": "automatable",
+      "suggestedControl": "retention.schedule",
+      "blocksLive": true,
+      "source": "https://www.priv.gc.ca/en/opc-actions-and-decisions/investigations/investigations-into-businesses/2026/pipeda-2026-002-overview/",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "automated",
+        "control": "retention.schedule"
+      }
+    },
+    {
+      "id": "access-30-days",
+      "category": "rights",
+      "summary": "Respond to an access request within 30 days, with a limited extension and notice.",
+      "requirement": "Chat rights flow, export link, and a timer. Exports must be usable: the findings fault hard-to-read ones.",
+      "deadline": "30 days",
+      "kind": "automatable",
+      "suggestedControl": "rights.timer",
+      "blocksLive": true,
+      "source": "https://laws-lois.justice.gc.ca/eng/acts/P-8.6/FullText.html",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "unmet",
+        "supportedBy": "rights.request_timer",
+        "note": "The link and timer run, and the export is one JSON file, which this may not find usable."
+      },
+      "requestClock": {
+        "amount": 30,
+        "unit": "calendar_days",
+        "words": "30 days, with up to 30 more."
+      }
+    },
+    {
+      "id": "named-privacy-officer",
+      "category": "representative",
+      "summary": "Principle 4.1: designate someone accountable, and make their contact available.",
+      "requirement": "Name a privacy officer on /trust.",
+      "deadline": null,
+      "kind": "document",
+      "suggestedControl": "doc.trust-page",
+      "blocksLive": true,
+      "source": "https://laws-lois.justice.gc.ca/eng/acts/P-8.6/FullText.html",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "unmet"
+      }
+    },
+    {
+      "id": "accuracy-transparency",
+      "category": "disclosure",
+      "summary": "The findings fault weak warnings on the accuracy of outputs about people and no way to verify them.",
+      "requirement": "Say that answers can be wrong, and show sources where the agent used them. Do not state facts about third parties without a source.",
+      "deadline": null,
+      "kind": "document",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "https://www.priv.gc.ca/en/opc-actions-and-decisions/investigations/investigations-into-businesses/2026/pipeda-2026-002-overview/",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "provincial-pipa-review",
+      "category": "breach",
+      "summary": "Alberta requires notice to its Commissioner without unreasonable delay where there is a real risk of significant harm. BC and Alberta can issue binding orders, and offences run up to C$100,000.",
+      "requirement": "Canadian counsel confirms provincial duties for wave 1. In the findings, BC and Alberta left consent complaints unresolved while the OPC called them conditionally resolved, so provincial regulators may be stricter.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": "incident.register",
+      "blocksLive": true,
+      "source": "https://www.dlapiperdataprotection.com/index.html?t=law&c=CA",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      },
+      "clocks": [
+        {
+          "to": "Alberta Information and Privacy Commissioner",
+          "amount": null,
+          "unit": null,
+          "words": "Without unreasonable delay, where there is a real risk of significant harm. Counsel confirms the other provinces",
+          "from": "discovery"
+        }
+      ]
+    }
+  ],
+  "retention": {
+    "minimum": "2 years for breach records",
+    "maximum": "Only as long as necessary for the purpose",
+    "notes": "OPC guidance says other laws may need longer for breach records."
+  },
+  "penalties": "Federal: offences up to C$100,000 for breach-reporting and obstruction violations (s.28), Federal Court damages. No administrative fines today, which Bill C-36 would change.",
+  "notes": "DLA's Canada page is dated 2023. Statute and OPC pages were read directly. Bill C-36 and C-34 have their own seeds."
+}

@@ -1,0 +1,103 @@
+{
+  "id": "sg-dnc",
+  "name": "PDPA Part 9 and 9A, Do Not Call provisions",
+  "jurisdictions": ["SG"],
+  "subnational": [],
+  "type": "marketing",
+  "status": "in_force",
+  "appliesWhen": "Applies to 'specified messages', meaning marketing purposes judged by content, sent to a Singapore telephone number. The No Text Message Register covers any text, sound or visual message, so an iMessage to a +65 number fits (a reading). A Telegram bot message is not addressed to a number (a reading).",
+  "applicabilityConfidence": "high",
+  "effectiveDates": [
+    {
+      "what": "DNC provisions in force",
+      "date": "2014-01-02",
+      "source": "https://www.pdpc.gov.sg/-/media/Files/PDPC/PDF-Files/Advisory-Guidelines/Advisory-Guidelines-on-the-DNC-Provisions-1-Feb-2021.pdf"
+    }
+  ],
+  "obligations": [
+    {
+      "id": "check-register-or-consent",
+      "category": "marketing",
+      "summary": "Before a specified message to a Singapore number, hold a register check no older than 21 days, or clear and unambiguous consent in evidential form (s43).",
+      "requirement": "Promotional off by default in SG. Written opt-in with text and timestamp in the consent ledger. No register integration at launch.",
+      "deadline": "Register check valid 21 days",
+      "kind": "automatable",
+      "suggestedControl": "promo.written_optin",
+      "blocksLive": true,
+      "source": "https://www.pdpc.gov.sg/-/media/Files/PDPC/PDF-Files/Advisory-Guidelines/Advisory-Guidelines-on-the-DNC-Provisions-1-Feb-2021.pdf",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "consent-request-is-itself-specified",
+      "category": "marketing",
+      "summary": "PDPC para 3.13: a message to a Singapore number whose purpose is to obtain marketing consent is itself a specified message.",
+      "requirement": "Do not send 'want a text when we launch?' or similar to +65 numbers unless counsel clears the framing. Use a web page instead.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "decline.no_marketing_offer",
+      "blocksLive": true,
+      "source": "https://www.pdpc.gov.sg/-/media/Files/PDPC/PDF-Files/Advisory-Guidelines/Advisory-Guidelines-on-the-DNC-Provisions-1-Feb-2021.pdf",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel",
+        "supportedBy": "decline.no_marketing_offer"
+      }
+    },
+    {
+      "id": "sender-identification",
+      "category": "marketing",
+      "summary": "A specified message must identify the sender with contact details, and voice calls must not hide the number.",
+      "requirement": "Commercial template carries legal name and contact.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "promo.sender_id",
+      "blocksLive": true,
+      "source": "https://www.pdpc.gov.sg/-/media/Files/PDPC/PDF-Files/Advisory-Guidelines/Advisory-Guidelines-on-the-DNC-Provisions-1-Feb-2021.pdf",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "unmet"
+      }
+    },
+    {
+      "id": "no-dictionary-or-harvesting",
+      "category": "marketing",
+      "summary": "No messages to numbers made by dictionary attack or harvesting (s48B).",
+      "requirement": "No generated or harvested numbers.",
+      "deadline": null,
+      "kind": "document",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "https://lawplayer.com/sg/act/PDPA2012",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "unmet"
+      }
+    }
+  ],
+  "retention": {
+    "minimum": null,
+    "maximum": null,
+    "notes": ""
+  },
+  "penalties": "Up to S$1M for organisations and S$200,000 for individuals for Part 9 and s48B breaches (s48J(4)). Private action under s48O.",
+  "notes": "PDPC guidelines dated 2021-02-01 read by OCR of the first 22 pages of a scanned PDF. Whether messages under 'one-to-one ongoing relationship' carve-outs fit is unread, so assume none."
+}

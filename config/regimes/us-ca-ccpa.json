@@ -1,0 +1,206 @@
+{
+  "id": "us-ca-ccpa",
+  "name": "California Consumer Privacy Act, CPRA, ADMT regulations and CalOPPA",
+  "jurisdictions": ["US"],
+  "subnational": ["US-CA"],
+  "type": "privacy",
+  "status": "in_force",
+  "appliesWhen": "A for-profit doing business in California with prior-year revenue above $26,625,000, or that buys, sells or shares personal information of 100,000 or more consumers or households, or that earns 50% or more of revenue from selling or sharing. The 100,000 test counts buying, selling and sharing only, not all processing, so a launch-size agent that does neither is probably not yet a business. CalOPPA has no threshold and applies now.",
+  "applicabilityConfidence": "high",
+  "effectiveDates": [
+    {
+      "what": "Revenue threshold set to $26,625,000; next CPI adjustment due in an odd-numbered year",
+      "date": "2025-01-01",
+      "source": "https://cppa.ca.gov/regulations/cpi_adjustment.html"
+    },
+    {
+      "what": "ADMT, risk assessment and cybersecurity audit regulations effective",
+      "date": "2026-01-01",
+      "source": "https://www.hunton.com/privacy-and-cybersecurity-law-blog/newly-approved-ccpa-regulations-have-staggered-deadlines-for-compliance"
+    },
+    {
+      "what": "ADMT duties begin for significant decisions",
+      "date": "2027-01-01",
+      "source": "https://www.hunton.com/privacy-and-cybersecurity-law-blog/newly-approved-ccpa-regulations-have-staggered-deadlines-for-compliance"
+    },
+    {
+      "what": "Risk assessments for processing already under way due",
+      "date": "2027-12-31",
+      "source": "https://www.hunton.com/privacy-and-cybersecurity-law-blog/newly-approved-ccpa-regulations-have-staggered-deadlines-for-compliance"
+    },
+    {
+      "what": "First risk assessment submissions to the CPPA",
+      "date": "2028-04-01",
+      "source": "https://www.hunton.com/privacy-and-cybersecurity-law-blog/newly-approved-ccpa-regulations-have-staggered-deadlines-for-compliance"
+    }
+  ],
+  "obligations": [
+    {
+      "id": "caloppa-privacy-policy",
+      "category": "disclosure",
+      "summary": "An operator of a commercial online service collecting personal information from Californians must post a policy naming categories collected and categories of third parties. Violation arises 30 days after notice.",
+      "requirement": "Publish on /trust before any live user, and link it in the first-run consent page.",
+      "deadline": "Before launch; 30-day cure after notice",
+      "kind": "document",
+      "suggestedControl": "doc.trust-page",
+      "blocksLive": true,
+      "source": "https://california.public.law/codes/business_and_professions_code_section_22575",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "unmet"
+      }
+    },
+    {
+      "id": "threshold-monitor",
+      "category": "record_keeping",
+      "summary": "Becoming a business triggers every duty below. Next CPI change comes in January of an odd year.",
+      "requirement": "Track California revenue, and any buying, selling or sharing by count. Alert before crossing. Treat any ad pixel or data partner as sharing.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "threshold-counter",
+      "blocksLive": false,
+      "source": "https://california.public.law/codes/civil_code_section_1798.140",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "notice-and-retention-disclosure",
+      "category": "disclosure",
+      "summary": "At or before collection, state categories, purposes, whether sold or shared, and how long each category is kept or how that is set. Keep no longer than reasonably necessary.",
+      "requirement": "The published retention schedule already satisfies this if each data class has a period. Build it to this standard now.",
+      "deadline": "At collection",
+      "kind": "document",
+      "suggestedControl": "retention.schedule",
+      "blocksLive": false,
+      "source": "https://california.public.law/codes/civil_code_section_1798.100",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "unmet",
+        "supportedBy": "retention.schedule",
+        "note": "Each class has a period on /trust. Whether that page counts as the notice is not for code to say."
+      }
+    },
+    {
+      "id": "consumer-rights-45-days",
+      "category": "rights",
+      "summary": "Respond to know, delete and correct requests within 45 calendar days, extendable by 45. Opt-out requests within 15 business days.",
+      "requirement": "Use the chat rights flow with timers. Do not make a user create anything extra to ask.",
+      "deadline": "45 calendar days; 15 business days for opt-out",
+      "kind": "automatable",
+      "suggestedControl": "rights.timer",
+      "blocksLive": false,
+      "source": "https://oag.ca.gov/privacy/ccpa",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "automated",
+        "control": "rights.request_timer"
+      },
+      "requestClock": {
+        "amount": 45,
+        "unit": "calendar_days",
+        "words": "Confirm in 10 business days and answer in 45 calendar days. Opt-out in 15 business days."
+      }
+    },
+    {
+      "id": "sensitive-pi-use-limit",
+      "category": "consent",
+      "summary": "Contents of a consumer's mail, email and text messages are sensitive unless the business is the intended recipient. Health data collected and analysed is sensitive too.",
+      "requirement": "Treat connector content as sensitive. Use only for the requested task, so no limit-use link is needed (a reading). No inference for profile or marketing.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "sensitive-data-consent",
+      "blocksLive": false,
+      "source": "https://california.public.law/codes/civil_code_section_1798.140",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "risk-assessment",
+      "category": "record_keeping",
+      "summary": "A business needs a risk assessment for listed high-risk processing, which includes sensitive personal information and ADMT for significant decisions (trigger list from general knowledge; dates read).",
+      "requirement": "Write one now as the shared base for other states and Brazil. Submit only once in scope.",
+      "deadline": "2027-12-31 for existing processing; submit by 2028-04-01",
+      "kind": "document",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "https://www.hunton.com/privacy-and-cybersecurity-law-blog/newly-approved-ccpa-regulations-have-staggered-deadlines-for-compliance",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": "2027-12-31",
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "admt-boundary",
+      "category": "ai_transparency",
+      "summary": "ADMT duties apply to a business using automated technology for significant decisions about a consumer in areas such as finance, housing, education, employment and health care. Agent errands done for the user are not obviously that (a reading).",
+      "requirement": "Record the position. Age gating that denies service is the case to check.",
+      "deadline": "2027-01-01 if in scope",
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "https://www.hunton.com/privacy-and-cybersecurity-law-blog/newly-approved-ccpa-regulations-have-staggered-deadlines-for-compliance",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": "2027-01-01",
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "cyber-audit",
+      "category": "security",
+      "summary": "Annual cybersecurity audits phase in by revenue: April 2028 above $100M, April 2029 for $50M to $100M, April 2030 below (one source differs).",
+      "requirement": "No action at launch size.",
+      "deadline": "2028-04-01 to 2030-04-01 by revenue",
+      "kind": "document",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "https://www.hunton.com/privacy-and-cybersecurity-law-blog/newly-approved-ccpa-regulations-have-staggered-deadlines-for-compliance",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": false,
+      "inForceFrom": "2028-04-01",
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "unmet"
+      }
+    }
+  ],
+  "retention": {
+    "minimum": null,
+    "maximum": "No longer than reasonably necessary for each disclosed purpose",
+    "notes": "Publish period or criteria per category."
+  },
+  "penalties": "Up to $2,663 per violation, $7,988 if intentional or involving known under-16s, adjusted 2025. Private breach suit $107 to $799 per consumer per incident, or actual damages.",
+  "notes": "CCPA retention re-read. Threshold check: the statute text still shows $25,000,000 and the CPPA page gives the adjusted figure. Third parties in a user's email count as consumers only if we sell or share under this test."
+}

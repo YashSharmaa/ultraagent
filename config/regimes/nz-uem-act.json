@@ -1,0 +1,84 @@
+{
+  "id": "nz-uem-act",
+  "name": "Unsolicited Electronic Messages Act 2007",
+  "jurisdictions": ["NZ"],
+  "subnational": [],
+  "type": "marketing",
+  "status": "in_force",
+  "appliesWhen": "Covers commercial electronic messages with a New Zealand link, including where the recipient is physically present in NZ when accessing it or the device is in NZ (s4). Electronic address includes an instant messaging account and a telephone account. Overseas senders are caught.",
+  "applicabilityConfidence": "high",
+  "effectiveDates": [
+    {
+      "what": "Act in force",
+      "date": "2007-09-05",
+      "source": "https://www.dia.govt.nz/SPAM-NZ-SPAM-Law"
+    }
+  ],
+  "obligations": [
+    {
+      "id": "consent",
+      "category": "marketing",
+      "summary": "Do not send a commercial message without consent. The sender bears the onus of proof (s9).",
+      "requirement": "Written opt-in in the consent ledger. Promotional off by default.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "promo.written_optin",
+      "blocksLive": true,
+      "source": "https://www.legislation.govt.nz/act/public/2007/7/en/latest/",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "sender-info",
+      "category": "marketing",
+      "summary": "The message must identify who authorised it and how to contact them, valid for at least 30 days (s10).",
+      "requirement": "Commercial template carries legal entity and contact.",
+      "deadline": "Valid 30 days",
+      "kind": "automatable",
+      "suggestedControl": "promo.sender_id",
+      "blocksLive": true,
+      "source": "https://www.legislation.govt.nz/act/public/2007/7/en/latest/",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "unmet"
+      }
+    },
+    {
+      "id": "unsubscribe",
+      "category": "marketing",
+      "summary": "Include a free, conspicuous unsubscribe usable by the same method, valid for 30 days. Consent is treated as withdrawn from 5 working days after use (ss9(2), 11).",
+      "requirement": "Reply STOP works in the same thread, and we act at once.",
+      "deadline": "5 working days",
+      "kind": "automatable",
+      "suggestedControl": "optout.natural_language",
+      "blocksLive": true,
+      "source": "https://www.legislation.govt.nz/act/public/2007/7/en/latest/",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "automated",
+        "control": "optout.natural_language"
+      }
+    }
+  ],
+  "retention": {
+    "minimum": null,
+    "maximum": null,
+    "notes": ""
+  },
+  "penalties": "Court pecuniary penalty up to NZ$200,000 for an individual and NZ$500,000 for an organisation (s45). Infringement offences also exist.",
+  "notes": "Act version as at 2021-10-28, read through an archive snapshot of 2026-09-26."
+}

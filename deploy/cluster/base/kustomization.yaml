@@ -1,0 +1,55 @@
+# One cell's stack on DigitalOcean Kubernetes (DOKS): what compose.yaml runs, as Kubernetes objects
+# (decision DK1). A cell's own facts, its region, names and addresses, are its overlay's, in
+# ../cells/<cell>/. No file here holds a secret's value: pods name the Secrets `agent-env`,
+# `backup-store` and `logs-store`, which `deploy/cluster/deploy.sh secrets` seals for each cell from
+# that cell's env file, kept offline (decision DK4).
+#
+# The Caddyfile is compose's own, so the two ways in cannot drift; reading it from two folders up
+# needs `kubectl kustomize --load-restrictor LoadRestrictionsNone`, which deploy.sh and validate.sh
+# pass.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: agent
+resources:
+  - namespace.yaml
+  - network-policies.yaml
+  - postgres.yaml
+  - browser.yaml
+  - web.yaml
+  - agent.yaml
+  - scheduler.yaml
+  - ingress.yaml
+  - backup.yaml
+  - jobs.yaml
+generatorOptions:
+  labels:
+    app.kubernetes.io/part-of: agent
+    deploy-phase: base
+configMapGenerator:
+  # What compose.yaml's `x-app-environment` sets that is the same in every cell. The values that
+  # hold the database's password are built in each pod from POSTGRES_PASSWORD, as compose builds
+  # them, so no address with a password in it is ever stored.
+  - name: app-environment
+    literals:
+      - NODE_ENV=production
+      - EVE_NEXT_PRODUCTION_ORIGIN=http://agent:3100
+      # A cell's own Caddy holds TLS and serves /vault, as compose's does (core/net/origin.ts, LND17).
+      - INGRESS_EDGE=own
+      - WORKFLOW_POSTGRES_JOB_LOCK_STALE_SECONDS=30
+      - WORKFLOW_POSTGRES_WORKER_CONCURRENCY=12
+      - WORKFLOW_POSTGRES_MAX_POOL_SIZE=14
+      - EVE_TELEMETRY_DISABLED=1
+      - NEXT_TELEMETRY_DISABLED=1
+  # What differs by cell. Each overlay merges its own over these, and deploy.sh sets the public
+  # names at release. `agent.invalid` is a name that never resolves, so a cell released without its
+  # real one serves nobody, and deploy.sh refuses to release it.
+  - name: cell-environment
+    literals:
+      - PUBLIC_HOST=agent.invalid
+      - PUBLIC_FILES_HOST=http://files.localhost:8099
+      - PUBLIC_FILES_ORIGIN=
+      - CONTROL_PLANE_OVERRIDES=
+      - COMPUTE_POD_URL=
+  - name: caddyfile
+    files:
+      - Caddyfile=../../Caddyfile

@@ -1,0 +1,123 @@
+{
+  "id": "my-pdpa",
+  "name": "Personal Data Protection Act 2010, with 2024 amendments",
+  "jurisdictions": ["MY"],
+  "subnational": [],
+  "type": "privacy",
+  "status": "in_force",
+  "appliesWhen": "Applies to commercial transactions by a person established in Malaysia, or a person not established there that uses equipment in Malaysia other than for transit, who must then nominate a local representative (s2, from general knowledge: the statute links returned HTML). DLA says any electronic processing in Malaysia is covered. A US-hosted service with no Malaysian equipment may sit outside. Counsel decides.",
+  "applicabilityConfidence": "low",
+  "effectiveDates": [
+    {
+      "what": "Cross-border amendments in force",
+      "date": "2025-04-01",
+      "source": "https://www.dlapiperdataprotection.com/index.html?t=law&c=MY"
+    },
+    {
+      "what": "DPO and breach notification in force",
+      "date": "2025-06-01",
+      "source": "https://www.dlapiperdataprotection.com/index.html?t=law&c=MY"
+    }
+  ],
+  "obligations": [
+    {
+      "id": "scope-decision",
+      "category": "sector",
+      "summary": "Whether a foreign messaging agent is caught turns on s2 and on local browser or tool infrastructure.",
+      "requirement": "Counsel records scope. Assume covered if a Malaysian line or browser cell is added.",
+      "deadline": "Before launch",
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": true,
+      "source": "https://www.dlapiperdataprotection.com/index.html?t=law&c=MY",
+      "retrieved": "2026-11-04",
+      "confidence": "low",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "breach-72h-7d",
+      "category": "breach",
+      "summary": "Notify the Commissioner within 72 hours where significant harm is likely or over 1,000 people are affected, and people within 7 days of that notice where significant harm is likely. Keep a breach register for at least 2 years.",
+      "requirement": "Incident clock for MY. Register retained 2 years.",
+      "deadline": "72 hours; 7 days; register 2 years",
+      "kind": "automatable",
+      "suggestedControl": "incident.clock.my",
+      "blocksLive": false,
+      "source": "https://cms.law/en/sgp/legal-updates/new-guidelines-on-mandatory-breach-notifications-under-malaysia-s-personal-data-protection-act-2010",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      },
+      "clocks": [
+        {
+          "to": "Personal Data Protection Commissioner",
+          "amount": 72,
+          "unit": "hours",
+          "words": "Within 72 hours where significant harm is likely or over 1,000 people are affected",
+          "from": "discovery"
+        },
+        {
+          "to": "Affected people",
+          "amount": 7,
+          "unit": "calendar_days",
+          "words": "Within 7 days of that notice where significant harm is likely",
+          "from": "regulator_notice"
+        }
+      ]
+    },
+    {
+      "id": "dpo-thresholds",
+      "category": "representative",
+      "summary": "DPO if over 20,000 data subjects, sensitive data of over 10,000, or regular systematic monitoring. Registered with the Commissioner.",
+      "requirement": "Applies if in scope.",
+      "deadline": null,
+      "kind": "document",
+      "suggestedControl": "trust.dpo_contact",
+      "blocksLive": false,
+      "source": "https://www.dlapiperdataprotection.com/index.html?t=law&c=MY",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "transfer-assessment",
+      "category": "cross_border",
+      "summary": "Transfers to places with substantially similar law or equivalent protection, or under exceptions such as consent or contract. Guidelines ask for a transfer impact assessment and recognise BCRs and SCCs.",
+      "requirement": "Applies if in scope. DPA plus assessment.",
+      "deadline": null,
+      "kind": "document",
+      "suggestedControl": "vendor.dpa_on_file",
+      "blocksLive": false,
+      "source": "https://www.dlapiperdataprotection.com/index.html?t=law&c=MY",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    }
+  ],
+  "retention": {
+    "minimum": null,
+    "maximum": null,
+    "notes": "Breach register 2 years."
+  },
+  "penalties": "Criminal offences with fines and imprisonment, and directors and managers jointly liable subject to due diligence. Amounts not stated in the sources read.",
+  "notes": "Guideline issued 2025-02-25. Circular 2/2025 sits alongside. Statute text not read."
+}

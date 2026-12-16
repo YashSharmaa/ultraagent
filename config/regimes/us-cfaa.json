@@ -1,0 +1,122 @@
+{
+  "id": "us-cfaa",
+  "name": "Computer Fraud and Abuse Act and state access laws, as applied to agents using consumer accounts",
+  "jurisdictions": ["US"],
+  "subnational": [],
+  "type": "access",
+  "status": "in_force",
+  "appliesWhen": "Our servers reaching third-party sites through a cloud browser, especially logged-in sessions with stored credentials. The Ninth Circuit vacated the Amazon v. Perplexity injunction because traffic ran through the user's own device. Our servers talk to sites directly, so that reasoning may not help us (a reading, not confirmed). California's CDAFA was treated alongside the CFAA there.",
+  "applicabilityConfidence": "medium",
+  "effectiveDates": [
+    {
+      "what": "Ninth Circuit vacated the injunction in Amazon v. Perplexity",
+      "date": "2026-08-04",
+      "source": "https://www.cooley.com/news/insight/2026/2026-08-06-ninth-circuit-rules-on-ai-agent-access-to-third-party-websites-under-cfaa"
+    }
+  ],
+  "obligations": [
+    {
+      "id": "stop-on-revocation",
+      "category": "sector",
+      "summary": "Facebook v. Power Ventures treats continued access after a site revokes permission as unauthorised even with the user's credentials. The Ninth Circuit distinguished it rather than overruling it.",
+      "requirement": "On a cease-and-desist, block notice or account warning, add the domain to the deny list at once for all users, end its sessions, tell affected users and log it. No exception without counsel.",
+      "deadline": "Immediately",
+      "kind": "automatable",
+      "suggestedControl": "domain-revocation-stop",
+      "blocksLive": true,
+      "source": "https://www.legal500.com/intelligence/united-states/technology/authorized-by-the-user-blocked-by-the-platform-testing-the-legal-limits-of-ai-agents",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "counsel-signs-hosted-login",
+      "category": "sector",
+      "summary": "Whether a server-side agent using a user's credentials is the user accessing, or the company accessing without authorization, is open. Cooley says agents that do not relay through the user's computer carry more risk. Amazon's amended complaint attacks copied session cookies and cloud browsers.",
+      "requirement": "Before live, counsel signs the hosted logged-in browser design per site class. Until then, logged-in automation stays limited to sites with no agent ban in their terms. Keep API or partner first, then deep link, then browser.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": "domain-policy-table",
+      "blocksLive": true,
+      "source": "https://www.cooley.com/news/insight/2026/2026-08-06-ninth-circuit-rules-on-ai-agent-access-to-third-party-websites-under-cfaa",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel",
+        "supportedBy": "account_automation.gate"
+      }
+    },
+    {
+      "id": "vault-refuses-bank-logins",
+      "category": "security",
+      "summary": "JPMorgan says it does not permit third parties to log in with customers' banking credentials, and Bank of America told customers not to share logins with AI tools.",
+      "requirement": "The vault and browser refuse financial institution domains by default. Read through a regulated data provider or not at all.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "vault-deny-financial-domains",
+      "blocksLive": true,
+      "source": "https://www.cnbc.com/2026/10/13/jpmorgan-ai-agents-account-access.html",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "unmet"
+      }
+    },
+    {
+      "id": "declare-agent-identity",
+      "category": "sector",
+      "summary": "Changing a browser user-agent to hide an agent is pleaded in current suits.",
+      "requirement": "Never send a fake browser identity to a site that bans agents. Use signed agent identity where supported.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "domain-policy-table",
+      "blocksLive": true,
+      "source": "https://thenextweb.com/news/amazon-blocks-muse-perplexity-amended-complaint",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "per-task-user-authority",
+      "category": "record_keeping",
+      "summary": "The user's authority is the core defence, so it needs proof.",
+      "requirement": "Audit each browser session: who asked, which domain, effect class, approval id. No page content.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "audit.verify-job",
+      "blocksLive": false,
+      "source": "https://www.cooley.com/news/insight/2026/2026-08-06-ninth-circuit-rules-on-ai-agent-access-to-third-party-websites-under-cfaa",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "unmet"
+      }
+    }
+  ],
+  "retention": {
+    "minimum": null,
+    "maximum": null,
+    "notes": "No fixed period."
+  },
+  "penalties": "Civil: compensatory damages and injunction with at least $5,000 in loss. Criminal exposure in serious cases (18 USC 1030). Contract and tort claims were left open by the appeal. In Ryanair v. Booking.com the district court overturned the jury's verdict for failure to prove $5,000 in loss, and the appeal is at the Third Circuit.",
+  "notes": "Merged with an earlier seed under this id, keeping its obligation ids. Not a settled Ryanair win: the appeal is open. The amended complaint is an allegation, not a ruling. Statute at https://www.law.cornell.edu/uscode/text/18/1030."
+}

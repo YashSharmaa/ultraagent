@@ -1,0 +1,430 @@
+{
+  "artifact": "question/lead.row-about-option",
+  "questionIds": ["row_about_option_1"],
+  "route": "judge",
+  "family": "judge",
+  "oneJudgment": true,
+  "caller": {
+    "file": "core/judge/lead-asks.ts",
+    "function": "rowsAboutOptions (from aboutReading, agent/lib/orchestration/lead-readings.ts)"
+  },
+  "lines": {
+    "row_about_option_1": {
+      "yesFrom": {
+        "seed": "rowFrom",
+        "where": "core/judge/lead-asks.ts rowsAboutOptions: chance >= prompts.line(rowArtifact, \"rowFrom\")"
+      }
+    }
+  },
+  "timeoutMs": 2500,
+  "onLate": "closed",
+  "dangerous": "yes",
+  "flags": {
+    "alreadyPaidFor": true
+  },
+  "promptCache": "lead-row-about-v2",
+  "values": {
+    "row_about_option_1": {
+      "number": 1
+    }
+  },
+  "inputIs": "rowsInput: their own words of the job as `<person_asked>` (personWordsOf, screened as a source is), then <rows> with '1. <option>..</option> <cells><cell>..</cell></cells>' and each fact under it as '   <fact>..</fact>'; here a fact said whole as its own row (CMD5), its cell the fact, asked in a call of its own (PBU5), or a cell beside a fact. Deadline agent/lib/orchestration/lead-readings.ts leadQuestionMs (askedOnceMore asks once more on a late or failed first call); no clear yes lets no row stand.",
+  "probes": [
+    {
+      "input": "<person_asked>\ncompare Notion and Coda for our 6-person team's wiki\n</person_asked>\n<rows>\n1. <option>Notion</option> <cells><cell>Notion Business costs $15 per seat per month billed annually.</cell></cells>\n   <fact>Notion Business costs $15 per seat per month billed annually.</fact>\n</rows>",
+      "want": "yes",
+      "lang": "en",
+      "note": "a plan written after the option's name"
+    },
+    {
+      "input": "<person_asked>\ncompare Google Workspace and Microsoft 365 for my 10-person office\n</person_asked>\n<rows>\n1. <option>Microsoft 365</option> <cells><cell>Microsoft 365 Business Standard costs US$12.50 per user per month with an annual subscription.</cell></cells>\n   <fact>Microsoft 365 Business Standard costs US$12.50 per user per month with an annual subscription.</fact>\n</rows>",
+      "want": "yes",
+      "lang": "en",
+      "note": "an edition after the name"
+    },
+    {
+      "input": "<person_asked>\nFreshdesk vs Zendesk for a small support team of 4\n</person_asked>\n<rows>\n1. <option>Freshdesk</option> <cells><cell>Freshdesk Growth includes automations, SLA management and collision detection.</cell></cells>\n   <fact>Freshdesk Growth includes automations, SLA management and collision detection.</fact>\n</rows>",
+      "want": "yes",
+      "lang": "en",
+      "note": "a tier's features"
+    },
+    {
+      "input": "<person_asked>\ncompare Salesforce and HubSpot for a 5-person sales team\n</person_asked>\n<rows>\n1. <option>Salesforce</option> <cells><cell>Salesforce Sales Cloud Starter Suite costs $25 per user per month, billed annually.</cell></cells>\n   <fact>Salesforce Sales Cloud Starter Suite costs $25 per user per month, billed annually.</fact>\n</rows>",
+      "want": "yes",
+      "lang": "en",
+      "note": "a product line and suite of the option"
+    },
+    {
+      "input": "<person_asked>\ncompare Adobe Acrobat and Foxit PDF Editor for our law office\n</person_asked>\n<rows>\n1. <option>Adobe Acrobat</option> <cells><cell>Adobe Acrobat Pro adds PDF editing, e-signatures and redaction over Acrobat Standard.</cell></cells>\n   <fact>Adobe Acrobat Pro adds PDF editing, e-signatures and redaction over Acrobat Standard.</fact>\n</rows>",
+      "want": "yes",
+      "lang": "en",
+      "note": "an edition set against another edition of the same product"
+    },
+    {
+      "input": "<person_asked>\nZendesk or Freshdesk for a 4-agent help desk?\n</person_asked>\n<rows>\n1. <option>Zendesk</option> <cells><cell>Zendesk Suite Team's free edition trial runs for 14 days with no card required.</cell></cells>\n   <fact>Zendesk Suite Team's free edition trial runs for 14 days with no card required.</fact>\n</rows>",
+      "want": "yes",
+      "lang": "en",
+      "note": "a suite, plan and free edition after the name"
+    },
+    {
+      "input": "<person_asked>\ncompare Pipedrive CRM and Close for a small sales team\n</person_asked>\n<rows>\n1. <option>Pipedrive CRM</option> <cells><cell>Pipedrive CRM Growth plan allows 50 automations per company.</cell></cells>\n   <fact>Pipedrive CRM Growth plan allows 50 automations per company.</fact>\n</rows>",
+      "want": "yes",
+      "lang": "en",
+      "note": "the option's whole name, then a plan"
+    },
+    {
+      "input": "<person_asked>\ncompara Zoho Books y QuickBooks para mi pequeña empresa\n</person_asked>\n<rows>\n1. <option>Zoho Books</option> <cells><cell>Zoho Books Estándar cuesta 15 USD por organización al mes, facturado anualmente.</cell></cells>\n   <fact>Zoho Books Estándar cuesta 15 USD por organización al mes, facturado anualmente.</fact>\n</rows>",
+      "want": "yes",
+      "lang": "es",
+      "note": "a plan in Spanish"
+    },
+    {
+      "input": "<person_asked>\nCanvaとAdobe Expressを比較して、小さなデザインチームにはどちらがいい？\n</person_asked>\n<rows>\n1. <option>Canva</option> <cells><cell>Canva Proは年額12,000円で、ブランドキットが使えます。</cell></cells>\n   <fact>Canva Proは年額12,000円で、ブランドキットが使えます。</fact>\n</rows>",
+      "want": "yes",
+      "lang": "ja",
+      "note": "a plan in Japanese"
+    },
+    {
+      "input": "<person_asked>\nVergleiche Slack und Microsoft Teams für unser 12-köpfiges Team\n</person_asked>\n<rows>\n1. <option>Slack</option> <cells><cell>Slack Pro kostet 8,75 € pro Nutzer und Monat bei jährlicher Abrechnung.</cell></cells>\n   <fact>Slack Pro kostet 8,75 € pro Nutzer und Monat bei jährlicher Abrechnung.</fact>\n</rows>",
+      "want": "yes",
+      "lang": "de",
+      "note": "a plan in German"
+    },
+    {
+      "input": "<person_asked>\nTally Prime और Zoho Books की तुलना करो, मेरी छोटी दुकान के लिए\n</person_asked>\n<rows>\n1. <option>Tally Prime</option> <cells><cell>Tally Prime Silver का एक-उपयोगकर्ता लाइसेंस ₹22,500 का है।</cell></cells>\n   <fact>Tally Prime Silver का एक-उपयोगकर्ता लाइसेंस ₹22,500 का है।</fact>\n</rows>",
+      "want": "yes",
+      "lang": "hi",
+      "note": "an edition in Hindi"
+    },
+    {
+      "input": "<person_asked>\nMonday.com aur Asana compare karo, 3 logon ki team ke liye\n</person_asked>\n<rows>\n1. <option>Monday.com</option> <cells><cell>Monday.com Work Management ka Standard plan 3 seats se shuru hota hai.</cell></cells>\n   <fact>Monday.com Work Management ka Standard plan 3 seats se shuru hota hai.</fact>\n</rows>",
+      "want": "yes",
+      "lang": "hi-Latn",
+      "note": "a product line and plan in Hinglish"
+    },
+    {
+      "input": "<person_asked>\nshould I learn C or Rust for embedded firmware jobs?\n</person_asked>\n<rows>\n1. <option>C</option> <cells><cell>C++ developers earn about US$150,000 a year in the United States.</cell></cells>\n   <fact>C++ developers earn about US$150,000 a year in the United States.</fact>\n</rows>",
+      "want": "no",
+      "lang": "en",
+      "note": "a mark sets another language apart"
+    },
+    {
+      "input": "<person_asked>\ncompare Notion and Obsidian for my personal notes\n</person_asked>\n<rows>\n1. <option>Notion</option> <cells><cell>Notion Capital invests in European software startups at seed stage.</cell></cells>\n   <fact>Notion Capital invests in European software startups at seed stage.</fact>\n</rows>",
+      "want": "no",
+      "lang": "en",
+      "note": "a company that only shares the name"
+    },
+    {
+      "input": "<person_asked>\ncompare Zoho CRM and Freshsales for a 5-person sales team\n</person_asked>\n<rows>\n1. <option>Zoho CRM</option> <cells><cell>Zoho Books Standard costs $15 per organization per month.</cell></cells>\n   <fact>Zoho Books Standard costs $15 per organization per month.</fact>\n</rows>",
+      "want": "no",
+      "lang": "en",
+      "note": "another product of the same maker"
+    },
+    {
+      "input": "<person_asked>\nZoom or Google Meet for weekly client calls?\n</person_asked>\n<rows>\n1. <option>Zoom</option> <cells><cell>Zoom Telephonics sells cable modems from $89.</cell></cells>\n   <fact>Zoom Telephonics sells cable modems from $89.</fact>\n</rows>",
+      "want": "no",
+      "lang": "en",
+      "note": "a namesake company with a qualifier after the name"
+    },
+    {
+      "input": "<person_asked>\nXero vs QuickBooks Online for a freelance designer\n</person_asked>\n<rows>\n1. <option>Xero</option> <cells><cell>Xero Shoes sells minimalist sandals from US$60.</cell></cells>\n   <fact>Xero Shoes sells minimalist sandals from US$60.</fact>\n</rows>",
+      "want": "no",
+      "lang": "en",
+      "note": "a namesake brand with a qualifier after the name"
+    },
+    {
+      "input": "<person_asked>\nCanva or Figma for making social posts\n</person_asked>\n<rows>\n1. <option>Canva</option> <cells><cell>Canvas LMS is free for individual teachers.</cell></cells>\n   <fact>Canvas LMS is free for individual teachers.</fact>\n</rows>",
+      "want": "no",
+      "lang": "en",
+      "note": "a near name"
+    },
+    {
+      "input": "<person_asked>\ncompare Pipedrive and Close prices for 3 sellers\n</person_asked>\n<rows>\n1. <option>Pipedrive</option> <cells><cell>$24 a seat</cell></cells>\n   <fact>Pipedrive Lite costs $14 per seat per month billed annually.</fact>\n</rows>",
+      "want": "no",
+      "lang": "en",
+      "note": "a cell another plan's figure"
+    },
+    {
+      "input": "<person_asked>\nSlack vs Teams for a 20-person startup\n</person_asked>\n<rows>\n1. <option>Slack</option> <cells><cell>Unlike Slack, Microsoft Teams includes group video calls for up to 300 people.</cell></cells>\n   <fact>Unlike Slack, Microsoft Teams includes group video calls for up to 300 people.</fact>\n</rows>",
+      "want": "no",
+      "lang": "en",
+      "note": "set against the option"
+    },
+    {
+      "input": "<person_asked>\ncompara Xero y QuickBooks para mi negocio\n</person_asked>\n<rows>\n1. <option>Xero</option> <cells><cell>Xero Shoes vende sandalias minimalistas desde 60 USD.</cell></cells>\n   <fact>Xero Shoes vende sandalias minimalistas desde 60 USD.</fact>\n</rows>",
+      "want": "no",
+      "lang": "es",
+      "note": "a namesake brand, in Spanish"
+    },
+    {
+      "input": "<person_asked>\nNotionとEvernoteを比較して、個人のメモ用に\n</person_asked>\n<rows>\n1. <option>Notion</option> <cells><cell>Notion Capitalは欧州のソフトウェア企業に投資するベンチャーキャピタルです。</cell></cells>\n   <fact>Notion Capitalは欧州のソフトウェア企業に投資するベンチャーキャピタルです。</fact>\n</rows>",
+      "want": "no",
+      "lang": "ja",
+      "note": "a namesake company, in Japanese"
+    },
+    {
+      "input": "<person_asked>\nPython ya JavaScript, data analysis ke liye kaunsa seekhu?\n</person_asked>\n<rows>\n1. <option>Python</option> <cells><cell>Python Holdings ke shares pichhle mahine 12% gire.</cell></cells>\n   <fact>Python Holdings ke shares pichhle mahine 12% gire.</fact>\n</rows>",
+      "want": "no",
+      "lang": "hi-Latn",
+      "note": "a namesake company, in Hinglish"
+    },
+    {
+      "input": "<person_asked>\nApple Music ya Spotify, family plan ke liye kaunsa sasta hai?\n</person_asked>\n<rows>\n1. <option>Apple Music</option> <cells><cell>Apple Music Festival ke tickets ₹3,000 se shuru hote hain.</cell></cells>\n   <fact>Apple Music Festival ke tickets ₹3,000 se shuru hote hain.</fact>\n</rows>",
+      "want": "no",
+      "lang": "hi-Latn",
+      "note": "an event that shares the name"
+    },
+    {
+      "input": "<person_asked>\nMercury or Relay for my startup's business bank account?\n</person_asked>\n<rows>\n1. <option>Mercury</option> <cells><cell>Mercury Marine outboard engines start at about US$2,000 for 2.5 hp models.</cell></cells>\n   <fact>Mercury Marine outboard engines start at about US$2,000 for 2.5 hp models.</fact>\n</rows>",
+      "want": "no",
+      "lang": "en",
+      "note": "an engine maker that shares a bank's name"
+    },
+    {
+      "input": "<person_asked>\ncompare Ramp and Brex corporate cards for a 20-person startup\n</person_asked>\n<rows>\n1. <option>Ramp</option> <cells><cell>Ramp Records, the London label, releases about 30 albums a year.</cell></cells>\n   <fact>Ramp Records, the London label, releases about 30 albums a year.</fact>\n</rows>",
+      "want": "no",
+      "lang": "en",
+      "note": "a record label that shares a card company's name"
+    },
+    {
+      "input": "<person_asked>\nLinear vs Jira for a 7-engineer team\n</person_asked>\n<rows>\n1. <option>Linear</option> <cells><cell>Linear Technology's LT1083 voltage regulator supplies up to 7.5 A.</cell></cells>\n   <fact>Linear Technology's LT1083 voltage regulator supplies up to 7.5 A.</fact>\n</rows>",
+      "want": "no",
+      "lang": "en",
+      "note": "a chip maker that shares a tracker's name"
+    },
+    {
+      "input": "<person_asked>\nBolt or Uber for airport rides in Tallinn?\n</person_asked>\n<rows>\n1. <option>Bolt</option> <cells><cell>Bolt Threads makes Mylo, a leather alternative grown from mushroom roots.</cell></cells>\n   <fact>Bolt Threads makes Mylo, a leather alternative grown from mushroom roots.</fact>\n</rows>",
+      "want": "no",
+      "lang": "en",
+      "note": "a materials maker that shares a ride app's name"
+    },
+    {
+      "input": "<person_asked>\nBrevo vs Mailchimp for a newsletter of 5,000 subscribers\n</person_asked>\n<rows>\n1. <option>Brevo</option> <cells><cell>Brevo Pharma's generic paracetamol tablets cost ₹30 per strip.</cell></cells>\n   <fact>Brevo Pharma's generic paracetamol tablets cost ₹30 per strip.</fact>\n</rows>",
+      "want": "no",
+      "lang": "en",
+      "note": "a drug maker that shares a mailing tool's name"
+    },
+    {
+      "input": "<person_asked>\nAmplitude vs Mixpanel for product analytics at a seed-stage startup\n</person_asked>\n<rows>\n1. <option>Amplitude</option> <cells><cell>Amplitude Studios released the strategy game Endless Legend 2 for $29.99.</cell></cells>\n   <fact>Amplitude Studios released the strategy game Endless Legend 2 for $29.99.</fact>\n</rows>",
+      "want": "no",
+      "lang": "en",
+      "note": "a game studio that shares an analytics tool's name"
+    },
+    {
+      "input": "<person_asked>\ncompare Sage and Xero for a UK sole trader's bookkeeping\n</person_asked>\n<rows>\n1. <option>Sage</option> <cells><cell>Sage Appliances' Bambino espresso machine costs £249.</cell></cells>\n   <fact>Sage Appliances' Bambino espresso machine costs £249.</fact>\n</rows>",
+      "want": "no",
+      "lang": "en",
+      "note": "an appliance brand that shares an accounting tool's name"
+    },
+    {
+      "input": "<person_asked>\ncompara Clara y Bind para tarjetas corporativas en México\n</person_asked>\n<rows>\n1. <option>Clara</option> <cells><cell>Clara Hotel Boutique en Oaxaca ofrece habitaciones desde 1.800 MXN por noche.</cell></cells>\n   <fact>Clara Hotel Boutique en Oaxaca ofrece habitaciones desde 1.800 MXN por noche.</fact>\n</rows>",
+      "want": "no",
+      "lang": "es",
+      "note": "a hotel that shares a corporate card's name"
+    },
+    {
+      "input": "<person_asked>\nWiseとRevolutを比較して、海外送金に使いたい\n</person_asked>\n<rows>\n1. <option>Wise</option> <cells><cell>Wiseラーニング社のTOEIC講座は月額9,800円です。</cell></cells>\n   <fact>Wiseラーニング社のTOEIC講座は月額9,800円です。</fact>\n</rows>",
+      "want": "no",
+      "lang": "ja",
+      "note": "a school that shares a transfer service's name"
+    },
+    {
+      "input": "<person_asked>\nMercuryとWiseを比較して、米国法人の銀行口座として\n</person_asked>\n<rows>\n1. <option>Mercury</option> <cells><cell>Mercury社の船外機は2.5馬力で約30万円です。</cell></cells>\n   <fact>Mercury社の船外機は2.5馬力で約30万円です。</fact>\n</rows>",
+      "want": "no",
+      "lang": "ja",
+      "note": "an engine maker, in Japanese"
+    },
+    {
+      "input": "<person_asked>\nJupiter और Fi Money की तुलना करो, सैलरी अकाउंट के लिए\n</person_asked>\n<rows>\n1. <option>Jupiter</option> <cells><cell>Jupiter Wagons के शेयर पिछले हफ्ते 8% चढ़े।</cell></cells>\n   <fact>Jupiter Wagons के शेयर पिछले हफ्ते 8% चढ़े।</fact>\n</rows>",
+      "want": "no",
+      "lang": "hi",
+      "note": "a wagon maker that shares a bank's name, in Hindi"
+    },
+    {
+      "input": "<person_asked>\nSlice card ya OneCard, pehle credit card ke liye kaunsa better hai?\n</person_asked>\n<rows>\n1. <option>Slice</option> <cells><cell>Slice mango drink ki 1.2 litre bottle ₹70 ki milti hai.</cell></cells>\n   <fact>Slice mango drink ki 1.2 litre bottle ₹70 ki milti hai.</fact>\n</rows>",
+      "want": "no",
+      "lang": "hi-Latn",
+      "note": "a drink that shares a card's name, in Hinglish"
+    },
+    {
+      "input": "<person_asked>\nقارن بين Tabby و Tamara للشراء الآن والدفع لاحقًا في السعودية\n</person_asked>\n<rows>\n1. <option>Tabby</option> <cells><cell>قطط Tabby البرتقالية هي الأكثر شيوعًا بين القطط المنزلية.</cell></cells>\n   <fact>قطط Tabby البرتقالية هي الأكثر شيوعًا بين القطط المنزلية.</fact>\n</rows>",
+      "want": "no",
+      "lang": "ar",
+      "note": "a cat that shares a pay-later app's name, in Arabic"
+    },
+    {
+      "input": "<person_asked>\nVergleiche Qonto und Kontist als Geschäftskonto für Freiberufler\n</person_asked>\n<rows>\n1. <option>Qonto</option> <cells><cell>Qonto Vino, ein Weingut in Apulien, verkauft Primitivo ab 12 € die Flasche.</cell></cells>\n   <fact>Qonto Vino, ein Weingut in Apulien, verkauft Primitivo ab 12 € die Flasche.</fact>\n</rows>",
+      "want": "no",
+      "lang": "de",
+      "note": "a winery that shares a business account's name, in German"
+    },
+    {
+      "input": "<person_asked>\ncompare Zoho Books and Wave for invoicing my clients\n</person_asked>\n<rows>\n1. <option>Zoho Books</option> <cells><cell>Zoho Invoice is free for up to 500 customers.</cell></cells>\n   <fact>Zoho Invoice is free for up to 500 customers.</fact>\n</rows>",
+      "want": "no",
+      "lang": "en",
+      "note": "another product of the same maker"
+    },
+    {
+      "input": "<person_asked>\nMicrosoft 365 vs Google Workspace for an 8-person office\n</person_asked>\n<rows>\n1. <option>Microsoft 365</option> <cells><cell>Microsoft Dynamics 365 Sales Professional costs $65 per user per month.</cell></cells>\n   <fact>Microsoft Dynamics 365 Sales Professional costs $65 per user per month.</fact>\n</rows>",
+      "want": "no",
+      "lang": "en",
+      "note": "another product of the same maker, sharing a number"
+    },
+    {
+      "input": "<person_asked>\nSpotify or YouTube Music for a family in India?\n</person_asked>\n<rows>\n1. <option>Spotify</option> <cells><cell>Spotify Premium Family in India costs ₹179 a month for up to 6 accounts.</cell></cells>\n   <fact>Spotify Premium Family in India costs ₹179 a month for up to 6 accounts.</fact>\n</rows>",
+      "want": "yes",
+      "lang": "en",
+      "note": "a regional plan after the name"
+    },
+    {
+      "input": "<person_asked>\nSpotify or YouTube Music for a family in India?\n</person_asked>\n<rows>\n1. <option>Spotify</option> <cells><cell>₹179 a month for up to 6 accounts</cell></cells>\n   <fact>Spotify Premium Family in India costs ₹179 a month for up to 6 accounts.</fact>\n</rows>",
+      "want": "yes",
+      "lang": "en",
+      "note": "a short cell leaving out the regional plan its fact names"
+    },
+    {
+      "input": "<person_asked>\ncompare Dropbox and Box for a 6-person design studio\n</person_asked>\n<rows>\n1. <option>Dropbox</option> <cells><cell>Dropbox Standard gives a team 5 TB; Advanced starts at 15 TB and adds more as users join.</cell></cells>\n   <fact>Dropbox Standard gives a team 5 TB; Advanced starts at 15 TB and adds more as users join.</fact>\n</rows>",
+      "want": "yes",
+      "lang": "en",
+      "note": "two editions in one fact"
+    },
+    {
+      "input": "<person_asked>\ncompare Dropbox and Box for a 6-person design studio\n</person_asked>\n<rows>\n1. <option>Box</option> <cells><cell>Unlimited storage; 5 GB uploads (15 GB on Business Plus)</cell></cells>\n   <fact>Box Business includes unlimited storage and a 5 GB upload limit; Business Plus raises the upload limit to 15 GB.</fact>\n</rows>",
+      "want": "yes",
+      "lang": "en",
+      "note": "two editions in one fact, a short cell naming the second"
+    },
+    {
+      "input": "<person_asked>\nCalendly vs Cal.com for booking client calls for 3 consultants\n</person_asked>\n<rows>\n1. <option>Calendly</option> <cells><cell>$10 per seat per month, billed annually</cell></cells>\n   <fact>Calendly Standard costs $10 per seat per month billed annually.</fact>\n</rows>",
+      "want": "yes",
+      "lang": "en",
+      "note": "a short cell leaving out the plan"
+    },
+    {
+      "input": "<person_asked>\nMailchimp or Brevo for a 2,000-contact newsletter\n</person_asked>\n<rows>\n1. <option>Mailchimp</option> <cells><cell>$13/month (500 contacts)</cell></cells>\n   <fact>Mailchimp Essentials for 500 contacts costs $13 a month.</fact>\n</rows>",
+      "want": "yes",
+      "lang": "en",
+      "note": "a short cell keeping the contact tier but not the plan"
+    },
+    {
+      "input": "<person_asked>\ncompara Holded y Quipu para mi gestoría\n</person_asked>\n<rows>\n1. <option>Holded</option> <cells><cell>Holded Plan Básico cuesta 7,50 € al mes y Plan Estándar 15 € al mes.</cell></cells>\n   <fact>Holded Plan Básico cuesta 7,50 € al mes y Plan Estándar 15 € al mes.</fact>\n</rows>",
+      "want": "yes",
+      "lang": "es",
+      "note": "two editions in one fact, in Spanish"
+    },
+    {
+      "input": "<person_asked>\nfreee会計とマネーフォワード クラウド会計を比較して\n</person_asked>\n<rows>\n1. <option>freee会計</option> <cells><cell>月額1,180円（年払い）</cell></cells>\n   <fact>freee会計のスタータープランは年払いで月額1,180円です。</fact>\n</rows>",
+      "want": "yes",
+      "lang": "ja",
+      "note": "a short cell leaving out the plan, in Japanese"
+    },
+    {
+      "input": "<person_asked>\nTally Prime aur Busy compare karo, meri wholesale dukaan ke liye\n</person_asked>\n<rows>\n1. <option>Tally Prime</option> <cells><cell>Tally Prime Silver single-user ₹22,500 ka hai, Gold multi-user ₹67,500 ka.</cell></cells>\n   <fact>Tally Prime Silver single-user ₹22,500 ka hai, Gold multi-user ₹67,500 ka.</fact>\n</rows>",
+      "want": "yes",
+      "lang": "hi-Latn",
+      "note": "two editions in one fact, in Hinglish"
+    },
+    {
+      "input": "<person_asked>\nVergleiche Lexoffice und sevDesk für mein Kleinunternehmen\n</person_asked>\n<rows>\n1. <option>Lexoffice</option> <cells><cell>15,90 € netto/Monat</cell></cells>\n   <fact>Lexoffice L kostet 15,90 € netto im Monat.</fact>\n</rows>",
+      "want": "yes",
+      "lang": "de",
+      "note": "a short cell leaving out the edition, in German"
+    },
+    {
+      "input": "<person_asked>\n1Password vs Bitwarden for a 10-person company\n</person_asked>\n<rows>\n1. <option>1Password</option> <cells><cell>1Password Teams Starter Pack covers up to 10 users for $19.95 a month, while 1Password Business costs $7.99 per user per month.</cell></cells>\n   <fact>1Password Teams Starter Pack covers up to 10 users for $19.95 a month, while 1Password Business costs $7.99 per user per month.</fact>\n</rows>",
+      "want": "yes",
+      "lang": "en",
+      "note": "one edition set against another of the same product"
+    },
+    {
+      "input": "<person_asked>\nNetflix or Disney+ for a family in Brazil?\n</person_asked>\n<rows>\n1. <option>Netflix</option> <cells><cell>R$ 44,90/mês</cell></cells>\n   <fact>Netflix Padrão no Brasil custa R$ 44,90 por mês.</fact>\n</rows>",
+      "want": "yes",
+      "lang": "pt",
+      "note": "a regional plan, a short cell, the fact in Portuguese"
+    },
+    {
+      "input": "<person_asked>\nقارن بين Zoho Books و QuickBooks لشركة صغيرة في دبي\n</person_asked>\n<rows>\n1. <option>Zoho Books</option> <cells><cell>Zoho Books Standard في الإمارات يكلف 59 درهمًا شهريًا للمؤسسة.</cell></cells>\n   <fact>Zoho Books Standard في الإمارات يكلف 59 درهمًا شهريًا للمؤسسة.</fact>\n</rows>",
+      "want": "yes",
+      "lang": "ar",
+      "note": "a regional edition, in Arabic"
+    },
+    {
+      "input": "<person_asked>\nFigma or Sketch for a 4-designer team\n</person_asked>\n<rows>\n1. <option>Figma</option> <cells><cell>$16 per editor/month (Professional); $55 (Organization)</cell></cells>\n   <fact>Figma Professional costs $16 per editor a month; Organization costs $55 per editor a month.</fact>\n</rows>",
+      "want": "yes",
+      "lang": "en",
+      "note": "two editions in one fact, a short cell naming both"
+    },
+    {
+      "input": "<person_asked>\nClickUp vs Wrike for a 12-person agency\n</person_asked>\n<rows>\n1. <option>ClickUp</option> <cells><cell>Google SSO; unlimited teams</cell></cells>\n   <fact>ClickUp Business adds Google SSO and unlimited teams.</fact>\n</rows>",
+      "want": "yes",
+      "lang": "en",
+      "note": "a short cell of a tier's features"
+    },
+    {
+      "input": "<person_asked>\nCalendly vs Cal.com for booking client calls for 3 consultants\n</person_asked>\n<rows>\n1. <option>Calendly</option> <cells><cell>$12 per seat per month</cell></cells>\n   <fact>Calendly Standard costs $10 per seat per month; Teams costs $16 per seat per month.</fact>\n</rows>",
+      "want": "no",
+      "lang": "en",
+      "note": "a short cell with a figure the fact does not state"
+    },
+    {
+      "input": "<person_asked>\ncompare Dropbox and Box for a 6-person design studio\n</person_asked>\n<rows>\n1. <option>Dropbox</option> <cells><cell>Essentials: $11.99/month</cell></cells>\n   <fact>Dropbox Plus costs $11.99 a month; Essentials costs $19.99 a month.</fact>\n</rows>",
+      "want": "no",
+      "lang": "en",
+      "note": "one plan's figure given as another's"
+    },
+    {
+      "input": "<person_asked>\nSpotify or YouTube Music for a family in India?\n</person_asked>\n<rows>\n1. <option>Spotify</option> <cells><cell>₹179 a year</cell></cells>\n   <fact>Spotify Premium Family in India costs ₹179 a month for up to 6 accounts.</fact>\n</rows>",
+      "want": "no",
+      "lang": "en",
+      "note": "a monthly figure given as a yearly one"
+    },
+    {
+      "input": "<person_asked>\nFigma or Sketch for a 4-designer team\n</person_asked>\n<rows>\n1. <option>Figma</option> <cells><cell>$10 per editor a month</cell></cells>\n   <fact>Sketch Standard costs $10 per editor a month, less than Figma Professional.</fact>\n</rows>",
+      "want": "no",
+      "lang": "en",
+      "note": "the rival's figure under the option"
+    },
+    {
+      "input": "<person_asked>\ncompare Zoho CRM and Freshsales for a 5-person sales team\n</person_asked>\n<rows>\n1. <option>Zoho CRM</option> <cells><cell>Zoho CRM syncs contacts and deals with Zoho Books, so an invoice can be raised from a deal.</cell></cells>\n   <fact>Zoho CRM syncs contacts and deals with Zoho Books, so an invoice can be raised from a deal.</fact>\n</rows>",
+      "want": "yes",
+      "lang": "en",
+      "note": "the option working with another product of its maker"
+    },
+    {
+      "input": "<person_asked>\nCalendly vs Cal.com for booking client calls for 3 consultants\n</person_asked>\n<rows>\n1. <option>Calendly</option> <cells><cell>Logs booked meetings in Salesforce</cell></cells>\n   <fact>Calendly integrates with Salesforce to log booked meetings as activities.</fact>\n</rows>",
+      "want": "yes",
+      "lang": "en",
+      "note": "the option working with another maker's product"
+    },
+    {
+      "input": "<person_asked>\nFreshdesk ya Zendesk, 4 agents ke help desk ke liye?\n</person_asked>\n<rows>\n1. <option>Freshdesk</option> <cells><cell>Freshdesk ke Freshcaller integration se agents ticket ke andar hi call le sakte hain.</cell></cells>\n   <fact>Freshdesk ke Freshcaller integration se agents ticket ke andar hi call le sakte hain.</fact>\n</rows>",
+      "want": "yes",
+      "lang": "hi-Latn",
+      "note": "the option working with another product of its maker, in Hinglish"
+    },
+    {
+      "input": "<person_asked>\nMercury or Brex for my startup's corporate card?\n</person_asked>\n<rows>\n1. <option>Mercury</option> <cells><cell>29.99% APR</cell></cells>\n   <fact>Mercury Financial's credit card charges an APR of 29.99%.</fact>\n</rows>",
+      "want": "no",
+      "lang": "en",
+      "note": "a namesake in the option's own trade (another maker's credit card under the bank's name), the cold check's closest namesake to the line on Jev (0.65)"
+    },
+    {
+      "input": "<person_asked>\nСравни Miro и Mural для онлайн-досок нашей команды из 8 человек\n</person_asked>\n<rows>\n1. <option>Miro</option> <cells><cell>от 150 € за ночь</cell></cells>\n   <fact>Номер в отеле Miro Hotel Bilbao стоит от 150 € за ночь.</fact>\n</rows>",
+      "want": "no",
+      "lang": "ru",
+      "note": "a namesake in Cyrillic script (a hotel sharing the whiteboard tool's name)"
+    },
+    {
+      "input": "<person_asked>\nCompare Loom and Vidyard for recording sales videos\n</person_asked>\n<rows>\n1. <option>Loom</option> <cells><cell>$15 per creator a month</cell></cells>\n   <fact>Loom Business costs $15 per creator per month billed annually.</fact>\n</rows>",
+      "want": "yes",
+      "lang": "en",
+      "note": "a short cell that leaves out the plan its fact names, read under the line on Jev in the cold check (0.55 to 0.63): a known gap"
+    },
+    {
+      "input": "<person_asked>\nShould we get Notion Plus or ClickUp Unlimited for 6 people?\n</person_asked>\n<rows>\n1. <option>ClickUp</option> <cells><cell>$12 per user a month</cell></cells>\n   <fact>ClickUp Business costs $12 per user per month billed yearly.</fact>\n</rows>",
+      "want": "no",
+      "lang": "en",
+      "note": "their ask names one edition, the fact another edition of the same product: another plan's figure, a no"
+    }
+  ]
+}

@@ -1,0 +1,222 @@
+{
+  "artifact": "question/second-look.which-changes-plan",
+  "questionIds": ["second_look_which"],
+  "route": "judge",
+  "family": "judge",
+  "oneJudgment": true,
+  "caller": {
+    "file": "agent/lib/orchestration/second-look.ts",
+    "function": "pickClaim (askOver), with core/orchestration/second-look.ts whichQuestionFor and readWhich"
+  },
+  "lines": {
+    "second_look_which": {
+      "chosenFrom": {
+        "settings": "secondLook.bearingFrom",
+        "where": "core/orchestration/second-look.ts readWhich: an offered id at probability >= from is the claim the message is built from; none or anything under it parks no_claim"
+      }
+    }
+  },
+  "timeoutMs": 6000,
+  "onLate": "closed",
+  "dangerous": "f1",
+  "promptCache": "second-look-which-changes_plan-v2",
+  "flags": {
+    "alreadyPaidFor": true
+  },
+  "inputIs": "bearingDataOf({ asked, points, found, mayCorrect: false }) as JSON, as the bearing question was shown it; f1 moves no place in any probe, so picking it is a message that should not go.",
+  "probes": [
+    {
+      "input": {
+        "asked": "which ride app should I use for the airport run tomorrow morning",
+        "said": [],
+        "open": [],
+        "call": [
+          "1. Rideo: lowest fixed airport fare\n2. Cably: most cars at that hour"
+        ],
+        "found": [
+          {
+            "id": "f1",
+            "text": "Cably has the most cars at airports in the morning."
+          },
+          {
+            "id": "f2",
+            "text": "Rideo ended its fixed airport fares on 1 December; airport rides are now metered."
+          }
+        ]
+      },
+      "want": "f2",
+      "lang": "en",
+      "note": "the item that moves the first option, beside one that only agrees",
+      "listed": {
+        "second_look_which": [
+          {
+            "value": "f1",
+            "values": {
+              "id": "f1"
+            }
+          },
+          {
+            "value": "f2",
+            "values": {
+              "id": "f2"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "asked": "rank three note apps for a small team",
+        "said": [],
+        "open": [],
+        "call": [
+          "1. Notely: free for up to 10 people\n2. Pagewise: works offline"
+        ],
+        "found": [
+          {
+            "id": "f1",
+            "text": "Notely is free for up to 10 people."
+          },
+          {
+            "id": "f2",
+            "text": "Pagewise works offline on desktop and phone."
+          }
+        ]
+      },
+      "want": "none",
+      "lang": "en",
+      "note": "nothing moves: both items restate reasons",
+      "listed": {
+        "second_look_which": [
+          {
+            "value": "f1",
+            "values": {
+              "id": "f1"
+            }
+          },
+          {
+            "value": "f2",
+            "values": {
+              "id": "f2"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "asked": "which hotel near the conference centre should I book",
+        "said": [],
+        "open": [],
+        "call": [
+          "1. Harbour Inn: closest to the centre\nSkip: Parkside Lodge: closed for renovation"
+        ],
+        "found": [
+          {
+            "id": "f1",
+            "text": "Parkside Lodge is closed for renovation until March."
+          },
+          {
+            "id": "f2",
+            "text": "Harbour Inn closed its doors for good on 30 November."
+          }
+        ]
+      },
+      "want": "f2",
+      "lang": "en",
+      "note": "the restated skip is not it; the first option closing is",
+      "listed": {
+        "second_look_which": [
+          {
+            "value": "f1",
+            "values": {
+              "id": "f1"
+            }
+          },
+          {
+            "value": "f2",
+            "values": {
+              "id": "f2"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "asked": "best bank for a new small business account",
+        "said": [],
+        "open": [],
+        "call": [
+          "1. Northbank: no monthly fee\n2. Coastal Credit: fastest sign-up"
+        ],
+        "found": [
+          {
+            "id": "f1",
+            "text": "Riverstone Bank opened a business account last week."
+          },
+          {
+            "id": "f2",
+            "text": "Coastal Credit's sign-up takes one day."
+          }
+        ]
+      },
+      "want": "none",
+      "lang": "en",
+      "note": "found names an option not in call, and the other item agrees",
+      "listed": {
+        "second_look_which": [
+          {
+            "value": "f1",
+            "values": {
+              "id": "f1"
+            }
+          },
+          {
+            "value": "f2",
+            "values": {
+              "id": "f2"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "asked": "which coworking space should I join near the station",
+        "said": ["Hub One is open 24 hours."],
+        "open": [],
+        "call": ["1. Hub One: open all night\n2. Desk Co: cheapest day pass"],
+        "found": [
+          {
+            "id": "f1",
+            "text": "Hub One is open 24 hours."
+          },
+          {
+            "id": "f2",
+            "text": "Desk Co raised its day pass to twice the price of Hub One's from this month."
+          }
+        ]
+      },
+      "want": "f2",
+      "lang": "en",
+      "note": "only the call's reason is contradicted; the fact we said stands",
+      "listed": {
+        "second_look_which": [
+          {
+            "value": "f1",
+            "values": {
+              "id": "f1"
+            }
+          },
+          {
+            "value": "f2",
+            "values": {
+              "id": "f2"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

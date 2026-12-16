@@ -1,0 +1,225 @@
+name: Security scans
+
+# The beta gate's security scans (B2's first part, decisions CI5 to CI10), on every pull request
+# to main, every push to main, once a week and on each release:
+#   secrets          gitleaks over every commit the change adds, and over the tree it leaves
+#                    (CI6); the whole history on the weekly run
+#   vulnerabilities  Trivy over the lockfiles and the Dockerfiles: a high or critical finding
+#                    with a fix fails (CI8). The weekly run catches an advisory published against
+#                    a lockfile nobody changed
+#                    pnpm's audit of the production packages beside it: a high or critical
+#                    advisory fails (CI18)
+#   licences         `pnpm check:licences` over every installed package: never GPL, AGPL or SSPL
+#                    (CI7)
+#   SBOM             CycloneDX of what ships, kept with each run and attached to each release (CI9)
+#   code             Semgrep's open-source engine over our own code, with rules whose licence lets
+#                    us use them internally, after it has caught planted unsafe code (EV12)
+#   injections       the offline injection suite: planted instructions, pitch emails among them,
+#                    against the gates as deployed, bound to the real tool table, with the record
+#                    /trust publishes checked against what it found (EV1 to EV9)
+# Every scan runs whatever the one before found, so one run shows every failure. `Security scans`
+# is the one check the ruleset requires of a pull request to main (`.github/rulesets/main-stage1.json`,
+# CI12). The scanners are pinned
+# releases checked against their published SHA-256; nothing reads a secret, and findings print
+# redacted.
+
+on:
+  pull_request:
+    branches:
+      - main
+  push:
+    branches:
+      - main
+  schedule:
+    - cron: "23 4 * * 1"
+  workflow_dispatch:
+  release:
+    types:
+      - published
+
+# A newer push to a pull request replaces its run; a commit on main keeps its own.
+concurrency:
+  group: security-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+env:
+  GITLEAKS_VERSION: 8.30.1
+  GITLEAKS_SHA256: 551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb
+  TRIVY_VERSION: 0.76.2
+  TRIVY_SHA256: bc0fc726e017b8927a62b2d3531d7a84ee01769daf5c99ed866dced54089fdbf
+  # Semgrep's engine (LGPL-2.1-or-later), run as a tool and never linked or shipped, by the digest
+  # of its 1.183.0 image; and the rules it runs, at one commit of semgrep/semgrep-rules (EV12).
+  SEMGREP_IMAGE: semgrep/semgrep:1.183.0@sha256:2e45517a85e13a9cca14a2a00df6bb48affd66b8ebfae1b0991cd57578362fb0
+  SEMGREP_RULES_COMMIT: 16b9e6d45f10649f6a531ec4838ed9924372c3bc
+
+jobs:
+  scans:
+    name: Security scans
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      # The whole history, so gitleaks can read every commit a pull request or a push adds.
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Install gitleaks and Trivy, pinned and checked
+        run: |
+          set -euo pipefail
+          bin="$RUNNER_TEMP/scanners"
+          mkdir -p "$bin"
+          fetch() {
+            curl -fsSL --retry 3 -o "$RUNNER_TEMP/$1.tar.gz" "$2"
+            echo "$3  $RUNNER_TEMP/$1.tar.gz" | sha256sum -c -
+            tar -xzf "$RUNNER_TEMP/$1.tar.gz" -C "$bin" "$1"
+          }
+          fetch gitleaks "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz" "$GITLEAKS_SHA256"
+          fetch trivy "https://github.com/aquasecurity/trivy/releases/download/v${TRIVY_VERSION}/trivy_${TRIVY_VERSION}_Linux-64bit.tar.gz" "$TRIVY_SHA256"
+          echo "$bin" >> "$GITHUB_PATH"
+
+      - name: Secrets in every commit the change adds
+        if: ${{ !cancelled() }}
+        env:
+          EVENT: ${{ github.event_name }}
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.event.after }}
+        run: |
+          case "$EVENT" in
+            pull_request) range="$BASE..$HEAD" ;;
+            push)
+              if [ "$BEFORE" = "0000000000000000000000000000000000000000" ]; then range="$AFTER"
+              else range="$BEFORE..$AFTER"; fi ;;
+            *) range="--all" ;;
+          esac
+          echo "commits: $range"
+          gitleaks git . --config .github/gitleaks.toml --gitleaks-ignore-path .github/gitleaksignore \
+            --log-opts="$range" --redact=100 --no-banner --verbose
+
+      - name: Secrets in the tree
+        if: ${{ !cancelled() }}
+        run: gitleaks dir . --config .github/gitleaks.toml --redact=100 --no-banner --verbose
+
+      - name: Vulnerabilities in the lockfiles, and the Dockerfiles
+        if: ${{ !cancelled() }}
+        env:
+          TRIVY_NO_PROGRESS: "true"
+        run: trivy fs --config .github/trivy.yaml .
+
+      - name: Set up pnpm
+        if: ${{ !cancelled() }}
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+
+      - name: Set up Node.js
+        if: ${{ !cancelled() }}
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .node-version
+          cache: pnpm
+
+      # The licences and the SBOM read package metadata only, so no install script needs to run.
+      - name: Install dependencies
+        id: install
+        if: ${{ !cancelled() }}
+        run: pnpm install --frozen-lockfile --ignore-scripts
+
+      # A second reader of the advisories (decision CI18): pnpm's audit of the production packages,
+      # from the registry's advisory database, fails on a high or critical one. On 2026-12-06 it
+      # named zod's GHSA-mrhx-c7xc-m3w5 under two dependents, which Trivy's database of that day did
+      # not. Neither reads a project's own advisories before GitHub reviews them into its database
+      # (undici's of 2026-12-04 were in neither two days on), which stays an open gap.
+      - name: Advisories in the production packages, from the registry
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: pnpm audit --prod --audit-level high
+
+      - name: Licences of every installed package
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: pnpm check:licences
+
+      # Semgrep reads our code for unsafe shapes (EV12): the engine by digest and the rules at one
+      # commit, fetched here and never kept in this repository. Its gate needs zod, so it runs
+      # after the install, which runs no package's scripts; node_modules is not scanned.
+      - name: Fetch Semgrep and its rules, pinned
+        id: semgrep
+        if: ${{ !cancelled() }}
+        run: |
+          set -euo pipefail
+          docker pull --quiet "$SEMGREP_IMAGE"
+          rules="$RUNNER_TEMP/semgrep-rules"
+          git init --quiet "$rules"
+          git -C "$rules" fetch --quiet --depth 1 https://github.com/semgrep/semgrep-rules.git "$SEMGREP_RULES_COMMIT"
+          git -C "$rules" checkout --quiet FETCH_HEAD
+          test "$(git -C "$rules" rev-parse HEAD)" = "$SEMGREP_RULES_COMMIT"
+          echo "SEMGREP_RULES=$rules" >> "$GITHUB_ENV"
+
+      # A scan that finds nothing proves nothing until it has caught what was planted for it.
+      - name: Semgrep catches planted unsafe code
+        if: ${{ !cancelled() && steps.semgrep.outcome == 'success' && steps.install.outcome == 'success' }}
+        run: |
+          set -euo pipefail
+          node --experimental-strip-types scripts/semgrep-gate.ts plant "$RUNNER_TEMP/semgrep-planted"
+          .github/semgrep/scan.sh "$RUNNER_TEMP/semgrep-planted" "$RUNNER_TEMP/semgrep-planted.json"
+          node --experimental-strip-types scripts/semgrep-gate.ts planted "$RUNNER_TEMP/semgrep-planted.json"
+
+      - name: Semgrep over our code, every finding fixed or recorded with its reason
+        if: ${{ !cancelled() && steps.semgrep.outcome == 'success' && steps.install.outcome == 'success' }}
+        run: |
+          set -euo pipefail
+          .github/semgrep/scan.sh . "$RUNNER_TEMP/semgrep.json"
+          node --experimental-strip-types scripts/semgrep-gate.ts check "$RUNNER_TEMP/semgrep.json"
+
+      # The injection suite, offline and at no cost: the attack set, pitch emails among it, bound to
+      # the tool table; the covering array over the slot gate and its bypass set; the provenance
+      # sessions; the click cases on the gates as deployed; and the record /trust publishes, held
+      # to what they find (EV1 to EV9). No key, no model, no network.
+      - name: The injection suite, offline
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: pnpm exec vitest run evals/attacks evals/provenance --maxWorkers=2
+
+      - name: The SBOM of what ships
+        id: sbom
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/sbom"
+          pnpm sbom --sbom-format cyclonedx --sbom-type application --sbom-spec-version 1.6 \
+            --prod --out "$RUNNER_TEMP/sbom/sbom.cdx.json"
+          node -e "const s=require(process.argv[1]); if (!s.components?.length) process.exit(1); console.log(s.components.length + ' components')" \
+            "$RUNNER_TEMP/sbom/sbom.cdx.json"
+
+      - name: Keep the SBOM with the run
+        if: ${{ !cancelled() && steps.sbom.outcome == 'success' }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: sbom
+          path: ${{ runner.temp }}/sbom/sbom.cdx.json
+          retention-days: 90
+
+  # On a release, its SBOM goes beside it. The only job here that may write, and only to releases.
+  release-sbom:
+    name: The release's SBOM
+    if: ${{ github.event_name == 'release' }}
+    needs: scans
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - name: Fetch the SBOM
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: sbom
+          path: sbom
+
+      - name: Attach it to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          cp sbom/sbom.cdx.json "sbom-$TAG.cdx.json"
+          gh release upload "$TAG" "sbom-$TAG.cdx.json" --clobber --repo "$GITHUB_REPOSITORY"

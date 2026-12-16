@@ -1,0 +1,182 @@
+# One Fluent Bit (Apache-2.0) on each node, reading the `agent` namespace's container logs and
+# writing them, compressed, to the cell's own logs bucket, whose lifecycle rule keeps them 180 days
+# (decision DK8). It needs no Kubernetes API. Its one key, the bucket's, arrives by name in the
+# Secret `logs-store`, sealed in this namespace by deploy.sh.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: agent-logs
+  labels:
+    app.kubernetes.io/part-of: agent
+    deploy-phase: namespace
+    # Reading the nodes' log folders takes a host path, which only `privileged` allows. Nothing else
+    # runs here.
+    pod-security.kubernetes.io/enforce: privileged
+    pod-security.kubernetes.io/enforce-version: v1.37
+    pod-security.kubernetes.io/warn: baseline
+    pod-security.kubernetes.io/warn-version: v1.37
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: fluent-bit
+  namespace: agent-logs
+  labels:
+    app.kubernetes.io/name: fluent-bit
+    app.kubernetes.io/part-of: agent
+    deploy-phase: base
+automountServiceAccountToken: false
+---
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  name: fluent-bit
+  namespace: agent-logs
+  labels:
+    app.kubernetes.io/name: fluent-bit
+    app.kubernetes.io/part-of: agent
+    deploy-phase: base
+spec:
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: fluent-bit
+  updateStrategy:
+    type: RollingUpdate
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: fluent-bit
+        app.kubernetes.io/part-of: agent
+    spec:
+      serviceAccountName: fluent-bit
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      terminationGracePeriodSeconds: 30
+      securityContext:
+        # The log files belong to root and are not readable by others, so it reads them as their
+        # owner, with every capability dropped.
+        runAsUser: 0
+        runAsGroup: 0
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: fluent-bit
+          image: cr.fluentbit.io/fluent/fluent-bit:5.1.3
+          args: ["--config=/fluent-bit/etc/agent/fluent-bit.conf"]
+          env:
+            # Each cell's overlay sets its own bucket and its region's endpoint.
+            - name: LOGS_BUCKET
+              value: agent-cell-logs
+            - name: LOGS_ENDPOINT
+              value: cell.digitaloceanspaces.com
+            - name: AWS_ACCESS_KEY_ID
+              valueFrom:
+                secretKeyRef:
+                  name: logs-store
+                  key: LOGS_S3_ACCESS_KEY_ID
+            - name: AWS_SECRET_ACCESS_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: logs-store
+                  key: LOGS_S3_SECRET_ACCESS_KEY
+          ports:
+            - name: health
+              containerPort: 2020
+              protocol: TCP
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
+            limits:
+              cpu: 500m
+              memory: 256Mi
+          readinessProbe:
+            httpGet:
+              path: /api/v1/health
+              port: health
+            periodSeconds: 10
+            failureThreshold: 3
+          livenessProbe:
+            httpGet:
+              path: /api/v1/health
+              port: health
+            periodSeconds: 30
+            failureThreshold: 4
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: [ALL]
+          volumeMounts:
+            - name: config
+              mountPath: /fluent-bit/etc/agent
+              readOnly: true
+            - name: logs
+              mountPath: /var/log
+              readOnly: true
+            - name: state
+              mountPath: /var/lib/fluent-bit-agent
+      volumes:
+        - name: config
+          configMap:
+            name: fluent-bit
+        - name: logs
+          hostPath:
+            path: /var/log
+            type: Directory
+        # Where it has read to, and what waits to go: kept on the node across restarts, lost
+        # with the node, which DOKS replaces at will.
+        - name: state
+          hostPath:
+            path: /var/lib/fluent-bit-agent
+            type: DirectoryOrCreate
+---
+# Nothing reaches it, and it reaches DNS and the bucket only.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: default-deny
+  namespace: agent-logs
+  labels:
+    app.kubernetes.io/part-of: agent
+    deploy-phase: base
+spec:
+  podSelector: {}
+  policyTypes: [Ingress, Egress]
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: fluent-bit-out
+  namespace: agent-logs
+  labels:
+    app.kubernetes.io/part-of: agent
+    deploy-phase: base
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: fluent-bit
+  policyTypes: [Egress]
+  egress:
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: kube-system
+          podSelector:
+            matchLabels:
+              k8s-app: kube-dns
+      ports:
+        - protocol: UDP
+          port: 53
+        - protocol: TCP
+          port: 53
+    # As the backup's grant: Spaces may answer from a private address, and only the metadata
+    # service's link-local range is shut.
+    - to:
+        - ipBlock:
+            cidr: 0.0.0.0/0
+            except:
+              - 169.254.0.0/16
+      ports:
+        - protocol: TCP
+          port: 443

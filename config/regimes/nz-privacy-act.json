@@ -1,0 +1,168 @@
+{
+  "id": "nz-privacy-act",
+  "name": "Privacy Act 2020",
+  "jurisdictions": ["NZ"],
+  "subnational": [],
+  "type": "privacy",
+  "status": "in_force",
+  "appliesWhen": "Applies to an overseas agency for action taken in the course of carrying on business in New Zealand, wherever the data is collected or held and wherever the person is (s4). No place of business, payment or profit is needed (s4(3)). Serving NZ users by config meets this (a reading).",
+  "applicabilityConfidence": "high",
+  "effectiveDates": [
+    {
+      "what": "Act in force",
+      "date": "2020-12-01",
+      "source": "https://www.legislation.govt.nz/act/public/2020/31/en/latest/"
+    },
+    {
+      "what": "IPP 3A indirect collection notice",
+      "date": "2026-05-01",
+      "source": "https://www.privacy.org.nz/resources-and-learning/a-z-topics/ipp3a/"
+    }
+  ],
+  "obligations": [
+    {
+      "id": "ipp12-overseas-disclosure",
+      "category": "cross_border",
+      "summary": "Disclosing to a foreign entity needs one of: express authorisation after a warning, comparable safeguards, or a prescribed route. Using an offshore cloud or agent is not disclosure while the vendor holds data only for us, but it is treated as held by both if the vendor uses it for its own purposes (s11).",
+      "requirement": "Contract with comparable safeguards for every vendor, using OPC's model clauses as a base. Counsel records whether OpenAI's abuse monitoring and human review count as its own purposes. If so, IPP 12(1)(f) carries the transfer.",
+      "deadline": null,
+      "kind": "document",
+      "suggestedControl": "vendor.dpa_on_file",
+      "blocksLive": true,
+      "source": "https://www.legislation.govt.nz/act/public/2020/31/en/latest/",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "ipp3-and-3a-notice",
+      "category": "disclosure",
+      "summary": "Tell people about collection. Since 2026-05-01 IPP 3A also requires reasonable steps to tell a person when data about them is collected from someone else, as soon as reasonably practicable, unless an exception applies. Cost or inconvenience alone is not enough.",
+      "requirement": "First-run notice for users. Counsel records the IPP 3A position for third parties in mail and threads, likely 'not reasonably practicable' or no prejudice, and agencies must be able to justify it.",
+      "deadline": "As soon as reasonably practicable",
+      "kind": "legal_action",
+      "suggestedControl": "notice.first_run",
+      "blocksLive": true,
+      "source": "https://www.privacy.org.nz/resources-and-learning/a-z-topics/ipp3a/",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "notifiable-breach",
+      "category": "breach",
+      "summary": "Notify the Commissioner and affected people as soon as practicable after becoming aware of a breach likely to cause serious harm (ss114, 115).",
+      "requirement": "Incident clock for NZ with a serious harm assessment using the s113 factors.",
+      "deadline": "As soon as practicable",
+      "kind": "automatable",
+      "suggestedControl": "incident.clock.nz",
+      "blocksLive": true,
+      "source": "https://www.legislation.govt.nz/act/public/2020/31/en/latest/",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      },
+      "clocks": [
+        {
+          "to": "Privacy Commissioner",
+          "amount": null,
+          "unit": null,
+          "words": "As soon as practicable, for a breach likely to cause serious harm",
+          "from": "discovery"
+        },
+        {
+          "to": "Affected people",
+          "amount": null,
+          "unit": null,
+          "words": "As soon as practicable, for a breach likely to cause serious harm",
+          "from": "discovery"
+        }
+      ]
+    },
+    {
+      "id": "access-and-correction",
+      "category": "rights",
+      "summary": "Decide on an access or correction request as soon as reasonably practicable and within 20 working days.",
+      "requirement": "Rights timer set to 20 working days for NZ.",
+      "deadline": "20 working days",
+      "kind": "automatable",
+      "suggestedControl": "rights.request_timer",
+      "blocksLive": true,
+      "source": "https://www.legislation.govt.nz/act/public/2020/31/en/latest/",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "automated",
+        "control": "rights.request_timer"
+      },
+      "requestClock": {
+        "amount": 20,
+        "unit": "business_days",
+        "words": "As soon as reasonably practicable, within 20 working days."
+      }
+    },
+    {
+      "id": "ipp9-retention",
+      "category": "retention",
+      "summary": "Do not keep personal information longer than needed for the purpose.",
+      "requirement": "Retention schedule enforced by the purge job.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "retention.schedule",
+      "blocksLive": true,
+      "source": "https://www.legislation.govt.nz/act/public/2020/31/en/latest/",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "automated",
+        "control": "retention.schedule"
+      }
+    },
+    {
+      "id": "opc-ai-guidance",
+      "category": "ai_transparency",
+      "summary": "OPC's 2023 AI guidance, non-binding, expects early privacy assessment, clear explanation if data trains a tool, and human review of automated decisions with direct effects.",
+      "requirement": "Short privacy impact assessment on file. No training, stated plainly.",
+      "deadline": null,
+      "kind": "document",
+      "suggestedControl": "trust.pia_register",
+      "blocksLive": false,
+      "source": "https://www.russellmcveagh.com/insights-news/ai-tools-opc-releases-guidance-for-organisations-using-ai-tools/",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "unmet"
+      }
+    }
+  ],
+  "retention": {
+    "minimum": null,
+    "maximum": null,
+    "notes": "No fixed period. IPP 9."
+  },
+  "penalties": "Failure to notify the Commissioner: offence with fine up to NZ$10,000 (s118). Compliance notices. Complaints to the Commissioner and Human Rights Review Tribunal.",
+  "notes": "Read through an archive snapshot of 2026-09-26 because legislation.govt.nz returned a challenge to direct requests. A 72-hour expectation from OPC was not verified. A face-based age check would also fall under the Biometric Processing Privacy Code, in force 2025-11-03, whether it covers age estimation is unverified: https://www.privacy.org.nz/privacy-principles/codes-of-practice/biometric-processing-privacy-code/"
+}

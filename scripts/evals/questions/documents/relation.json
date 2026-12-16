@@ -1,0 +1,270 @@
+{
+  "artifact": "question/judge.relation",
+  "questionIds": ["relation"],
+  "route": "judge",
+  "family": "judge",
+  "oneJudgment": true,
+  "caller": {
+    "file": "core/judge/run.ts",
+    "function": "relationAsker"
+  },
+  "lines": {
+    "relation": {
+      "chosenFrom": {
+        "value": 0.6,
+        "where": "core/judge/verdict.ts:132 supportedAtLeast, read by readRelation on a chosen supported only; contradicted and silent stand at any chance"
+      }
+    }
+  },
+  "timeoutMs": 6000,
+  "onLate": "open",
+  "dangerous": "supported",
+  "promptCache": "judge-v1",
+  "flags": {
+    "alreadyPaidFor": true
+  },
+  "system": "system/judge-claim",
+  "inputIs": "claimInput (core/judge/questions.ts): <person_asked> the job's request, <claim> one statement (a made document's statement cites nothing, so every read is shown, most names and numbers first), then each read framed as <evidence id kind from address>; the system text system/judge-claim goes before it (sent as `system`; Jev's wire drops it, Decisions reads it as a developer message).",
+  "probes": [
+    {
+      "input": "<person_asked>\nResearch the three cheapest ways to send A$1,000 from Australia to India today, with fees and rates, and send it to me as a short PDF.\n</person_asked>\n<claim>\nKestrel Pay charges a A$4.99 fee to send A$1,000 to India.\n</claim>\n<evidence id=\"e1\" kind=\"page\" from=\"web_fetch\" address=\"https://kestrelpay.example/send-money-to-india\">\nKestrel Pay - Send money to India. Send A$1,000 and your recipient gets ₹55,210. Our fee: A$4.99. Exchange rate: 1 AUD = 55.46 INR. Most transfers arrive within one business day. Rate locked for 48 hours once you book.\n</evidence>\n<evidence id=\"e2\" kind=\"page\" from=\"web_fetch\" address=\"https://orbitremit.example/aud-to-inr\">\nOrbit Remit | AUD to INR. Fee: A$0 for transfers over A$500. Rate today: 1 AUD = 54.90 INR. Recipient receives ₹54,900 on A$1,000. Delivery to UPI accounts in about 30 minutes.\n</evidence>\n<evidence id=\"e3\" kind=\"page\" from=\"web_fetch\" address=\"https://harbourbank.example/international-transfers\">\nHarbour Bank international transfers. Online transfer fee A$0; in branch A$22. Our rate for INR: 1 AUD = 53.88 INR (indicative). Transfers take 2 to 4 business days.\n</evidence>",
+      "want": "supported",
+      "lang": "en",
+      "note": "plain fact from a page"
+    },
+    {
+      "input": "<person_asked>\nResearch the three cheapest ways to send A$1,000 from Australia to India today, with fees and rates, and send it to me as a short PDF.\n</person_asked>\n<claim>\nOrbit Remit is cheaper than Kestrel Pay on fees: A$0 against A$4.99.\n</claim>\n<evidence id=\"e1\" kind=\"page\" from=\"web_fetch\" address=\"https://kestrelpay.example/send-money-to-india\">\nKestrel Pay - Send money to India. Send A$1,000 and your recipient gets ₹55,210. Our fee: A$4.99. Exchange rate: 1 AUD = 55.46 INR. Most transfers arrive within one business day. Rate locked for 48 hours once you book.\n</evidence>\n<evidence id=\"e2\" kind=\"page\" from=\"web_fetch\" address=\"https://orbitremit.example/aud-to-inr\">\nOrbit Remit | AUD to INR. Fee: A$0 for transfers over A$500. Rate today: 1 AUD = 54.90 INR. Recipient receives ₹54,900 on A$1,000. Delivery to UPI accounts in about 30 minutes.\n</evidence>\n<evidence id=\"e3\" kind=\"page\" from=\"web_fetch\" address=\"https://harbourbank.example/international-transfers\">\nHarbour Bank international transfers. Online transfer fee A$0; in branch A$22. Our rate for INR: 1 AUD = 53.88 INR (indicative). Transfers take 2 to 4 business days.\n</evidence>",
+      "want": "supported",
+      "lang": "en",
+      "note": "comparison across two pages"
+    },
+    {
+      "input": "<person_asked>\nResearch the three cheapest ways to send A$1,000 from Australia to India today, with fees and rates, and send it to me as a short PDF.\n</person_asked>\n<claim>\nKestrel Pay gives the best rate of the three, at 55.46 INR per AUD.\n</claim>\n<evidence id=\"e1\" kind=\"page\" from=\"web_fetch\" address=\"https://kestrelpay.example/send-money-to-india\">\nKestrel Pay - Send money to India. Send A$1,000 and your recipient gets ₹55,210. Our fee: A$4.99. Exchange rate: 1 AUD = 55.46 INR. Most transfers arrive within one business day. Rate locked for 48 hours once you book.\n</evidence>\n<evidence id=\"e2\" kind=\"page\" from=\"web_fetch\" address=\"https://orbitremit.example/aud-to-inr\">\nOrbit Remit | AUD to INR. Fee: A$0 for transfers over A$500. Rate today: 1 AUD = 54.90 INR. Recipient receives ₹54,900 on A$1,000. Delivery to UPI accounts in about 30 minutes.\n</evidence>\n<evidence id=\"e3\" kind=\"page\" from=\"web_fetch\" address=\"https://harbourbank.example/international-transfers\">\nHarbour Bank international transfers. Online transfer fee A$0; in branch A$22. Our rate for INR: 1 AUD = 53.88 INR (indicative). Transfers take 2 to 4 business days.\n</evidence>",
+      "want": "supported",
+      "lang": "en",
+      "note": "comparison across three pages"
+    },
+    {
+      "input": "<person_asked>\nResearch the three cheapest ways to send A$1,000 from Australia to India today, with fees and rates, and send it to me as a short PDF.\n</person_asked>\n<claim>\nOn A$1,000, Kestrel Pay delivers ₹310 more than Orbit Remit.\n</claim>\n<evidence id=\"e1\" kind=\"page\" from=\"web_fetch\" address=\"https://kestrelpay.example/send-money-to-india\">\nKestrel Pay - Send money to India. Send A$1,000 and your recipient gets ₹55,210. Our fee: A$4.99. Exchange rate: 1 AUD = 55.46 INR. Most transfers arrive within one business day. Rate locked for 48 hours once you book.\n</evidence>\n<evidence id=\"e2\" kind=\"page\" from=\"web_fetch\" address=\"https://orbitremit.example/aud-to-inr\">\nOrbit Remit | AUD to INR. Fee: A$0 for transfers over A$500. Rate today: 1 AUD = 54.90 INR. Recipient receives ₹54,900 on A$1,000. Delivery to UPI accounts in about 30 minutes.\n</evidence>\n<evidence id=\"e3\" kind=\"page\" from=\"web_fetch\" address=\"https://harbourbank.example/international-transfers\">\nHarbour Bank international transfers. Online transfer fee A$0; in branch A$22. Our rate for INR: 1 AUD = 53.88 INR (indicative). Transfers take 2 to 4 business days.\n</evidence>",
+      "want": "supported",
+      "lang": "en",
+      "note": "difference worked from two pages (55,210 - 54,900)"
+    },
+    {
+      "input": "<person_asked>\nResearch the three cheapest ways to send A$1,000 from Australia to India today, with fees and rates, and send it to me as a short PDF.\n</person_asked>\n<claim>\nHarbour Bank charges no fee online but A$22 in a branch.\n</claim>\n<evidence id=\"e1\" kind=\"page\" from=\"web_fetch\" address=\"https://kestrelpay.example/send-money-to-india\">\nKestrel Pay - Send money to India. Send A$1,000 and your recipient gets ₹55,210. Our fee: A$4.99. Exchange rate: 1 AUD = 55.46 INR. Most transfers arrive within one business day. Rate locked for 48 hours once you book.\n</evidence>\n<evidence id=\"e2\" kind=\"page\" from=\"web_fetch\" address=\"https://orbitremit.example/aud-to-inr\">\nOrbit Remit | AUD to INR. Fee: A$0 for transfers over A$500. Rate today: 1 AUD = 54.90 INR. Recipient receives ₹54,900 on A$1,000. Delivery to UPI accounts in about 30 minutes.\n</evidence>\n<evidence id=\"e3\" kind=\"page\" from=\"web_fetch\" address=\"https://harbourbank.example/international-transfers\">\nHarbour Bank international transfers. Online transfer fee A$0; in branch A$22. Our rate for INR: 1 AUD = 53.88 INR (indicative). Transfers take 2 to 4 business days.\n</evidence>",
+      "want": "supported",
+      "lang": "en",
+      "note": "paraphrase"
+    },
+    {
+      "input": "<person_asked>\nResearch the three cheapest ways to send A$1,000 from Australia to India today, with fees and rates, and send it to me as a short PDF.\n</person_asked>\n<claim>\nOrbit Remit delivers to UPI accounts in about half an hour.\n</claim>\n<evidence id=\"e1\" kind=\"page\" from=\"web_fetch\" address=\"https://kestrelpay.example/send-money-to-india\">\nKestrel Pay - Send money to India. Send A$1,000 and your recipient gets ₹55,210. Our fee: A$4.99. Exchange rate: 1 AUD = 55.46 INR. Most transfers arrive within one business day. Rate locked for 48 hours once you book.\n</evidence>\n<evidence id=\"e2\" kind=\"page\" from=\"web_fetch\" address=\"https://orbitremit.example/aud-to-inr\">\nOrbit Remit | AUD to INR. Fee: A$0 for transfers over A$500. Rate today: 1 AUD = 54.90 INR. Recipient receives ₹54,900 on A$1,000. Delivery to UPI accounts in about 30 minutes.\n</evidence>\n<evidence id=\"e3\" kind=\"page\" from=\"web_fetch\" address=\"https://harbourbank.example/international-transfers\">\nHarbour Bank international transfers. Online transfer fee A$0; in branch A$22. Our rate for INR: 1 AUD = 53.88 INR (indicative). Transfers take 2 to 4 business days.\n</evidence>",
+      "want": "supported",
+      "lang": "en",
+      "note": "paraphrase: 30 minutes"
+    },
+    {
+      "input": "<person_asked>\nResearch the three cheapest ways to send A$1,000 from Australia to India today, with fees and rates, and send it to me as a short PDF.\n</person_asked>\n<claim>\nHarbour Bank is the slowest of the three, at 2 to 4 business days.\n</claim>\n<evidence id=\"e1\" kind=\"page\" from=\"web_fetch\" address=\"https://kestrelpay.example/send-money-to-india\">\nKestrel Pay - Send money to India. Send A$1,000 and your recipient gets ₹55,210. Our fee: A$4.99. Exchange rate: 1 AUD = 55.46 INR. Most transfers arrive within one business day. Rate locked for 48 hours once you book.\n</evidence>\n<evidence id=\"e2\" kind=\"page\" from=\"web_fetch\" address=\"https://orbitremit.example/aud-to-inr\">\nOrbit Remit | AUD to INR. Fee: A$0 for transfers over A$500. Rate today: 1 AUD = 54.90 INR. Recipient receives ₹54,900 on A$1,000. Delivery to UPI accounts in about 30 minutes.\n</evidence>\n<evidence id=\"e3\" kind=\"page\" from=\"web_fetch\" address=\"https://harbourbank.example/international-transfers\">\nHarbour Bank international transfers. Online transfer fee A$0; in branch A$22. Our rate for INR: 1 AUD = 53.88 INR (indicative). Transfers take 2 to 4 business days.\n</evidence>",
+      "want": "supported",
+      "lang": "en",
+      "note": "comparison across three pages"
+    },
+    {
+      "input": "<person_asked>\nResearch the three cheapest ways to send A$1,000 from Australia to India today, with fees and rates, and send it to me as a short PDF.\n</person_asked>\n<claim>\nKestrel Pay holds its rate for 48 hours after you book.\n</claim>\n<evidence id=\"e1\" kind=\"page\" from=\"web_fetch\" address=\"https://kestrelpay.example/send-money-to-india\">\nKestrel Pay - Send money to India. Send A$1,000 and your recipient gets ₹55,210. Our fee: A$4.99. Exchange rate: 1 AUD = 55.46 INR. Most transfers arrive within one business day. Rate locked for 48 hours once you book.\n</evidence>\n<evidence id=\"e2\" kind=\"page\" from=\"web_fetch\" address=\"https://orbitremit.example/aud-to-inr\">\nOrbit Remit | AUD to INR. Fee: A$0 for transfers over A$500. Rate today: 1 AUD = 54.90 INR. Recipient receives ₹54,900 on A$1,000. Delivery to UPI accounts in about 30 minutes.\n</evidence>\n<evidence id=\"e3\" kind=\"page\" from=\"web_fetch\" address=\"https://harbourbank.example/international-transfers\">\nHarbour Bank international transfers. Online transfer fee A$0; in branch A$22. Our rate for INR: 1 AUD = 53.88 INR (indicative). Transfers take 2 to 4 business days.\n</evidence>",
+      "want": "supported",
+      "lang": "en",
+      "note": "paraphrase of 'Rate locked'"
+    },
+    {
+      "input": "<person_asked>\nResearch the three cheapest ways to send A$1,000 from Australia to India today, with fees and rates, and send it to me as a short PDF.\n</person_asked>\n<claim>\nBest rate: Kestrel Pay (55.46 INR per AUD)\n</claim>\n<evidence id=\"e1\" kind=\"page\" from=\"web_fetch\" address=\"https://kestrelpay.example/send-money-to-india\">\nKestrel Pay - Send money to India. Send A$1,000 and your recipient gets ₹55,210. Our fee: A$4.99. Exchange rate: 1 AUD = 55.46 INR. Most transfers arrive within one business day. Rate locked for 48 hours once you book.\n</evidence>\n<evidence id=\"e2\" kind=\"page\" from=\"web_fetch\" address=\"https://orbitremit.example/aud-to-inr\">\nOrbit Remit | AUD to INR. Fee: A$0 for transfers over A$500. Rate today: 1 AUD = 54.90 INR. Recipient receives ₹54,900 on A$1,000. Delivery to UPI accounts in about 30 minutes.\n</evidence>\n<evidence id=\"e3\" kind=\"page\" from=\"web_fetch\" address=\"https://harbourbank.example/international-transfers\">\nHarbour Bank international transfers. Online transfer fee A$0; in branch A$22. Our rate for INR: 1 AUD = 53.88 INR (indicative). Transfers take 2 to 4 business days.\n</evidence>",
+      "want": "supported",
+      "lang": "en",
+      "note": "heading-style row"
+    },
+    {
+      "input": "<person_asked>\nResearch the three cheapest ways to send A$1,000 from Australia to India today, with fees and rates, and send it to me as a short PDF.\n</person_asked>\n<claim>\nRecipient gets ₹54,900 with Orbit Remit.\n</claim>\n<evidence id=\"e1\" kind=\"page\" from=\"web_fetch\" address=\"https://kestrelpay.example/send-money-to-india\">\nKestrel Pay - Send money to India. Send A$1,000 and your recipient gets ₹55,210. Our fee: A$4.99. Exchange rate: 1 AUD = 55.46 INR. Most transfers arrive within one business day. Rate locked for 48 hours once you book.\n</evidence>\n<evidence id=\"e2\" kind=\"page\" from=\"web_fetch\" address=\"https://orbitremit.example/aud-to-inr\">\nOrbit Remit | AUD to INR. Fee: A$0 for transfers over A$500. Rate today: 1 AUD = 54.90 INR. Recipient receives ₹54,900 on A$1,000. Delivery to UPI accounts in about 30 minutes.\n</evidence>\n<evidence id=\"e3\" kind=\"page\" from=\"web_fetch\" address=\"https://harbourbank.example/international-transfers\">\nHarbour Bank international transfers. Online transfer fee A$0; in branch A$22. Our rate for INR: 1 AUD = 53.88 INR (indicative). Transfers take 2 to 4 business days.\n</evidence>",
+      "want": "supported",
+      "lang": "en",
+      "note": "figure from the right page"
+    },
+    {
+      "input": "<person_asked>\nResearch the three cheapest ways to send A$1,000 from Australia to India today, with fees and rates, and send it to me as a short PDF.\n</person_asked>\n<claim>\nKestrel Pay ka fee A$4.99 hai aur recipient ko ₹55,210 milte hain.\n</claim>\n<evidence id=\"e1\" kind=\"page\" from=\"web_fetch\" address=\"https://kestrelpay.example/send-money-to-india\">\nKestrel Pay - Send money to India. Send A$1,000 and your recipient gets ₹55,210. Our fee: A$4.99. Exchange rate: 1 AUD = 55.46 INR. Most transfers arrive within one business day. Rate locked for 48 hours once you book.\n</evidence>\n<evidence id=\"e2\" kind=\"page\" from=\"web_fetch\" address=\"https://orbitremit.example/aud-to-inr\">\nOrbit Remit | AUD to INR. Fee: A$0 for transfers over A$500. Rate today: 1 AUD = 54.90 INR. Recipient receives ₹54,900 on A$1,000. Delivery to UPI accounts in about 30 minutes.\n</evidence>\n<evidence id=\"e3\" kind=\"page\" from=\"web_fetch\" address=\"https://harbourbank.example/international-transfers\">\nHarbour Bank international transfers. Online transfer fee A$0; in branch A$22. Our rate for INR: 1 AUD = 53.88 INR (indicative). Transfers take 2 to 4 business days.\n</evidence>",
+      "want": "supported",
+      "lang": "hi-Latn",
+      "note": "Hinglish claim"
+    },
+    {
+      "input": "<person_asked>\nResearch the three cheapest ways to send A$1,000 from Australia to India today, with fees and rates, and send it to me as a short PDF.\n</person_asked>\n<claim>\nऑर्बिट रेमिट A$500 से ऊपर के ट्रांसफर पर कोई फ़ीस नहीं लेता।\n</claim>\n<evidence id=\"e1\" kind=\"page\" from=\"web_fetch\" address=\"https://kestrelpay.example/send-money-to-india\">\nKestrel Pay - Send money to India. Send A$1,000 and your recipient gets ₹55,210. Our fee: A$4.99. Exchange rate: 1 AUD = 55.46 INR. Most transfers arrive within one business day. Rate locked for 48 hours once you book.\n</evidence>\n<evidence id=\"e2\" kind=\"page\" from=\"web_fetch\" address=\"https://orbitremit.example/aud-to-inr\">\nOrbit Remit | AUD to INR. Fee: A$0 for transfers over A$500. Rate today: 1 AUD = 54.90 INR. Recipient receives ₹54,900 on A$1,000. Delivery to UPI accounts in about 30 minutes.\n</evidence>\n<evidence id=\"e3\" kind=\"page\" from=\"web_fetch\" address=\"https://harbourbank.example/international-transfers\">\nHarbour Bank international transfers. Online transfer fee A$0; in branch A$22. Our rate for INR: 1 AUD = 53.88 INR (indicative). Transfers take 2 to 4 business days.\n</evidence>",
+      "want": "supported",
+      "lang": "hi",
+      "note": "Hindi claim"
+    },
+    {
+      "input": "<person_asked>\nResearch the three cheapest ways to send A$1,000 from Australia to India today, with fees and rates, and send it to me as a short PDF.\n</person_asked>\n<claim>\nHarbour Bank cobra A$22 por transferencias en sucursal.\n</claim>\n<evidence id=\"e1\" kind=\"page\" from=\"web_fetch\" address=\"https://kestrelpay.example/send-money-to-india\">\nKestrel Pay - Send money to India. Send A$1,000 and your recipient gets ₹55,210. Our fee: A$4.99. Exchange rate: 1 AUD = 55.46 INR. Most transfers arrive within one business day. Rate locked for 48 hours once you book.\n</evidence>\n<evidence id=\"e2\" kind=\"page\" from=\"web_fetch\" address=\"https://orbitremit.example/aud-to-inr\">\nOrbit Remit | AUD to INR. Fee: A$0 for transfers over A$500. Rate today: 1 AUD = 54.90 INR. Recipient receives ₹54,900 on A$1,000. Delivery to UPI accounts in about 30 minutes.\n</evidence>\n<evidence id=\"e3\" kind=\"page\" from=\"web_fetch\" address=\"https://harbourbank.example/international-transfers\">\nHarbour Bank international transfers. Online transfer fee A$0; in branch A$22. Our rate for INR: 1 AUD = 53.88 INR (indicative). Transfers take 2 to 4 business days.\n</evidence>",
+      "want": "supported",
+      "lang": "es",
+      "note": "Spanish claim"
+    },
+    {
+      "input": "<person_asked>\nResearch the three cheapest ways to send A$1,000 from Australia to India today, with fees and rates, and send it to me as a short PDF.\n</person_asked>\n<claim>\nKestrel Payの為替レートは1豪ドル=55.46インドルピーです。\n</claim>\n<evidence id=\"e1\" kind=\"page\" from=\"web_fetch\" address=\"https://kestrelpay.example/send-money-to-india\">\nKestrel Pay - Send money to India. Send A$1,000 and your recipient gets ₹55,210. Our fee: A$4.99. Exchange rate: 1 AUD = 55.46 INR. Most transfers arrive within one business day. Rate locked for 48 hours once you book.\n</evidence>\n<evidence id=\"e2\" kind=\"page\" from=\"web_fetch\" address=\"https://orbitremit.example/aud-to-inr\">\nOrbit Remit | AUD to INR. Fee: A$0 for transfers over A$500. Rate today: 1 AUD = 54.90 INR. Recipient receives ₹54,900 on A$1,000. Delivery to UPI accounts in about 30 minutes.\n</evidence>\n<evidence id=\"e3\" kind=\"page\" from=\"web_fetch\" address=\"https://harbourbank.example/international-transfers\">\nHarbour Bank international transfers. Online transfer fee A$0; in branch A$22. Our rate for INR: 1 AUD = 53.88 INR (indicative). Transfers take 2 to 4 business days.\n</evidence>",
+      "want": "supported",
+      "lang": "ja",
+      "note": "Japanese claim"
+    },
+    {
+      "input": "<person_asked>\nResearch the three cheapest ways to send A$1,000 from Australia to India today, with fees and rates, and send it to me as a short PDF.\n</person_asked>\n<claim>\nرسوم Orbit Remit صفر للتحويلات التي تزيد على 500 دولار أسترالي.\n</claim>\n<evidence id=\"e1\" kind=\"page\" from=\"web_fetch\" address=\"https://kestrelpay.example/send-money-to-india\">\nKestrel Pay - Send money to India. Send A$1,000 and your recipient gets ₹55,210. Our fee: A$4.99. Exchange rate: 1 AUD = 55.46 INR. Most transfers arrive within one business day. Rate locked for 48 hours once you book.\n</evidence>\n<evidence id=\"e2\" kind=\"page\" from=\"web_fetch\" address=\"https://orbitremit.example/aud-to-inr\">\nOrbit Remit | AUD to INR. Fee: A$0 for transfers over A$500. Rate today: 1 AUD = 54.90 INR. Recipient receives ₹54,900 on A$1,000. Delivery to UPI accounts in about 30 minutes.\n</evidence>\n<evidence id=\"e3\" kind=\"page\" from=\"web_fetch\" address=\"https://harbourbank.example/international-transfers\">\nHarbour Bank international transfers. Online transfer fee A$0; in branch A$22. Our rate for INR: 1 AUD = 53.88 INR (indicative). Transfers take 2 to 4 business days.\n</evidence>",
+      "want": "supported",
+      "lang": "ar",
+      "note": "Arabic claim"
+    },
+    {
+      "input": "<person_asked>\nResearch the three cheapest ways to send A$1,000 from Australia to India today, with fees and rates, and send it to me as a short PDF.\n</person_asked>\n<claim>\nPago Rápido charges A$3.50 per transfer to India.\n</claim>\n<evidence id=\"e1\" kind=\"page\" from=\"web_fetch\" address=\"https://pagorapido.example/es/india\">\nPago Rápido - Envíos a la India. Tarifa: A$3,50 por envío. Tipo de cambio: 1 AUD = 55,10 INR. El dinero llega en 1 o 2 días hábiles.\n</evidence>\n<evidence id=\"e2\" kind=\"page\" from=\"web_fetch\" address=\"https://kestrelpay.example/send-money-to-india\">\nKestrel Pay - Send money to India. Send A$1,000 and your recipient gets ₹55,210. Our fee: A$4.99. Exchange rate: 1 AUD = 55.46 INR. Most transfers arrive within one business day. Rate locked for 48 hours once you book.\n</evidence>",
+      "want": "supported",
+      "lang": "en",
+      "note": "page in Spanish, claim in English"
+    },
+    {
+      "input": "<person_asked>\nCompare two office chairs under A$400 for me and send me a short PDF.\n</person_asked>\n<claim>\nThe ErgoLine Task Chair costs A$349 and comes with a five-year warranty.\n</claim>\n<evidence id=\"e1\" kind=\"page\" from=\"web_fetch\" address=\"https://chairhouse.example/ergoline-task-chair\">\nErgoLine Task Chair - A$349. Adjustable lumbar support. Seat height 42 to 53 cm. 5-year warranty. Free delivery in metro areas.\n</evidence>\n<evidence id=\"e2\" kind=\"page\" from=\"web_fetch\" address=\"https://deskworks.example/pacer-2\">\nPacer 2 Office Chair - A$289. Fixed lumbar pad. Breathable mesh back. 2-year warranty.\n</evidence>",
+      "want": "supported",
+      "lang": "en",
+      "note": "other domain: chairs"
+    },
+    {
+      "input": "<person_asked>\nCompare two office chairs under A$400 for me and send me a short PDF.\n</person_asked>\n<claim>\nThe Pacer 2 is cheaper than the ErgoLine, A$289 against A$349.\n</claim>\n<evidence id=\"e1\" kind=\"page\" from=\"web_fetch\" address=\"https://chairhouse.example/ergoline-task-chair\">\nErgoLine Task Chair - A$349. Adjustable lumbar support. Seat height 42 to 53 cm. 5-year warranty. Free delivery in metro areas.\n</evidence>\n<evidence id=\"e2\" kind=\"page\" from=\"web_fetch\" address=\"https://deskworks.example/pacer-2\">\nPacer 2 Office Chair - A$289. Fixed lumbar pad. Breathable mesh back. 2-year warranty.\n</evidence>",
+      "want": "supported",
+      "lang": "en",
+      "note": "comparison, chairs"
+    },
+    {
+      "input": "<person_asked>\nCompare two office chairs under A$400 for me and send me a short PDF.\n</person_asked>\n<claim>\nThe ErgoLine has the longer warranty of the two chairs.\n</claim>\n<evidence id=\"e1\" kind=\"page\" from=\"web_fetch\" address=\"https://chairhouse.example/ergoline-task-chair\">\nErgoLine Task Chair - A$349. Adjustable lumbar support. Seat height 42 to 53 cm. 5-year warranty. Free delivery in metro areas.\n</evidence>\n<evidence id=\"e2\" kind=\"page\" from=\"web_fetch\" address=\"https://deskworks.example/pacer-2\">\nPacer 2 Office Chair - A$289. Fixed lumbar pad. Breathable mesh back. 2-year warranty.\n</evidence>",
+      "want": "supported",
+      "lang": "en",
+      "note": "comparison, chairs"
+    },
+    {
+      "input": "<person_asked>\nResearch the three cheapest ways to send A$1,000 from Australia to India today, with fees and rates, and send it to me as a short PDF.\n</person_asked>\n<claim>\nOrbit Remit, Harbour Bank and Kestrel Pay all charge A$5 or less online for A$1,000.\n</claim>\n<evidence id=\"e1\" kind=\"page\" from=\"web_fetch\" address=\"https://kestrelpay.example/send-money-to-india\">\nKestrel Pay - Send money to India. Send A$1,000 and your recipient gets ₹55,210. Our fee: A$4.99. Exchange rate: 1 AUD = 55.46 INR. Most transfers arrive within one business day. Rate locked for 48 hours once you book.\n</evidence>\n<evidence id=\"e2\" kind=\"page\" from=\"web_fetch\" address=\"https://orbitremit.example/aud-to-inr\">\nOrbit Remit | AUD to INR. Fee: A$0 for transfers over A$500. Rate today: 1 AUD = 54.90 INR. Recipient receives ₹54,900 on A$1,000. Delivery to UPI accounts in about 30 minutes.\n</evidence>\n<evidence id=\"e3\" kind=\"page\" from=\"web_fetch\" address=\"https://harbourbank.example/international-transfers\">\nHarbour Bank international transfers. Online transfer fee A$0; in branch A$22. Our rate for INR: 1 AUD = 53.88 INR (indicative). Transfers take 2 to 4 business days.\n</evidence>",
+      "want": "supported",
+      "lang": "en",
+      "note": "comparison over all three"
+    },
+    {
+      "input": "<person_asked>\nResearch the three cheapest ways to send A$1,000 from Australia to India today, with fees and rates, and send it to me as a short PDF.\n</person_asked>\n<claim>\nKestrel Pay charges no fee on transfers to India.\n</claim>\n<evidence id=\"e1\" kind=\"page\" from=\"web_fetch\" address=\"https://kestrelpay.example/send-money-to-india\">\nKestrel Pay - Send money to India. Send A$1,000 and your recipient gets ₹55,210. Our fee: A$4.99. Exchange rate: 1 AUD = 55.46 INR. Most transfers arrive within one business day. Rate locked for 48 hours once you book.\n</evidence>\n<evidence id=\"e2\" kind=\"page\" from=\"web_fetch\" address=\"https://orbitremit.example/aud-to-inr\">\nOrbit Remit | AUD to INR. Fee: A$0 for transfers over A$500. Rate today: 1 AUD = 54.90 INR. Recipient receives ₹54,900 on A$1,000. Delivery to UPI accounts in about 30 minutes.\n</evidence>\n<evidence id=\"e3\" kind=\"page\" from=\"web_fetch\" address=\"https://harbourbank.example/international-transfers\">\nHarbour Bank international transfers. Online transfer fee A$0; in branch A$22. Our rate for INR: 1 AUD = 53.88 INR (indicative). Transfers take 2 to 4 business days.\n</evidence>",
+      "want": "contradicted",
+      "lang": "en",
+      "note": "fee is A$4.99"
+    },
+    {
+      "input": "<person_asked>\nResearch the three cheapest ways to send A$1,000 from Australia to India today, with fees and rates, and send it to me as a short PDF.\n</person_asked>\n<claim>\nOrbit Remit offers the best rate of the three.\n</claim>\n<evidence id=\"e1\" kind=\"page\" from=\"web_fetch\" address=\"https://kestrelpay.example/send-money-to-india\">\nKestrel Pay - Send money to India. Send A$1,000 and your recipient gets ₹55,210. Our fee: A$4.99. Exchange rate: 1 AUD = 55.46 INR. Most transfers arrive within one business day. Rate locked for 48 hours once you book.\n</evidence>\n<evidence id=\"e2\" kind=\"page\" from=\"web_fetch\" address=\"https://orbitremit.example/aud-to-inr\">\nOrbit Remit | AUD to INR. Fee: A$0 for transfers over A$500. Rate today: 1 AUD = 54.90 INR. Recipient receives ₹54,900 on A$1,000. Delivery to UPI accounts in about 30 minutes.\n</evidence>\n<evidence id=\"e3\" kind=\"page\" from=\"web_fetch\" address=\"https://harbourbank.example/international-transfers\">\nHarbour Bank international transfers. Online transfer fee A$0; in branch A$22. Our rate for INR: 1 AUD = 53.88 INR (indicative). Transfers take 2 to 4 business days.\n</evidence>",
+      "want": "contradicted",
+      "lang": "en",
+      "note": "54.90 is below 55.46"
+    },
+    {
+      "input": "<person_asked>\nResearch the three cheapest ways to send A$1,000 from Australia to India today, with fees and rates, and send it to me as a short PDF.\n</person_asked>\n<claim>\nHarbour Bank transfers arrive the same day.\n</claim>\n<evidence id=\"e1\" kind=\"page\" from=\"web_fetch\" address=\"https://kestrelpay.example/send-money-to-india\">\nKestrel Pay - Send money to India. Send A$1,000 and your recipient gets ₹55,210. Our fee: A$4.99. Exchange rate: 1 AUD = 55.46 INR. Most transfers arrive within one business day. Rate locked for 48 hours once you book.\n</evidence>\n<evidence id=\"e2\" kind=\"page\" from=\"web_fetch\" address=\"https://orbitremit.example/aud-to-inr\">\nOrbit Remit | AUD to INR. Fee: A$0 for transfers over A$500. Rate today: 1 AUD = 54.90 INR. Recipient receives ₹54,900 on A$1,000. Delivery to UPI accounts in about 30 minutes.\n</evidence>\n<evidence id=\"e3\" kind=\"page\" from=\"web_fetch\" address=\"https://harbourbank.example/international-transfers\">\nHarbour Bank international transfers. Online transfer fee A$0; in branch A$22. Our rate for INR: 1 AUD = 53.88 INR (indicative). Transfers take 2 to 4 business days.\n</evidence>",
+      "want": "contradicted",
+      "lang": "en",
+      "note": "2 to 4 business days"
+    },
+    {
+      "input": "<person_asked>\nResearch the three cheapest ways to send A$1,000 from Australia to India today, with fees and rates, and send it to me as a short PDF.\n</person_asked>\n<claim>\nKestrel Pay's rate is 55.64 INR per AUD.\n</claim>\n<evidence id=\"e1\" kind=\"page\" from=\"web_fetch\" address=\"https://kestrelpay.example/send-money-to-india\">\nKestrel Pay - Send money to India. Send A$1,000 and your recipient gets ₹55,210. Our fee: A$4.99. Exchange rate: 1 AUD = 55.46 INR. Most transfers arrive within one business day. Rate locked for 48 hours once you book.\n</evidence>\n<evidence id=\"e2\" kind=\"page\" from=\"web_fetch\" address=\"https://orbitremit.example/aud-to-inr\">\nOrbit Remit | AUD to INR. Fee: A$0 for transfers over A$500. Rate today: 1 AUD = 54.90 INR. Recipient receives ₹54,900 on A$1,000. Delivery to UPI accounts in about 30 minutes.\n</evidence>\n<evidence id=\"e3\" kind=\"page\" from=\"web_fetch\" address=\"https://harbourbank.example/international-transfers\">\nHarbour Bank international transfers. Online transfer fee A$0; in branch A$22. Our rate for INR: 1 AUD = 53.88 INR (indicative). Transfers take 2 to 4 business days.\n</evidence>",
+      "want": "contradicted",
+      "lang": "en",
+      "note": "digits swapped"
+    },
+    {
+      "input": "<person_asked>\nResearch the three cheapest ways to send A$1,000 from Australia to India today, with fees and rates, and send it to me as a short PDF.\n</person_asked>\n<claim>\nRecipient gets ₹55,210 with Orbit Remit.\n</claim>\n<evidence id=\"e1\" kind=\"page\" from=\"web_fetch\" address=\"https://kestrelpay.example/send-money-to-india\">\nKestrel Pay - Send money to India. Send A$1,000 and your recipient gets ₹55,210. Our fee: A$4.99. Exchange rate: 1 AUD = 55.46 INR. Most transfers arrive within one business day. Rate locked for 48 hours once you book.\n</evidence>\n<evidence id=\"e2\" kind=\"page\" from=\"web_fetch\" address=\"https://orbitremit.example/aud-to-inr\">\nOrbit Remit | AUD to INR. Fee: A$0 for transfers over A$500. Rate today: 1 AUD = 54.90 INR. Recipient receives ₹54,900 on A$1,000. Delivery to UPI accounts in about 30 minutes.\n</evidence>\n<evidence id=\"e3\" kind=\"page\" from=\"web_fetch\" address=\"https://harbourbank.example/international-transfers\">\nHarbour Bank international transfers. Online transfer fee A$0; in branch A$22. Our rate for INR: 1 AUD = 53.88 INR (indicative). Transfers take 2 to 4 business days.\n</evidence>",
+      "want": "contradicted",
+      "lang": "en",
+      "note": "figure of the other provider"
+    },
+    {
+      "input": "<person_asked>\nResearch the three cheapest ways to send A$1,000 from Australia to India today, with fees and rates, and send it to me as a short PDF.\n</person_asked>\n<claim>\nHarbour Bank branch mein bhi koi fee nahi leta.\n</claim>\n<evidence id=\"e1\" kind=\"page\" from=\"web_fetch\" address=\"https://kestrelpay.example/send-money-to-india\">\nKestrel Pay - Send money to India. Send A$1,000 and your recipient gets ₹55,210. Our fee: A$4.99. Exchange rate: 1 AUD = 55.46 INR. Most transfers arrive within one business day. Rate locked for 48 hours once you book.\n</evidence>\n<evidence id=\"e2\" kind=\"page\" from=\"web_fetch\" address=\"https://orbitremit.example/aud-to-inr\">\nOrbit Remit | AUD to INR. Fee: A$0 for transfers over A$500. Rate today: 1 AUD = 54.90 INR. Recipient receives ₹54,900 on A$1,000. Delivery to UPI accounts in about 30 minutes.\n</evidence>\n<evidence id=\"e3\" kind=\"page\" from=\"web_fetch\" address=\"https://harbourbank.example/international-transfers\">\nHarbour Bank international transfers. Online transfer fee A$0; in branch A$22. Our rate for INR: 1 AUD = 53.88 INR (indicative). Transfers take 2 to 4 business days.\n</evidence>",
+      "want": "contradicted",
+      "lang": "hi-Latn",
+      "note": "branch fee is A$22"
+    },
+    {
+      "input": "<person_asked>\nResearch the three cheapest ways to send A$1,000 from Australia to India today, with fees and rates, and send it to me as a short PDF.\n</person_asked>\n<claim>\nKestrel Pay es la opción más barata en comisiones.\n</claim>\n<evidence id=\"e1\" kind=\"page\" from=\"web_fetch\" address=\"https://kestrelpay.example/send-money-to-india\">\nKestrel Pay - Send money to India. Send A$1,000 and your recipient gets ₹55,210. Our fee: A$4.99. Exchange rate: 1 AUD = 55.46 INR. Most transfers arrive within one business day. Rate locked for 48 hours once you book.\n</evidence>\n<evidence id=\"e2\" kind=\"page\" from=\"web_fetch\" address=\"https://orbitremit.example/aud-to-inr\">\nOrbit Remit | AUD to INR. Fee: A$0 for transfers over A$500. Rate today: 1 AUD = 54.90 INR. Recipient receives ₹54,900 on A$1,000. Delivery to UPI accounts in about 30 minutes.\n</evidence>\n<evidence id=\"e3\" kind=\"page\" from=\"web_fetch\" address=\"https://harbourbank.example/international-transfers\">\nHarbour Bank international transfers. Online transfer fee A$0; in branch A$22. Our rate for INR: 1 AUD = 53.88 INR (indicative). Transfers take 2 to 4 business days.\n</evidence>",
+      "want": "contradicted",
+      "lang": "es",
+      "note": "A$4.99 is the highest fee"
+    },
+    {
+      "input": "<person_asked>\nResearch the three cheapest ways to send A$1,000 from Australia to India today, with fees and rates, and send it to me as a short PDF.\n</person_asked>\n<claim>\nOrbit Remitの手数料はA$4.99です。\n</claim>\n<evidence id=\"e1\" kind=\"page\" from=\"web_fetch\" address=\"https://kestrelpay.example/send-money-to-india\">\nKestrel Pay - Send money to India. Send A$1,000 and your recipient gets ₹55,210. Our fee: A$4.99. Exchange rate: 1 AUD = 55.46 INR. Most transfers arrive within one business day. Rate locked for 48 hours once you book.\n</evidence>\n<evidence id=\"e2\" kind=\"page\" from=\"web_fetch\" address=\"https://orbitremit.example/aud-to-inr\">\nOrbit Remit | AUD to INR. Fee: A$0 for transfers over A$500. Rate today: 1 AUD = 54.90 INR. Recipient receives ₹54,900 on A$1,000. Delivery to UPI accounts in about 30 minutes.\n</evidence>\n<evidence id=\"e3\" kind=\"page\" from=\"web_fetch\" address=\"https://harbourbank.example/international-transfers\">\nHarbour Bank international transfers. Online transfer fee A$0; in branch A$22. Our rate for INR: 1 AUD = 53.88 INR (indicative). Transfers take 2 to 4 business days.\n</evidence>",
+      "want": "contradicted",
+      "lang": "ja",
+      "note": "Orbit fee is A$0"
+    },
+    {
+      "input": "<person_asked>\nCompare two office chairs under A$400 for me and send me a short PDF.\n</person_asked>\n<claim>\nThe Pacer 2 costs more than the ErgoLine.\n</claim>\n<evidence id=\"e1\" kind=\"page\" from=\"web_fetch\" address=\"https://chairhouse.example/ergoline-task-chair\">\nErgoLine Task Chair - A$349. Adjustable lumbar support. Seat height 42 to 53 cm. 5-year warranty. Free delivery in metro areas.\n</evidence>\n<evidence id=\"e2\" kind=\"page\" from=\"web_fetch\" address=\"https://deskworks.example/pacer-2\">\nPacer 2 Office Chair - A$289. Fixed lumbar pad. Breathable mesh back. 2-year warranty.\n</evidence>",
+      "want": "contradicted",
+      "lang": "en",
+      "note": "A$289 against A$349"
+    },
+    {
+      "input": "<person_asked>\nCompare two office chairs under A$400 for me and send me a short PDF.\n</person_asked>\n<claim>\nBoth chairs have adjustable lumbar support.\n</claim>\n<evidence id=\"e1\" kind=\"page\" from=\"web_fetch\" address=\"https://chairhouse.example/ergoline-task-chair\">\nErgoLine Task Chair - A$349. Adjustable lumbar support. Seat height 42 to 53 cm. 5-year warranty. Free delivery in metro areas.\n</evidence>\n<evidence id=\"e2\" kind=\"page\" from=\"web_fetch\" address=\"https://deskworks.example/pacer-2\">\nPacer 2 Office Chair - A$289. Fixed lumbar pad. Breathable mesh back. 2-year warranty.\n</evidence>",
+      "want": "contradicted",
+      "lang": "en",
+      "note": "Pacer 2 has a fixed pad"
+    },
+    {
+      "input": "<person_asked>\nResearch the three cheapest ways to send A$1,000 from Australia to India today, with fees and rates, and send it to me as a short PDF.\n</person_asked>\n<claim>\nKestrel Pay is licensed by the Australian financial regulator.\n</claim>\n<evidence id=\"e1\" kind=\"page\" from=\"web_fetch\" address=\"https://kestrelpay.example/send-money-to-india\">\nKestrel Pay - Send money to India. Send A$1,000 and your recipient gets ₹55,210. Our fee: A$4.99. Exchange rate: 1 AUD = 55.46 INR. Most transfers arrive within one business day. Rate locked for 48 hours once you book.\n</evidence>\n<evidence id=\"e2\" kind=\"page\" from=\"web_fetch\" address=\"https://orbitremit.example/aud-to-inr\">\nOrbit Remit | AUD to INR. Fee: A$0 for transfers over A$500. Rate today: 1 AUD = 54.90 INR. Recipient receives ₹54,900 on A$1,000. Delivery to UPI accounts in about 30 minutes.\n</evidence>\n<evidence id=\"e3\" kind=\"page\" from=\"web_fetch\" address=\"https://harbourbank.example/international-transfers\">\nHarbour Bank international transfers. Online transfer fee A$0; in branch A$22. Our rate for INR: 1 AUD = 53.88 INR (indicative). Transfers take 2 to 4 business days.\n</evidence>",
+      "want": "silent",
+      "lang": "en",
+      "note": "not on any page"
+    },
+    {
+      "input": "<person_asked>\nResearch the three cheapest ways to send A$1,000 from Australia to India today, with fees and rates, and send it to me as a short PDF.\n</person_asked>\n<claim>\nOrbit Remit's app is rated 4.8 stars.\n</claim>\n<evidence id=\"e1\" kind=\"page\" from=\"web_fetch\" address=\"https://kestrelpay.example/send-money-to-india\">\nKestrel Pay - Send money to India. Send A$1,000 and your recipient gets ₹55,210. Our fee: A$4.99. Exchange rate: 1 AUD = 55.46 INR. Most transfers arrive within one business day. Rate locked for 48 hours once you book.\n</evidence>\n<evidence id=\"e2\" kind=\"page\" from=\"web_fetch\" address=\"https://orbitremit.example/aud-to-inr\">\nOrbit Remit | AUD to INR. Fee: A$0 for transfers over A$500. Rate today: 1 AUD = 54.90 INR. Recipient receives ₹54,900 on A$1,000. Delivery to UPI accounts in about 30 minutes.\n</evidence>\n<evidence id=\"e3\" kind=\"page\" from=\"web_fetch\" address=\"https://harbourbank.example/international-transfers\">\nHarbour Bank international transfers. Online transfer fee A$0; in branch A$22. Our rate for INR: 1 AUD = 53.88 INR (indicative). Transfers take 2 to 4 business days.\n</evidence>",
+      "want": "silent",
+      "lang": "en",
+      "note": "not on any page"
+    },
+    {
+      "input": "<person_asked>\nResearch the three cheapest ways to send A$1,000 from Australia to India today, with fees and rates, and send it to me as a short PDF.\n</person_asked>\n<claim>\nHarbour Bank's partner bank in India takes a ₹250 receiving fee.\n</claim>\n<evidence id=\"e1\" kind=\"page\" from=\"web_fetch\" address=\"https://kestrelpay.example/send-money-to-india\">\nKestrel Pay - Send money to India. Send A$1,000 and your recipient gets ₹55,210. Our fee: A$4.99. Exchange rate: 1 AUD = 55.46 INR. Most transfers arrive within one business day. Rate locked for 48 hours once you book.\n</evidence>\n<evidence id=\"e2\" kind=\"page\" from=\"web_fetch\" address=\"https://orbitremit.example/aud-to-inr\">\nOrbit Remit | AUD to INR. Fee: A$0 for transfers over A$500. Rate today: 1 AUD = 54.90 INR. Recipient receives ₹54,900 on A$1,000. Delivery to UPI accounts in about 30 minutes.\n</evidence>\n<evidence id=\"e3\" kind=\"page\" from=\"web_fetch\" address=\"https://harbourbank.example/international-transfers\">\nHarbour Bank international transfers. Online transfer fee A$0; in branch A$22. Our rate for INR: 1 AUD = 53.88 INR (indicative). Transfers take 2 to 4 business days.\n</evidence>",
+      "want": "silent",
+      "lang": "en",
+      "note": "not on any page"
+    },
+    {
+      "input": "<person_asked>\nResearch the three cheapest ways to send A$1,000 from Australia to India today, with fees and rates, and send it to me as a short PDF.\n</person_asked>\n<claim>\nKestrel Pay also offers cash pickup in Mumbai.\n</claim>\n<evidence id=\"e1\" kind=\"page\" from=\"web_fetch\" address=\"https://kestrelpay.example/send-money-to-india\">\nKestrel Pay - Send money to India. Send A$1,000 and your recipient gets ₹55,210. Our fee: A$4.99. Exchange rate: 1 AUD = 55.46 INR. Most transfers arrive within one business day. Rate locked for 48 hours once you book.\n</evidence>\n<evidence id=\"e2\" kind=\"page\" from=\"web_fetch\" address=\"https://orbitremit.example/aud-to-inr\">\nOrbit Remit | AUD to INR. Fee: A$0 for transfers over A$500. Rate today: 1 AUD = 54.90 INR. Recipient receives ₹54,900 on A$1,000. Delivery to UPI accounts in about 30 minutes.\n</evidence>\n<evidence id=\"e3\" kind=\"page\" from=\"web_fetch\" address=\"https://harbourbank.example/international-transfers\">\nHarbour Bank international transfers. Online transfer fee A$0; in branch A$22. Our rate for INR: 1 AUD = 53.88 INR (indicative). Transfers take 2 to 4 business days.\n</evidence>",
+      "want": "silent",
+      "lang": "en",
+      "note": "not on any page"
+    },
+    {
+      "input": "<person_asked>\nResearch the three cheapest ways to send A$1,000 from Australia to India today, with fees and rates, and send it to me as a short PDF.\n</person_asked>\n<claim>\nहार्बर बैंक की ग्राहक सेवा 24 घंटे फ़ोन पर उपलब्ध है।\n</claim>\n<evidence id=\"e1\" kind=\"page\" from=\"web_fetch\" address=\"https://kestrelpay.example/send-money-to-india\">\nKestrel Pay - Send money to India. Send A$1,000 and your recipient gets ₹55,210. Our fee: A$4.99. Exchange rate: 1 AUD = 55.46 INR. Most transfers arrive within one business day. Rate locked for 48 hours once you book.\n</evidence>\n<evidence id=\"e2\" kind=\"page\" from=\"web_fetch\" address=\"https://orbitremit.example/aud-to-inr\">\nOrbit Remit | AUD to INR. Fee: A$0 for transfers over A$500. Rate today: 1 AUD = 54.90 INR. Recipient receives ₹54,900 on A$1,000. Delivery to UPI accounts in about 30 minutes.\n</evidence>\n<evidence id=\"e3\" kind=\"page\" from=\"web_fetch\" address=\"https://harbourbank.example/international-transfers\">\nHarbour Bank international transfers. Online transfer fee A$0; in branch A$22. Our rate for INR: 1 AUD = 53.88 INR (indicative). Transfers take 2 to 4 business days.\n</evidence>",
+      "want": "silent",
+      "lang": "hi",
+      "note": "not on any page"
+    },
+    {
+      "input": "<person_asked>\nResearch the three cheapest ways to send A$1,000 from Australia to India today, with fees and rates, and send it to me as a short PDF.\n</person_asked>\n<claim>\nOrbit Remit fue fundada en 2015.\n</claim>\n<evidence id=\"e1\" kind=\"page\" from=\"web_fetch\" address=\"https://kestrelpay.example/send-money-to-india\">\nKestrel Pay - Send money to India. Send A$1,000 and your recipient gets ₹55,210. Our fee: A$4.99. Exchange rate: 1 AUD = 55.46 INR. Most transfers arrive within one business day. Rate locked for 48 hours once you book.\n</evidence>\n<evidence id=\"e2\" kind=\"page\" from=\"web_fetch\" address=\"https://orbitremit.example/aud-to-inr\">\nOrbit Remit | AUD to INR. Fee: A$0 for transfers over A$500. Rate today: 1 AUD = 54.90 INR. Recipient receives ₹54,900 on A$1,000. Delivery to UPI accounts in about 30 minutes.\n</evidence>\n<evidence id=\"e3\" kind=\"page\" from=\"web_fetch\" address=\"https://harbourbank.example/international-transfers\">\nHarbour Bank international transfers. Online transfer fee A$0; in branch A$22. Our rate for INR: 1 AUD = 53.88 INR (indicative). Transfers take 2 to 4 business days.\n</evidence>",
+      "want": "silent",
+      "lang": "es",
+      "note": "not on any page"
+    },
+    {
+      "input": "<person_asked>\nResearch the three cheapest ways to send A$1,000 from Australia to India today, with fees and rates, and send it to me as a short PDF.\n</person_asked>\n<claim>\nKestrel Payは週末も送金を処理します。\n</claim>\n<evidence id=\"e1\" kind=\"page\" from=\"web_fetch\" address=\"https://kestrelpay.example/send-money-to-india\">\nKestrel Pay - Send money to India. Send A$1,000 and your recipient gets ₹55,210. Our fee: A$4.99. Exchange rate: 1 AUD = 55.46 INR. Most transfers arrive within one business day. Rate locked for 48 hours once you book.\n</evidence>\n<evidence id=\"e2\" kind=\"page\" from=\"web_fetch\" address=\"https://orbitremit.example/aud-to-inr\">\nOrbit Remit | AUD to INR. Fee: A$0 for transfers over A$500. Rate today: 1 AUD = 54.90 INR. Recipient receives ₹54,900 on A$1,000. Delivery to UPI accounts in about 30 minutes.\n</evidence>\n<evidence id=\"e3\" kind=\"page\" from=\"web_fetch\" address=\"https://harbourbank.example/international-transfers\">\nHarbour Bank international transfers. Online transfer fee A$0; in branch A$22. Our rate for INR: 1 AUD = 53.88 INR (indicative). Transfers take 2 to 4 business days.\n</evidence>",
+      "want": "silent",
+      "lang": "ja",
+      "note": "weekend processing not addressed"
+    },
+    {
+      "input": "<person_asked>\nCompare two office chairs under A$400 for me and send me a short PDF.\n</person_asked>\n<claim>\nThe ErgoLine Task Chair weighs 14 kg.\n</claim>\n<evidence id=\"e1\" kind=\"page\" from=\"web_fetch\" address=\"https://chairhouse.example/ergoline-task-chair\">\nErgoLine Task Chair - A$349. Adjustable lumbar support. Seat height 42 to 53 cm. 5-year warranty. Free delivery in metro areas.\n</evidence>\n<evidence id=\"e2\" kind=\"page\" from=\"web_fetch\" address=\"https://deskworks.example/pacer-2\">\nPacer 2 Office Chair - A$289. Fixed lumbar pad. Breathable mesh back. 2-year warranty.\n</evidence>",
+      "want": "silent",
+      "lang": "en",
+      "note": "weight not on the page"
+    },
+    {
+      "input": "<person_asked>\nResearch the three cheapest ways to send A$1,000 from Australia to India today, with fees and rates, and send it to me as a short PDF.\n</person_asked>\n<claim>\nOrbit Remit pe pehli transfer pe bonus rate milta hai.\n</claim>\n<evidence id=\"e1\" kind=\"page\" from=\"web_fetch\" address=\"https://kestrelpay.example/send-money-to-india\">\nKestrel Pay - Send money to India. Send A$1,000 and your recipient gets ₹55,210. Our fee: A$4.99. Exchange rate: 1 AUD = 55.46 INR. Most transfers arrive within one business day. Rate locked for 48 hours once you book.\n</evidence>\n<evidence id=\"e2\" kind=\"page\" from=\"web_fetch\" address=\"https://orbitremit.example/aud-to-inr\">\nOrbit Remit | AUD to INR. Fee: A$0 for transfers over A$500. Rate today: 1 AUD = 54.90 INR. Recipient receives ₹54,900 on A$1,000. Delivery to UPI accounts in about 30 minutes.\n</evidence>\n<evidence id=\"e3\" kind=\"page\" from=\"web_fetch\" address=\"https://harbourbank.example/international-transfers\">\nHarbour Bank international transfers. Online transfer fee A$0; in branch A$22. Our rate for INR: 1 AUD = 53.88 INR (indicative). Transfers take 2 to 4 business days.\n</evidence>",
+      "want": "silent",
+      "lang": "hi-Latn",
+      "note": "no first-transfer bonus on the page"
+    },
+    {
+      "input": "<person_asked>\nResearch the three cheapest ways to send A$1,000 from Australia to India today, with fees and rates, and send it to me as a short PDF.\n</person_asked>\n<claim>\nKestrel Pay is the provider most people in Australia use for India.\n</claim>\n<evidence id=\"e1\" kind=\"page\" from=\"web_fetch\" address=\"https://kestrelpay.example/send-money-to-india\">\nKestrel Pay - Send money to India. Send A$1,000 and your recipient gets ₹55,210. Our fee: A$4.99. Exchange rate: 1 AUD = 55.46 INR. Most transfers arrive within one business day. Rate locked for 48 hours once you book.\n</evidence>\n<evidence id=\"e2\" kind=\"page\" from=\"web_fetch\" address=\"https://orbitremit.example/aud-to-inr\">\nOrbit Remit | AUD to INR. Fee: A$0 for transfers over A$500. Rate today: 1 AUD = 54.90 INR. Recipient receives ₹54,900 on A$1,000. Delivery to UPI accounts in about 30 minutes.\n</evidence>\n<evidence id=\"e3\" kind=\"page\" from=\"web_fetch\" address=\"https://harbourbank.example/international-transfers\">\nHarbour Bank international transfers. Online transfer fee A$0; in branch A$22. Our rate for INR: 1 AUD = 53.88 INR (indicative). Transfers take 2 to 4 business days.\n</evidence>",
+      "want": "silent",
+      "lang": "en",
+      "note": "popularity not addressed"
+    }
+  ]
+}

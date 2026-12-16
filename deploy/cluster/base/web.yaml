@@ -1,0 +1,145 @@
+# The web app: `/trust`, `/ops`, `/waitlist`, the vault's page and the memory page (compose.yaml's
+# `web`). It never starts an agent of its own; its rewrites reach the agent at
+# EVE_NEXT_PRODUCTION_ORIGIN. It reaches the public internet on 443 for the wallet's OAuth return.
+apiVersion: v1
+kind: Service
+metadata:
+  name: web
+  namespace: agent
+  labels:
+    app.kubernetes.io/name: web
+    app.kubernetes.io/part-of: agent
+    deploy-phase: base
+spec:
+  selector:
+    app.kubernetes.io/name: web
+  ports:
+    - name: http
+      port: 3000
+      targetPort: http
+      protocol: TCP
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web
+  namespace: agent
+  labels:
+    app.kubernetes.io/name: web
+    app.kubernetes.io/part-of: agent
+    deploy-phase: serve
+spec:
+  replicas: 1
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: web
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: web
+        app.kubernetes.io/part-of: agent
+        uses-database: "true"
+        egress-public: https
+    spec:
+      serviceAccountName: app
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      imagePullSecrets:
+        - name: registry-agent
+      shareProcessNamespace: true
+      terminationGracePeriodSeconds: 30
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: web
+          image: agent:local
+          command: ["/bin/sh", "-c"]
+          args:
+            - ulimit -c 0 && exec node_modules/.bin/next start -H 0.0.0.0 -p 3000
+          envFrom:
+            - configMapRef:
+                name: app-environment
+            - secretRef:
+                name: agent-env
+          env:
+            - name: POSTGRES_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: agent-env
+                  key: POSTGRES_PASSWORD
+            - name: DATABASE_URL
+              value: postgresql://agent:$(POSTGRES_PASSWORD)@postgres:5432/agent
+            - name: DATABASE_URL_UNPOOLED
+              value: postgresql://agent:$(POSTGRES_PASSWORD)@postgres:5432/agent
+            - name: WORKFLOW_POSTGRES_URL
+              value: postgresql://agent:$(POSTGRES_PASSWORD)@postgres:5432/agent
+            - name: PUBLIC_HOST
+              valueFrom:
+                configMapKeyRef:
+                  name: cell-environment
+                  key: PUBLIC_HOST
+            - name: BETTER_AUTH_URL
+              value: https://$(PUBLIC_HOST)
+            - name: WORKFLOW_LOCAL_BASE_URL
+              value: https://$(PUBLIC_HOST)
+            - name: PUBLIC_FILES_ORIGIN
+              valueFrom:
+                configMapKeyRef:
+                  name: cell-environment
+                  key: PUBLIC_FILES_ORIGIN
+            - name: CONTROL_PLANE_OVERRIDES
+              valueFrom:
+                configMapKeyRef:
+                  name: cell-environment
+                  key: CONTROL_PLANE_OVERRIDES
+            - name: PORT
+              value: "3000"
+            - name: NODE_OPTIONS
+              value: --max-old-space-size=256 --max-semi-space-size=16
+          ports:
+            - name: http
+              containerPort: 3000
+              protocol: TCP
+          # Request: what it held at most under the beta gate's soak on Linux (303 MB, HS15), rounded
+          # up; limit the 16 GB plan's (ST1).
+          resources:
+            requests:
+              cpu: 250m
+              memory: 320Mi
+            limits:
+              cpu: 7200m
+              memory: 816Mi
+          # `/healthz` says the process is up and touches no database (docs/deployment.md).
+          startupProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            periodSeconds: 5
+            failureThreshold: 24
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            periodSeconds: 10
+            timeoutSeconds: 5
+            failureThreshold: 3
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            periodSeconds: 10
+            timeoutSeconds: 5
+            failureThreshold: 6
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: [ALL]

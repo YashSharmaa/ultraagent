@@ -1,0 +1,197 @@
+{
+  "id": "us-state-privacy",
+  "name": "State comprehensive privacy laws other than California",
+  "jurisdictions": ["US"],
+  "subnational": [
+    "US-VA",
+    "US-CO",
+    "US-CT",
+    "US-UT",
+    "US-FL",
+    "US-OR",
+    "US-TX",
+    "US-MT",
+    "US-IA",
+    "US-DE",
+    "US-NE",
+    "US-NH",
+    "US-NJ",
+    "US-TN",
+    "US-MN",
+    "US-MD",
+    "US-IN",
+    "US-KY",
+    "US-RI",
+    "US-OK",
+    "US-LA",
+    "US-AL",
+    "US-VT"
+  ],
+  "type": "privacy",
+  "status": "in_force",
+  "appliesWhen": "Laws apply per state on thresholds, by state. At launch size most do not reach us by user count alone. Exceptions: Connecticut applies at any volume to anyone processing sensitive data, since 2026-07-01. Texas and Nebraska have no number and exempt only SBA small businesses. Counting is by consumers whose data is processed, which can include people in a user's inbox, so a small user base can cross 25,000 or 35,000 sooner than it looks (a reading, not confirmed).",
+  "applicabilityConfidence": "medium",
+  "effectiveDates": [
+    {
+      "what": "Connecticut threshold falls to 35,000, and any volume for sensitive data",
+      "date": "2026-07-01",
+      "source": "https://fpf.org/wp-content/uploads/2025/12/FPF-Anatomy-of-a-State-Comprehensive-Privacy-Law-Report.pdf"
+    },
+    {
+      "what": "Oklahoma SB 546 takes effect",
+      "date": "2027-01-01",
+      "source": "https://www.dwt.com/blogs/privacy--security-law-blog/2026/03/oklahoma-privacy-law-sb-546"
+    },
+    {
+      "what": "Louisiana SB 386 takes effect",
+      "date": "2027-01-01",
+      "source": "https://www.privacyworld.blog/2026/08/adding-to-the-count-the-latest-in-state-consumer-privacy-laws/"
+    },
+    {
+      "what": "Delaware threshold falls to 10,000 consumers (date from one tracker)",
+      "date": "2027-01-01",
+      "source": "https://www.regwatch.io/blog/us-state-privacy-laws-tracker"
+    },
+    {
+      "what": "Alabama HB 351 takes effect",
+      "date": "2027-05-01",
+      "source": "https://privacymatters.dlapiper.com/2026/04/u-s-alabama-becomes-21st-state-to-enact-comprehensive-privacy-law/"
+    },
+    {
+      "what": "Vermont S.71: Squire says this date, RegWatch says 2028-01-01",
+      "date": "2027-01-01",
+      "source": "https://www.privacyworld.blog/2026/08/adding-to-the-count-the-latest-in-state-consumer-privacy-laws/"
+    }
+  ],
+  "obligations": [
+    {
+      "id": "sensitive-data-opt-in",
+      "category": "consent",
+      "summary": "These laws generally need opt-in consent before processing sensitive data such as health information. Connecticut's law now reaches any controller processing sensitive data, whatever the volume, apart from payment-only data.",
+      "requirement": "A consent step before the first use of sensitive data, in chat, logged. Off the shelf for every state. Do not rely on being below thresholds in US-CT.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "sensitive-data-consent",
+      "blocksLive": true,
+      "source": "https://fpf.org/wp-content/uploads/2025/12/FPF-Anatomy-of-a-State-Comprehensive-Privacy-Law-Report.pdf",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel",
+        "supportedBy": "health.memory_consent"
+      }
+    },
+    {
+      "id": "no-sale-of-sensitive-data",
+      "category": "marketing",
+      "summary": "Small businesses in Texas and Nebraska cannot sell sensitive data without consent (Troutman). New Jersey A 5328 bans sale of sensitive data regardless of consent, even below thresholds (MultiState). Florida's consent rule for selling sensitive data applies to any for-profit (RegWatch).",
+      "requirement": "Never sell or exchange sensitive data for value. Treat any merchant or partner payment tied to user data as a possible sale, for counsel.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "no-sensitive-data-sale",
+      "blocksLive": true,
+      "source": "https://www.multistate.us/insider/2026/10/28/twenty-four-states-now-have-comprehensive-consumer-privacy-laws",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "rhode-island-notice",
+      "category": "disclosure",
+      "summary": "Rhode Island's notice provision applies more broadly than the rest of its law.",
+      "requirement": "Publish the required notice content on /trust. Have counsel confirm the content list.",
+      "deadline": null,
+      "kind": "document",
+      "suggestedControl": "doc.trust-page",
+      "blocksLive": true,
+      "source": "https://www.troutmanprivacy.com/2025/09/2025-state-privacy-guide-us-state-consumer-data-privacy-laws-applicability/",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "per-state-consumer-count",
+      "category": "record_keeping",
+      "summary": "Thresholds run on consumers in a state in a calendar or preceding year. Alabama excludes payment-only processing. Vermont has a 3,000 test for sensitive data.",
+      "requirement": "Count unique consumers per state, including people whose data enters through connectors, as a hash count with no names. Alert at 80% of the lowest threshold.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "threshold-counter",
+      "blocksLive": false,
+      "source": "https://www.multistate.us/insider/2026/10/28/twenty-four-states-now-have-comprehensive-consumer-privacy-laws",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "rights-and-appeal",
+      "category": "rights",
+      "summary": "Typical duties: access, deletion, correction, portability, opt-out of sale and targeted ads, a 45-day response and an appeal (general template; states differ).",
+      "requirement": "The chat rights flow covers all states, with one appeal step.",
+      "deadline": "45 days typical",
+      "kind": "automatable",
+      "suggestedControl": "rights.timer",
+      "blocksLive": false,
+      "source": "https://fpf.org/wp-content/uploads/2025/12/FPF-Anatomy-of-a-State-Comprehensive-Privacy-Law-Report.pdf",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "unmet",
+        "supportedBy": "rights.request_timer",
+        "note": "The flow and timer run, and there is no appeal step."
+      },
+      "requestClock": {
+        "amount": 45,
+        "unit": "calendar_days",
+        "words": "45 days is typical, with 45 more."
+      }
+    },
+    {
+      "id": "data-protection-assessment",
+      "category": "record_keeping",
+      "summary": "Many states require an assessment for sensitive data and high-risk processing.",
+      "requirement": "Use the same written assessment as California. Keep it for the attorney general's request.",
+      "deadline": null,
+      "kind": "document",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "https://fpf.org/wp-content/uploads/2025/12/FPF-Anatomy-of-a-State-Comprehensive-Privacy-Law-Report.pdf",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    }
+  ],
+  "retention": {
+    "minimum": null,
+    "maximum": "Most laws limit retention to what is reasonably necessary; Maryland's minimization is stricter (general knowledge).",
+    "notes": "No fixed periods found in the sources read."
+  },
+  "penalties": "Attorney general enforcement, typically up to $7,500 per violation. Alabama up to $15,000 after failure to cure. Florida up to $50,000. Cure rights vary and many have ended.",
+  "notes": "State count is 24 including Florida per MultiState (2026-10-28). Thresholds rest on RegWatch (tracker, 2026-10-01), cross-checked against law firms where possible; each row's source is in the report table. Vermont date is a recorded conflict. Massachusetts S 2619 is in conference, not law."
+}

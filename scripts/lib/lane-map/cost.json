@@ -1,0 +1,78 @@
+{
+  "about": "Each lane's usual run time, from our own records only (AFG46). basis: wall (start to end in a lane log), scratch-age (a kept run folder's birth to its last write), record (a duration a run's record states), scenario-sum (the lane's own per-scenario times summed: a floor, with no start-up or build). A lane with no record has no number: a plan counts it as unmeasured and never guesses. Records that are not one lane's alone are kept in notes.",
+  "lanes": [
+    {
+      "lane": "documents",
+      "minutes": 3.5,
+      "basis": "wall",
+      "source": "wall time of one --no-build run beside two other lanes, 2026-11-30: 13:01:45 start, 13:05:13 end (8 of 11; its --public-origin second run not counted)"
+    },
+    {
+      "lane": "tasks",
+      "minutes": 7.4,
+      "basis": "wall",
+      "source": "wall time of one --no-build run beside two other lanes, 2026-11-30: 13:01:45 start, 13:09:09 end (38 of 39)"
+    },
+    {
+      "lane": "work",
+      "minutes": 8.65,
+      "basis": "wall",
+      "source": "wall time of one --no-build run beside two other lanes, 2026-11-30: 13:01:45 start, 13:10:24 end (46 of 48)"
+    },
+    {
+      "lane": "work-apps",
+      "minutes": 9.3,
+      "basis": "scratch-age",
+      "source": "a kept run folder of the lane: its birth to its server.log's last write"
+    },
+    {
+      "lane": "speed",
+      "minutes": 17,
+      "basis": "record",
+      "source": "a run's record: 'test:e2e-speed 12 of 12 passed (about 17 min)'"
+    },
+    {
+      "lane": "telegram",
+      "minutes": 5.8,
+      "basis": "record",
+      "source": "a run's record: 'e2e-telegram ran 5 min 49 s, against 4 min in lane A's run'"
+    },
+    {
+      "lane": "gate",
+      "minutes": 15,
+      "basis": "scenario-sum",
+      "source": "e2e-gate logs: 47 scenarios' own times sum to 14 to 15 min (no start-up or build)"
+    },
+    {
+      "lane": "browser",
+      "minutes": 9,
+      "basis": "scenario-sum",
+      "source": "a run's log: 23 scenarios"
+    },
+    {
+      "lane": "rights",
+      "minutes": 6,
+      "basis": "scenario-sum",
+      "source": "a run's log: 35 scenarios"
+    },
+    {
+      "lane": "connect",
+      "minutes": 3,
+      "basis": "scenario-sum",
+      "source": "a run's log: 19 scenarios"
+    },
+    {
+      "lane": "monitors",
+      "minutes": 1,
+      "basis": "scenario-sum",
+      "source": "a run's log: 15 scenarios"
+    }
+  ],
+  "notes": [
+    "e2e-app, e2e-market and e2e-workspace in full took about 58 minutes together (a run's record)",
+    "e2e-ops was stopped after 62 minutes once, not a usual run",
+    "v0.33.20 gate 3: the full check, the builds and 33 shared-build lanes in 7 waves ran from 14:40 to 16:26 IST, then five own-build lanes (2026-11-28)",
+    "the release gate as a whole: 4 to 8 hours (2026-11-30)",
+    "own-build lanes (linq, ops, portal, reach, rights) also build a tree of their own first, which no record above times"
+  ]
+}

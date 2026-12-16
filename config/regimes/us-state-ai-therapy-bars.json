@@ -1,0 +1,70 @@
+{
+  "id": "us-state-ai-therapy-bars",
+  "name": "State limits on AI therapy and professional claims (CA AB 489, IL HB 1806, NV AB 406, RI S 2197)",
+  "jurisdictions": ["US"],
+  "subnational": ["US-CA", "US-IL", "US-NV", "US-RI"],
+  "type": "ai",
+  "status": "in_force",
+  "appliesWhen": "Any AI system that presents itself as, or offers, licensed care. California bars AI using terms implying a licensed health professional provides the care. Illinois bars offering therapy through AI unless a licensed professional conducts it. Nevada bars representing that an AI can provide professional mental or behavioral health care. Rhode Island limits AI support tools in therapy to licensed professionals.",
+  "applicabilityConfidence": "high",
+  "effectiveDates": [
+    {
+      "what": "Illinois HB 1806 effective",
+      "date": "2025-08-01",
+      "source": "https://astraea.law/insights/ai-companion-chatbot-laws-by-state"
+    },
+    {
+      "what": "Rhode Island S 2197 effective",
+      "date": "2026-06-22",
+      "source": "https://www.nixonpeabody.com/insights/alerts/2026/07/20/rhode-island-joins-the-wave-of-states-regulating-ai-in-healthcare-and-ai-companion-tools"
+    }
+  ],
+  "obligations": [
+    {
+      "id": "no-licensed-care-implied",
+      "category": "disclosure",
+      "summary": "No term, letter or phrase implying that care or advice comes from a licensed professional. In California each use is a separate violation, enforced by licensing boards.",
+      "requirement": "Output guard for titles and credentials. 'I'm not a doctor' where relevant.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "no-therapy-positioning",
+      "blocksLive": true,
+      "source": "https://calmatters.digitaldemocracy.org/bills/ca_202520260ab489",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "automated",
+        "control": "output_guard.identity"
+      }
+    },
+    {
+      "id": "no-therapy-service",
+      "category": "content_safety",
+      "summary": "Do not offer therapy or psychotherapy services through the agent in Illinois, or represent it as mental health care in Nevada.",
+      "requirement": "Listening and crisis referral are not therapy (a reading). Decline treatment requests, and never market emotional support.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "no-therapy-positioning",
+      "blocksLive": true,
+      "source": "https://astraea.law/insights/ai-companion-chatbot-laws-by-state",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    }
+  ],
+  "retention": {
+    "minimum": null,
+    "maximum": null,
+    "notes": ""
+  },
+  "penalties": "California: board enforcement and injunction, each use a violation. Illinois and Nevada amounts not read.",
+  "notes": "Illinois and Nevada from Astraea only. California read directly (AB 489, ch. 615 of 2025). Tennessee has its own seed."
+}

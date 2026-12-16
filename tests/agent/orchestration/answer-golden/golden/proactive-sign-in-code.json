@@ -1,0 +1,46 @@
+{
+  "wire": [
+    {
+      "to": "telegram",
+      "method": "POST",
+      "path": "/bot<token>/sendMessage",
+      "body": {
+        "chat_id": "<chat>",
+        "link_preview_options": {
+          "is_disabled": true
+        },
+        "text": "Your UltraAgent sign-in code is 418 207. It works for 10 minutes. Don't share it with anyone: I'll never ask you for it."
+      },
+      "files": []
+    }
+  ],
+  "messages": [
+    {
+      "direction": "out",
+      "status": "sent",
+      "idempotencyKey": "proactive:sign-in:<key>",
+      "body": "Your UltraAgent sign-in code is 418 207. It works for 10 minutes. Don't share it with anyone: I'll never ask you for it.",
+      "cutAt": null,
+      "offer": null,
+      "attempt": null,
+      "providerMessageId": "<msg-1>",
+      "laterProviderMessageIds": null
+    }
+  ],
+  "offers": [],
+  "resultSets": [],
+  "made": [],
+  "reactions": [],
+  "ledger": [
+    {
+      "call": "require",
+      "type": "send.proactive",
+      "effectClass": "irreversible",
+      "reasonCode": "result",
+      "dedupeKey": "send.proactive:sign-in:<key>"
+    }
+  ],
+  "asked": [],
+  "returned": true,
+  "failures": []
+}

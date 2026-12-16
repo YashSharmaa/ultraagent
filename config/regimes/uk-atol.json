@@ -1,0 +1,131 @@
+{
+  "id": "uk-atol",
+  "name": "Air Travel Organisers' Licensing Regulations 2012 and Package Travel Regulations 2018 (amended by SI 2026/455)",
+  "jurisdictions": ["GB"],
+  "subnational": [],
+  "type": "sector",
+  "status": "in_force",
+  "appliesWhen": "Reg 9A: where a person acts in the course of business as agent for a consumer, it must not in the UK procure flight accommodation on the consumer's behalf unless it holds an ATOL or is exempt. Reg 4A brings flight-inclusive packages in. This wording fits an agent booking flights for a UK user closely (a reading). PTR guidance para 18: it makes no difference whether a trader 'presents himself as an agent acting for the traveller': a trader who ultimately combines a package is the organiser. Applies when we operate in the UK. A non-UK user booking a UK flight from elsewhere is a question for counsel.",
+  "applicabilityConfidence": "medium",
+  "effectiveDates": [
+    {
+      "what": "ATOL Regulations in force. Text up to date to 2026-08-29 per legislation.gov.uk",
+      "date": "2012-04-30",
+      "source": "https://www.legislation.gov.uk/uksi/2012/1017/contents"
+    },
+    {
+      "what": "Regs 4A, 4B, 9A, 9B inserted",
+      "date": "2018-07-01",
+      "source": "https://www.legislation.gov.uk/uksi/2012/1017/regulation/9A"
+    },
+    {
+      "what": "Package Travel amendments commence: Type A linked arrangements become packages, Type B removed. Applies to contracts from this date.",
+      "date": "2027-04-06",
+      "source": "https://assets.publishing.service.gov.uk/media/6ae0b2c9779378370fd80a19/guidance-on-the-package-travel-and-linked-travel-arrangements-regulations-2018-amended-2026.pdf"
+    }
+  ],
+  "obligations": [
+    {
+      "id": "reg9a-no-flight-procurement",
+      "category": "registration",
+      "summary": "A business acting as a consumer's agent may not procure flights in the UK without an ATOL or an exemption. The airline ticket agent exemption needs an airline appointment, or IATA accreditation, immediate confirmed tickets and notices, and no package.",
+      "requirement": "In UK config the agent does not buy flights. It finds, compares and hands a deep link so the user buys from the airline or an ATOL holder. Reconsider only with an ATOL, an ATOL-holder partner or a counsel-confirmed exemption.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "travel.flight_deeplink_only",
+      "blocksLive": true,
+      "source": "https://www.legislation.gov.uk/uksi/2012/1017/regulation/9A",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "reg16-no-holding-out",
+      "category": "disclosure",
+      "summary": "Reg 16 limits who may hold themselves out as able to provide flight accommodation (heading read, text not read).",
+      "requirement": "No UK copy saying 'we book your flights'. Counsel checks marketing.",
+      "deadline": null,
+      "kind": "document",
+      "suggestedControl": null,
+      "blocksLive": true,
+      "source": "https://www.legislation.gov.uk/uksi/2012/1017/contents",
+      "retrieved": "2026-11-04",
+      "confidence": "low",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "ptr-bundle-guard",
+      "category": "sector",
+      "summary": "Combining two types of travel service for one trip makes a package. An agent-for-the-traveller is still the organiser if it combines them (guidance para 18).",
+      "requirement": "UK config books at most one type of travel service per trip, with no total price or 'package' wording.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "travel.bundle_guard",
+      "blocksLive": true,
+      "source": "https://assets.publishing.service.gov.uk/media/6ae0b2c9779378370fd80a19/guidance-on-the-package-travel-and-linked-travel-arrangements-regulations-2018-amended-2026.pdf",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "ptr-2027-facilitation",
+      "category": "sector",
+      "summary": "From 2027-04-06, separate contracts facilitated by one trader on a single visit or contact can be a package. The guidance says a personalised offer of a second service is likely facilitation, and a gap of several hours, for example 4, is likely a clear interruption. An always-open thread makes 'single contact' hard to argue (a reading).",
+      "requirement": "No proactive add-on booking prompts after a travel booking in UK config. Treat the thread as one contact unless counsel agrees otherwise.",
+      "deadline": "2027-04-06",
+      "kind": "automatable",
+      "suggestedControl": "travel.no_addon_prompt_24h",
+      "blocksLive": true,
+      "source": "https://assets.publishing.service.gov.uk/media/6ae0b2c9779378370fd80a19/guidance-on-the-package-travel-and-linked-travel-arrangements-regulations-2018-amended-2026.pdf",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": "2027-04-06",
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "organiser-duties-if-bundling",
+      "category": "sector",
+      "summary": "Organisers owe information, responsibility for performance and insolvency protection, and for flights an ATOL.",
+      "requirement": "Do not enable without an ATOL or a partner organiser.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": true,
+      "source": "https://assets.publishing.service.gov.uk/media/6ae0b2c9779378370fd80a19/guidance-on-the-package-travel-and-linked-travel-arrangements-regulations-2018-amended-2026.pdf",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    }
+  ],
+  "retention": {
+    "minimum": null,
+    "maximum": null,
+    "notes": ""
+  },
+  "penalties": "ATOL Regulations carry criminal offences (general knowledge, not re-read). Organiser liability and refund exposure can far exceed fines.",
+  "notes": "CAA pages do not address agents acting for consumers. They address airline-appointed agents and agents of ATOL holders. So reg 9A itself is the source, and no guidance applies it to AI. Regs 9 and 9A were read from Internet Archive copies dated 2023, while the contents page snapshot of 2026-08-31 shows the instrument as current. Re-read the live text before relying on it. Earlier reports flagged this as not researched."
+}

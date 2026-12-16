@@ -1,0 +1,64 @@
+{
+  "id": "uk-pecr",
+  "name": "Privacy and Electronic Communications Regulations 2003, as amended by the Data (Use and Access) Act 2025",
+  "jurisdictions": ["GB"],
+  "subnational": [],
+  "type": "marketing",
+  "status": "in_force",
+  "appliesWhen": "Reg 22 applies to anyone sending direct marketing by electronic mail to individual subscribers. 'Electronic mail' is any text, voice, sound or image message over a public network that can be stored until collected. iMessage and Telegram messages plausibly fit (a reading). Reg 6 covers storage and access on devices, including our hand-off pages.",
+  "applicabilityConfidence": "medium",
+  "effectiveDates": [
+    {
+      "what": "DUAA changes in force, including higher fines and the charity soft opt-in",
+      "date": "2026-02-05",
+      "source": "https://www.legislation.gov.uk/uksi/2003/2426/regulation/22"
+    }
+  ],
+  "obligations": [
+    {
+      "id": "reg22-marketing-optin",
+      "category": "marketing",
+      "summary": "No unsolicited direct marketing by electronic mail without prior consent, except the soft opt-in for own similar products from a sale, with an opt-out at collection and in each message.",
+      "requirement": "Promotional messages off unless a consent row exists. Sender named. Stop works in plain language, at once.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "promo.written_optin_gate",
+      "blocksLive": true,
+      "source": "https://www.legislation.gov.uk/uksi/2003/2426/regulation/22",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "reg6-device-access",
+      "category": "consent",
+      "summary": "Storage or access on a device needs consent unless exempt. The DUAA adds low-risk exemptions such as statistics, with an opt-out.",
+      "requirement": "Hand-off pages carry no tracking by default. Any analytics uses the exemption's conditions or a consent step.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "web.no_tracking_default",
+      "blocksLive": true,
+      "source": "https://www.legislation.gov.uk/uksi/2003/2426/regulation/6",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "unmet"
+      }
+    }
+  ],
+  "retention": {
+    "minimum": null,
+    "maximum": null,
+    "notes": ""
+  },
+  "penalties": "Since 2026-02-05, up to GBP 17.5M or 4% of worldwide turnover under PECR, per the ICO.",
+  "notes": "The ICO's own page was read as a search extract only. Whether a Telegram bot message is 'electronic mail' is not settled by anything read here: treat it as covered."
+}

@@ -1,0 +1,45 @@
+{
+  "id": "ae-difc-dp",
+  "name": "DIFC Data Protection Law No. 5 of 2020, as amended by DIFC Law No. 1 of 2025",
+  "jurisdictions": ["AE"],
+  "subnational": ["AE-DIFC"],
+  "type": "privacy",
+  "status": "in_force",
+  "appliesWhen": "Only with a DIFC presence: a DIFC-incorporated controller or processor, or processing in the DIFC as part of stable arrangements. The proposed limb for targeting DIFC data subjects was not adopted (Art 6(3)(c) deleted). So it does not reach us from a US deployment serving people in Dubai (a reading).",
+  "applicabilityConfidence": "medium",
+  "effectiveDates": [
+    {
+      "what": "Amendments in force",
+      "date": "2025-07-15",
+      "source": "https://hadefpartners.com/news-insights/insights/an-analysis-of-adopted-amendments-to-the-difc-data-protection-law/"
+    }
+  ],
+  "obligations": [
+    {
+      "id": "establishment-trigger",
+      "category": "registration",
+      "summary": "Becoming a DIFC entity or using DIFC-based processing under a stable arrangement brings the full law, including a private right of action.",
+      "requirement": "Check with counsel before incorporating, hosting or contracting in the DIFC.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "https://www.dlapiper.com/en-qa/insights/publications/2025/07/the-difc-data-protection-law-no-5-of-2020",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    }
+  ],
+  "retention": {
+    "minimum": null,
+    "maximum": null,
+    "notes": ""
+  },
+  "penalties": "Private right to sue in DIFC Court for damage, including distress. Fines include up to USD 25,000 for a DPO assessment failure and up to USD 50,000 each for DPIA and Art 28 failures.",
+  "notes": "Conflict: one firm says the amendment mirrors GDPR targeting (Bird & Bird, search extract). DLA Piper and Hadef, read directly, say it was not adopted. Regulation 10 on autonomous systems is from general knowledge, not verified: read it if a DIFC entity is planned."
+}

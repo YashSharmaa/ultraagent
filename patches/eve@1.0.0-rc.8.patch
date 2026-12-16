@@ -1,0 +1,806 @@
+diff --git a/dist/src/ai/decision-types.d.ts b/dist/src/ai/decision-types.d.ts
+index 3830c3267560f81b681dd20aa33835ab6df4314e..2db2a662ffcff6629f574a8fd73e0fad8114e058 100644
+--- a/dist/src/ai/decision-types.d.ts
++++ b/dist/src/ai/decision-types.d.ts
+@@ -1,3 +1,4 @@
++import type { EveModelWords } from "#shared/message-content.js";
+ import type { HistoryMessage } from "#shared/history-message.js";
+ import type { JsonObject, JsonValue } from "#shared/json.js";
+ /** A model ID or an installed provider's decision model instance.
+@@ -15,7 +16,7 @@ export type DecisionModel = string | ({
+     readonly doEvaluate: (...args: never[]) => unknown;
+ }));
+ /** Text, an object, or ordered multimodal parts shared by every question. */
+-export type DecisionState = string | JsonObject | readonly DecisionStatePart[];
++export type DecisionState = EveModelWords;
+ type UserContent = Extract<HistoryMessage, {
+     role: "user";
+ }>["content"];
+@@ -27,7 +28,7 @@ export type DecisionStatePart = Extract<Exclude<UserContent, string>[number], {
+     readonly value: JsonValue;
+ };
+ /** Text or JSON used to describe a question or rubric entry. */
+-export type DecisionInput = string | JsonObject | readonly JsonValue[];
++export type DecisionInput = EveModelWords;
+ /** One independently answered choice, ordered score, or probability question. */
+ export type DecisionQuestion = {
+     readonly type: "choice";
+diff --git a/dist/src/channel/channel-operations.d.ts b/dist/src/channel/channel-operations.d.ts
+index cada7e44147ed98ebde5cc2d97d401223db97388..827977d0b61661056e5440b7e23391e35e5c830b 100644
+--- a/dist/src/channel/channel-operations.d.ts
++++ b/dist/src/channel/channel-operations.d.ts
+@@ -1,3 +1,4 @@
++import type { EveHistoryMessage, EveModelMessage, EveModelSchema, EveModelWords, EveSink } from "#shared/message-content.js";
+ import type { MessageContent } from "#shared/message-content.js";
+ import type { Delivery } from "#shared/delivery.js";
+ import type { ChannelAdapter } from "#channel/adapter.js";
+@@ -17,8 +18,8 @@ interface BaseChannelRespondOptions<TState = undefined> {
+     /** Stable delivery identity, with the same scope and retention as `send()`. */
+     readonly idempotencyKey?: string;
+     readonly auth: SessionAuthContext | null;
+-    readonly outputSchema?: JsonObject;
+-    readonly context?: readonly string[];
++    readonly outputSchema?: EveModelSchema;
++    readonly context?: readonly EveModelWords[];
+     readonly state?: Partial<TState>;
+ }
+ /** Options for answering pending input requests at an existing continuation address. */
+@@ -27,7 +28,7 @@ export type ChannelRespondOptions<TState = undefined> = BaseChannelRespondOption
+ export type ChannelCreateOptions<TState = undefined> = {
+     readonly auth: SessionAuthContext | null;
+     /** Prior conversation the session starts with; it joins history with the first message. */
+-    readonly history?: readonly SessionHistoryMessage[];
++    readonly history?: readonly EveHistoryMessage[];
+     readonly initiatorAuth?: SessionAuthContext | null;
+     readonly title?: string;
+ } & ([TState] extends [undefined] ? unknown : {
+@@ -42,11 +43,11 @@ export interface ChannelSource<TState = undefined> {
+      * added. Throws `SessionStrandedError` when the owner is stranded; end the session at the
+      * address, then create again.
+      */
+-    create(options: ChannelCreateOptions<TState>): Promise<ChannelCreateResult>;
++    readonly create: EveSink<"source.create">;
+     /** Starts or resumes a turn with a user message. May create a session. */
+-    send(message: MessageContent, options: ChannelSendOptions<TState>): Promise<Delivery>;
++    readonly send: EveSink<"source.send">;
+     /** Answers pending input requests. Never creates a session. */
+-    respond<const TResponses extends readonly Answer[]>(answers: StrictAnswers<TResponses>, options: ChannelRespondOptions<TState>): Promise<Delivery>;
++    readonly respond: EveSink<"source.respond">;
+     /** Cooperatively cancels the active turn without creating a session. */
+     cancel(options?: {
+         readonly turnId?: string | null;
+@@ -77,3 +78,9 @@ export declare function createChannelOperations<TState = undefined>(input: {
+     readonly runtime: Runtime;
+     readonly turnPolicy?: TurnPolicy;
+ }): ChannelReceiveContext<TState>;
++/** UltraAgent's patch: a route's own `create`, `send` and `respond`, as eve runs them; only the app's registry door calls them. */
++export interface EveSourceSinks<TState = undefined> {
++    create(options: ChannelCreateOptions<TState>): Promise<ChannelCreateResult>;
++    send(message: EveModelMessage, options: ChannelSendOptions<TState>): Promise<Delivery>;
++    respond<const TResponses extends readonly Answer[]>(answers: StrictAnswers<TResponses>, options: ChannelRespondOptions<TState>): Promise<Delivery>;
++}
+diff --git a/dist/src/channel/cross-channel-receive.d.ts b/dist/src/channel/cross-channel-receive.d.ts
+index df8dd65063d1fe0992e9fe90a4e9ac4996208777..1008e2b1e2df93473398a3453174b4479e133997 100644
+--- a/dist/src/channel/cross-channel-receive.d.ts
++++ b/dist/src/channel/cross-channel-receive.d.ts
+@@ -1,3 +1,4 @@
++import type { EveModelMessage, EveSink } from "#shared/message-content.js";
+ import type { MessageContent } from "#shared/message-content.js";
+ import type { ChannelAdapter } from "#channel/adapter.js";
+ import { type ChannelReference, type CompiledChannel } from "#channel/compiled-channel.js";
+@@ -13,7 +14,7 @@ export interface CrossChannelTargetHandle {
+      * Starts a session at the target, or continues the one that owns it. The
+      * channel's `receive()` hook gets `options` with the message and target.
+      */
+-    send(message: MessageContent, options: SessionSendOptions): Promise<Delivery>;
++    readonly send: EveSink<"target.send">;
+ }
+ /** Selects another authored channel and one of its proactive targets. */
+ export type CrossChannelToFn = <TChannel extends ChannelReference<unknown>>(channel: TChannel, target: InferReceiveTarget<TChannel>) => CrossChannelTargetHandle;
+@@ -45,3 +46,7 @@ export declare function toCrossChannelTargets(channels: readonly ResolvedChannel
+  */
+ export declare function createCrossChannelToFn(runtime: Runtime, channels: readonly CrossChannelTarget[], source?: CrossChannelDeliverySource): CrossChannelToFn;
+ export {};
++/** UltraAgent's patch: a cross-channel target's own `send`, as eve runs it; only the app's registry door calls it. */
++export interface EveTargetSinks {
++    send(message: EveModelMessage, options: SessionSendOptions): Promise<Delivery>;
++}
+diff --git a/dist/src/channel/session.d.ts b/dist/src/channel/session.d.ts
+index dba34f5f342427c3253082ead723723f5be98126..6d443c31e845e9f10c4de03f72d36190dfcb8cc8 100644
+--- a/dist/src/channel/session.d.ts
++++ b/dist/src/channel/session.d.ts
+@@ -1,3 +1,4 @@
++import type { EveHistoryMessage, EveModelMessage, EveModelSchema, EveModelWords, EveSink } from "#shared/message-content.js";
+ import type { RemoteChildBinding } from "#execution/child-binding.js";
+ import type { SessionReader } from "#shared/session.js";
+ import type { Delivery } from "#shared/delivery.js";
+@@ -13,8 +14,8 @@ import type { JsonObject } from "#shared/json.js";
+ import { type SessionHistoryMessage } from "#shared/session-history.js";
+ /** Immutable-ID handle for one exact durable session. */
+ export interface Session extends SessionReader {
+-    send(message: MessageContent, options: SessionSendOptions): Promise<Delivery>;
+-    respond<const TAnswers extends readonly Answer[]>(answers: StrictAnswers<TAnswers>, options: SessionRespondOptions): Promise<Delivery>;
++    readonly send: EveSink<"session.send">;
++    readonly respond: EveSink<"session.respond">;
+     cancel(options?: SessionControlOptions & {
+         readonly turnId?: string | null;
+     }): Promise<Delivery>;
+@@ -46,8 +47,8 @@ interface SessionDeliveryOptions {
+     /** Stable delivery identity, deduplicated within this session's recent-key window. */
+     readonly idempotencyKey?: string;
+     readonly auth: SessionAuthContext | null;
+-    readonly context?: readonly string[];
+-    readonly outputSchema?: JsonObject;
++    readonly context?: readonly EveModelWords[];
++    readonly outputSchema?: EveModelSchema;
+ }
+ /**
+  * Options every server-side message send accepts: `Session.send()`,
+@@ -58,9 +59,9 @@ export interface SessionSendOptions {
+     /** Who the session runs as. */
+     readonly auth: SessionAuthContext | null;
+     /** Strings added as user messages before the message, kept in session history. */
+-    readonly context?: readonly string[];
++    readonly context?: readonly EveModelWords[];
+     /** Prior conversation added as user and assistant turns before this message and its `context`. */
+-    readonly history?: readonly SessionHistoryMessage[];
++    readonly history?: readonly EveHistoryMessage[];
+     /**
+      * Stable delivery identity. Deduplicated within the receiving session's recent-key window, which
+      * every sender to that session shares, so make it unique across senders, for example by
+@@ -68,7 +69,7 @@ export interface SessionSendOptions {
+      */
+     readonly idempotencyKey?: string;
+     /** JSON Schema for a structured final answer. */
+-    readonly outputSchema?: JsonObject;
++    readonly outputSchema?: EveModelSchema;
+     /** Workflow run title for a session this send starts. Defaults to one derived from the message. */
+     readonly title?: string;
+     /** How the message treats a running turn. */
+@@ -90,4 +91,9 @@ export declare function createAttachSessionFn(runtime: Runtime, metadata?: Parti
+ }): (sessionId: string) => Session;
+ /** Live metadata and routing authority stay separate, including when auth changes mid-step. */
+ export declare function buildChannelContext(accessor: ContextAccessor): ChannelContext;
++/** UltraAgent's patch: a session handle's own `send` and `respond`, as eve runs them; only the app's registry door calls them. */
++export interface EveSessionSinks {
++    send(message: EveModelMessage, options: SessionSendOptions): Promise<Delivery>;
++    respond<const TAnswers extends readonly Answer[]>(answers: StrictAnswers<TAnswers>, options: SessionRespondOptions): Promise<Delivery>;
++}
+ export {};
+diff --git a/dist/src/dynamic/definition.d.ts b/dist/src/dynamic/definition.d.ts
+index 790a83553dfdea4bb7b5db5d5a600f765dfa722d..ef976f256f585c601e4e86081c411b9fc41e2208 100644
+--- a/dist/src/dynamic/definition.d.ts
++++ b/dist/src/dynamic/definition.d.ts
+@@ -1,3 +1,4 @@
++import type { EveDefined } from "#shared/message-content.js";
+ import type { InstrumentationChannel } from "#shared/instrumentation-channel.js";
+ import type { HistoryMessage as ModelMessage } from "#shared/history-message.js";
+ import type { SessionAuth, SessionParent, SessionPredecessor } from "#context/keys.js";
+@@ -113,7 +114,7 @@ export interface DynamicContext extends DynamicModelContext {
+  */
+ declare const DYNAMIC_SENTINEL: unique symbol;
+ /** An opaque `defineDynamic()` value. Only `defineDynamic()` produces one. */
+-export interface DynamicSentinel<TResult = unknown, TContext = DynamicContext> {
++export interface DynamicSentinel<TResult = unknown, TContext = DynamicContext> extends EveDefined {
+     readonly [DYNAMIC_SENTINEL]: (ctx: TContext) => TResult | Promise<TResult>;
+ }
+ /** `defineDynamic()` typed for the folder it's authored in. */
+diff --git a/dist/src/execution/sandbox/prewarm.js b/dist/src/execution/sandbox/prewarm.js
+index 9f9ac95dd7db30e6b1abed29f3f06ef49f4d30f9..6c1b1cc5275d39a1b31c2af72873437631a7e698 100644
+--- a/dist/src/execution/sandbox/prewarm.js
++++ b/dist/src/execution/sandbox/prewarm.js
+@@ -1,2 +1,2 @@
+ import{getRuntimeCompiledArtifactsSandboxAppRoot}from"#runtime/compiled-artifacts-source.js";import{loadCompiledManifest}from"#runtime/loaders/manifest.js";import{join,relative,resolve}from"node:path";import{resolveRuntimeCompilerArtifactPaths}from"#runtime/loaders/artifact-paths.js";import{toErrorMessage}from"#shared/errors.js";import{resolveSandboxCacheDirectory}from"#internal/application/paths.js";import{getSandboxEnvironmentRuntime}from"#shared/sandbox-environment.js";import{ROOT_RUNTIME_AGENT_NODE_ID,getResolvedRuntimeAgentNode}from"#runtime/graph.js";import{shellQuote}from"#execution/sandbox/shell-quote.js";import{createSandboxProviderIdentity}from"#execution/sandbox/provider-identity.js";import{copyDirectoryAtomically}from"#execution/sandbox/bindings/local-provider-utils.js";import{writeSandboxPreparedArtifactsManifest}from"#runtime/sandbox/prepared-artifacts.js";import{createLoggingSandboxSession}from"#execution/sandbox/logging-session.js";import{createConnectionSession}from"#execution/sandbox/session.js";import{loadCompiledModuleMapFromAuthoredSource}from"#internal/authored-module-map-loader.js";import{createAuthoredSourceRuntimeCompiledArtifactsSource}from"#internal/application/runtime-compiled-artifacts-source.js";import{resolveRuntimeAgentGraph}from"#runtime/resolve-agent-graph.js";import{createSandboxProviderFiles}from"#execution/sandbox/provider-files.js";import{materializeWorkspaceDirectory}from"#runtime/workspace/seed-files.js";import{MODEL_SKILL_ROOT,resolveSandboxModelPath}from"#shared/skill-paths.js";const diskPreparedArtifactStore={async write(e){await writeSandboxPreparedArtifactsManifest(e)}};async function prewarmSandboxes(e){let t=await collectPrewarmTargets(e);if(t.length===0)return;let n=e.preparedArtifactStore??diskPreparedArtifactStore;let r=e.dispatch??(async({context:e,provider:t})=>await t.implementation.prepare(e));e.log?.(`eve: initializing ${formatSandboxTemplateCount(t.length)}...`);let i=await Promise.allSettled(t.map(async({label:t,nodeId:n,provider:i,...a})=>{let logProviderProgress=n=>{shouldLogSandboxPrewarmProgress(n)&&e.log?.(`eve: sandbox template "${t}" (${i.providerName}): ${n}`)};try{return{nodeId:n,provider:i,result:await r({context:createSandboxPrepareContext({...a,appRoot:e.appRoot,log:logProviderProgress,provider:i,storagePath:resolveSandboxCacheDirectory(e.appRoot)}),provider:i})}}catch(n){let r=formatPrewarmFailureForEnvironment({providerName:i.providerName,error:n});throw e.log?.(`eve: failed to initialize sandbox template "${t}" on provider "${i.providerName}": ${toErrorMessage(r)}`),r}}));let a=i.find(e=>e.status===`rejected`);if(a?.status===`rejected`)throw a.reason;let o=i.flatMap(e=>e.status===`fulfilled`?[{artifact:e.value.result,nodeId:e.value.nodeId,providerName:e.value.provider.providerName}]:[]);await n.write({compileDirectoryPath:e.compileDirectoryPath,entries:o}),e.log?.(`eve: initialized ${formatSandboxTemplateCount(t.length)}.`)}async function prewarmAppSandboxes(e){let t=e.compiledArtifactsSource??createAuthoredSourceRuntimeCompiledArtifactsSource(e.appRoot);if(t.kind!==`disk`)throw Error(`prewarmAppSandboxes requires disk-backed compiled artifacts.`);let n=await(e.loadAgentGraph??loadGraphFromArtifacts)({compiledArtifactsSource:t});await prewarmSandboxes({appRoot:getRuntimeCompiledArtifactsSandboxAppRoot(t)??e.appRoot,compileDirectoryPath:resolveRuntimeCompilerArtifactPaths(t.appRoot).compileDirectoryPath,compiledArtifactsSource:t,dispatch:e.dispatch,graph:n,log:e.log,preparedArtifactStore:e.preparedArtifactStore})}async function collectPrewarmTargets(e){let t=[];return await Promise.all(collectNodeSandboxes(e.graph).map(async({definition:n,nodeId:r,workspaceResourceRoot:i})=>{let a=getResolvedRuntimeAgentNode(e.graph,r).agent;let o=join(resolve(e.appRoot,relative(a.metadata.appRoot,a.metadata.agentRoot)),`sandbox`);let s=getSandboxEnvironmentRuntime(n.environment);let c=await loadSandboxProviderResources({compileDirectoryPath:e.compileDirectoryPath,workspaceResourceRoot:i});t.push({files:createSandboxProviderFiles(o),label:formatLabel(r),nodeId:r,provider:s,resources:c,sourceRevision:n.revisionHash})})),t.sort((e,t)=>e.label.localeCompare(t.label))}async function loadSandboxProviderResources(e){let{contentHash:t,logicalPath:n}=e.workspaceResourceRoot;if(t===void 0)return{};let r=`${e.compileDirectoryPath}/${n}`;return{key:t,path:r,...await materializeWorkspaceDirectory(r)}}function createSandboxPrepareContext(e){let{log:t,resources:n,storagePath:r}=e;let{prepare:i}=e.provider;let a=n.workspace??[];let o=n.skills??[];let s=n.key===void 0?void 0:n.path;return{files:e.files,isEmpty:a.length===0&&o.length===0&&i===void 0,log:t,async populate(e,n){let r=createConnectionSession(e);if(n?.mountedAt!==void 0&&s!==void 0)t(`copying workspace and skills from mounted resources`),await copyMountedResources(r,shellQuote(n.mountedAt));else if(a.length>0||o.length>0){t(`writing workspace and skills`);let bytes=e=>typeof e.content==`string`?Buffer.from(e.content):e.content;await r.writeFiles({files:[...a.map(e=>({content:bytes(e),path:r.resolvePath(e.relativePath)})),...await Promise.all(o.map(async e=>({content:bytes(e),path:await resolveSandboxModelPath({path:`${MODEL_SKILL_ROOT}/${e.relativePath}`,sandbox:r})})))]})}i!==void 0&&(t(`running sandbox preparation`),await i(createLoggingSandboxSession({log:t,session:r})))},resolveProjectPath:t=>resolve(e.appRoot,t),async resourcesDirectory(){if(n.key===void 0||s===void 0)return;let t=join(r,e.provider.providerName,`resources`,n.key);return await copyDirectoryAtomically(s,t),t},storagePath:r,templateKey(t){assertSandboxIdentity(t,`identity`,new WeakSet);for(let e of[`resources`,`sourceRevision`])if(Object.hasOwn(t,e))throw Error(`ctx.templateKey() reserves "${e}": eve adds the workspace and skill files and the sandbox source revision itself. Rename that identity field.`);let r=n.key;return createSandboxProviderIdentity({...t,resources:{skills:r===void 0?void 0:`${r}:skills`,workspace:r===void 0?void 0:`${r}:workspace`},sourceRevision:e.sourceRevision})}}}async function copyMountedResources(e,t){let n=shellQuote(e.resolvePath(`.`));let r=await e.run({command:[`set -e`,`if [ -d ${t}/workspace ]; then cp -a ${t}/workspace/. ${n}/; fi`,`if [ -d ${t}/skills ]; then`,`  mkdir -p "$HOME/.agents"`,`  rm -rf "$HOME/.agents/skills"`,`  mkdir -p "$HOME/.agents/skills"`,`  cp -a ${t}/skills/. "$HOME/.agents/skills/"`,`fi`].join(`
+-`)});if(r.exitCode!==0)throw Error(`Failed to hydrate sandbox resources: ${r.stderr||r.stdout}`)}function assertSandboxIdentity(e,t,n){if(e==null||typeof e==`function`||typeof e==`string`||typeof e==`boolean`||typeof e==`number`&&Number.isFinite(e))return;let r=typeof e==`object`?Object.getPrototypeOf(e):void 0;if(typeof e!=`object`||!(Array.isArray(e)||r===Object.prototype||r===null))throw Error(`ctx.templateKey() accepts only JSON values, plain objects, arrays, and functions, but ${t} is ${describeIdentityValue(e)}. Pass a JSON form, such as a string.`);if(n.has(e))throw Error(`ctx.templateKey() cannot hash a circular value at ${t}.`);n.add(e);for(let[r,i]of Object.entries(e))assertSandboxIdentity(i,Array.isArray(e)?`${t}[${r}]`:`${t}.${r}`,n);n.delete(e)}function describeIdentityValue(e){return typeof e==`object`&&e?`a ${e.constructor?.name??`non-plain object`}`:typeof e==`number`?String(e):`a ${typeof e}`}async function loadGraphFromArtifacts(e){let[t,n]=await Promise.all([loadCompiledManifest({compiledArtifactsSource:e.compiledArtifactsSource}),loadCompiledModuleMapFromAuthoredSource({compiledArtifactsSource:e.compiledArtifactsSource})]);return await resolveRuntimeAgentGraph({manifest:t,moduleMap:n})}function collectNodeSandboxes(e){return[...e.nodesByNodeId.entries()].flatMap(([e,t])=>{let n=t.sandboxRegistry.sandbox;return n.definition.kind===`parent`?[]:[{...n,definition:n.definition,nodeId:e}]})}function formatLabel(e){return e===ROOT_RUNTIME_AGENT_NODE_ID?`root`:e}function formatSandboxTemplateCount(e){return`${e} sandbox ${e===1?`template`:`templates`}`}function shouldLogSandboxPrewarmProgress(e){return!e.startsWith(`checking `)&&!e.startsWith(`reusing `)}function formatPrewarmFailureForEnvironment(e){return!isVercelEnvironment()||!isLocalSandboxProvider(e.providerName)?e.error:Error(`The ${e.providerName} sandbox provider is not available when deploying on Vercel. Vercel build containers cannot run local Docker containers. Use DefaultSandbox.environment() so eve selects Vercel Sandbox on Vercel, or configure VercelSandbox.environment() explicitly. Original ${e.providerName} error: ${toErrorMessage(e.error)}`,{cause:e.error})}function isVercelEnvironment(){return!!process.env.VERCEL?.trim()}function isLocalSandboxProvider(e){return e===`docker`}export{createSandboxPrepareContext,prewarmAppSandboxes};
+\ No newline at end of file
++`)});if(r.exitCode!==0)throw Error(`Failed to hydrate sandbox resources: ${r.stderr||r.stdout}`)}function assertSandboxIdentity(e,t,n){if(e==null||typeof e==`function`||typeof e==`string`||typeof e==`boolean`||typeof e==`number`&&Number.isFinite(e))return;let r=typeof e==`object`?Object.getPrototypeOf(e):void 0;if(typeof e!=`object`||!(Array.isArray(e)||r===Object.prototype||r===null))throw Error(`ctx.templateKey() accepts only JSON values, plain objects, arrays, and functions, but ${t} is ${describeIdentityValue(e)}. Pass a JSON form, such as a string.`);if(n.has(e))throw Error(`ctx.templateKey() cannot hash a circular value at ${t}.`);n.add(e);for(let[r,i]of Object.entries(e))assertSandboxIdentity(i,Array.isArray(e)?`${t}[${r}]`:`${t}.${r}`,n);n.delete(e)}function describeIdentityValue(e){return typeof e==`object`&&e?`a ${e.constructor?.name??`non-plain object`}`:typeof e==`number`?String(e):`a ${typeof e}`}async function loadGraphFromArtifacts(e){let[t,n]=await Promise.all([loadCompiledManifest({compiledArtifactsSource:e.compiledArtifactsSource}),loadCompiledModuleMapFromAuthoredSource({compiledArtifactsSource:e.compiledArtifactsSource,sharedModuleGraph:!0})]);return await resolveRuntimeAgentGraph({manifest:t,moduleMap:n})}function collectNodeSandboxes(e){return[...e.nodesByNodeId.entries()].flatMap(([e,t])=>{let n=t.sandboxRegistry.sandbox;return n.definition.kind===`parent`?[]:[{...n,definition:n.definition,nodeId:e}]})}function formatLabel(e){return e===ROOT_RUNTIME_AGENT_NODE_ID?`root`:e}function formatSandboxTemplateCount(e){return`${e} sandbox ${e===1?`template`:`templates`}`}function shouldLogSandboxPrewarmProgress(e){return!e.startsWith(`checking `)&&!e.startsWith(`reusing `)}function formatPrewarmFailureForEnvironment(e){return!isVercelEnvironment()||!isLocalSandboxProvider(e.providerName)?e.error:Error(`The ${e.providerName} sandbox provider is not available when deploying on Vercel. Vercel build containers cannot run local Docker containers. Use DefaultSandbox.environment() so eve selects Vercel Sandbox on Vercel, or configure VercelSandbox.environment() explicitly. Original ${e.providerName} error: ${toErrorMessage(e.error)}`,{cause:e.error})}function isVercelEnvironment(){return!!process.env.VERCEL?.trim()}function isLocalSandboxProvider(e){return e===`docker`}export{createSandboxPrepareContext,prewarmAppSandboxes};
+\ No newline at end of file
+diff --git a/dist/src/internal/authored-module-map-loader.js b/dist/src/internal/authored-module-map-loader.js
+index 1bbbdcfadbefe8dc640d3620ae2722801a748488..18ba4c96e217b1e450c0a4bab519c349b34609d8 100644
+--- a/dist/src/internal/authored-module-map-loader.js
++++ b/dist/src/internal/authored-module-map-loader.js
+@@ -1 +1 @@
+-import{createHash,randomUUID}from"node:crypto";import{mkdir,unlink,writeFile}from"node:fs/promises";import{loadCompiledManifest}from"#runtime/loaders/manifest.js";import{join,relative,resolve}from"node:path";import{pathToFileURL}from"node:url";import{ROOT_COMPILED_AGENT_NODE_ID}from"#compiler/manifest.js";import{collectRuntimeModuleBindingsForManifest,compiledModuleMapSchema,resolveExtensionBindingMountId}from"#compiler/module-map.js";import{memoizeModuleNamespaceFactories}from"#compiler/source-graph.js";import{formatValidationError}from"#runtime/validation.js";import{bundleAuthoredModuleMapForGeneration,loadAuthoredModuleNamespace}from"#internal/authored-module-loader.js";import{loadFrameworkProgrammaticModule}from"#framework/sources/registry.js";import{readMaterializedAuthoredModuleIndex}from"#internal/materialized-authored-modules.js";import{renameWithTransientBusyRetry}from"#shared/rename-with-retry.js";async function loadCompiledModuleMapFromAuthoredSource(e){return await hydrateCompiledModuleMapFromManifest(await loadCompiledManifest({compiledArtifactsSource:e.compiledArtifactsSource}),e.compiledArtifactsSource.appRoot,e.authoredAppRoot)}async function hydrateCompiledModuleMapFromManifest(e,t,n=e.appRoot){let r=await readMaterializedAuthoredModuleIndex(t);if(r!==void 0)return await loadMaterializedCompiledModuleMap({moduleMapPath:r.moduleMap,runtimeAppRoot:t});if([e,...e.subagents.map(e=>e.agent)].some(e=>e.extensionMounts.length>0)){let r=join(t,`.eve`,`compile`,`authored-module-map.mjs`);let{code:i}=await bundleAuthoredModuleMapForGeneration({appRoot:n,manifest:e,moduleMapPath:r,resolveExternalPaths:!0});let a=`authored-module-map-${createHash(`sha256`).update(i).digest(`hex`)}.mjs`;let o=join(t,`.eve`,`compile`,a);await mkdir(join(t,`.eve`,`compile`),{recursive:!0});let s=`${o}.${randomUUID()}.tmp`;try{await writeFile(s,i,{flag:`wx`}),await renameWithTransientBusyRetry(s,o)}finally{await unlink(s).catch(e=>{if(e.code!==`ENOENT`)throw e})}return await loadMaterializedCompiledModuleMap({moduleMapPath:a,runtimeAppRoot:t,instanceId:randomUUID()})}let i={};let a=[{manifest:e,nodeId:ROOT_COMPILED_AGENT_NODE_ID},...[...e.subagents].sort((e,t)=>e.nodeId.localeCompare(t.nodeId)).map(e=>({manifest:e.agent,nodeId:e.nodeId}))];for(let t of a)i[t.nodeId]={modules:await hydrateCompiledNodeScope(t.manifest,n,t=>resolve(n,relative(e.appRoot,t)))};return{nodes:i}}async function hydrateCompiledNodeScope(e,t,n){let r={};for(let{binding:i,sourceId:a}of collectRuntimeModuleBindingsForManifest(e))r[a]=i.backing.kind===`programmatic`?await loadFrameworkProgrammaticModule(i.backing):memoizeModuleNamespaceFactories(await loadAuthoredModuleNamespace(n(i.backing.sourcePath),{appRoot:i.owner.kind===`application`?t:void 0,externalDependencies:i.backing.externalDependencies,extension:(()=>{let e=resolveExtensionBindingMountId(i);return e===void 0?void 0:{mountId:e}})()}));return r}async function loadMaterializedCompiledModuleMap(e){let t=join(e.runtimeAppRoot,`.eve`,`compile`,e.moduleMapPath);let n=await import(`${pathToFileURL(t).href}?generation=${encodeURIComponent(e.instanceId??e.moduleMapPath)}`);let r=compiledModuleMapSchema.safeParse(n.moduleMap??n.default);if(!r.success)throw Error(`Expected materialized authored module map "${t}" to export a valid compiled eve module map. ${formatValidationError(r.error)}`);return r.data}export{loadCompiledModuleMapFromAuthoredSource};
+\ No newline at end of file
++import{createHash,randomUUID}from"node:crypto";import{mkdir,unlink,writeFile}from"node:fs/promises";import{loadCompiledManifest}from"#runtime/loaders/manifest.js";import{join,relative,resolve}from"node:path";import{pathToFileURL}from"node:url";import{ROOT_COMPILED_AGENT_NODE_ID}from"#compiler/manifest.js";import{collectRuntimeModuleBindingsForManifest,compiledModuleMapSchema,resolveExtensionBindingMountId}from"#compiler/module-map.js";import{memoizeModuleNamespaceFactories}from"#compiler/source-graph.js";import{formatValidationError}from"#runtime/validation.js";import{bundleAuthoredModuleMapForGeneration,loadAuthoredModuleNamespace}from"#internal/authored-module-loader.js";import{loadFrameworkProgrammaticModule}from"#framework/sources/registry.js";import{readMaterializedAuthoredModuleIndex}from"#internal/materialized-authored-modules.js";import{renameWithTransientBusyRetry}from"#shared/rename-with-retry.js";import{createAuthoredModuleGraph}from"#internal/authored-module-graph.js";async function loadCompiledModuleMapFromAuthoredSource(e){return await hydrateCompiledModuleMapFromManifest(await loadCompiledManifest({compiledArtifactsSource:e.compiledArtifactsSource}),e.compiledArtifactsSource.appRoot,e.authoredAppRoot,e.sharedModuleGraph===!0)}async function hydrateCompiledModuleMapFromManifest(e,t,n=e.appRoot,g=!1){let r=await readMaterializedAuthoredModuleIndex(t);if(r!==void 0)return await loadMaterializedCompiledModuleMap({moduleMapPath:r.moduleMap,runtimeAppRoot:t});if([e,...e.subagents.map(e=>e.agent)].some(e=>e.extensionMounts.length>0)){let r=join(t,`.eve`,`compile`,`authored-module-map.mjs`);let{code:i}=await bundleAuthoredModuleMapForGeneration({appRoot:n,manifest:e,moduleMapPath:r,resolveExternalPaths:!0});let a=`authored-module-map-${createHash(`sha256`).update(i).digest(`hex`)}.mjs`;let o=join(t,`.eve`,`compile`,a);await mkdir(join(t,`.eve`,`compile`),{recursive:!0});let s=`${o}.${randomUUID()}.tmp`;try{await writeFile(s,i,{flag:`wx`}),await renameWithTransientBusyRetry(s,o)}finally{await unlink(s).catch(e=>{if(e.code!==`ENOENT`)throw e})}return await loadMaterializedCompiledModuleMap({moduleMapPath:a,runtimeAppRoot:t,instanceId:randomUUID()})}let i={};let a=[{manifest:e,nodeId:ROOT_COMPILED_AGENT_NODE_ID},...[...e.subagents].sort((e,t)=>e.nodeId.localeCompare(t.nodeId)).map(e=>({manifest:e.agent,nodeId:e.nodeId}))];let p=t=>resolve(n,relative(e.appRoot,t));let s=g?createAuthoredModuleGraph(a.flatMap(t=>collectRuntimeModuleBindingsForManifest(t.manifest).flatMap(({binding:t})=>isSharedGraphBinding(t)?[p(t.backing.sourcePath)]:[])),{appRoot:n}):void 0;for(let t of a)i[t.nodeId]={modules:await hydrateCompiledNodeScope(t.manifest,n,p,s)};return{nodes:i}}function isSharedGraphBinding(e){return e.backing.kind!==`programmatic`&&e.owner.kind===`application`&&resolveExtensionBindingMountId(e)===void 0}async function hydrateCompiledNodeScope(e,t,n,s){let r={};for(let{binding:i,sourceId:a}of collectRuntimeModuleBindingsForManifest(e))r[a]=i.backing.kind===`programmatic`?await loadFrameworkProgrammaticModule(i.backing):memoizeModuleNamespaceFactories(await loadAuthoredModuleNamespace(n(i.backing.sourcePath),{appRoot:i.owner.kind===`application`?t:void 0,externalDependencies:i.backing.externalDependencies,graph:s!==void 0&&isSharedGraphBinding(i)?s:void 0,extension:(()=>{let e=resolveExtensionBindingMountId(i);return e===void 0?void 0:{mountId:e}})()}));return r}async function loadMaterializedCompiledModuleMap(e){let t=join(e.runtimeAppRoot,`.eve`,`compile`,e.moduleMapPath);let n=await import(`${pathToFileURL(t).href}?generation=${encodeURIComponent(e.instanceId??e.moduleMapPath)}`);let r=compiledModuleMapSchema.safeParse(n.moduleMap??n.default);if(!r.success)throw Error(`Expected materialized authored module map "${t}" to export a valid compiled eve module map. ${formatValidationError(r.error)}`);return r.data}export{loadCompiledModuleMapFromAuthoredSource};
+\ No newline at end of file
+diff --git a/dist/src/protocol/session-events/families/response.d.ts b/dist/src/protocol/session-events/families/response.d.ts
+index 92fc6d1797626d9e31ad3d2a0b53dd31512cb0e5..46ca60f550247a50e3f20fd3e65c29c32201ab22 100644
+--- a/dist/src/protocol/session-events/families/response.d.ts
++++ b/dist/src/protocol/session-events/families/response.d.ts
+@@ -1,9 +1,10 @@
++import type { EveModelWords } from "#shared/message-content.js";
+ import { z } from "#compiled/zod/index.js";
+ import type { Envelope } from "../envelope.js";
+ /** A person's answer. A sign-in callback's response carries none: its payload stays private. */
+ export interface ResponseValue {
+     readonly optionId?: string;
+-    readonly text?: string;
++    readonly text?: EveModelWords;
+ }
+ /**
+  * A person's answer to an interaction: the option they chose, what they wrote, or both. It's
+diff --git a/dist/src/public/channels/index.d.ts b/dist/src/public/channels/index.d.ts
+index 207632bbb158081b8607a1c1d57e02dac2747d37..d4ec50b10101e86dd87575f3c3b3cc6e8d3da89c 100644
+--- a/dist/src/public/channels/index.d.ts
++++ b/dist/src/public/channels/index.d.ts
+@@ -2,7 +2,8 @@ export { InvalidSessionHistoryError, type SessionHistoryMessage } from "#shared/
+ export { defineChannel, disableRoute, GET, HEAD, OPTIONS, POST, PUT, PATCH, DELETE, WS, type AttachSessionFn, SessionStrandedError, type Channel, type ChannelAudience, type AudienceCaller, type AudienceContext, type ConversationEnvironment, type ChannelFrom, type ChannelReceiveContext, type ChannelResolveSession, type ChannelRespondOptions, type ChannelCreateOptions, type ChannelCreateResult, type ChannelSendOptions, type ChannelSource, type ChannelCors, type ChannelCorsOptions, type ChannelDefinition, type ChannelDelivery, type DisabledRouteSentinel, type ChannelContext, type ChannelContinuationOps, type ChannelEvents, type InferChannelMetadata, type TurnPolicy, type RouteDefinition, type RouteHandlerArgs, type AgentDescription, type AgentSkillDescription, type AgentSkillFileDescription, type AgentToolDescription, type InvokeToolFn, type InvokeToolOptions, type InvokeToolResult, type HttpRouteDefinition, type WebSocketMessage, type WebSocketPeer, type WebSocketRouteDefinition, type WebSocketRouteHandler, type WebSocketRouteHooks, type WebSocketUpgradeRequest, type WebSocketUpgradeResult, type ChannelCommitHandler, type ChannelEventContext, type CommittedLine, } from "#public/definitions/channel.js";
+ export { attachmentError } from "#public/channels/attachment-error.js";
+ export type { FetchFileContext, FetchFileFunction, FetchFileResult, } from "#shared/channel-definition.js";
+-export type { MessageContent, MessageFilePart, MessagePart, MessageTextPart, } from "#shared/message-content.js";
++export type { MessageContent, MessageFilePart, MessagePart, MessageTextPart, EveHistoryMessage, EveModelFile, EveModelFilePart, EveModelMessage, EveModelSchema, EveModelTextPart, EveDefined, EveModelWords, EveSink, } from "#shared/message-content.js";
++export type { EveSessionSinks } from "#channel/session.js"; export type { EveSourceSinks } from "#channel/channel-operations.js"; export type { EveTargetSinks } from "#channel/cross-channel-receive.js"; export type { EveContinueSinks } from "#public/definitions/hook.js"; export type { EveAgentSinks } from "#tools/workflow-definition.js";
+ export { createWebSocketUpgradeServer, type WebSocketUpgradeServerBridge, } from "#channel/websocket-upgrade-server.js";
+ import type { Channel, InferChannelMetadata } from "#public/definitions/channel.js";
+ import type { InstrumentationChannel } from "#shared/instrumentation-channel.js";
+diff --git a/dist/src/public/definitions/agent.d.ts b/dist/src/public/definitions/agent.d.ts
+index 99ad32a729c4293f19a7aa1db81ce27d7ace3583..77947c1f4f7a1e1047aa3b4fdcbeb946d3100312 100644
+--- a/dist/src/public/definitions/agent.d.ts
++++ b/dist/src/public/definitions/agent.d.ts
+@@ -1,3 +1,4 @@
++import type { EveDefined, EveModelWords } from "#shared/message-content.js";
+ import type { PublicAgentDefinition, PublicAgentStaticModelDefinition } from "#shared/agent-definition.js";
+ import type { ExactDefinition } from "#public/definitions/exact.js";
+ import type { RemoteAgentDefinition } from "#public/definitions/remote-agent.js";
+@@ -32,7 +33,7 @@ export type DefinedAgent<TAgent extends AgentDefinition = AgentDefinition> = TAg
+ export type DynamicLocalSubagentDefinition = DefinedAgent<Extract<AgentDefinition, {
+     readonly model: PublicAgentStaticModelDefinition;
+ }> & {
+-    readonly description: string;
++    readonly description: EveModelWords;
+ }>;
+ /** Definition a dynamic subagent resolver may select at runtime. */
+ export type DynamicSubagentDefinition = DynamicLocalSubagentDefinition | RemoteAgentDefinition;
+@@ -62,6 +63,6 @@ export declare const defineDynamic: typeof defineDynamicBase;
+  * at compile time from `manifest.agentId` (the package name or app-root
+  * basename), so do not author a `name` field.
+  */
+-export declare function defineAgent<TAgent extends AgentDefinition>(definition: ExactDefinition<TAgent, AgentDefinition>): DefinedAgent<TAgent>;
++export declare function defineAgent<TAgent extends AgentDefinition>(definition: ExactDefinition<TAgent, AgentDefinition>): DefinedAgent<TAgent> & EveDefined;
+ /** Whether `value` came from {@link defineAgent}. */
+ export declare function isDefinedAgent(value: unknown): value is DefinedAgent;
+diff --git a/dist/src/public/definitions/connections/mcp.d.ts b/dist/src/public/definitions/connections/mcp.d.ts
+index 93f3042e244bb69730c876a8a78d6571ae7ea005..99594b64d6a5807b96f679edfc315782351b0478 100644
+--- a/dist/src/public/definitions/connections/mcp.d.ts
++++ b/dist/src/public/definitions/connections/mcp.d.ts
+@@ -1,3 +1,4 @@
++import type { EveModelWords } from "#shared/message-content.js";
+ import type { ConnectionEvents } from "#public/definitions/connections/events.js";
+ import type { ConnectionAuthDefinition, HeadersDefinition, ToolFilterDefinition } from "#shared/connection-types.js";
+ import type { ConnectionToolCallDefinition } from "#public/definitions/connections/tool-call.js";
+@@ -48,7 +49,7 @@ export interface McpClientConnectionDefinition {
+      * The model sees it in the catalog listing eve announces, so it can
+      * choose which connection to search with `eve__search`.
+      */
+-    readonly description: string;
++    readonly description: EveModelWords;
+     /**
+      * Auth strategy for the MCP server. The runtime sends the
+      * resolved token as `Authorization: Bearer <token>`.
+diff --git a/dist/src/public/definitions/connections/openapi.d.ts b/dist/src/public/definitions/connections/openapi.d.ts
+index 95f25ef7c3a59d099ac59c0bf4587e7e5ba137fc..cec985c38ef29361419f2f27611e34c6704e9c1a 100644
+--- a/dist/src/public/definitions/connections/openapi.d.ts
++++ b/dist/src/public/definitions/connections/openapi.d.ts
+@@ -1,3 +1,4 @@
++import type { EveModelSchema, EveModelWords } from "#shared/message-content.js";
+ import type { ConnectionAuthDefinition, HeadersDefinition, ToolFilterDefinition } from "#shared/connection-types.js";
+ import type { Approval } from "#public/definitions/approval.js";
+ import type { ConnectionToolCallDefinition } from "#public/definitions/connections/tool-call.js";
+@@ -6,7 +7,7 @@ import type { ConnectionToolCallDefinition } from "#public/definitions/connectio
+  * runtime fetches on first use, or an already-parsed OpenAPI 3.x /
+  * Swagger 2.0 object.
+  */
+-export type OpenAPISpecSource = string | Record<string, unknown>;
++export type OpenAPISpecSource = EveModelSchema;
+ /**
+  * Public definition for an OpenAPI connection authored in
+  * `connections/*.ts`.
+@@ -49,7 +50,7 @@ export interface OpenAPIConnectionDefinition {
+      * The model sees it in the catalog listing eve announces, so it can
+      * choose which connection to search.
+      */
+-    readonly description: string;
++    readonly description: EveModelWords;
+     /**
+      * Auth strategy for the API. The runtime sends the resolved token as
+      * `Authorization: Bearer <token>`.
+diff --git a/dist/src/public/definitions/hook.d.ts b/dist/src/public/definitions/hook.d.ts
+index b2961d3556c6f1e246aff72517708cb02a3e1273..5c00d0761ea23cc71cccda55e8fa9f807baef9ea 100644
+--- a/dist/src/public/definitions/hook.d.ts
++++ b/dist/src/public/definitions/hook.d.ts
+@@ -1,3 +1,4 @@
++import type { EveModelMessage, EveSink } from "#shared/message-content.js";
+ import type { AuthoringEventType } from "#protocol/session-events/authoring.js";
+ import type { SessionEvent } from "../../protocol/session-event.js";
+ import type { FactPosition } from "../../protocol/session-events/envelope.js";
+@@ -134,7 +135,7 @@ export interface HookContinue {
+      * receipt: the delivery doesn't exist until the session admits it. Like other hook effects, it's
+      * lost if the step is interrupted before it's saved. Throws after the handler has settled.
+      */
+-    continue(message: MessageContent, options?: HookContinueOptions): HookContinueResult;
++    readonly continue: EveSink<"hook.continue">;
+ }
+ /**
+  * Handler for one accepted session event. `TEvent` is one variant of {@link HookEvent}, which
+@@ -182,3 +183,7 @@ export declare function defineHook<const T extends HookDefinition>(definition: E
+  */
+ export declare function assertHookForm(value: unknown, subject: string): void;
+ export {};
++/** UltraAgent's patch: a hook's own `continue`, as eve runs it; only the app's registry door calls it. */
++export interface EveContinueSinks {
++    continue(message: EveModelMessage, options?: HookContinueOptions): HookContinueResult;
++}
+diff --git a/dist/src/public/definitions/instructions.d.ts b/dist/src/public/definitions/instructions.d.ts
+index fcc3a4b867390faef9c6c64fdbb991274d15068a..03d3c019f6b287694ba9e82b181c059f2ec5061b 100644
+--- a/dist/src/public/definitions/instructions.d.ts
++++ b/dist/src/public/definitions/instructions.d.ts
+@@ -1,3 +1,4 @@
++import type { EveDefined } from "#shared/message-content.js";
+ import { type DefineDynamic } from "#dynamic/definition.js";
+ import type { ExactDefinition } from "#public/definitions/exact.js";
+ import { type PublicInstructionsDefinition } from "#shared/instructions-definition.js";
+@@ -12,7 +13,7 @@ export type InstructionsDefinition = Readonly<PublicInstructionsDefinition>;
+  * instruction lifecycle can validate that a resolver return came through
+  * this helper.
+  */
+-export declare function defineInstructions<TInstructions extends InstructionsDefinition>(definition: ExactDefinition<TInstructions, InstructionsDefinition>): TInstructions;
++export declare function defineInstructions<TInstructions extends InstructionsDefinition>(definition: ExactDefinition<TInstructions, InstructionsDefinition>): TInstructions & EveDefined;
+ export type DynamicInstructionsResult = InstructionsDefinition | null;
+ /** `defineDynamic()` for `agent/instructions/`: returns `defineInstructions()` or `null`. */
+ export declare const defineDynamic: DefineDynamic<DynamicInstructionsResult>;
+diff --git a/dist/src/public/definitions/remote-agent.d.ts b/dist/src/public/definitions/remote-agent.d.ts
+index c034b5a3b40d5bff6746abafeeab8def8e813e3b..4a095ba191d916a3fd57953536e91a931f9d14a9 100644
+--- a/dist/src/public/definitions/remote-agent.d.ts
++++ b/dist/src/public/definitions/remote-agent.d.ts
+@@ -1,3 +1,4 @@
++import type { EveModelWords } from "#shared/message-content.js";
+ import type { HeadersValue } from "#client/types.js";
+ import type { OutboundAuthFn } from "#public/agents/auth.js";
+ import type { AgentToolExposure } from "#shared/agent-definition.js";
+@@ -17,7 +18,7 @@ export interface RemoteAgentDefinition {
+     /**
+      * The parent agent reads this as the lowered subagent tool's description.
+      */
+-    readonly description: string;
++    readonly description: EveModelWords;
+     /**
+      * Forwards the dispatching turn's session principal to the remote
+      * deployment as the `forwardedPrincipal` session-request body field, so
+diff --git a/dist/src/public/definitions/skill.d.ts b/dist/src/public/definitions/skill.d.ts
+index f3a875050b614668553bc5be9002d218c0ff37ba..9bc2206dd3ce87af5b1be97c5c6827193b4f6a16 100644
+--- a/dist/src/public/definitions/skill.d.ts
++++ b/dist/src/public/definitions/skill.d.ts
+@@ -1,3 +1,4 @@
++import type { EveDefined } from "#shared/message-content.js";
+ import { type DefineDynamic } from "#dynamic/definition.js";
+ import type { NamedSkillDefinition, SkillFileContent, SkillPackageDefinition } from "#shared/skill-definition.js";
+ import type { ExactDefinition } from "#public/definitions/exact.js";
+@@ -19,7 +20,7 @@ export type SkillDefinition = SkillPackageDefinition;
+  * the brand stamp lets the lifecycle code detect single-entry vs
+  * map-of-entries return shapes.
+  */
+-export declare function defineSkill<TSkill extends SkillDefinition>(definition: ExactDefinition<TSkill, SkillDefinition>): TSkill;
++export declare function defineSkill<TSkill extends SkillDefinition>(definition: ExactDefinition<TSkill, SkillDefinition>): TSkill & EveDefined;
+ /** What a dynamic skill resolver returns: one skill named after the file, a map, or `null`. */
+ export type DynamicSkillResult = SkillPackageDefinition | Readonly<Record<string, SkillPackageDefinition>> | null;
+ /** `defineDynamic()` for `agent/skills/`: returns a skill, a map of them, or `null`. */
+diff --git a/dist/src/public/definitions/workspace-agent.d.ts b/dist/src/public/definitions/workspace-agent.d.ts
+index 513aa913c88ebaeaa483dc79910de5d114ab336c..7b6d4f924721dd816ebee0911830a17b2cc6467c 100644
+--- a/dist/src/public/definitions/workspace-agent.d.ts
++++ b/dist/src/public/definitions/workspace-agent.d.ts
+@@ -1,3 +1,4 @@
++import type { EveModelWords } from "#shared/message-content.js";
+ import type { HeadersValue } from "#client/types.js";
+ import { type OutboundAuthFn } from "#public/agents/auth.js";
+ import { type RemoteAgentDefinition, type RemoteAgentUrl } from "#public/definitions/remote-agent.js";
+@@ -11,7 +12,7 @@ export interface WorkspaceAgentTransport {
+ /** A workspace peer exposed as one remote subagent. */
+ export interface WorkspaceAgentDefinition {
+     /** Overrides the peer agent's description in the parent's tool definition. */
+-    readonly description?: string;
++    readonly description?: EveModelWords;
+     readonly forwardPrincipal?: boolean;
+     /** Name of the peer workspace member, such as `research`. */
+     readonly name: string;
+diff --git a/dist/src/public/memory/index.d.ts b/dist/src/public/memory/index.d.ts
+index 477a8f44c0a29eac2880d222a6f94424d9ba0017..252101e8670df76345636a28f83eba0e8b82e649 100644
+--- a/dist/src/public/memory/index.d.ts
++++ b/dist/src/public/memory/index.d.ts
+@@ -1,3 +1,4 @@
++import type { EveDefined, EveModelWords } from "#shared/message-content.js";
+ import type { InstrumentationChannel } from "#shared/instrumentation-channel.js";
+ import type { HistoryMessage as ModelMessage } from "#shared/history-message.js";
+ import type { SessionAuth } from "#context/keys.js";
+@@ -28,7 +29,7 @@ export interface MemoryScope {
+     readonly value: string | readonly string[];
+ }
+ export interface MemoryRecallMessage {
+-    readonly content: string;
++    readonly content: EveModelWords;
+     readonly id?: string;
+ }
+ export type MemoryRecallResult = {
+@@ -89,7 +90,7 @@ export interface MemoryProvider {
+     readonly tools?: (context: MemoryToolsContext) => Promise<MemoryToolSet | null>;
+ }
+ export interface MemoryDefinition {
+-    readonly description?: string;
++    readonly description?: EveModelWords;
+     readonly namespace?: MemoryNamespaceDefinition;
+     readonly provider: MemoryProvider;
+     readonly scope: MemoryScopeDefinition;
+@@ -98,5 +99,5 @@ export type DefinedMemory<T extends MemoryDefinition = MemoryDefinition> = T & {
+     readonly [MEMORY_DEFINITION_BRAND]: true;
+ };
+ export declare function defineMemoryProvider<const T extends MemoryProvider>(provider: ExactDefinition<T, MemoryProvider>): T;
+-export declare function defineMemory<const T extends MemoryDefinition>(definition: ExactDefinition<T, MemoryDefinition>): DefinedMemory<T>;
++export declare function defineMemory<const T extends MemoryDefinition>(definition: ExactDefinition<T, MemoryDefinition>): DefinedMemory<T> & EveDefined;
+ export declare function defaultNamespace(context: MemoryNamespaceContext): string;
+diff --git a/dist/src/shared/agent-definition.d.ts b/dist/src/shared/agent-definition.d.ts
+index 559494d9556639aa1b01ac0dda9d6e9010a890e5..643e38669a86025fd78ac4445034a9ba36acf4a7 100644
+--- a/dist/src/shared/agent-definition.d.ts
++++ b/dist/src/shared/agent-definition.d.ts
+@@ -1,3 +1,4 @@
++import type { EveModelWords } from "#shared/message-content.js";
+ import type { JsonObject } from "#shared/json.js";
+ import type { ApprovalPolicy } from "#approval/definition.js";
+ import type { ModuleSourceRef } from "#shared/source-ref.js";
+@@ -342,7 +343,7 @@ type PublicAgentDefinitionBase = {
+      * subagents (authored under `subagents/<id>/agent.ts`): surfaced to
+      * the parent agent as the lowered subagent tool's description.
+      */
+-    readonly description?: string;
++    readonly description?: EveModelWords;
+     /**
+      * One approval policy for every call this agent's model makes: authored, built-in, extension,
+      * dynamic, workflow, and connection tools, and subagents. It runs beside each entry's own
+diff --git a/dist/src/shared/channel-definition.d.ts b/dist/src/shared/channel-definition.d.ts
+index b558ac63b1130b6910d70bb0b28defd5ddc1894c..1d357a70a196663a53526c06a1b51516a2fa430f 100644
+--- a/dist/src/shared/channel-definition.d.ts
++++ b/dist/src/shared/channel-definition.d.ts
+@@ -1,3 +1,4 @@
++import type { EveModelMessage } from "#shared/message-content.js";
+ import { type ChannelCors } from "#channel/cors.js";
+ import type { MessageContent } from "#shared/message-content.js";
+ import type { ChannelReceiveContext } from "#channel/channel-operations.js";
+@@ -36,7 +37,7 @@ export type FetchFileFunction = (url: string, context?: FetchFileContext) => Pro
+  * schedule proactively routes a message to it.
+  */
+ export type GenericReceiveInput<TReceiveTarget = Record<string, unknown>> = SessionSendOptions & {
+-    readonly message: MessageContent;
++    readonly message: EveModelMessage;
+     readonly target: Readonly<TReceiveTarget>;
+ };
+ /**
+diff --git a/dist/src/shared/channel-delivery.d.ts b/dist/src/shared/channel-delivery.d.ts
+index 8b0a5572c5a3483736fcc7b311dae3003eea10cd..76c372002b598ce60f51f24b581257a0fda87e80 100644
+--- a/dist/src/shared/channel-delivery.d.ts
++++ b/dist/src/shared/channel-delivery.d.ts
+@@ -1,3 +1,4 @@
++import type { EveModelMessage, EveModelSchema, EveModelWords } from "#shared/message-content.js";
+ import type { Answer } from "#shared/input.js";
+ import type { JsonObject } from "#shared/json.js";
+ import type { MessageContent } from "#shared/message-content.js";
+@@ -6,11 +7,11 @@ export interface ChannelDelivery<TState = undefined> {
+     readonly message?: MessageContent;
+     readonly answers?: readonly Answer[];
+     /** Context persisted in history before this delivery's message. */
+-    readonly context?: readonly string[];
++    readonly context?: readonly EveModelWords[];
+     /** JSON schema the turn's result must match. */
+-    readonly outputSchema?: JsonObject;
++    readonly outputSchema?: EveModelSchema;
+     /** Per-delivery state; the hook chooses what to merge into durable channel state. */
+     readonly state?: Partial<TState>;
+ }
+ /** What a `deliver` hook may return. Channel state changes go through `channel.state`. */
+-export type ChannelDeliveryReplacement = Omit<ChannelDelivery, "state">;
++export type ChannelDeliveryReplacement = Omit<ChannelDelivery, "state" | "message"> & { readonly message?: EveModelMessage; };
+diff --git a/dist/src/shared/input.d.ts b/dist/src/shared/input.d.ts
+index 4fa8bb1436677051c80ee484580a7682f9f6cb4b..c4d1d363cb8f5768a873b5ef05fba16fb38cb7b3 100644
+--- a/dist/src/shared/input.d.ts
++++ b/dist/src/shared/input.d.ts
+@@ -9,7 +9,7 @@ export declare const answerSchema: z.ZodObject<{
+ }, z.core.$strict>;
+ declare const validatedAnswerBrand: unique symbol;
+ /** An answer proven to match the strict durable wire schema. */
+-export type ValidatedAnswer = Answer & {
++export type ValidatedAnswer = Omit<Answer, "text"> & { readonly text?: string } & {
+     readonly [validatedAnswerBrand]: true;
+ };
+ /** Parses one answer and preserves schema validation in its static type. */
+diff --git a/dist/src/shared/instructions-definition.d.ts b/dist/src/shared/instructions-definition.d.ts
+index 8cf44c0a038777b393dbca25142789b206905a79..8aaf8db6f367c38d02131144e392817b63c27d21 100644
+--- a/dist/src/shared/instructions-definition.d.ts
++++ b/dist/src/shared/instructions-definition.d.ts
+@@ -1,3 +1,4 @@
++import type { EveModelWords } from "#shared/message-content.js";
+ /**
+  * Public definition for an instructions prompt authored in markdown or
+  * TypeScript.
+@@ -9,7 +10,7 @@
+  * the resulting content into the compiled manifest.
+  */
+ export interface PublicInstructionsDefinition {
+-    readonly content: string;
++    readonly content: EveModelWords;
+     readonly role?: "system" | "user";
+ }
+ export type InstructionsRole = "system" | "user";
+diff --git a/dist/src/shared/message-content.d.ts b/dist/src/shared/message-content.d.ts
+index 4b9694485785e828fdf52e4d9b6de89b2e50ccd3..6ca20538b7da02f9a5bc75fa67120731cc4c511c 100644
+--- a/dist/src/shared/message-content.d.ts
++++ b/dist/src/shared/message-content.d.ts
+@@ -17,3 +17,24 @@ export interface MessageFilePart<TData extends Uint8Array | ArrayBuffer | string
+ export type MessagePart<TData extends MessageFilePart["data"] = MessageFilePart["data"]> = MessageTextPart | MessageFilePart<TData>;
+ /** What a person sends: text, or text and files. */
+ export type MessageContent<TData extends MessageFilePart["data"] = MessageFilePart["data"]> = string | readonly MessagePart<TData>[];
++
++declare const eveModelWords: unique symbol;
++/** UltraAgent's type-only patch: words a model reads, as eve is handed them. Only the app's registry door makes one. */
++export interface EveModelWords { readonly [eveModelWords]: "eve-model-words"; }
++declare const eveModelSchema: unique symbol;
++/** UltraAgent's patch: a structured answer's JSON Schema, whose descriptions a model reads. */
++export interface EveModelSchema { readonly [eveModelSchema]: "eve-model-schema"; }
++declare const eveModelFile: unique symbol;
++/** UltraAgent's patch: a file a model reads, as the app's door hands it on. */
++export interface EveModelFile { readonly [eveModelFile]: "eve-model-file"; }
++export interface EveModelTextPart { readonly type: "text"; readonly text: EveModelWords; }
++export interface EveModelFilePart { readonly type: "file"; readonly mediaType: EveModelWords; readonly filename?: EveModelWords; readonly data: EveModelFile; }
++/** UltraAgent's patch: a message a model reads, as our code hands it to eve. */
++export type EveModelMessage = EveModelWords | readonly (EveModelTextPart | EveModelFilePart)[];
++/** UltraAgent's patch: one prior turn, as `history` seeds it. */
++export interface EveHistoryMessage { readonly id?: string; readonly role: "user" | "assistant"; readonly text: EveModelWords; }
++declare const eveSink: unique symbol;
++/** UltraAgent's patch: a place a handle hands a model words, which only the app's door calls, by its `Eve*Sinks` signature; not callable here, so no wider view of the handle can take it. */
++export interface EveSink<TName extends string> { readonly [eveSink]: TName; }
++/** UltraAgent's patch: what one of eve's definers made, which eve reads from a module's default export by its shape; a private brand, so a spread of one, or an object written in its place, is none. */
++export declare class EveDefined { #defined: true; }
+diff --git a/dist/src/shared/schedule-definition.d.ts b/dist/src/shared/schedule-definition.d.ts
+index b97d229c51cae81432c5b09d3d282092bc1c57b8..4e7f4352ef14126d6930f49e75c08ed29fe96e15 100644
+--- a/dist/src/shared/schedule-definition.d.ts
++++ b/dist/src/shared/schedule-definition.d.ts
+@@ -1,3 +1,4 @@
++import type { EveModelWords } from "#shared/message-content.js";
+ /**
+  * The `run` form of {@link ScheduleDefinition} invokes this handler when a
+  * schedule's cron fires. It receives {@link ScheduleHandlerArgs} (`to`,
+@@ -7,7 +8,7 @@ export type GenericScheduleRunHandler<TArgs> = (args: TArgs) => Promise<void> |
+ /** Constraint shape that bounds the authored keys accepted by {@link defineSchedule}. */
+ export interface GenericScheduleDefinitionFields<TArgs> {
+     readonly cron: string;
+-    readonly content?: string;
++    readonly content?: EveModelWords;
+     readonly run?: GenericScheduleRunHandler<TArgs>;
+ }
+ /**
+@@ -25,7 +26,7 @@ export interface GenericScheduleDefinitionFields<TArgs> {
+  */
+ export type GenericScheduleDefinition<TArgs> = {
+     readonly cron: string;
+-    readonly content: string;
++    readonly content: EveModelWords;
+     readonly run?: never;
+ } | {
+     readonly cron: string;
+diff --git a/dist/src/shared/skill-definition.d.ts b/dist/src/shared/skill-definition.d.ts
+index 57dec90fa81715d122462e478fec855bc3240095..8480034d0818dc4addb73bfe815808fc5702ce43 100644
+--- a/dist/src/shared/skill-definition.d.ts
++++ b/dist/src/shared/skill-definition.d.ts
+@@ -1,3 +1,4 @@
++import type { EveModelWords } from "#shared/message-content.js";
+ /**
+  * File payload accepted for authored or runtime-created skill package
+  * siblings. Strings are written as UTF-8; bytes are preserved exactly.
+@@ -14,9 +15,9 @@ export interface SkillPackageDefinition {
+      * `eve__skill({ name })`. Defaults to `false`.
+      */
+     readonly deferred?: boolean;
+-    readonly description: string;
++    readonly description: EveModelWords;
+     readonly license?: string;
+-    readonly content: string;
++    readonly content: EveModelWords;
+     readonly metadata?: Record<string, string>;
+     readonly files?: Readonly<Record<string, SkillFileContent>>;
+ }
+diff --git a/dist/src/tools/approval/policies.d.ts b/dist/src/tools/approval/policies.d.ts
+index c7d4e2bccadf3f6f9b8c23e938ca678ff32168b1..da477d9643a8fb8d2b17d6042a6f238b2a60da54 100644
+--- a/dist/src/tools/approval/policies.d.ts
++++ b/dist/src/tools/approval/policies.d.ts
+@@ -1,3 +1,4 @@
++import type { EveModelWords } from "#shared/message-content.js";
+ import type { DecisionModel } from "#ai/decision-types.js";
+ import type { ApprovalPolicy } from "#approval/definition.js";
+ import type { AgentModelOptionsDefinition } from "#shared/agent-definition.js";
+@@ -7,11 +8,11 @@ export interface AutoApprovalOptions {
+     /** Provider options for the decision call. */
+     readonly modelOptions?: Pick<AgentModelOptionsDefinition, "providerOptions">;
+     /** Instructions used to classify the exact tool call. */
+-    readonly instructions?: string;
++    readonly instructions?: EveModelWords;
+     /** Descriptions of the fixed approval outcomes. */
+     readonly criteria?: {
+-        readonly clear?: string;
+-        readonly caution?: string;
++        readonly clear?: EveModelWords;
++        readonly caution?: EveModelWords;
+     };
+ }
+ /**
+diff --git a/dist/src/tools/definition.d.ts b/dist/src/tools/definition.d.ts
+index c5d8c0b08d015b738067695a474d29e6e0d51fa7..6183de745ec5a24ad5027d01f9ff08b529c1b058 100644
+--- a/dist/src/tools/definition.d.ts
++++ b/dist/src/tools/definition.d.ts
+@@ -1,3 +1,4 @@
++import type { EveDefined, EveModelWords } from "#shared/message-content.js";
+ import type { Principal } from "#protocol/session-events/envelope.js";
+ import type { ToolExecutionOptions } from "ai";
+ import type { HistoryMessage as ModelMessage } from "#shared/history-message.js";
+@@ -30,7 +31,7 @@ interface ToolDefinitionBase {
+      * `eve__search` and calls it with `eve__tool`. Defaults to `false`.
+      */
+     readonly deferred?: boolean;
+-    readonly description: string;
++    readonly description: EveModelWords;
+ }
+ export interface ToolLabelDefinition<TInput = unknown, TOutput = unknown> {
+     /** Returns the presentation-safe label when one action invocation starts. */
+@@ -292,7 +293,7 @@ export declare function defineTool<TInputSchema extends StandardSchemaV1<unknown
+     label?: ToolDefinition<StandardSchemaV1.InferOutput<TInputSchema>, StandardJSONSchemaV1.InferOutput<TOutputSchema>>["label"];
+     approval?: ToolDefinition<StandardSchemaV1.InferOutput<TInputSchema>, unknown>["approval"];
+     toModelOutput?: ToolDefinition<unknown, StandardJSONSchemaV1.InferOutput<TOutputSchema>>["toModelOutput"];
+-}): ToolDefinitionWithExecuteReturn<StandardSchemaV1.InferOutput<TInputSchema>, StandardJSONSchemaV1.InferOutput<TOutputSchema>, TReturn>;
++}): ToolDefinitionWithExecuteReturn<StandardSchemaV1.InferOutput<TInputSchema>, StandardJSONSchemaV1.InferOutput<TOutputSchema>, TReturn> & EveDefined;
+ export declare function defineTool<TSchema extends StandardSchemaV1<unknown, unknown> | StandardJSONSchemaV1<unknown, unknown>, TReturn>(definition: {
+     description: ToolDefinition<unknown, unknown>["description"];
+     endsTurn?: ToolDefinition<unknown, ToolOutputFromExecuteReturn<TReturn>>["endsTurn"];
+@@ -302,7 +303,7 @@ export declare function defineTool<TSchema extends StandardSchemaV1<unknown, unk
+     label?: ToolDefinition<StandardSchemaV1.InferOutput<TSchema>, ToolOutputFromExecuteReturn<TReturn>>["label"];
+     approval?: ToolDefinition<StandardSchemaV1.InferOutput<TSchema>, unknown>["approval"];
+     toModelOutput?: ToolDefinition<unknown, ToolOutputFromExecuteReturn<TReturn>>["toModelOutput"];
+-}): ToolDefinitionWithExecuteReturn<StandardSchemaV1.InferOutput<TSchema>, ToolOutputFromExecuteReturn<TReturn>, TReturn>;
++}): ToolDefinitionWithExecuteReturn<StandardSchemaV1.InferOutput<TSchema>, ToolOutputFromExecuteReturn<TReturn>, TReturn> & EveDefined;
+ export declare function defineTool<TOutputSchema extends StandardJSONSchemaV1<unknown, unknown>, TReturn extends Promise<StandardJSONSchemaV1.InferOutput<TOutputSchema>> | StandardJSONSchemaV1.InferOutput<TOutputSchema> | AsyncIterable<StandardJSONSchemaV1.InferOutput<TOutputSchema>>>(definition: {
+     description: ToolDefinition<unknown, unknown>["description"];
+     endsTurn?: ToolDefinition<unknown, StandardJSONSchemaV1.InferOutput<TOutputSchema>>["endsTurn"];
+@@ -312,7 +313,7 @@ export declare function defineTool<TOutputSchema extends StandardJSONSchemaV1<un
+     label?: ToolDefinition<Record<string, unknown>, StandardJSONSchemaV1.InferOutput<TOutputSchema>>["label"];
+     approval?: ToolDefinition<Record<string, unknown>, unknown>["approval"];
+     toModelOutput?: ToolDefinition<unknown, StandardJSONSchemaV1.InferOutput<TOutputSchema>>["toModelOutput"];
+-}): ToolDefinitionWithExecuteReturn<Record<string, unknown>, StandardJSONSchemaV1.InferOutput<TOutputSchema>, TReturn>;
++}): ToolDefinitionWithExecuteReturn<Record<string, unknown>, StandardJSONSchemaV1.InferOutput<TOutputSchema>, TReturn> & EveDefined;
+ export declare function defineTool<TReturn>(definition: {
+     description: ToolDefinition<unknown, unknown>["description"];
+     endsTurn?: ToolDefinition<unknown, ToolOutputFromExecuteReturn<TReturn>>["endsTurn"];
+@@ -322,8 +323,8 @@ export declare function defineTool<TReturn>(definition: {
+     label?: ToolDefinition<Record<string, unknown>, ToolOutputFromExecuteReturn<TReturn>>["label"];
+     approval?: ToolDefinition<Record<string, unknown>, unknown>["approval"];
+     toModelOutput?: ToolDefinition<unknown, ToolOutputFromExecuteReturn<TReturn>>["toModelOutput"];
+-}): ToolDefinitionWithExecuteReturn<Record<string, unknown>, ToolOutputFromExecuteReturn<TReturn>, TReturn>;
+-export declare function defineTool<TInput = unknown, TOutput = unknown>(definition: ToolDefinition<TInput, TOutput>): ToolDefinition<TInput, TOutput>;
++}): ToolDefinitionWithExecuteReturn<Record<string, unknown>, ToolOutputFromExecuteReturn<TReturn>, TReturn> & EveDefined;
++export declare function defineTool<TInput = unknown, TOutput = unknown>(definition: ToolDefinition<TInput, TOutput>): ToolDefinition<TInput, TOutput> & EveDefined;
+ export declare function stampToolDefinition<T extends {
+     readonly description: string;
+     readonly inputSchema?: unknown;
+@@ -345,7 +346,7 @@ declare const DISABLED_TOOL: unique symbol;
+  * matches the file's slug, including framework defaults and derived subagent
+  * tools.
+  */
+-export interface DisabledToolSentinel {
++export interface DisabledToolSentinel extends EveDefined {
+     readonly [DISABLED_TOOL]: true;
+ }
+ /**
+diff --git a/dist/src/tools/provided/edit-file.d.ts b/dist/src/tools/provided/edit-file.d.ts
+index 5a8e3ef069f33c901fbfe7beef596edff7d37a4e..89b8cfc191e7f4656f2ad2ad11f084a0db758d55 100644
+--- a/dist/src/tools/provided/edit-file.d.ts
++++ b/dist/src/tools/provided/edit-file.d.ts
+@@ -1,3 +1,4 @@
++import type { EveDefined } from "#shared/message-content.js";
+ import { type ToolDefinition } from "#public/tools/index.js";
+ export interface EditFileToolEdit {
+     newText: string;
+@@ -15,5 +16,5 @@ export interface EditFileToolOutput {
+ /**
+  * Framework-owned executor that edits files in the default sandbox.
+  */
+-export declare const editFile: ToolDefinition<EditFileToolInput, EditFileToolOutput>;
++export declare const editFile: ToolDefinition<EditFileToolInput, EditFileToolOutput> & EveDefined;
+ export default editFile;
+diff --git a/dist/src/tools/provided/glob.d.ts b/dist/src/tools/provided/glob.d.ts
+index 57f59e0cc1ee7e5c577509086037d0d64c269256..160ab32bec423a34a77fbeb6664870e278d01a4e 100644
+--- a/dist/src/tools/provided/glob.d.ts
++++ b/dist/src/tools/provided/glob.d.ts
+@@ -1,3 +1,4 @@
++import type { EveDefined } from "#shared/message-content.js";
+ import { type ToolDefinition } from "#tools/definition.js";
+ export interface GlobToolInput {
+     limit?: number;
+@@ -21,5 +22,5 @@ export declare const GLOB_OUTPUT_SCHEMA: import("#tools/schema.js").ToolSchema<G
+ /**
+  * Framework-owned executor that delegates to the default sandbox.
+  */
+-export declare const glob: ToolDefinition<GlobToolInput, GlobToolOutput>;
++export declare const glob: ToolDefinition<GlobToolInput, GlobToolOutput> & EveDefined;
+ export default glob;
+diff --git a/dist/src/tools/provided/write-file.d.ts b/dist/src/tools/provided/write-file.d.ts
+index 2b7dbf5a5e7b8b3823bba8bc1b87118786069f7e..aae3f9d23a7099ce316988e0703242b231b52f6f 100644
+--- a/dist/src/tools/provided/write-file.d.ts
++++ b/dist/src/tools/provided/write-file.d.ts
+@@ -1,3 +1,4 @@
++import type { EveDefined } from "#shared/message-content.js";
+ export { refreshReadFileStamp } from "#execution/sandbox/write-file.js";
+ import { type ToolDefinition } from "#tools/definition.js";
+ export interface WriteFileToolInput {
+@@ -19,5 +20,5 @@ export declare const WRITE_FILE_OUTPUT_SCHEMA: import("#tools/schema.js").ToolSc
+ /**
+  * Framework-owned executor that delegates to the default sandbox.
+  */
+-export declare const writeFile: ToolDefinition<WriteFileToolInput, WriteFileToolOutput>;
++export declare const writeFile: ToolDefinition<WriteFileToolInput, WriteFileToolOutput> & EveDefined;
+ export default writeFile;
+diff --git a/dist/src/tools/workflow-definition.d.ts b/dist/src/tools/workflow-definition.d.ts
+index 2639d815a08fb3fa272d1717001e52ca1ed00709..a4752b6814467df263043fcd1e57e21d6a5b3c6e 100644
+--- a/dist/src/tools/workflow-definition.d.ts
++++ b/dist/src/tools/workflow-definition.d.ts
+@@ -1,3 +1,4 @@
++import type { EveDefined, EveModelMessage, EveModelSchema, EveSink } from "#shared/message-content.js";
+ import type { MessageContent } from "#shared/message-content.js";
+ import type { StandardJSONSchemaV1, StandardSchemaV1 } from "#compiled/@standard-schema/spec/index.js";
+ import type { Approval } from "#approval/definition.js";
+@@ -39,7 +40,7 @@ export type WorkflowStepToolContext = Pick<ToolContext, "abortSignal" | "callId"
+ /** Options for one message to a `ctx.agent` session. */
+ export interface AgentSendOptions<TOutput = unknown> {
+     /** Structured output for the turn, as on the client's `send`. */
+-    readonly outputSchema?: SendTurnOptions<TOutput>["outputSchema"];
++    readonly outputSchema?: EveModelSchema;
+     /** Aborting cancels the turn this message started or joined; the turn still reports. */
+     readonly signal?: AbortSignal;
+ }
+@@ -72,7 +73,7 @@ export interface AgentSession {
+      * response resolves, or starts the next turn when the session is idle or the
+      * running turn ends before the agent reads it.
+      */
+-    send<TOutput = unknown>(message: MessageContent<string | URL>, options?: AgentSendOptions<TOutput>): Promise<AgentResponse<TOutput>>;
++    readonly send: EveSink<"agent.send">;
+ }
+ /**
+  * Members the context of every workflow tool entry point shares.
+@@ -162,7 +163,7 @@ interface WorkflowToolDefinitionBase<TInput, TOutput> extends PublicToolDefiniti
+     toModelOutput?: (output: TOutput) => ToolModelOutput | Promise<ToolModelOutput>;
+ }
+ /** A workflow tool whose calls are ordinary tool calls: the turn waits until each settles. */
+-export interface WorkflowExecuteToolDefinition<TInput = unknown, TOutput = unknown> extends WorkflowToolDefinitionBase<TInput, TOutput> {
++export interface WorkflowExecuteToolDefinition<TInput = unknown, TOutput = unknown> extends WorkflowToolDefinitionBase<TInput, TOutput>, EveDefined {
+     execute(input: TInput, ctx: WorkflowToolContext): Promise<TOutput> | AsyncIterable<TOutput>;
+     task?: never;
+     serve?: never;
+@@ -172,7 +173,7 @@ export interface WorkflowExecuteToolDefinition<TInput = unknown, TOutput = unkno
+  * once and the conversation continues, and the result arrives later in a
+  * `task.result` message.
+  */
+-export interface WorkflowTaskToolDefinition<TInput = unknown, TOutput = unknown> extends WorkflowToolDefinitionBase<TInput, TOutput> {
++export interface WorkflowTaskToolDefinition<TInput = unknown, TOutput = unknown> extends WorkflowToolDefinitionBase<TInput, TOutput>, EveDefined {
+     task(input: TInput, ctx: WorkflowToolContext): Promise<TOutput> | AsyncIterable<TOutput>;
+     execute?: never;
+     serve?: never;
+@@ -185,7 +186,7 @@ export interface WorkflowTaskToolDefinition<TInput = unknown, TOutput = unknown>
+  * `inputSchema` must not declare its own. Returning settles the calls still
+  * waiting and ends the task; throwing fails them.
+  */
+-export interface WorkflowServeToolDefinition<TInput = unknown, TOutput = unknown> extends WorkflowToolDefinitionBase<TInput, TOutput> {
++export interface WorkflowServeToolDefinition<TInput = unknown, TOutput = unknown> extends WorkflowToolDefinitionBase<TInput, TOutput>, EveDefined {
+     serve(receive: WorkflowServeReceive<TInput>, ctx: WorkflowServeContext<TOutput>): Promise<TOutput>;
+     execute?: never;
+     task?: never;
+@@ -245,3 +246,7 @@ export declare function defineWorkflowTool<TInput = unknown, TOutput = unknown>(
+ export declare function isWorkflowToolDefinition(value: unknown): boolean;
+ /** The entry points a definition defines; a workflow tool defines exactly one. */
+ export declare function readWorkflowToolEntryPoints(definition: object): WorkflowToolEntryPoint[];
++/** UltraAgent's patch: a workflow agent session's own `send`, as eve runs it; only the app's registry door calls it. */
++export interface EveAgentSinks {
++    send<TOutput = unknown>(message: EveModelMessage, options?: AgentSendOptions<TOutput>): Promise<AgentResponse<TOutput>>;
++}

@@ -1,0 +1,12 @@
+# The `packages` preset's proxy (port 4751): the cell's own read-only mirrors and nothing else
+# (HX15, S-RES-2). Never the public registries. The two names are set per cell when its mirrors
+# exist; until then this preset reaches nothing, and no beta or live job ever has it.
+version: v1
+services: []
+default:
+  name: packages
+  project: workspace
+  action: enforce
+  allowed_domains:
+    - pypi.mirror.cell.invalid
+    - npm.mirror.cell.invalid

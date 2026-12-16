@@ -1,0 +1,419 @@
+{
+  "id": "eu-gdpr",
+  "name": "General Data Protection Regulation (EU) 2016/679",
+  "jurisdictions": ["EU", "IS", "LI", "NO"],
+  "subnational": [],
+  "type": "privacy",
+  "status": "in_force",
+  "appliesWhen": "Art 3(2)(a) if we intentionally offer the service to people in the EU, free or paid. Art 3(2)(b) if we monitor behaviour that takes place in the EU. Art 3(1) if any EU establishment exists. While held, with the controls below in place, an incidental EU user does not bring us in under EDPB Guidelines 3/2018. Once the EU opens it applies in full and we are controller for consumers. Recital 18: the user's household exemption does not protect us, because the Regulation applies to those who provide the means.",
+  "applicabilityConfidence": "high",
+  "effectiveDates": [
+    {
+      "what": "Applies",
+      "date": "2018-05-25",
+      "source": "https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng"
+    },
+    {
+      "what": "Digital Omnibus data track: Council mandate agreed, Parliament position outstanding, no trilogue. Not law. [corrected] The Council backs the Commission's longer breach deadline; law firm and press readings of the mandate give 96 hours and high risk only, with national entry points.",
+      "date": "2026-10-21",
+      "source": "https://www.consilium.europa.eu/en/press/press-releases/2026/10/21/digital-rulebook-council-agrees-position-to-simplify-data-protection-privacy-and-cyber-reporting-rules/"
+    }
+  ],
+  "obligations": [
+    {
+      "id": "held-no-targeting",
+      "category": "sector",
+      "summary": "While the EU is held, keep the facts that show intent to target out of the product: no EU numbers, marketing, currency, domain, waitlist or claims.",
+      "requirement": "Gate rejects EEA, UK and CH numbers by ISO country from a numbering library, not by dialling-code prefix. No-capture decline. Geo-exclude ads. Keep a record of these controls as evidence.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "gate.held_no_capture",
+      "blocksLive": false,
+      "source": "https://www.edpb.europa.eu/sites/default/files/files/file1/edpb_guidelines_3_2018_territorial_scope_after_public_consultation_en_1.pdf",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel",
+        "supportedBy": "gate.held_no_capture"
+      }
+    },
+    {
+      "id": "held-no-monitoring",
+      "category": "sector",
+      "summary": "Art 3(2)(b) needs no intent. Tracking behaviour in the EU brings us in even if we never target the EU.",
+      "requirement": "When a user's shared location or a task shows they are in a held market, turn off location triggers, location history and proactive location-based suggestions. A task they asked for may continue (a reading).",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "gate.location_monitoring_off_in_held",
+      "blocksLive": false,
+      "source": "https://www.edpb.europa.eu/sites/default/files/files/file1/edpb_guidelines_3_2018_territorial_scope_after_public_consultation_en_1.pdf",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "art27-representative",
+      "category": "representative",
+      "summary": "A controller with no EU establishment that falls under Art 3(2) must designate a representative in writing in a Member State where its users are. The exception for occasional, low-risk processing without large-scale special categories does not fit us.",
+      "requirement": "Sign a written mandate. Publish the name in the notice. Give the representative the records of processing.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": true,
+      "source": "https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "art56-no-one-stop-shop",
+      "category": "representative",
+      "summary": "A representative is not an establishment. Without a main establishment in the EU there is no lead authority, so every national authority can act on us separately.",
+      "requirement": "Decide before launch whether to set up an EU main establishment. Record the decision. Italy fined US-based Luka (Replika) EUR 5M directly.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/10132048",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "art6-lawful-basis-map",
+      "category": "consent",
+      "summary": "Each purpose needs its own Art 6 basis. Performing the contract covers only what is objectively necessary, and memory and proactive help may need another basis (a reading; CJEU C-252/21 from general knowledge, not re-read).",
+      "requirement": "Keep a register mapping every purpose and data class to a basis. Tie each connector to a separate consent. Write a legitimate interests assessment where that basis is used.",
+      "deadline": null,
+      "kind": "document",
+      "suggestedControl": "consent.ledger",
+      "blocksLive": true,
+      "source": "https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "art9-special-category",
+      "category": "consent",
+      "summary": "Messages, email and calendars hold health, religion, sexuality and similar data. Art 9 bars processing without an exception, and explicit consent is the realistic one for the user's own data.",
+      "requirement": "Explicit consent step before first model call. Do not store inferred special-category data in memory without a separate confirmation. Never use it for promotion. Get counsel's opinion on special-category data about third parties, who gave no consent.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": "memory.sensitive_filter",
+      "blocksLive": true,
+      "source": "https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "third-party-data",
+      "category": "rights",
+      "summary": "We are controller for people named in a user's mail and contacts. Recital 18 removes the household shelter for us, and the EDPB says responsibility cannot be moved to data subjects through terms.",
+      "requirement": "Read only what a task needs. Do not keep third-party data in memory by default. No model training. State this in the DPIA and the notice. Honour requests from non-users.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "thirdparty.minimise",
+      "blocksLive": true,
+      "source": "https://www.edpb.europa.eu/system/files/2024-05/edpb_20240523_report_chatgpt_taskforce_en.pdf",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "art13-14-notice",
+      "category": "disclosure",
+      "summary": "Tell users who we are, purposes, bases, recipients, transfers, retention, rights and automated decisions when collecting. For data from other sources, tell people within a month unless impossible or disproportionate.",
+      "requirement": "First-run notice in chat with a link to a page per language, generated from adapter declarations. Written Art 14(5)(b) analysis for third parties.",
+      "deadline": "1 month for Art 14",
+      "kind": "document",
+      "suggestedControl": "trust.privacy_notice",
+      "blocksLive": true,
+      "source": "https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "art15-22-rights",
+      "category": "rights",
+      "summary": "Access, rectification, erasure, restriction, portability and objection must be answered without undue delay and within one month, extendable by two.",
+      "requirement": "Rights in chat with a request timer, including erasure across all stores, processors and backups, with a signed receipt. Identity check before release.",
+      "deadline": "1 month, extendable by 2",
+      "kind": "automatable",
+      "suggestedControl": "rights.request_timer",
+      "blocksLive": true,
+      "source": "https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "unmet",
+        "supportedBy": "rights.request_timer",
+        "note": "This names processors and backups. A deletion reaches what we hold and says how long processors keep their copies where they state it, naming none of them. Backups rely on replaying the list after a restore, and on the host's window."
+      },
+      "requestClock": {
+        "amount": 28,
+        "unit": "calendar_days",
+        "words": "One month, extendable by two with reasons. Held as 28 days, the shortest month."
+      }
+    },
+    {
+      "id": "art22-automated-decisions",
+      "category": "rights",
+      "summary": "People have a right not to be subject to solely automated decisions with legal or similarly significant effects, with narrow exceptions and a right to human review.",
+      "requirement": "Money and commitments stay behind a user approval enforced outside the model. A route to human review for anything the agent decides about a person. Whether an instructed booking counts is for counsel.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "approval.human_gate",
+      "blocksLive": true,
+      "source": "https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "art25-defaults",
+      "category": "security",
+      "summary": "Data protection by design and by default. Only data necessary for each purpose is processed by default.",
+      "requirement": "Connectors read-only by default. Per-connector scopes. Memory opt-in by category. Tests prove the defaults.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "connector.read_only_default",
+      "blocksLive": true,
+      "source": "https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "unmet"
+      }
+    },
+    {
+      "id": "art28-processors",
+      "category": "record_keeping",
+      "summary": "Each processor needs a written contract with Art 28(3) terms, and sub-processors need authorisation and flow-down.",
+      "requirement": "Signed DPA per vendor, recorded in the adapter declaration. Adapter without one fails policy. Current sub-processor list on the trust page.",
+      "deadline": null,
+      "kind": "document",
+      "suggestedControl": "vendor.declaration_register",
+      "blocksLive": true,
+      "source": "https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "unmet"
+      }
+    },
+    {
+      "id": "art30-records",
+      "category": "record_keeping",
+      "summary": "Records of processing are required. The under-250 exemption does not apply where processing is not occasional, risky or includes special categories.",
+      "requirement": "Generate records from declarations and config. Export on request to the authority and the representative.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "ropa.generated",
+      "blocksLive": true,
+      "source": "https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "unmet"
+      }
+    },
+    {
+      "id": "art32-security",
+      "category": "security",
+      "summary": "Security appropriate to the risk, including confidentiality, resilience and regular testing.",
+      "requirement": "Vault secrets never reach the model or logs. Encryption at rest and in transit. Prompt-injection tests in CI. Access logged in the audit ledger.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "vault.no_credentials_to_model",
+      "blocksLive": true,
+      "source": "https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "unmet"
+      }
+    },
+    {
+      "id": "art33-34-breach",
+      "category": "breach",
+      "summary": "Notify the competent authority within 72 hours of awareness unless risk is unlikely. Tell affected people without undue delay if risk is high. Without a lead authority, this may mean several authorities (a reading).",
+      "requirement": "Incident command computes deadlines for each affected authority and lists who must be told. Log every breach, including ones not notified. [corrected] 96 hours and a high-risk threshold are the Commission's proposal and, per legal247 on ST 14756/26, the Council's mandate. Still not law.",
+      "deadline": "72 hours",
+      "kind": "automatable",
+      "suggestedControl": "incident.deadline_engine",
+      "blocksLive": true,
+      "source": "https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      },
+      "clocks": [
+        {
+          "to": "The competent data protection authority, possibly several",
+          "amount": 72,
+          "unit": "hours",
+          "words": "Within 72 hours of awareness unless risk is unlikely",
+          "from": "discovery"
+        },
+        {
+          "to": "Affected people",
+          "amount": null,
+          "unit": null,
+          "words": "Without undue delay if risk is high",
+          "from": "discovery"
+        }
+      ]
+    },
+    {
+      "id": "art35-dpia",
+      "category": "record_keeping",
+      "summary": "A DPIA is required before likely high-risk processing. Large-scale personal content, new technology, special categories and acting on people's behalf all point there (a reading). High residual risk means prior consultation under Art 36.",
+      "requirement": "Written DPIA signed before any EU user. Re-run on any new connector or model route.",
+      "deadline": "Before processing",
+      "kind": "document",
+      "suggestedControl": null,
+      "blocksLive": true,
+      "source": "https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "art44-transfers",
+      "category": "cross_border",
+      "summary": "Personal data may leave only under adequacy, safeguards or a narrow derogation. The EU-US Data Privacy Framework stands, with an appeal pending. Remote access counts.",
+      "requirement": "For each vendor record the mechanism (DPF certification plus SCC fallback), a transfer impact assessment and the host. Use the OpenAI EEA route or Azure Data Zone for the sales claim. Direct collection by a US controller may not itself be a transfer, while passing to a vendor is: counsel to map (EDPB 05/2021, not re-read).",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": "transfer.register",
+      "blocksLive": true,
+      "source": "https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "art5-storage-limitation",
+      "category": "retention",
+      "summary": "Keep data no longer than needed. No fixed period exists for chat content.",
+      "requirement": "Published schedule per data class, enforced by a purge job with a test. Backups included.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "retention.schedule_purge",
+      "blocksLive": true,
+      "source": "https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "unmet",
+        "supportedBy": "retention.schedule",
+        "note": "The job runs and is tested. Backups age out by the host's settings, which nothing here can prove."
+      }
+    },
+    {
+      "id": "art8-age",
+      "category": "age",
+      "summary": "Consent for information society services needs a parent under an age set nationally between 13 and 16. Italy fined Luka partly for having no age verification despite claiming to exclude minors.",
+      "requirement": "18+ everywhere. Do not rely on a bare tick: use the age port, stop on a signal of minority, then delete. Whether estimation is required in the EU is for counsel.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "age.gate_18_stop_on_signal",
+      "blocksLive": true,
+      "source": "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/10132048",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel",
+        "supportedBy": "age.stop_on_signal"
+      }
+    }
+  ],
+  "retention": {
+    "minimum": null,
+    "maximum": null,
+    "notes": "No fixed periods. Art 5(1)(e) storage limitation drives the schedule. Records of consent are kept for as long as needed to prove it."
+  },
+  "penalties": "Art 83: up to EUR 20M or 4% of worldwide turnover, EUR 10M or 2% for Arts 8, 11, 25 to 39 and others. Art 82: damages, including non-material. Replika: EUR 5M against a US company.",
+  "notes": "Enforcement against non-EU chat products is real: Italy against Luka (Replika), decision announced 2025-05-19, covering legal basis, notice and age verification. The Digital Omnibus does not change any of this until adopted. Direct read of the regulation was through an Internet Archive snapshot of 2026-01-01, because EUR-Lex blocks automated fetches."
+}

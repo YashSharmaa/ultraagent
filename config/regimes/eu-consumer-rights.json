@@ -1,0 +1,145 @@
+{
+  "id": "eu-consumer-rights",
+  "name": "EU consumer law: Consumer Rights Directive 2011/83 as amended, Unfair Commercial Practices Directive 2005/29, Digital Content Directive 2019/770, Geo-blocking Regulation 2018/302",
+  "jurisdictions": ["EU"],
+  "subnational": [],
+  "type": "consumer",
+  "status": "in_force",
+  "appliesWhen": "When we sell or direct a service to consumers in the EU. We are the trader for our subscription. Any recommendation or sponsored pick is also a commercial practice. Merchants remain the trader for what the agent buys. Applies at launch. Directing tests run parallel to GDPR targeting (EDPB 3/2018 cites Pammer and Alpenhof).",
+  "applicabilityConfidence": "high",
+  "effectiveDates": [
+    {
+      "what": "Withdrawal function duty applies",
+      "date": "2026-06-19",
+      "source": "https://eur-lex.europa.eu/eli/dir/2023/2673/oj/eng"
+    },
+    {
+      "what": "Digital Fairness Act proposal expected by the end of 2026. Not law, and not found published when checked.",
+      "date": "2026-12-31",
+      "source": "https://www.privacylaws.com/news/eu-proposal-on-digital-fairness-act-expected-by-the-end-of-2026/"
+    }
+  ],
+  "obligations": [
+    {
+      "id": "crd-precontract-and-button",
+      "category": "disclosure",
+      "summary": "Before a paid distance contract, give the main characteristics, total price, duration and cancellation terms, and the final step must say the order creates an obligation to pay.",
+      "requirement": "Paid plan flow on a hosted page with the Art 6 list and the labelled button, not a chat 'yes' alone unless counsel agrees.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "billing.order_confirmation",
+      "blocksLive": true,
+      "source": "https://eur-lex.europa.eu/eli/dir/2011/83/oj/eng",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "crd-14-day-withdrawal",
+      "category": "rights",
+      "summary": "Consumers can withdraw from a distance service contract within 14 days. Accommodation, car hire, catering and leisure on a specific date have no withdrawal right. Passenger transport is largely outside.",
+      "requirement": "Refund logic for the subscription. Express request and acknowledgement if service starts at once. Tell the user before the agent books a non-withdrawable item.",
+      "deadline": "14 days",
+      "kind": "automatable",
+      "suggestedControl": "billing.withdrawal",
+      "blocksLive": true,
+      "source": "https://eur-lex.europa.eu/eli/dir/2011/83/oj/eng",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "crd-withdrawal-function",
+      "category": "rights",
+      "summary": "Since 2026-06-19, online contracts need a continuously available withdrawal function labelled 'withdraw from contract here' or equivalent, with an acknowledgement on a durable medium.",
+      "requirement": "Add to billing pages and link it in chat for the whole period. Whether a messaging thread is itself an 'online interface' is for counsel.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "billing.withdrawal_function",
+      "blocksLive": true,
+      "source": "https://eur-lex.europa.eu/eli/dir/2023/2673/oj/eng",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "ucpd-no-misleading",
+      "category": "disclosure",
+      "summary": "No misleading actions or omissions. Paid placement and the main ranking parameters must be disclosed. Claiming human qualities or hiding incentives risks a breach (a reading; UCPD not re-read).",
+      "requirement": "Agent names any commission or affiliate link at the point of recommendation. Recommendations are not ranked by payment unless disclosed.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "promo.disclose_incentive",
+      "blocksLive": true,
+      "source": "https://eur-lex.europa.eu/eli/dir/2005/29/oj",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "dcd-conformity",
+      "category": "rights",
+      "summary": "Digital services must conform and be kept updated, including where the consumer pays with personal data (general knowledge; Directive not re-read).",
+      "requirement": "Terms reflect conformity and remedies. Counsel confirms what 'conformity' means for an agent that can fail tasks.",
+      "deadline": null,
+      "kind": "document",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "https://eur-lex.europa.eu/eli/dir/2019/770/oj",
+      "retrieved": "2026-11-04",
+      "confidence": "low",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "geoblock-open-as-a-bloc",
+      "category": "sector",
+      "summary": "A trader must not block or limit access or apply different general conditions for electronically supplied services based on residence in another Member State, and this applies to non-EU traders too. A Member-State-by-Member-State opening keyed to residence is therefore risky (a reading).",
+      "requirement": "Plan the EU as one market switch. Exceptions need a specific legal requirement and an explanation in the interface's language. Keep differing offers non-discriminatory.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": "gate.eu_bloc",
+      "blocksLive": true,
+      "source": "https://eur-lex.europa.eu/eli/reg/2018/302/oj/eng",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    }
+  ],
+  "retention": {
+    "minimum": null,
+    "maximum": null,
+    "notes": ""
+  },
+  "penalties": "Widespread infringements: fines of at least up to 4% of turnover in the Member States concerned (Directive 2019/2161, general knowledge, not re-read).",
+  "notes": "The Digital Fairness Act is not law. Its treatment of agents is unknown. The European Accessibility Act covers e-commerce services since 2025-06-28 from general knowledge, with a micro-enterprise exemption: not researched here, so check before launch."
+}

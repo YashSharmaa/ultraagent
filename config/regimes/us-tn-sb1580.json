@@ -1,0 +1,45 @@
+{
+  "id": "us-tn-sb1580",
+  "name": "Tennessee SB 1580, AI and mental health professionals (T.C.A. 33-1-205)",
+  "jurisdictions": ["US"],
+  "subnational": ["US-TN"],
+  "type": "ai",
+  "status": "in_force",
+  "appliesWhen": "Anyone who develops or deploys an AI system, if it advertises or represents to the public that the system is or can act as a qualified mental health professional. No exclusion needed: it is a representation rule.",
+  "applicabilityConfidence": "high",
+  "effectiveDates": [
+    {
+      "what": "Takes effect",
+      "date": "2026-07-01",
+      "source": "https://www.healthcarelawinsights.com/2026/04/tennessee-draws-a-line-new-law-bars-ai-from-posing-as-mental-health-professionals/"
+    }
+  ],
+  "obligations": [
+    {
+      "id": "no-mental-health-professional-claim",
+      "category": "disclosure",
+      "summary": "Do not advertise or represent the system as a qualified mental health professional or able to act as one.",
+      "requirement": "Output guard and marketing review. The agent says it is not a therapist if asked.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "no-therapy-positioning",
+      "blocksLive": true,
+      "source": "https://www.capitol.tn.gov/Bills/114/Bill/SB1580.pdf",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "unmet"
+      }
+    }
+  ],
+  "retention": {
+    "minimum": null,
+    "maximum": null,
+    "notes": ""
+  },
+  "penalties": "Tennessee Consumer Protection Act, including $5,000 per violation. Sheppard reports a private right of action.",
+  "notes": "Bill as introduced read through an archive copy, not the enrolled Public Chapter 647. Companion measure SB 1493 has unclear status."
+}

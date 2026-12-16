@@ -1,0 +1,2 @@
+ALTER TABLE "browser_sessions" ADD COLUMN "held_by" text;--> statement-breakpoint
+ALTER TABLE "browser_sessions" ADD CONSTRAINT "browser_sessions_held_by_check" CHECK ("browser_sessions"."held_by" is null or "browser_sessions"."held_by" = 'person');

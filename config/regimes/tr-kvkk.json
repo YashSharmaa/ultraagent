@@ -1,0 +1,192 @@
+{
+  "id": "tr-kvkk",
+  "name": "Law on the Protection of Personal Data No. 6698 (KVKK), as amended by Law No. 7499, and Cross-Border Transfer By-Law",
+  "jurisdictions": ["TR"],
+  "subnational": [],
+  "type": "privacy",
+  "status": "in_force",
+  "appliesWhen": "The law has no GDPR-style scope clause. In practice non-resident controllers processing data of people in Türkiye must enrol in VERBIS through a Turkish representative, and the Authority has enforced against foreign controllers since 2022-08-15. Applies once we serve Türkiye.",
+  "applicabilityConfidence": "high",
+  "effectiveDates": [
+    {
+      "what": "Transfer amendments effective (Law 7499)",
+      "date": "2024-06-01",
+      "source": "https://www.istanbulattorneys.com/post/cross-border-data-transfers-kvkk-turkey"
+    },
+    {
+      "what": "By-Law on cross-border transfers published",
+      "date": "2024-07-10",
+      "source": "https://www.vitallaw.com/news/turkey-approves-mechanisms-for-cross-border-data-transfers/cspd01c034b335bd8f494a8c08d319312cd876"
+    },
+    {
+      "what": "KVKK generative AI guide published",
+      "date": "2025-11-24",
+      "source": "https://www.kvkk.gov.tr/Icerik/8547/uretken-yapay-zeka-ve-kisisel-verilerin-korunmasi-rehberi-15-soruda"
+    }
+  ],
+  "obligations": [
+    {
+      "id": "verbis-via-representative",
+      "category": "registration",
+      "summary": "A non-resident controller must register in VERBIS through a representative that is a Turkish legal person or citizen, with a named contact person, before processing.",
+      "requirement": "Appoint a representative. Register. Declare data categories, purposes, retention and transfers abroad. Keep it current.",
+      "deadline": "Before processing",
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": true,
+      "source": "https://www.dlapiperdataprotection.com/index.html?t=law&c=TR",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "art9-standard-contract-filing",
+      "category": "cross_border",
+      "summary": "With no adequacy decisions found, ongoing transfers rest on safeguards. The Board's standard contract must be used unchanged and notified to the Authority within five business days of signature. Explicit consent works only for occasional, non-repetitive transfers. Remote access can count as a transfer.",
+      "requirement": "Sign the Board's standard contract with each vendor that receives data, including OpenAI and Linq, and file each one. Track the five-day timer. Vendor refusal means that vendor cannot be on the Türkiye route. How a foreign controller's own flows are characterised is for counsel.",
+      "deadline": "5 business days",
+      "kind": "legal_action",
+      "suggestedControl": "transfer.register",
+      "blocksLive": true,
+      "source": "https://www.istanbulattorneys.com/post/cross-border-data-transfers-kvkk-turkey",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "art10-notice",
+      "category": "disclosure",
+      "summary": "Inform people of the controller, purposes, recipients, method and rights when collecting.",
+      "requirement": "Turkish notice in chat and on the web, naming transfers abroad.",
+      "deadline": null,
+      "kind": "document",
+      "suggestedControl": "trust.privacy_notice",
+      "blocksLive": true,
+      "source": "https://www.dlapiperdataprotection.com/index.html?t=law&c=TR",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "unmet"
+      }
+    },
+    {
+      "id": "art5-6-explicit-consent",
+      "category": "consent",
+      "summary": "Processing needs explicit consent or a statutory condition. Sensitive data has stricter rules, and generative AI use is covered at all lifecycle stages per the KVKK guide.",
+      "requirement": "Basis register in Turkish context. Separate explicit consent for sensitive data, not bundled with terms. Memory filter.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": "memory.sensitive_filter",
+      "blocksLive": true,
+      "source": "https://www.kvkk.gov.tr/Icerik/8547/uretken-yapay-zeka-ve-kisisel-verilerin-korunmasi-rehberi-15-soruda",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "art12-breach-72h",
+      "category": "breach",
+      "summary": "Notify the Authority within 72 hours under Decision 2019/10, and tell people as soon as possible. No threshold in law. Keep a response plan and records.",
+      "requirement": "Incident command entry. Treat any breach as notifiable.",
+      "deadline": "72 hours",
+      "kind": "automatable",
+      "suggestedControl": "incident.deadline_engine",
+      "blocksLive": true,
+      "source": "https://www.dlapiperdataprotection.com/index.html?t=law&c=TR",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      },
+      "clocks": [
+        {
+          "to": "KVKK, the Personal Data Protection Authority",
+          "amount": 72,
+          "unit": "hours",
+          "words": "Within 72 hours under Decision 2019/10",
+          "from": "discovery"
+        },
+        {
+          "to": "Affected people",
+          "amount": null,
+          "unit": null,
+          "words": "As soon as possible",
+          "from": "discovery"
+        }
+      ]
+    },
+    {
+      "id": "art11-13-rights",
+      "category": "rights",
+      "summary": "Answer rights requests within 30 days, free in principle (Art 13, general knowledge, not re-read).",
+      "requirement": "Rights in chat in Turkish, with the timer.",
+      "deadline": "30 days",
+      "kind": "automatable",
+      "suggestedControl": "rights.request_timer",
+      "blocksLive": true,
+      "source": "https://www.dlapiperdataprotection.com/index.html?t=law&c=TR",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel",
+        "supportedBy": "rights.request_timer"
+      },
+      "requestClock": {
+        "amount": 30,
+        "unit": "calendar_days",
+        "words": "At the latest within thirty days."
+      }
+    },
+    {
+      "id": "retention-destruction-policy",
+      "category": "retention",
+      "summary": "VERBIS registrants keep a retention and destruction policy, with periodic destruction at intervals of at most six months and records of it (By-Law on deletion, general knowledge, not re-read).",
+      "requirement": "Per-market schedule entry. Purge job runs at least six-monthly and writes a record.",
+      "deadline": "6 months",
+      "kind": "automatable",
+      "suggestedControl": "retention.schedule_purge",
+      "blocksLive": true,
+      "source": "https://www.dlapiperdataprotection.com/index.html?t=law&c=TR",
+      "retrieved": "2026-11-04",
+      "confidence": "low",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel",
+        "supportedBy": "retention.schedule"
+      }
+    }
+  ],
+  "retention": {
+    "minimum": null,
+    "maximum": "Periodic destruction interval of at most 6 months for registered controllers (general knowledge, not re-read)",
+    "notes": "Keep destruction records. Confirm the three-year record period with counsel."
+  },
+  "penalties": "2026 ranges: disclosure TRY 85,437 to 1,709,200. Security TRY 256,357 to 17,092,242. Board decisions TRY 427,263 to 17,092,242. VERBIS TRY 341,809 to 17,092,242. Failure to notify a standard contract TRY 90,308 to 1,806,377. Criminal Code offences also exist.",
+  "notes": "A search extract says explicit consent stopped being valid for systematic transfers from 2024-09-01: the page was not re-identified, and the date fits Law 7499's transition as generally described; not confirmed. DLA's page is dated 2025-01-27, so the transfer rows rest on 2026 law-firm notes. One search extract (15 Sept 2026) says no country has adequacy. The KVKK guide read only at landing-page level. The Authority's own fine table was not read: figures come from Cottgroup, which matches the 25.49% revaluation."
+}

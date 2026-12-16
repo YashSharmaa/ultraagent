@@ -1,0 +1,170 @@
+{
+  "id": "co-ley-1581",
+  "name": "Colombia Statutory Law 1581 of 2012 and Decree 1377 of 2013",
+  "jurisdictions": ["CO"],
+  "subnational": [],
+  "type": "privacy",
+  "status": "in_force",
+  "appliesWhen": "Processing carried out in Colombian territory, or by a foreign controller or processor when Colombian law applies through treaties or international rules. Databases held in Colombia or abroad are in the registry scope per DLA. Direct reach over a US company with no presence is arguable (a reading).",
+  "applicabilityConfidence": "medium",
+  "effectiveDates": [],
+  "obligations": [
+    {
+      "id": "prior-express-authorization",
+      "category": "consent",
+      "summary": "Processing needs prior, express and informed authorization, and it must be possible to show it later. Sensitive data is optional to give.",
+      "requirement": "Consent step in Spanish, logged. Tell users that answering about health is optional.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "consent.ledger",
+      "blocksLive": true,
+      "source": "http://www.secretariasenado.gov.co/senado/basedoc/ley_1581_2012.html",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "unmet",
+        "supportedBy": "consent.ledger",
+        "note": "The flow and its wording are in English only for now, and this asks for more than that."
+      }
+    },
+    {
+      "id": "transfer-exception",
+      "category": "cross_border",
+      "summary": "Transfers are barred to countries without adequate protection set by the SIC, unless the person gave express and unequivocal authorization, or it is needed for a contract. Processor transmissions need an agreement. SIC Circular 003/2025 endorses Ibero-American model clauses.",
+      "requirement": "Express transfer authorization in the consent step. Vendor agreements using the model clauses.",
+      "deadline": "Before first transfer",
+      "kind": "legal_action",
+      "suggestedControl": "vendor.declarations",
+      "blocksLive": true,
+      "source": "http://www.secretariasenado.gov.co/senado/basedoc/ley_1581_2012.html",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "rights-10-and-15-days",
+      "category": "rights",
+      "summary": "Queries in 10 business days, claims in 15 business days, each with notice if extended.",
+      "requirement": "Timers for CO.",
+      "deadline": "10 and 15 business days",
+      "kind": "automatable",
+      "suggestedControl": "rights.timer",
+      "blocksLive": true,
+      "source": "http://www.secretariasenado.gov.co/senado/basedoc/ley_1581_2012.html",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "automated",
+        "control": "rights.request_timer"
+      },
+      "requestClock": {
+        "amount": 10,
+        "unit": "business_days",
+        "words": "10 business days for a query, 15 for a complaint. This holds the tighter one."
+      }
+    },
+    {
+      "id": "breach-15-business-days",
+      "category": "breach",
+      "summary": "Controllers and processors notify the SIC within 15 business days of detecting a security incident or risk. There is no materiality threshold.",
+      "requirement": "Incident engine adds SIC. No materiality filter for CO.",
+      "deadline": "15 business days",
+      "kind": "automatable",
+      "suggestedControl": "incident.register",
+      "blocksLive": true,
+      "source": "https://www.dlapiperdataprotection.com/index.html?t=law&c=CO",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      },
+      "clocks": [
+        {
+          "to": "SIC",
+          "amount": 15,
+          "unit": "business_days",
+          "words": "Within 15 business days of detecting a security incident or risk",
+          "from": "discovery"
+        }
+      ]
+    },
+    {
+      "id": "treatment-policy",
+      "category": "disclosure",
+      "summary": "Keep and publish a personal data treatment policy (general knowledge on content).",
+      "requirement": "Spanish policy on /trust.",
+      "deadline": null,
+      "kind": "document",
+      "suggestedControl": "doc.trust-page",
+      "blocksLive": true,
+      "source": "http://www.secretariasenado.gov.co/senado/basedoc/ley_1581_2012.html",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "unmet"
+      }
+    },
+    {
+      "id": "rnbd-registration",
+      "category": "registration",
+      "summary": "Companies with total assets above 100,000 tax units (about US$1.5M by DLA's 2022 figure) register databases within 2 months, and update yearly.",
+      "requirement": "Track once assets cross. Counsel confirms for a foreign company.",
+      "deadline": "2 months from creation",
+      "kind": "legal_action",
+      "suggestedControl": "threshold-counter",
+      "blocksLive": false,
+      "source": "https://www.dlapiperdataprotection.com/index.html?t=law&c=CO",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "sic-ai-circular",
+      "category": "ai_transparency",
+      "summary": "SIC External Circular 002 of 2024 addresses AI and personal data. Not read.",
+      "requirement": "Colombian counsel reads it before CO goes on.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "https://www.dlapiperdataprotection.com/index.html?t=law&c=CO",
+      "retrieved": "2026-11-04",
+      "confidence": "low",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    }
+  ],
+  "retention": {
+    "minimum": null,
+    "maximum": "Only as long as needed for the purpose (general principle)",
+    "notes": ""
+  },
+  "penalties": "SIC fines up to 2,000 monthly minimum wages, about US$955,500 per DLA, plus closure. Criminal Code 269F: 48 to 96 months and fines, for unauthorized handling.",
+  "notes": "Statute read directly from the Senate site. DLA page dated 2026-02-13. AI status not checked: DLA's AI tracker has no Colombia page."
+}

@@ -1,0 +1,130 @@
+{
+  "id": "in-cert-in",
+  "name": "CERT-In Directions of 28 April 2022 under IT Act s70B(6)",
+  "jurisdictions": ["IN"],
+  "subnational": [],
+  "type": "security",
+  "status": "in_force",
+  "appliesWhen": "Issued to service providers, intermediaries, data centres, body corporate and government bodies. CERT-In's FAQ Q26 says they apply to 'any entity whatsoever, in the matter of cyber incidents' when asked about foreign firms serving Indian customers, and Q29 requires a Point of Contact from those with no physical presence offering services to users in India. This already binds a closed India beta (a reading). The FAQ states it is not a legal document.",
+  "applicabilityConfidence": "medium",
+  "effectiveDates": [
+    {
+      "what": "Directions issued, effective after 60 days",
+      "date": "2022-04-28",
+      "source": "https://www.cert-in.org.in/PDF/CERT-In_Directions_70B_28.04.2022.pdf"
+    }
+  ],
+  "obligations": [
+    {
+      "id": "incident-report-6-hours",
+      "category": "breach",
+      "summary": "Report Annexure I incidents to CERT-In within 6 hours of noticing or being told. The list includes data breach, data leak, unauthorised access to IT systems or social media accounts, attacks on AI and ML systems, and identity theft. FAQ Q30 narrows the 6 hours to severe, data breach, large-scale or safety incidents and lets details follow.",
+      "requirement": "Incident clock at 6 hours, the shortest in the current market plan. Email, phone and form details in the runbook. Any entity that notices must report: the duty cannot be contracted away (Q13), and it overrides confidentiality clauses (Q22).",
+      "deadline": "6 hours",
+      "kind": "automatable",
+      "suggestedControl": "incident.clock.in_certin",
+      "blocksLive": true,
+      "source": "https://www.cert-in.org.in/PDF/CERT-In_Directions_70B_28.04.2022.pdf",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      },
+      "clocks": [
+        {
+          "to": "CERT-In",
+          "amount": 6,
+          "unit": "hours",
+          "words": "Within 6 hours of noticing or being told",
+          "from": "discovery"
+        }
+      ]
+    },
+    {
+      "id": "point-of-contact",
+      "category": "representative",
+      "summary": "Designate a Point of Contact in the Annexure II format and keep it current. Applies to those with no presence in India (Q29).",
+      "requirement": "Send Annexure II to info@cert-in.org.in before any Indian user is served. Record the date.",
+      "deadline": "Before serving Indian users",
+      "kind": "document",
+      "suggestedControl": "certin.poc_filed",
+      "blocksLive": true,
+      "source": "https://www.cert-in.org.in/PDF/FAQs_on_CyberSecurityDirections_May2022.pdf",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "ntp-time-sync",
+      "category": "security",
+      "summary": "Sync all ICT system clocks to NIC or NPL, or traceable servers. Multi-geography infrastructure may use another accurate source that does not deviate from them.",
+      "requirement": "Document the time source on hosts and vendors. Audit rows and traces carry synced time.",
+      "deadline": null,
+      "kind": "document",
+      "suggestedControl": "ntp.sync",
+      "blocksLive": true,
+      "source": "https://www.cert-in.org.in/PDF/CERT-In_Directions_70B_28.04.2022.pdf",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "unmet"
+      }
+    },
+    {
+      "id": "ict-logs-180-days",
+      "category": "record_keeping",
+      "summary": "Keep logs of all ICT systems securely for a rolling 180 days, and provide them with any incident report or on order. The direction says within Indian jurisdiction. FAQ Q35 says they may be stored outside India if produced in reasonable time. Q36 repeats Indian jurisdiction for service providers. Q37 lists firewall, IDS, web, database, application and SSH logs, both successful and failed events.",
+      "requirement": "Log class with 180-day retention, no message content. Confirm vendor log retention reaches 180 days. Counsel settles location given the Q35 and Q36 conflict.",
+      "deadline": "Rolling 180 days",
+      "kind": "automatable",
+      "suggestedControl": "logs.ict_180d",
+      "blocksLive": true,
+      "source": "https://www.cert-in.org.in/PDF/CERT-In_Directions_70B_28.04.2022.pdf",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "assist-on-order",
+      "category": "security",
+      "summary": "When directed by CERT-In, take action or give information in the stated format and time. Requisitions come from an officer of at least Deputy Secretary rank (Q38).",
+      "requirement": "Runbook owner named. No standing feed.",
+      "deadline": "As ordered",
+      "kind": "document",
+      "suggestedControl": "certin.order_runbook",
+      "blocksLive": false,
+      "source": "https://www.cert-in.org.in/PDF/FAQs_on_CyberSecurityDirections_May2022.pdf",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "unmet"
+      }
+    }
+  ],
+  "retention": {
+    "minimum": "180 days",
+    "maximum": null,
+    "notes": "Rolling ICT logs. Five-year KYC duties apply only to data centre, VPS, cloud, VPN and virtual asset providers, not to us on one reading. If we resell browser egress as a VPN-like service, re-check."
+  },
+  "penalties": "Failure: up to 1 year's imprisonment, a fine up to ₹1 lakh, or both (s70B(7)). FAQ Q23 says the power is used reasonably and where non-compliance is deliberate.",
+  "notes": "Read directly on cert-in.org.in. No 2026 amendment found, but the search budget ran out before a dedicated re-check: one vendor says no major change as of May 2026."
+}

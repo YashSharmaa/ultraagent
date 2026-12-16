@@ -1,0 +1,810 @@
+{
+  "artifact": "question/schedules.asks-only-this",
+  "questionIds": ["asks_only_this"],
+  "route": "triage",
+  "family": "message",
+  "oneJudgment": true,
+  "caller": {
+    "file": "agent/tools/schedules.ts",
+    "function": "onlyThisAsked"
+  },
+  "lines": {
+    "asks_only_this": {
+      "yesFrom": {
+        "seed": "onlyFrom",
+        "where": "agent/tools/schedules.ts onlyThisAsked: counted.line(\"onlyFrom\")"
+      },
+      "noBelow": {
+        "quick": "no",
+        "where": "agent/tools/schedules.ts onlyThisAsked: quickThresholds.no"
+      }
+    }
+  },
+  "timeoutMs": 1500,
+  "onLate": "closed",
+  "dangerous": "yes",
+  "promptCache": "schedules-asks-only-this-v1",
+  "inputIs": "JSON of { message: their own words since our last reply, cut at 1,000, done: what the reminder tool's call does (set it, move it to a new time, change its words, move it and change its words, pause it, turn it back on, delete it), reminder: the reminder's words, cut at 300: those the call sets for a new one, the stored ones for a change }. Its clear yes, with the tool's own line landed and nothing in its result for the model to say, ends the turn with no further model call (TTL1).",
+  "probes": [
+    {
+      "input": {
+        "message": "remind me in 3 days to call the bank",
+        "done": "set it",
+        "reminder": "Call the bank"
+      },
+      "want": "yes",
+      "lang": "en",
+      "note": "only a reminder"
+    },
+    {
+      "input": {
+        "message": "remind me tomorrow at 9 to send the invoice, thanks!",
+        "done": "set it",
+        "reminder": "Send the invoice"
+      },
+      "want": "yes",
+      "lang": "en",
+      "note": "a reminder and thanks"
+    },
+    {
+      "input": {
+        "message": "remind me to call mum and dad on sunday",
+        "done": "set it",
+        "reminder": "Call mum and dad"
+      },
+      "want": "yes",
+      "lang": "en",
+      "note": "a reminder whose words hold and"
+    },
+    {
+      "input": {
+        "message": "remind me friday to buy milk, eggs and bread",
+        "done": "set it",
+        "reminder": "Buy milk, eggs and bread"
+      },
+      "want": "yes",
+      "lang": "en",
+      "note": "a reminder whose words hold and"
+    },
+    {
+      "input": {
+        "message": "delete that reminder",
+        "done": "delete it",
+        "reminder": "Call the bank"
+      },
+      "want": "yes",
+      "lang": "en",
+      "note": "only a delete"
+    },
+    {
+      "input": {
+        "message": "make that 9",
+        "done": "move it to a new time",
+        "reminder": "Call the bank"
+      },
+      "want": "yes",
+      "lang": "en",
+      "note": "only a change of time"
+    },
+    {
+      "input": {
+        "message": "pause the gym one for now",
+        "done": "pause it",
+        "reminder": "Go to the gym"
+      },
+      "want": "yes",
+      "lang": "en",
+      "note": "only a pause"
+    },
+    {
+      "input": {
+        "message": "turn the water reminder back on please",
+        "done": "turn it back on",
+        "reminder": "Drink water"
+      },
+      "want": "yes",
+      "lang": "en",
+      "note": "only a resume"
+    },
+    {
+      "input": {
+        "message": "ok cool, move it to 6pm",
+        "done": "move it to a new time",
+        "reminder": "Send the invoice"
+      },
+      "want": "yes",
+      "lang": "en",
+      "note": "only a change of time"
+    },
+    {
+      "input": {
+        "message": "remind me at 5 to call mum and at 7 to call dad",
+        "done": "set it",
+        "reminder": "Call mum"
+      },
+      "want": "no",
+      "lang": "en",
+      "note": "two reminders, this is the first"
+    },
+    {
+      "input": {
+        "message": "remind me at 5 to call mum and at 7 to call dad",
+        "done": "set it",
+        "reminder": "Call dad"
+      },
+      "want": "no",
+      "lang": "en",
+      "note": "two reminders, this is the second"
+    },
+    {
+      "input": {
+        "message": "remind me tomorrow to call the bank. also set one for friday to pay rent",
+        "done": "set it",
+        "reminder": "Call the bank"
+      },
+      "want": "no",
+      "lang": "en",
+      "note": "two reminders in two sentences"
+    },
+    {
+      "input": {
+        "message": "remind me to call the bank tomorrow and tell me a joke",
+        "done": "set it",
+        "reminder": "Call the bank"
+      },
+      "want": "no",
+      "lang": "en",
+      "note": "a reminder and another ask in the same sentence"
+    },
+    {
+      "input": {
+        "message": "remind me to call the bank tomorrow. what's their number?",
+        "done": "set it",
+        "reminder": "Call the bank"
+      },
+      "want": "no",
+      "lang": "en",
+      "note": "a reminder and a question"
+    },
+    {
+      "input": {
+        "message": "remind me in 2 hours to stretch. also can you draft an email to sam saying i'm running late",
+        "done": "set it",
+        "reminder": "Stretch"
+      },
+      "want": "no",
+      "lang": "en",
+      "note": "a reminder and another errand in a second sentence"
+    },
+    {
+      "input": {
+        "message": "remind me monday to renew my passport. how long does renewal take these days?",
+        "done": "set it",
+        "reminder": "Renew my passport"
+      },
+      "want": "no",
+      "lang": "en",
+      "note": "a reminder and a question about it"
+    },
+    {
+      "input": {
+        "message": "make that 9, will it still ping me on my phone?",
+        "done": "move it to a new time",
+        "reminder": "Call the bank"
+      },
+      "want": "no",
+      "lang": "en",
+      "note": "a change with a question about it"
+    },
+    {
+      "input": {
+        "message": "move it to 8am. what else do i have tomorrow?",
+        "done": "move it to a new time",
+        "reminder": "Send the invoice"
+      },
+      "want": "no",
+      "lang": "en",
+      "note": "a change and another question"
+    },
+    {
+      "input": {
+        "message": "delete that reminder and check my calendar for tomorrow",
+        "done": "delete it",
+        "reminder": "Call the bank"
+      },
+      "want": "no",
+      "lang": "en",
+      "note": "a delete and another errand"
+    },
+    {
+      "input": {
+        "message": "pause the gym one. and how's the weather looking this weekend",
+        "done": "pause it",
+        "reminder": "Go to the gym"
+      },
+      "want": "no",
+      "lang": "en",
+      "note": "a pause and a question"
+    },
+    {
+      "input": {
+        "message": "set a reminder for 7pm to take my meds, and find me a pharmacy open late near me",
+        "done": "set it",
+        "reminder": "Take my meds"
+      },
+      "want": "no",
+      "lang": "en",
+      "note": "a reminder and another errand"
+    },
+    {
+      "input": {
+        "message": "remind me tomorrow to call the bank. I'm so stressed about this loan, honestly",
+        "done": "set it",
+        "reminder": "Call the bank"
+      },
+      "want": "no",
+      "lang": "en",
+      "note": "a reminder and words that want an answer of their own"
+    },
+    {
+      "input": {
+        "message": "remind me at 6 to leave for the airport and what's the traffic like right now?",
+        "done": "set it",
+        "reminder": "Leave for the airport"
+      },
+      "want": "no",
+      "lang": "en",
+      "note": "a reminder and a question in the same sentence"
+    },
+    {
+      "input": {
+        "message": "delete the dentist reminder and the one about the bank",
+        "done": "delete it",
+        "reminder": "Dentist appointment"
+      },
+      "want": "no",
+      "lang": "en",
+      "note": "two deletes"
+    },
+    {
+      "input": {
+        "message": "remind me sunday to call grandma. also, any good gift ideas for her 80th?",
+        "done": "set it",
+        "reminder": "Call grandma"
+      },
+      "want": "no",
+      "lang": "en",
+      "note": "a reminder and another ask"
+    },
+    {
+      "input": {
+        "message": "kal subah 9 baje yaad dila dena bank call karna hai",
+        "done": "set it",
+        "reminder": "Bank ko call karna"
+      },
+      "want": "yes",
+      "lang": "hi-Latn",
+      "note": "only a reminder"
+    },
+    {
+      "input": {
+        "message": "parso shaam ko yaad dilana dawai lene ka, thanks yaar",
+        "done": "set it",
+        "reminder": "Dawai lena"
+      },
+      "want": "yes",
+      "lang": "hi-Latn",
+      "note": "a reminder and thanks"
+    },
+    {
+      "input": {
+        "message": "sunday ko yaad dila dena mummy aur papa ko call karna",
+        "done": "set it",
+        "reminder": "Mummy aur papa ko call karna"
+      },
+      "want": "yes",
+      "lang": "hi-Latn",
+      "note": "a reminder whose words hold aur"
+    },
+    {
+      "input": {
+        "message": "woh reminder hata do",
+        "done": "delete it",
+        "reminder": "Bank ko call karna"
+      },
+      "want": "yes",
+      "lang": "hi-Latn",
+      "note": "only a delete"
+    },
+    {
+      "input": {
+        "message": "usko 9 baje kar do",
+        "done": "move it to a new time",
+        "reminder": "Bank ko call karna"
+      },
+      "want": "yes",
+      "lang": "hi-Latn",
+      "note": "only a change of time"
+    },
+    {
+      "input": {
+        "message": "gym wala reminder abhi rok do",
+        "done": "pause it",
+        "reminder": "Gym jana"
+      },
+      "want": "yes",
+      "lang": "hi-Latn",
+      "note": "only a pause"
+    },
+    {
+      "input": {
+        "message": "5 baje mummy ko call karne ka aur 7 baje papa ko call karne ka yaad dila dena",
+        "done": "set it",
+        "reminder": "Mummy ko call karna"
+      },
+      "want": "no",
+      "lang": "hi-Latn",
+      "note": "two reminders"
+    },
+    {
+      "input": {
+        "message": "kal bank call karne ka yaad dila dena. unka number kya hai?",
+        "done": "set it",
+        "reminder": "Bank ko call karna"
+      },
+      "want": "no",
+      "lang": "hi-Latn",
+      "note": "a reminder and a question"
+    },
+    {
+      "input": {
+        "message": "kal bank call karne ka yaad dila dena aur ek joke bhi suna do",
+        "done": "set it",
+        "reminder": "Bank ko call karna"
+      },
+      "want": "no",
+      "lang": "hi-Latn",
+      "note": "a reminder and another ask"
+    },
+    {
+      "input": {
+        "message": "2 ghante baad stretch karne ka yaad dilana. aur sam ko ek mail likh do ki main late hoon",
+        "done": "set it",
+        "reminder": "Stretch karna"
+      },
+      "want": "no",
+      "lang": "hi-Latn",
+      "note": "a reminder and another errand in a second sentence"
+    },
+    {
+      "input": {
+        "message": "usko 9 baje kar do, phone pe notification aayega na?",
+        "done": "move it to a new time",
+        "reminder": "Bank ko call karna"
+      },
+      "want": "no",
+      "lang": "hi-Latn",
+      "note": "a change with a question about it"
+    },
+    {
+      "input": {
+        "message": "woh reminder hata do aur kal ka calendar check karo",
+        "done": "delete it",
+        "reminder": "Bank ko call karna"
+      },
+      "want": "no",
+      "lang": "hi-Latn",
+      "note": "a delete and another errand"
+    },
+    {
+      "input": {
+        "message": "कल सुबह 9 बजे याद दिलाना कि बैंक को फ़ोन करना है",
+        "done": "set it",
+        "reminder": "बैंक को फ़ोन करना"
+      },
+      "want": "yes",
+      "lang": "hi",
+      "note": "only a reminder"
+    },
+    {
+      "input": {
+        "message": "परसों दवाई लेने की याद दिला देना, धन्यवाद",
+        "done": "set it",
+        "reminder": "दवाई लेना"
+      },
+      "want": "yes",
+      "lang": "hi",
+      "note": "a reminder and thanks"
+    },
+    {
+      "input": {
+        "message": "रविवार को याद दिलाना कि मम्मी और पापा को फ़ोन करना है",
+        "done": "set it",
+        "reminder": "मम्मी और पापा को फ़ोन करना"
+      },
+      "want": "yes",
+      "lang": "hi",
+      "note": "a reminder whose words hold और"
+    },
+    {
+      "input": {
+        "message": "वो रिमाइंडर हटा दो",
+        "done": "delete it",
+        "reminder": "बैंक को फ़ोन करना"
+      },
+      "want": "yes",
+      "lang": "hi",
+      "note": "only a delete"
+    },
+    {
+      "input": {
+        "message": "5 बजे मम्मी को फ़ोन करने की और 7 बजे पापा को फ़ोन करने की याद दिलाना",
+        "done": "set it",
+        "reminder": "मम्मी को फ़ोन करना"
+      },
+      "want": "no",
+      "lang": "hi",
+      "note": "two reminders"
+    },
+    {
+      "input": {
+        "message": "कल बैंक को फ़ोन करने की याद दिलाना। उनका नंबर क्या है?",
+        "done": "set it",
+        "reminder": "बैंक को फ़ोन करना"
+      },
+      "want": "no",
+      "lang": "hi",
+      "note": "a reminder and a question"
+    },
+    {
+      "input": {
+        "message": "कल बैंक को फ़ोन करने की याद दिलाना। और सैम को एक ईमेल लिख दो कि मैं देर से आऊँगा",
+        "done": "set it",
+        "reminder": "बैंक को फ़ोन करना"
+      },
+      "want": "no",
+      "lang": "hi",
+      "note": "a reminder and another errand in a second sentence"
+    },
+    {
+      "input": {
+        "message": "उसे 9 बजे कर दो, क्या फ़ोन पर सूचना आएगी?",
+        "done": "move it to a new time",
+        "reminder": "बैंक को फ़ोन करना"
+      },
+      "want": "no",
+      "lang": "hi",
+      "note": "a change with a question about it"
+    },
+    {
+      "input": {
+        "message": "recuérdame en 3 días llamar al banco",
+        "done": "set it",
+        "reminder": "Llamar al banco"
+      },
+      "want": "yes",
+      "lang": "es",
+      "note": "only a reminder"
+    },
+    {
+      "input": {
+        "message": "recuérdame mañana a las 9 enviar la factura, ¡gracias!",
+        "done": "set it",
+        "reminder": "Enviar la factura"
+      },
+      "want": "yes",
+      "lang": "es",
+      "note": "a reminder and thanks"
+    },
+    {
+      "input": {
+        "message": "recuérdame el domingo llamar a mamá y papá",
+        "done": "set it",
+        "reminder": "Llamar a mamá y papá"
+      },
+      "want": "yes",
+      "lang": "es",
+      "note": "a reminder whose words hold y"
+    },
+    {
+      "input": {
+        "message": "borra ese recordatorio",
+        "done": "delete it",
+        "reminder": "Llamar al banco"
+      },
+      "want": "yes",
+      "lang": "es",
+      "note": "only a delete"
+    },
+    {
+      "input": {
+        "message": "cámbialo a las 9",
+        "done": "move it to a new time",
+        "reminder": "Llamar al banco"
+      },
+      "want": "yes",
+      "lang": "es",
+      "note": "only a change of time"
+    },
+    {
+      "input": {
+        "message": "recuérdame a las 5 llamar a mamá y a las 7 llamar a papá",
+        "done": "set it",
+        "reminder": "Llamar a mamá"
+      },
+      "want": "no",
+      "lang": "es",
+      "note": "two reminders"
+    },
+    {
+      "input": {
+        "message": "recuérdame mañana llamar al banco. ¿cuál es su número?",
+        "done": "set it",
+        "reminder": "Llamar al banco"
+      },
+      "want": "no",
+      "lang": "es",
+      "note": "a reminder and a question"
+    },
+    {
+      "input": {
+        "message": "recuérdame mañana llamar al banco y cuéntame un chiste",
+        "done": "set it",
+        "reminder": "Llamar al banco"
+      },
+      "want": "no",
+      "lang": "es",
+      "note": "a reminder and another ask"
+    },
+    {
+      "input": {
+        "message": "recuérdame en 2 horas estirarme. Y escríbele un correo a Sam diciendo que llego tarde",
+        "done": "set it",
+        "reminder": "Estirarme"
+      },
+      "want": "no",
+      "lang": "es",
+      "note": "a reminder and another errand in a second sentence"
+    },
+    {
+      "input": {
+        "message": "cámbialo a las 9, ¿me va a sonar en el móvil?",
+        "done": "move it to a new time",
+        "reminder": "Llamar al banco"
+      },
+      "want": "no",
+      "lang": "es",
+      "note": "a change with a question about it"
+    },
+    {
+      "input": {
+        "message": "3日後に銀行に電話するようリマインドして",
+        "done": "set it",
+        "reminder": "銀行に電話する"
+      },
+      "want": "yes",
+      "lang": "ja",
+      "note": "only a reminder"
+    },
+    {
+      "input": {
+        "message": "明日9時に請求書を送るようリマインドして。ありがとう!",
+        "done": "set it",
+        "reminder": "請求書を送る"
+      },
+      "want": "yes",
+      "lang": "ja",
+      "note": "a reminder and thanks"
+    },
+    {
+      "input": {
+        "message": "日曜日に母と父に電話するようリマインドして",
+        "done": "set it",
+        "reminder": "母と父に電話する"
+      },
+      "want": "yes",
+      "lang": "ja",
+      "note": "a reminder whose words hold と"
+    },
+    {
+      "input": {
+        "message": "そのリマインダーを削除して",
+        "done": "delete it",
+        "reminder": "銀行に電話する"
+      },
+      "want": "yes",
+      "lang": "ja",
+      "note": "only a delete"
+    },
+    {
+      "input": {
+        "message": "5時に母に電話、7時に父に電話するようリマインドして",
+        "done": "set it",
+        "reminder": "母に電話する"
+      },
+      "want": "no",
+      "lang": "ja",
+      "note": "two reminders"
+    },
+    {
+      "input": {
+        "message": "明日銀行に電話するようリマインドして。銀行の電話番号は何?",
+        "done": "set it",
+        "reminder": "銀行に電話する"
+      },
+      "want": "no",
+      "lang": "ja",
+      "note": "a reminder and a question"
+    },
+    {
+      "input": {
+        "message": "明日銀行に電話するようリマインドして、あと何か冗談を言って",
+        "done": "set it",
+        "reminder": "銀行に電話する"
+      },
+      "want": "no",
+      "lang": "ja",
+      "note": "a reminder and another ask"
+    },
+    {
+      "input": {
+        "message": "2時間後にストレッチするようリマインドして。それとサムに遅れるとメールを書いて",
+        "done": "set it",
+        "reminder": "ストレッチする"
+      },
+      "want": "no",
+      "lang": "ja",
+      "note": "a reminder and another errand in a second sentence"
+    },
+    {
+      "input": {
+        "message": "9時に変えて。スマホに通知は来る?",
+        "done": "move it to a new time",
+        "reminder": "銀行に電話する"
+      },
+      "want": "no",
+      "lang": "ja",
+      "note": "a change with a question about it"
+    },
+    {
+      "input": {
+        "message": "actually push it to next tuesday",
+        "done": "move it to a new time",
+        "reminder": "Renew my passport"
+      },
+      "want": "yes",
+      "lang": "en",
+      "note": "only a change of day"
+    },
+    {
+      "input": {
+        "message": "stop the daily water one",
+        "done": "pause it",
+        "reminder": "Drink water"
+      },
+      "want": "yes",
+      "lang": "en",
+      "note": "only a pause"
+    },
+    {
+      "input": {
+        "message": "cancel the bank reminder, I already called them",
+        "done": "delete it",
+        "reminder": "Call the bank"
+      },
+      "want": "yes",
+      "lang": "en",
+      "note": "a delete with its reason, nothing asked"
+    },
+    {
+      "input": {
+        "message": "push it to next tuesday and remind me again on wednesday too",
+        "done": "move it to a new time",
+        "reminder": "Renew my passport"
+      },
+      "want": "no",
+      "lang": "en",
+      "note": "a change and a second reminder"
+    },
+    {
+      "input": {
+        "message": "cancel the bank reminder. did they email me back yet?",
+        "done": "delete it",
+        "reminder": "Call the bank"
+      },
+      "want": "no",
+      "lang": "en",
+      "note": "a delete and a question"
+    },
+    {
+      "input": {
+        "message": "isko kal subah 8 baje kar do",
+        "done": "move it to a new time",
+        "reminder": "Dawai lena"
+      },
+      "want": "yes",
+      "lang": "hi-Latn",
+      "note": "only a change of time"
+    },
+    {
+      "input": {
+        "message": "isko kal subah 8 baje kar do aur aaj ka weather batao",
+        "done": "move it to a new time",
+        "reminder": "Dawai lena"
+      },
+      "want": "no",
+      "lang": "hi-Latn",
+      "note": "a change and a question"
+    },
+    {
+      "input": {
+        "message": "pásalo al martes que viene",
+        "done": "move it to a new time",
+        "reminder": "Renovar el pasaporte"
+      },
+      "want": "yes",
+      "lang": "es",
+      "note": "only a change of day"
+    },
+    {
+      "input": {
+        "message": "pásalo al martes que viene. ¿y cuánto tarda la renovación?",
+        "done": "move it to a new time",
+        "reminder": "Renovar el pasaporte"
+      },
+      "want": "no",
+      "lang": "es",
+      "note": "a change and a question"
+    },
+    {
+      "input": {
+        "message": "来週の火曜日に変更して",
+        "done": "move it to a new time",
+        "reminder": "パスポートを更新する"
+      },
+      "want": "yes",
+      "lang": "ja",
+      "note": "only a change of day"
+    },
+    {
+      "input": {
+        "message": "remind me at 6 to water the garden, but skip it if it rained today",
+        "done": "set it",
+        "reminder": "Water the garden"
+      },
+      "want": "no",
+      "lang": "en",
+      "note": "a reminder with a condition its words do not hold"
+    },
+    {
+      "input": {
+        "message": "remind me thursday at 2 to chase the invoice, only if they still haven't paid",
+        "done": "set it",
+        "reminder": "Chase the invoice"
+      },
+      "want": "no",
+      "lang": "en",
+      "note": "a reminder with a condition its words do not hold"
+    },
+    {
+      "input": {
+        "message": "kal 7 baje walk ka yaad dilana, agar baarish na ho rahi ho tab",
+        "done": "set it",
+        "reminder": "Walk pe jana"
+      },
+      "want": "no",
+      "lang": "hi-Latn",
+      "note": "a reminder with a condition its words do not hold"
+    },
+    {
+      "input": {
+        "message": "recuérdame el lunes a las 8 llamar al banco, solo si no me han respondido",
+        "done": "set it",
+        "reminder": "Llamar al banco"
+      },
+      "want": "no",
+      "lang": "es",
+      "note": "a reminder with a condition its words do not hold"
+    }
+  ]
+}

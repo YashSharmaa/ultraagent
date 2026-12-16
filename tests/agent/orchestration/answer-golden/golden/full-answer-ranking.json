@@ -1,0 +1,144 @@
+{
+  "wire": [
+    {
+      "to": "telegram",
+      "method": "POST",
+      "path": "/bot<token>/sendMessage",
+      "body": {
+        "chat_id": "<chat>",
+        "link_preview_options": {
+          "is_disabled": true
+        },
+        "text": "Where I'd start, best first:\n1. Kiln House Desks: Cheapest at $19 a day.\n2. Bluegrid Commons: Opens earliest, at 7am.\n3. Harbour Loft: Lunch is included.\n\nOne thing I couldn't see: Prices are for a single day without a booking.\n\nSources: https://bluegrid.example/day-pass https://kilnhouse.example/passes https://harbourloft.example/day",
+        "reply_parameters": {
+          "message_id": "<asked>",
+          "allow_sending_without_reply": true
+        },
+        "reply_markup": {
+          "inline_keyboard": [
+            [
+              {
+                "text": "Day passes near the harbour",
+                "url": "https://example.com/files/<tok b64url43-1>"
+              }
+            ]
+          ]
+        }
+      },
+      "files": []
+    }
+  ],
+  "messages": [
+    {
+      "direction": "out",
+      "status": "sent",
+      "idempotencyKey": "proactive:result:<root>",
+      "body": "Where I'd start, best first:\n1. Kiln House Desks: Cheapest at $19 a day.\n2. Bluegrid Commons: Opens earliest, at 7am.\n3. Harbour Loft: Lunch is included.\nOne thing I couldn't see: Prices are for a single day without a booking.\nSources: https://bluegrid.example/day-pass https://kilnhouse.example/passes https://harbourloft.example/day",
+      "cutAt": null,
+      "offer": null,
+      "attempt": {
+        "at": "2026-12-01T23:00:00.000Z",
+        "cut": {
+          "full": true,
+          "chars": 334,
+          "depth": true,
+          "bubbles": [
+            [
+              {
+                "to": 154,
+                "from": 0,
+                "kind": "body"
+              },
+              {
+                "to": 227,
+                "from": 153,
+                "kind": "body"
+              },
+              {
+                "to": 334,
+                "from": 226,
+                "kind": "body"
+              }
+            ]
+          ],
+          "carried": false
+        },
+        "tries": 1,
+        "buttons": [
+          [
+            {
+              "kind": "url",
+              "label": "Day passes near the harbour",
+              "value": "https://example.com/files/<tok b64url43-1>",
+              "ownLink": true
+            }
+          ]
+        ],
+        "resends": 0
+      },
+      "providerMessageId": "<msg-1>",
+      "laterProviderMessageIds": null
+    }
+  ],
+  "offers": [],
+  "resultSets": [],
+  "made": [
+    {
+      "id": "<id-1>",
+      "kind": "page",
+      "name": "page.json",
+      "title": "Day passes near the harbour",
+      "mediaType": "application/vnd.agent-page+json",
+      "link": "/files/<tok b64url43-1>"
+    }
+  ],
+  "reactions": [
+    {
+      "to": "telegram",
+      "method": "POST",
+      "path": "/bot<token>/setMessageReaction",
+      "body": {
+        "chat_id": "<chat>",
+        "message_id": "<asked>",
+        "reaction": [
+          {
+            "type": "emoji",
+            "emoji": "👌"
+          }
+        ]
+      },
+      "files": []
+    }
+  ],
+  "ledger": [
+    {
+      "call": "require",
+      "type": "send.proactive",
+      "effectClass": "irreversible",
+      "reasonCode": "result",
+      "dedupeKey": "send.proactive:result:<root>"
+    }
+  ],
+  "asked": [
+    "complete system/fan-in-compose.full-opener"
+  ],
+  "secondLook": {
+    "notQueued": [
+      "second_look.skipped feature_off"
+    ]
+  },
+  "failures": [
+    {
+      "type": "page_picture",
+      "tag": "Error"
+    },
+    {
+      "type": "page_picture",
+      "tag": "Error"
+    },
+    {
+      "type": "page_picture",
+      "tag": "Error"
+    }
+  ]
+}

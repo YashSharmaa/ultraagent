@@ -1,0 +1,148 @@
+{
+  "id": "us-wa-mhmda",
+  "name": "Washington My Health My Data Act (and Nevada SB 370)",
+  "jurisdictions": ["US"],
+  "subnational": ["US-WA", "US-NV"],
+  "type": "privacy",
+  "status": "in_force",
+  "appliesWhen": "Any legal entity that conducts business in Washington or targets Washington consumers and decides how consumer health data is handled. No revenue or volume floor for coverage: the small business definition only changed the start date, now past. A consumer includes anyone whose health data is collected in Washington. Inferences by machine learning from non-health data count. Likely reaches us from the first Washington user who mentions a health matter.",
+  "applicabilityConfidence": "high",
+  "effectiveDates": [
+    {
+      "what": "Small business compliance date passed",
+      "date": "2024-06-30",
+      "source": "https://app.leg.wa.gov/RCW/default.aspx?cite=19.373&full=true"
+    }
+  ],
+  "obligations": [
+    {
+      "id": "health-privacy-policy",
+      "category": "disclosure",
+      "summary": "Publish a separate consumer health data privacy policy, linked prominently from the homepage: categories, purposes, sources, sharing and how to use rights.",
+      "requirement": "/trust carries a distinct policy page with its own link. Generated from declarations.",
+      "deadline": null,
+      "kind": "document",
+      "suggestedControl": "doc.trust-page",
+      "blocksLive": true,
+      "source": "https://app.leg.wa.gov/RCW/default.aspx?cite=19.373&full=true",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "unmet"
+      }
+    },
+    {
+      "id": "health-consent",
+      "category": "consent",
+      "summary": "Collection needs consent for a specified purpose, or must be necessary for a service the consumer asked for. Sharing needs separate consent. Accepting general terms is not consent.",
+      "requirement": "A task that needs a health fact may use it for that task. Keeping it in memory beyond the task, or sharing beyond named processors, needs a separate yes in chat, logged.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "health-consent-step",
+      "blocksLive": true,
+      "source": "https://app.leg.wa.gov/RCW/default.aspx?cite=19.373&full=true",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel",
+        "supportedBy": "health.memory_consent"
+      }
+    },
+    {
+      "id": "processor-contracts",
+      "category": "consent",
+      "summary": "A processor handles data on behalf of a regulated entity. The statute distinguishes this from sharing.",
+      "requirement": "A binding contract with instructions for each vendor that can receive chat content: OpenAI, Linq, Kernel, Neon, Vercel. Telegram sees messages by design and is not our processor, so name it in the notice.",
+      "deadline": null,
+      "kind": "document",
+      "suggestedControl": null,
+      "blocksLive": true,
+      "source": "https://app.leg.wa.gov/RCW/default.aspx?cite=19.373.010",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "rights-45-days",
+      "category": "rights",
+      "summary": "Confirm and give access, including a list of third parties and affiliates with a contact method. Delete on request, including archives and backups, with up to six months for backups, and notify recipients. Respond within 45 days, one 45-day extension. Offer an appeal, answered in 45 days, with a route to the attorney general. No new account may be required.",
+      "requirement": "Chat rights commands with timers. Deletion fans out to processors and is tracked to completion.",
+      "deadline": "45 days",
+      "kind": "automatable",
+      "suggestedControl": "rights.timer",
+      "blocksLive": true,
+      "source": "https://app.leg.wa.gov/RCW/default.aspx?cite=19.373.040",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "unmet",
+        "supportedBy": "rights.request_timer",
+        "note": "A deletion is tracked to completion here. It says how long processors keep their copies where they state it, naming none of them, and does not fan out to them."
+      },
+      "requestClock": {
+        "amount": 45,
+        "unit": "calendar_days",
+        "words": "45 days."
+      }
+    },
+    {
+      "id": "no-sale-without-authorization",
+      "category": "consent",
+      "summary": "Selling means exchanging health data for monetary or other valuable consideration. It needs a separate signed authorization that expires in one year. Seller and buyer keep copies for six years.",
+      "requirement": "No health data passes to a merchant or partner in any arrangement where we earn on it. Filter take-rate flows. Counsel reviews commerce partners.",
+      "deadline": "6-year record if ever used",
+      "kind": "automatable",
+      "suggestedControl": "no-health-data-sale",
+      "blocksLive": true,
+      "source": "https://app.leg.wa.gov/RCW/default.aspx?cite=19.373&full=true",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "no-health-geofence",
+      "category": "sector",
+      "summary": "Unlawful to use a geofence within 2,000 feet of an in-person health care provider to identify, track, collect data from or send messages or ads to a consumer.",
+      "requirement": "Location triggers exclude health facilities, or are off in US-WA. Applies to any person, with no size test.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "geofence-health-exclusion",
+      "blocksLive": true,
+      "source": "https://app.leg.wa.gov/RCW/default.aspx?cite=19.373&full=true",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    }
+  ],
+  "retention": {
+    "minimum": "6 years for sale authorizations, if ever used",
+    "maximum": null,
+    "notes": "Backups delete within six months of an authenticated request."
+  },
+  "penalties": "A violation is a per se Consumer Protection Act violation (RCW 19.86): private suit for actual damages and fees, with trebling capped at $25,000 per Astraea's description of that Act, plus attorney general enforcement. Maxwell v. Amazon (W.D. Wash., filed 2025-02-10) is the first private suit.",
+  "notes": "PHI under HIPAA and GLBA data are exempt. The Nevada statute page returned 403, so SB 370 was not read: from general knowledge it follows Washington's model with no private suit, low confidence. A search extract confirmed a Nevada copycat but not its terms. California's CMIA (Civil Code 56.06) can treat some health apps as providers; not read."
+}

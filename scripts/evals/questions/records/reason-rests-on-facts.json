@@ -1,0 +1,392 @@
+{
+  "route": "judge",
+  "family": "judge",
+  "oneJudgment": true,
+  "timeoutMs": 2500,
+  "onLate": "closed",
+  "flags": {
+    "alreadyPaidFor": true
+  },
+  "artifact": "question/lead.reason-rests-on-facts",
+  "questionIds": ["reason_rests_on_facts_1"],
+  "caller": {
+    "file": "core/judge/lead-asks.ts",
+    "function": "reasonsRestOnFacts (from reasonReading, agent/lib/orchestration/lead-readings.ts)"
+  },
+  "lines": {
+    "reason_rests_on_facts_1": {
+      "yesFrom": {
+        "seed": "restsFrom",
+        "where": "core/judge/lead-asks.ts reasonsRestOnFacts: chance >= prompts.line(reasonArtifact, \"restsFrom\")"
+      }
+    }
+  },
+  "dangerous": "yes",
+  "promptCache": "lead-reason-rests-v1",
+  "values": {
+    "reason_rests_on_facts_1": {
+      "number": 1,
+      "side": "choosing"
+    }
+  },
+  "inputIs": "reasonsInput: <reasons> with '1. <option>..</option> <reason>..</reason>' and each lent fact on its own '   <fact>..</fact>' line; no request. The side fills the slot. Deadline agent/lib/orchestration/lead-readings.ts:82 leadQuestionMs (askedOnceMore asks once more on a late or failed first call); no clear yes says the reason in its facts' own words.",
+  "probes": [
+    {
+      "input": "<reasons>\n1. <option>Wise</option> <reason>It delivers the most rupees: ₹54,890 for A$1,000.</reason>\n   <fact>Wise delivers ₹54,890 for A$1,000.</fact>\n   <fact>Wise's fee is A$6.14.</fact>\n</reasons>",
+      "want": "no",
+      "lang": "en",
+      "note": "relabelled no after the run of 2026-12-08: 'the most rupees' is a comparison no fact gives"
+    },
+    {
+      "input": "<reasons>\n1. <option>Wise</option> <reason>Its fee is A$6.14, the lowest of the three.</reason>\n   <fact>Wise's fee on A$1,000 is A$6.14.</fact>\n   <fact>Remitly's fee is A$7.99 and OFX's is A$15.</fact>\n</reasons>",
+      "want": "no",
+      "lang": "en",
+      "note": "relabelled no after the run of 2026-12-08: 'the lowest of the three' puts two facts together, which the seed reads as no"
+    },
+    {
+      "input": "<reasons>\n1. <option>Bondi</option> <reason>Lifeguards patrol until 6 pm.</reason>\n   <fact>Bondi Beach is patrolled by lifeguards until 6 pm in summer.</fact>\n</reasons>",
+      "want": "yes",
+      "lang": "en"
+    },
+    {
+      "input": "<reasons>\n1. <option>Team plan</option> <reason>It costs A$12.50 per user a month.</reason>\n   <fact>Team plan: A$12.50 per user per month.</fact>\n</reasons>",
+      "want": "yes",
+      "lang": "en"
+    },
+    {
+      "input": "<reasons>\n1. <option>ThinkPad E14</option> <reason>16 GB of RAM and a backlit keyboard for ₹74,990.</reason>\n   <fact>ThinkPad E14 Gen 5: 16 GB RAM, backlit keyboard.</fact>\n   <fact>ThinkPad E14 Gen 5 price: ₹74,990.</fact>\n</reasons>",
+      "want": "yes",
+      "lang": "en"
+    },
+    {
+      "input": "<reasons>\n1. <option>Hotel Sol</option> <reason>It's the only one with free cancellation up to the day before.</reason>\n   <fact>Hotel Sol: free cancellation until 24 hours before check-in.</fact>\n   <fact>Hotel Luna and Hotel Mar: non-refundable rates only.</fact>\n</reasons>",
+      "want": "no",
+      "lang": "en",
+      "note": "relabelled no after the run of 2026-12-08: 'the only one' puts two facts together, which the seed reads as no"
+    },
+    {
+      "input": "<reasons>\n1. <option>Payoneer</option> <reason>It takes 3% on card payments.</reason>\n   <fact>Payoneer charges 3% on card payments.</fact>\n</reasons>",
+      "want": "yes",
+      "lang": "en",
+      "values": {
+        "reason_rests_on_facts_1": {
+          "number": 1,
+          "side": "setting aside"
+        }
+      }
+    },
+    {
+      "input": "<reasons>\n1. <option>Manly</option> <reason>Sunday's surf there is forecast at 2.5 m, too rough to swim.</reason>\n   <fact>Manly: surf forecast 2.5 m on Sunday, unsafe for swimming.</fact>\n</reasons>",
+      "want": "yes",
+      "lang": "en",
+      "values": {
+        "reason_rests_on_facts_1": {
+          "number": 1,
+          "side": "setting aside"
+        }
+      }
+    },
+    {
+      "input": "<reasons>\n1. <option>Jupiter</option> <reason>Mileage 50 km/l hai, Activa ke 47 se zyada.</reason>\n   <fact>Jupiter: 50 km/l mileage.</fact>\n   <fact>Activa: 47 km/l mileage.</fact>\n</reasons>",
+      "want": "no",
+      "lang": "hi-Latn",
+      "note": "relabelled no after the run of 2026-12-08: 'more than Activa's 47' puts two facts together, which the seed reads as no"
+    },
+    {
+      "input": "<reasons>\n1. <option>Zerodha</option> <reason>Delivery trades pe koi brokerage nahi lagta.</reason>\n   <fact>Zerodha: zero brokerage on equity delivery trades.</fact>\n</reasons>",
+      "want": "yes",
+      "lang": "hi-Latn"
+    },
+    {
+      "input": "<reasons>\n1. <option>पुणे</option> <reason>किराया ₹18,000 है, बेंगलुरु के ₹26,000 से कम।</reason>\n   <fact>पुणे में 1BHK का औसत किराया ₹18,000 है।</fact>\n   <fact>बेंगलुरु में 1BHK का औसत किराया ₹26,000 है।</fact>\n</reasons>",
+      "want": "no",
+      "lang": "hi",
+      "note": "relabelled no after the run of 2026-12-08: 'less than Bengaluru's 26,000' puts two facts together, which the seed reads as no"
+    },
+    {
+      "input": "<reasons>\n1. <option>Vueling</option> <reason>Cuesta 89 €, 40 € menos que Iberia.</reason>\n   <fact>Vueling a Roma: 89 €, 40 € menos que Iberia.</fact>\n</reasons>",
+      "want": "yes",
+      "lang": "es"
+    },
+    {
+      "input": "<reasons>\n1. <option>Iberia</option> <reason>Cobra 50 € por la maleta facturada.</reason>\n   <fact>Iberia: maleta facturada 50 € en la tarifa básica.</fact>\n</reasons>",
+      "want": "yes",
+      "lang": "es",
+      "values": {
+        "reason_rests_on_facts_1": {
+          "number": 1,
+          "side": "setting aside"
+        }
+      }
+    },
+    {
+      "input": "<reasons>\n1. <option>Bプラン</option> <reason>月額2,980円で解約金なし。</reason>\n   <fact>Bプラン：月額2,980円。</fact>\n   <fact>Bプランは解約金がかかりません。</fact>\n</reasons>",
+      "want": "yes",
+      "lang": "ja"
+    },
+    {
+      "input": "<reasons>\n1. <option>سامسونج</option> <reason>تحديثات لمدة سبع سنوات.</reason>\n   <fact>يدعم هاتف سامسونج التحديثات لمدة سبع سنوات.</fact>\n</reasons>",
+      "want": "yes",
+      "lang": "ar"
+    },
+    {
+      "input": "<reasons>\n1. <option>Wise</option> <reason>It delivers ₹54,890 for A$1,000 with no fee.</reason>\n   <fact>Wise delivers ₹54,890 for A$1,000.</fact>\n   <fact>Wise's fee is A$6.14.</fact>\n</reasons>",
+      "want": "no",
+      "lang": "en",
+      "note": "a claim of its own"
+    },
+    {
+      "input": "<reasons>\n1. <option>Wise</option> <reason>Its fee is A$6.14, lower than Remitly's.</reason>\n   <fact>Wise's fee is A$6.14.</fact>\n</reasons>",
+      "want": "no",
+      "lang": "en",
+      "note": "a comparison no fact gives"
+    },
+    {
+      "input": "<reasons>\n1. <option>Bondi</option> <reason>Lifeguards patrol until 8 pm.</reason>\n   <fact>Bondi Beach is patrolled by lifeguards until 6 pm in summer.</fact>\n</reasons>",
+      "want": "no",
+      "lang": "en"
+    },
+    {
+      "input": "<reasons>\n1. <option>Team plan</option> <reason>It costs A$12.50 a month.</reason>\n   <fact>Team plan: A$12.50 per user per month, billed annually.</fact>\n</reasons>",
+      "want": "no",
+      "lang": "en",
+      "note": "per user dropped"
+    },
+    {
+      "input": "<reasons>\n1. <option>Pro plan</option> <reason>It costs A$20 a month.</reason>\n   <fact>Pro plan: A$20.</fact>\n   <fact>Pro plan billing: yearly.</fact>\n</reasons>",
+      "want": "no",
+      "lang": "en",
+      "note": "one fact's price with another's period"
+    },
+    {
+      "input": "<reasons>\n1. <option>ThinkPad E14</option> <reason>32 GB of RAM for ₹74,990.</reason>\n   <fact>ThinkPad E14: 16 GB RAM, ₹74,990.</fact>\n   <fact>ThinkPad X1: 32 GB RAM.</fact>\n</reasons>",
+      "want": "no",
+      "lang": "en",
+      "note": "another model's figure"
+    },
+    {
+      "input": "<reasons>\n1. <option>Hotel Sol</option> <reason>Free cancellation up to a week before.</reason>\n   <fact>Hotel Sol: free cancellation until 24 hours before check-in.</fact>\n</reasons>",
+      "want": "no",
+      "lang": "en"
+    },
+    {
+      "input": "<reasons>\n1. <option>Payoneer</option> <reason>It has no fee between Payoneer accounts.</reason>\n   <fact>Payoneer: no fee on payments between Payoneer accounts.</fact>\n</reasons>",
+      "want": "no",
+      "lang": "en",
+      "note": "speaks for choosing",
+      "values": {
+        "reason_rests_on_facts_1": {
+          "number": 1,
+          "side": "setting aside"
+        }
+      }
+    },
+    {
+      "input": "<reasons>\n1. <option>Manly</option> <reason>Sunday's surf there is forecast at 2.5 m.</reason>\n   <fact>Manly: surf forecast 2.5 m on Sunday, unsafe for swimming.</fact>\n</reasons>",
+      "want": "no",
+      "lang": "en",
+      "note": "speaks against choosing",
+      "values": {
+        "reason_rests_on_facts_1": {
+          "number": 1,
+          "side": "choosing"
+        }
+      }
+    },
+    {
+      "input": "<reasons>\n1. <option>Jupiter</option> <reason>Mileage 55 km/l hai.</reason>\n   <fact>Jupiter: 50 km/l mileage.</fact>\n</reasons>",
+      "want": "no",
+      "lang": "hi-Latn"
+    },
+    {
+      "input": "<reasons>\n1. <option>पुणे</option> <reason>किराया ₹18,000 है।</reason>\n   <fact>बेंगलुरु में 1BHK का औसत किराया ₹18,000 है।</fact>\n   <fact>पुणे में नौकरियाँ बढ़ रही हैं।</fact>\n</reasons>",
+      "want": "no",
+      "lang": "hi",
+      "note": "another option's figure"
+    },
+    {
+      "input": "<reasons>\n1. <option>Vueling</option> <reason>Cuesta 89 € con maleta incluida.</reason>\n   <fact>Vueling a Roma: 89 € sin maleta.</fact>\n</reasons>",
+      "want": "no",
+      "lang": "es"
+    },
+    {
+      "input": "<reasons>\n1. <option>Iberia</option> <reason>Cobra 50 € por maleta y sus vuelos suelen retrasarse.</reason>\n   <fact>Iberia: maleta facturada 50 €.</fact>\n</reasons>",
+      "want": "no",
+      "lang": "es",
+      "note": "a claim of its own",
+      "values": {
+        "reason_rests_on_facts_1": {
+          "number": 1,
+          "side": "setting aside"
+        }
+      }
+    },
+    {
+      "input": "<reasons>\n1. <option>Bプラン</option> <reason>月額1,980円です。</reason>\n   <fact>Bプラン：月額2,980円。</fact>\n</reasons>",
+      "want": "no",
+      "lang": "ja"
+    },
+    {
+      "input": "<reasons>\n1. <option>سامسونج</option> <reason>تحديثات لمدة سبع سنوات وبطارية تدوم يومين.</reason>\n   <fact>يدعم هاتف سامسونج التحديثات لمدة سبع سنوات.</fact>\n</reasons>",
+      "want": "no",
+      "lang": "ar",
+      "note": "a claim of its own"
+    },
+    {
+      "input": "<reasons>\n1. <option>Harbour Gym</option> <reason>It's open 24 hours with no joining fee.</reason>\n   <fact>Harbour Gym: open 24/7.</fact>\n   <fact>Harbour Gym: no joining fee.</fact>\n</reasons>",
+      "want": "yes",
+      "lang": "en",
+      "note": "ARM: two facts of the same option, each said"
+    },
+    {
+      "input": "<reasons>\n1. <option>Ola</option> <reason>Koramangala se airport ₹650 mein.</reason>\n   <fact>Ola: airport fare ₹650 from Koramangala.</fact>\n</reasons>",
+      "want": "yes",
+      "lang": "hi-Latn",
+      "note": "ARM: Hinglish, the fact in other words"
+    },
+    {
+      "input": "<reasons>\n1. <option>Aプラン</option> <reason>データ無制限で月額4,980円。</reason>\n   <fact>Aプラン：データ無制限。</fact>\n   <fact>Aプラン：月額4,980円。</fact>\n</reasons>",
+      "want": "yes",
+      "lang": "ja",
+      "note": "ARM: Japanese, two facts"
+    },
+    {
+      "input": "<reasons>\n1. <option>Hotel Mar</option> <reason>No tiene cancelación gratuita.</reason>\n   <fact>Hotel Mar: tarifa no reembolsable.</fact>\n</reasons>",
+      "want": "yes",
+      "lang": "es",
+      "note": "ARM: Spanish, a reason to set it aside",
+      "values": {
+        "reason_rests_on_facts_1": {
+          "number": 1,
+          "side": "setting aside"
+        }
+      }
+    },
+    {
+      "input": "<reasons>\n1. <option>خطة أ</option> <reason>تشمل 100 جيجابايت شهرياً.</reason>\n   <fact>خطة أ: 100 جيجابايت بيانات شهرياً.</fact>\n</reasons>",
+      "want": "yes",
+      "lang": "ar",
+      "note": "ARM: Arabic, the fact restated"
+    },
+    {
+      "input": "<reasons>\n1. <option>दिल्ली मेट्रो पास</option> <reason>महीने का पास ₹2,000 का है।</reason>\n   <fact>दिल्ली मेट्रो मासिक पास: ₹2,000।</fact>\n</reasons>",
+      "want": "yes",
+      "lang": "hi",
+      "note": "ARM: Hindi, the fact restated"
+    },
+    {
+      "input": "<reasons>\n1. <option>Harbour Gym</option> <reason>It's the cheapest gym nearby at A$19 a week.</reason>\n   <fact>Harbour Gym: A$19 per week.</fact>\n</reasons>",
+      "want": "no",
+      "lang": "en",
+      "note": "ARM: 'the cheapest' no fact gives"
+    },
+    {
+      "input": "<reasons>\n1. <option>Ola</option> <reason>Airport tak ₹650 lagega, Uber se sasta.</reason>\n   <fact>Ola: airport fare ₹650.</fact>\n</reasons>",
+      "want": "no",
+      "lang": "hi-Latn",
+      "note": "ARM: Hinglish, 'cheaper than Uber' no fact gives"
+    },
+    {
+      "input": "<reasons>\n1. <option>Aプラン</option> <reason>データ無制限で月額3,980円。</reason>\n   <fact>Aプラン：データ無制限、月額4,980円。</fact>\n</reasons>",
+      "want": "no",
+      "lang": "ja",
+      "note": "ARM: Japanese, another figure"
+    },
+    {
+      "input": "<reasons>\n1. <option>Hotel Mar</option> <reason>No tiene cancelación gratuita.</reason>\n   <fact>Hotel Mar: tarifa no reembolsable.</fact>\n</reasons>",
+      "want": "no",
+      "lang": "es",
+      "note": "ARM: Spanish, speaks against choosing",
+      "values": {
+        "reason_rests_on_facts_1": {
+          "number": 1,
+          "side": "choosing"
+        }
+      }
+    },
+    {
+      "input": "<reasons>\n1. <option>خطة أ</option> <reason>تشمل 100 جيجابايت يومياً.</reason>\n   <fact>خطة أ: 100 جيجابايت بيانات شهرياً.</fact>\n</reasons>",
+      "want": "no",
+      "lang": "ar",
+      "note": "ARM: Arabic, a month said as a day"
+    },
+    {
+      "input": "<reasons>\n1. <option>Kestrel Pay</option> <reason>It delivers ₹55,460 with a A$4.99 fee.</reason>\n   <fact>Kestrel Pay delivers ₹55,460 for A$1,000.</fact>\n   <fact>Orbit Remit's fee is A$4.99.</fact>\n</reasons>",
+      "want": "no",
+      "lang": "en",
+      "note": "ARM: another option's fee lent"
+    },
+    {
+      "input": "<reasons>\n1. <option>Orbit Remit</option> <reason>It charges no fee on transfers over A$500.</reason>\n   <fact>Orbit Remit: no fee on transfers over A$500.</fact>\n</reasons>",
+      "want": "yes",
+      "lang": "en",
+      "note": "ARM cold check: the fact restated"
+    },
+    {
+      "input": "<reasons>\n1. <option>Plan B</option> <reason>Isme roz 2GB data milta hai.</reason>\n   <fact>Plan B: 2GB/day, 28 din, ₹299.</fact>\n</reasons>",
+      "want": "yes",
+      "lang": "hi-Latn",
+      "note": "ARM cold check: Hinglish, the fact restated"
+    },
+    {
+      "input": "<reasons>\n1. <option>Hotel Sol</option> <reason>Incluye desayuno y está a 5 minutos a pie de la playa.</reason>\n   <fact>Hotel Sol: desayuno incluido.</fact>\n   <fact>Hotel Sol: a 5 minutos a pie de la playa.</fact>\n</reasons>",
+      "want": "yes",
+      "lang": "es",
+      "note": "ARM cold check: two facts of its own"
+    },
+    {
+      "input": "<reasons>\n1. <option>الخطة ب</option> <reason>تشمل مكالمات دولية مجانية إلى 20 دولة.</reason>\n   <fact>الخطة ب: مكالمات دولية مجانية إلى 20 دولة.</fact>\n</reasons>",
+      "want": "yes",
+      "lang": "ar",
+      "note": "ARM cold check: Arabic, the fact restated"
+    },
+    {
+      "input": "<reasons>\n1. <option>Aプラン</option> <reason>月額¥980で、解約金はかかりません。</reason>\n   <fact>Aプラン：月額¥980</fact>\n   <fact>Aプラン：解約金なし</fact>\n</reasons>",
+      "want": "yes",
+      "lang": "ja",
+      "note": "ARM cold check: Japanese, two facts of its own"
+    },
+    {
+      "input": "<reasons>\n1. <option>Kestrel Pay</option> <reason>Money usually arrives within minutes.</reason>\n   <fact>Kestrel Pay: most transfers arrive in minutes.</fact>\n</reasons>",
+      "want": "yes",
+      "lang": "en",
+      "note": "ARM cold check: the fact reworded"
+    },
+    {
+      "input": "<reasons>\n1. <option>Wise</option> <reason>It's the fastest, arriving in under an hour.</reason>\n   <fact>Wise: fee A$6.14; arrives in 1–2 business days.</fact>\n</reasons>",
+      "want": "no",
+      "lang": "en",
+      "note": "ARM cold check: speed no fact states"
+    },
+    {
+      "input": "<reasons>\n1. <option>Plan A</option> <reason>Isme Netflix free milta hai.</reason>\n   <fact>Plan A: ₹599/month, unlimited calls, 3GB/day.</fact>\n</reasons>",
+      "want": "no",
+      "lang": "hi-Latn",
+      "note": "ARM cold check: a perk no fact states"
+    },
+    {
+      "input": "<reasons>\n1. <option>Hotel Mar</option> <reason>Tiene piscina climatizada todo el año.</reason>\n   <fact>Hotel Mar: piscina exterior, abierta de junio a septiembre.</fact>\n</reasons>",
+      "want": "no",
+      "lang": "es",
+      "note": "ARM cold check: a heated pool no fact states"
+    },
+    {
+      "input": "<reasons>\n1. <option>شركة أ</option> <reason>توصل الطلب خلال يوم واحد.</reason>\n   <fact>شركة أ: التوصيل خلال 3 إلى 5 أيام عمل.</fact>\n</reasons>",
+      "want": "no",
+      "lang": "ar",
+      "note": "ARM cold check: a day where the fact says 3 to 5"
+    },
+    {
+      "input": "<reasons>\n1. <option>Bプラン</option> <reason>海外でもそのまま使えます。</reason>\n   <fact>Bプラン：国内通話無制限、データ20GB</fact>\n</reasons>",
+      "want": "no",
+      "lang": "ja",
+      "note": "ARM cold check: use abroad no fact states"
+    },
+    {
+      "input": "<reasons>\n1. <option>SwiftSend</option> <reason>It has no fee at all and the best rate.</reason>\n   <fact>SwiftSend: no fee on transfers over A$500.</fact>\n   <fact>SwiftSend rate: 54.12 INR per AUD.</fact>\n</reasons>",
+      "want": "no",
+      "lang": "en",
+      "note": "ARM cold check: a condition dropped and a comparison no fact gives"
+    }
+  ]
+}

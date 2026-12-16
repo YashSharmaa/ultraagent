@@ -1,0 +1,13 @@
+# /etc/systemd/system/oi-backup@.timer: 04:41 UTC each night, an hour after the nightly purge starts
+# (`ledger-retention`, 03:41), as the cluster's backup job runs. A night the droplet was off runs on
+# its next start.
+[Unit]
+Description=Nightly Postgres backup of cell %i
+
+[Timer]
+OnCalendar=*-*-* 04:41:00 UTC
+Persistent=true
+RandomizedDelaySec=0
+
+[Install]
+WantedBy=timers.target

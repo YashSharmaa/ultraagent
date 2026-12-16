@@ -1,0 +1,64 @@
+{
+  "id": "in-it-act-s69a",
+  "name": "IT Act 2000 s69A blocking power and related orders",
+  "jurisdictions": ["IN"],
+  "subnational": [],
+  "type": "access",
+  "status": "in_force",
+  "appliesWhen": "The government can order blocking of public access to any information, and on the Delhi High Court's reading of 2026-06-19 this reaches a whole platform. It hit Telegram from 2026-06-16 to 06-22. It can hit our channel, and it can in theory be addressed to us.",
+  "applicabilityConfidence": "high",
+  "effectiveDates": [
+    {
+      "what": "Delhi High Court upholds whole-platform blocking, W.P.(C) 8259/2026",
+      "date": "2026-06-19",
+      "source": "https://www.livelaw.in/pdf_upload/2026/06/19/telegram-681140.pdf"
+    }
+  ],
+  "obligations": [
+    {
+      "id": "order-response-runbook",
+      "category": "sector",
+      "summary": "An intermediary must comply with a s69A order. Telegram's order also switched off message editing and directed DoT to instruct app stores and ISPs, and the court named bot ecosystems as a risk.",
+      "requirement": "Named legal contact for Indian orders. Market kill switch and per-account off switch, tested. Confidentiality handling of any order agreed with counsel.",
+      "deadline": null,
+      "kind": "document",
+      "suggestedControl": "block_order.runbook",
+      "blocksLive": true,
+      "source": "https://www.livelaw.in/pdf_upload/2026/06/19/telegram-681140.pdf",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "channel-block-continuity",
+      "category": "sector",
+      "summary": "A channel can vanish with no notice. This is continuity, not a legal duty on us.",
+      "requirement": "Second channel stored per user. In-thread warning plan. Not a legal gate, so it does not block live.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "channel.second_on_file",
+      "blocksLive": false,
+      "source": "https://internetfreedom.in/the-delhi-high-court-upholds-the-temporary-ban-on-telegram-app/",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "unmet"
+      }
+    }
+  ],
+  "retention": {
+    "minimum": null,
+    "maximum": null,
+    "notes": ""
+  },
+  "penalties": "Non-compliance with a s69A order is an offence with up to 7 years (general knowledge, not re-read).",
+  "notes": "Judgment not re-read here. Blocking Rules 2009 not read. Pending X Corp appeal on Sahyog is the wider test."
+}

@@ -1,0 +1,45 @@
+{
+  "id": "tw-ai-basic-act",
+  "name": "Artificial Intelligence Basic Act",
+  "jurisdictions": ["TW"],
+  "subnational": [],
+  "type": "ai",
+  "status": "in_force",
+  "appliesWhen": "Promulgated and in force 2026-01-14. Imposes no immediate private-sector duties. Sector regulators and MODA's risk framework follow, with deadlines up to 24 months.",
+  "applicabilityConfidence": "low",
+  "effectiveDates": [
+    {
+      "what": "Act promulgated and in force",
+      "date": "2026-01-14",
+      "source": "https://www.leeandli.com/EN/NewslettersDetail/7566.htm"
+    }
+  ],
+  "obligations": [
+    {
+      "id": "implementing-rules-watch",
+      "category": "ai_transparency",
+      "summary": "Lee and Li expects high-risk definitions and labelling rules, with warnings on high-risk AI products.",
+      "requirement": "Watch list. Disclosure engine already covers labelling at message level.",
+      "deadline": null,
+      "kind": "document",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "https://www.leeandli.com/EN/NewslettersDetail/7566.htm",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "unmet"
+      }
+    }
+  ],
+  "retention": {
+    "minimum": null,
+    "maximum": null,
+    "notes": ""
+  },
+  "penalties": "",
+  "notes": "Baker McKenzie (2026-01-09) and Lee and Li (2026-01-15)."
+}

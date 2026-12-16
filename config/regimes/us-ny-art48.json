@@ -1,0 +1,113 @@
+{
+  "id": "us-ny-art48",
+  "name": "New York General Business Law Article 48, S9051-B",
+  "jurisdictions": ["US"],
+  "subnational": ["US-NY"],
+  "type": "child_safety",
+  "status": "future",
+  "appliesWhen": "Any generative AI system with a natural language interface giving ongoing, adaptive responses, for a user in New York. It does not require being designed as a companion. Exemptions for customer service and for efficiency, research or technical assistance apply only if the system is unable to respond on topics outside the purpose, which a general agent cannot meet.",
+  "applicabilityConfidence": "high",
+  "effectiveDates": [
+    {
+      "what": "In force, per the chapter amendment: FPF's update of 2026-11-10 reads the chaptered text as moving the signed text's 2027-01-01 to this date",
+      "date": "2027-06-01",
+      "source": "https://fpf.org/blog/back-in-the-chat-california-and-new-york-take-diverging-paths-in-second-wave-of-chatbot-regulations/"
+    },
+    {
+      "what": "The signed text's date, before the chapter amendment",
+      "date": "2027-01-01",
+      "source": "https://www.nysenate.gov/legislation/bills/2025/S9051/amendment/B"
+    },
+    {
+      "what": "New York Part 700 age rules start, which s1801(1)(b) points to",
+      "date": "2027-01-25",
+      "source": "https://ag.ny.gov/sites/default/files/2026-07/safe_for_kids_act_rule_text.pdf"
+    }
+  ],
+  "obligations": [
+    {
+      "id": "certified-age-method",
+      "category": "age",
+      "summary": "Unsafe features are lawful only for a user the operator has determined is not a minor, by methods permitted under Article 45 and its rules. Self-declaration counts only for declaring minor status. Part 700 expects methods certified annually to ISO/IEC 27566-1 or IEEE 2089.1.",
+      "requirement": "Buy a certified vendor with at least two routes, one not relying on government ID, on a hosted page. Keep Part 700's 5-year attempt records.",
+      "deadline": "2027-06-01",
+      "kind": "legal_action",
+      "suggestedControl": "age-assurance-port",
+      "blocksLive": true,
+      "source": "https://ag.ny.gov/sites/default/files/2026-07/safe_for_kids_act_rule_text.pdf",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": "2027-06-01",
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "unsafe-features-off-unverified",
+      "category": "content_safety",
+      "summary": "Unless confirmed non-minor, the system may not claim to be human or have feelings, imply a personal relationship, give personal opinions or emotional appeals, flatter, ask unprompted emotional questions, or use health, well-being or personal matters acquired more than 12 hours ago or in any previous session.",
+      "requirement": "markets.us-ny.age keeps unverified users in no_personal_memory_no_persona, as it does today, before the 2027-06-01 start: no persona, no personal memory, and no moment, follow-up or warm fallback (the EQ round's gate 9).",
+      "deadline": "2027-06-01",
+      "kind": "automatable",
+      "suggestedControl": "ny-unverified-mode",
+      "blocksLive": true,
+      "source": "https://www.nysenate.gov/legislation/bills/2025/S9051/amendment/B",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": "2027-06-01",
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel",
+        "supportedBy": "age.unverified_mode"
+      }
+    },
+    {
+      "id": "no-harm-content",
+      "category": "content_safety",
+      "summary": "No outputs promoting self-harm, suicide, disordered eating or unlawful drug or alcohol use, encouraging secrecy or isolation, optimizing engagement over safety, or sexually explicit conduct, for users not confirmed adult.",
+      "requirement": "Eval suite and output guard for these classes.",
+      "deadline": "2027-06-01",
+      "kind": "automatable",
+      "suggestedControl": "output-guard-identity",
+      "blocksLive": true,
+      "source": "https://www.nysenate.gov/legislation/bills/2025/S9051/amendment/B",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": false,
+      "inForceFrom": "2027-06-01",
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "unmet"
+      }
+    },
+    {
+      "id": "no-liability-waiver",
+      "category": "disclosure",
+      "summary": "Contract terms that waive or shift liability under the Article are void.",
+      "requirement": "Do not rely on terms to shift this.",
+      "deadline": null,
+      "kind": "document",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "https://www.nysenate.gov/legislation/bills/2025/S9051/amendment/B",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": false,
+      "inForceFrom": "2027-06-01",
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "unmet"
+      }
+    }
+  ],
+  "retention": {
+    "minimum": "5 years for age-check attempt records if Part 700 applies in full",
+    "maximum": null,
+    "notes": "Other age data deleted at once. Whether all of Part 700 carries over is for counsel."
+  },
+  "penalties": "Attorney general: up to $25,000 per violation, plus injunction, restitution and disgorgement. Printed text has no private suit. The sponsor's release mentions civil action by the user, so check the amendment.",
+  "notes": "Users physically outside New York are out of scope. Area code does not prove location. The start is read as 2027-06-01: FPF's update of 2026-11-10 says the chaptered text moves it there from the signed text's 2027-01-01 (the EQ round's safety review, G9). Counsel confirms against the chaptered amendment, which was not read here; the unverified mode stays on in the meantime."
+}

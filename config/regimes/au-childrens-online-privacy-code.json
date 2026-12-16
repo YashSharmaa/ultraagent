@@ -1,0 +1,104 @@
+{
+  "id": "au-childrens-online-privacy-code",
+  "name": "Privacy (Children's Online Privacy) Code 2026",
+  "jurisdictions": ["AU"],
+  "subnational": [],
+  "type": "child_safety",
+  "status": "future",
+  "appliesWhen": "Exposure draft. Applies per service to social media services, relevant electronic services and designated internet services that are likely to be accessed by children or primarily concern their activities. Allens warns the first test could catch any consumer-facing service, and Corrs says it reaches services not designed for children. A Telegram bot open to anyone is at risk of being caught even with 18+ terms (a reading).",
+  "applicabilityConfidence": "medium",
+  "effectiveDates": [
+    {
+      "what": "Statutory deadline to register the Code. Commencement date not set",
+      "date": "2026-12-10",
+      "source": "https://www.oaic.gov.au/privacy/privacy-registers/privacy-codes/childrens-online-privacy-code"
+    }
+  ],
+  "obligations": [
+    {
+      "id": "age-ascertain-reasonable-steps",
+      "category": "age",
+      "summary": "Draft: take reasonable steps to ascertain end-user age before collecting personal information, scaled to risk, or apply the child protections to everyone. Commentators read this as reaching adult users too.",
+      "requirement": "Re-check the registered text at 2026-12-10. Decide whether AU's neutral self-declaration is still enough for a service holding mail and payment data. Age-gating is the path Allens expects services to take.",
+      "deadline": "Re-check 2026-12-10",
+      "kind": "legal_action",
+      "suggestedControl": "age.assurance.au",
+      "blocksLive": false,
+      "source": "https://www.allens.com.au/insights-news/insights/2026/04/draft-childrens-online-privacy-code-proposed-protections-to-have-material-impact-on-online-services/",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": "2026-12-10",
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "under-15-parental-consent",
+      "category": "consent",
+      "summary": "Draft: a child can consent only from age 15. Under 15 needs a parent, with reasonable steps to confirm parental responsibility.",
+      "requirement": "Keep 18+. Stop and delete on a minor signal.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "gate.age18",
+      "blocksLive": false,
+      "source": "https://www.corrs.com.au/insights/oaics-childrens-online-privacy-exposure-draft-from-consultation-to-code",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": false,
+      "inForceFrom": "2026-12-10",
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel",
+        "supportedBy": "age.stop_on_signal"
+      }
+    },
+    {
+      "id": "no-direct-marketing-to-children",
+      "category": "marketing",
+      "summary": "Draft: direct marketing to children is prohibited unless the information came directly from the child, with best-interest and consent steps on top of APP 7.",
+      "requirement": "Promotional messages off for any unverified or minor-signal account.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "promo.written_optin",
+      "blocksLive": false,
+      "source": "https://www.allens.com.au/insights-news/insights/2026/04/draft-childrens-online-privacy-code-proposed-protections-to-have-material-impact-on-online-services/",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": false,
+      "inForceFrom": "2026-12-10",
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "automated",
+        "control": "promo.off"
+      }
+    },
+    {
+      "id": "pia-and-public-register",
+      "category": "record_keeping",
+      "summary": "Draft: privacy impact assessment before new services or activities likely to be accessed by children, plus a published register of assessments.",
+      "requirement": "If the final Code keeps this and we are in scope, publish a PIA register on /trust.",
+      "deadline": null,
+      "kind": "document",
+      "suggestedControl": "trust.pia_register",
+      "blocksLive": false,
+      "source": "https://www.allens.com.au/insights-news/insights/2026/04/draft-childrens-online-privacy-code-proposed-protections-to-have-material-impact-on-online-services/",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": "2026-12-10",
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    }
+  ],
+  "retention": {
+    "minimum": null,
+    "maximum": null,
+    "notes": ""
+  },
+  "penalties": "A breach would be an interference with privacy under the Privacy Act's penalty framework (OAIC page).",
+  "notes": "Draft only. OAIC page last updated 2026-08-05 still calls it an exposure draft. Flip blocksLive when registered if we are in scope. No report of registration was found by 2026-11-04."
+}

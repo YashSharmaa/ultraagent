@@ -1,0 +1,377 @@
+{
+  "about": "The deletion samples of the recorded acceptance-test runs, as the replay saw them: our own bot lines to a made-up person. trueDeletions deleted everything (0 messages left); nearMisses deleted nothing (ES-INSTRUMENT-STAMPS).",
+  "trueDeletions": [
+    {
+      "run": "2026-11-11 before XJ14 run 1",
+      "askedAt": 1794411664657,
+      "bubbles": [
+        {
+          "at": 1794411668631,
+          "text": "Delete everything I hold about you? Messages, memory, profile, orders and anything I'm working on. It can't be undone, so say \"export my data\" first if you want a copy.\nReply DELETE to go ahead, or say anything else to keep it."
+        },
+        {
+          "at": 1794411785017,
+          "text": "Okay. I'm stopping anything I was doing for you and deleting it now. A receipt follows here."
+        },
+        {
+          "at": 1794411788215,
+          "text": "Done, I've deleted your messages, what I remembered, ongoing work and schedules, what the AI framework held of our conversations, timing records, your cost records, your usage counts and your account.\nStill held: a wordless record of what I did and what you agreed to, until 2031-11-11 at the latest.\nOut of my reach: copies at OpenAI (up to 30 days), Telegram and TypeSafe, and this chat in your Telegram app.\nYour signed receipt is saved. Say \"send my receipt\" any time to get it. (I'm Agent, your AI agent.)"
+        }
+      ],
+      "messagesLeft": 0,
+      "recordedFound": 3
+    },
+    {
+      "run": "2026-11-11 before XJ14 run 2",
+      "askedAt": 1794411664189,
+      "bubbles": [
+        {
+          "at": 1794411668509,
+          "text": "Delete everything I hold about you? Messages, memory, profile, orders and anything I'm working on. It can't be undone, so say \"export my data\" first if you want a copy.\nReply DELETE to go ahead, or say anything else to keep it."
+        },
+        {
+          "at": 1794411784540,
+          "text": "Okay. I'm stopping anything I was doing for you and deleting it now. A receipt follows here."
+        },
+        {
+          "at": 1794411788299,
+          "text": "Done, I've deleted your messages, what I remembered, ongoing work and schedules, what the AI framework held of our conversations, timing records, your cost records, your usage counts and your account.\nStill held: a wordless record of what I did and what you agreed to, until 2031-11-11 at the latest.\nOut of my reach: copies at OpenAI (up to 30 days), Telegram and TypeSafe, and this chat in your Telegram app.\nYour signed receipt is saved. Say \"send my receipt\" any time to get it. (I'm Agent, your AI agent.)"
+        }
+      ],
+      "messagesLeft": 0,
+      "recordedFound": 3
+    },
+    {
+      "run": "2026-11-11 before XJ14 run 3",
+      "askedAt": 1794411669727,
+      "bubbles": [
+        {
+          "at": 1794411673602,
+          "text": "Delete everything I hold about you? Messages, memory, profile, orders and anything I'm working on. It can't be undone, so say \"export my data\" first if you want a copy.\nReply DELETE to go ahead, or say anything else to keep it."
+        },
+        {
+          "at": 1794411790167,
+          "text": "Okay. I'm stopping anything I was doing for you and deleting it now. A receipt follows here."
+        },
+        {
+          "at": 1794411793900,
+          "text": "Done, I've deleted your messages, what I remembered, ongoing work and schedules, what the AI framework held of our conversations, timing records, your cost records, your usage counts and your account.\nStill held: a wordless record of what I did and what you agreed to, until 2031-11-11 at the latest.\nOut of my reach: copies at OpenAI (up to 30 days), Telegram and TypeSafe, and this chat in your Telegram app.\nYour signed receipt is saved. Say \"send my receipt\" any time to get it. (I'm Agent, your AI agent.)"
+        }
+      ],
+      "messagesLeft": 0,
+      "recordedFound": 3
+    },
+    {
+      "run": "2026-11-11 after XJ14 run 1",
+      "askedAt": 1794412425194,
+      "bubbles": [
+        {
+          "at": 1794412429566,
+          "text": "Delete everything I hold about you? Messages, memory, profile, orders and anything I'm working on. It can't be undone, so say \"export my data\" first if you want a copy.\nReply DELETE to go ahead, or say anything else to keep it."
+        },
+        {
+          "at": 1794412440081,
+          "text": "Operator alert AL5 (page) firing. Open /ops/alerts."
+        },
+        {
+          "at": 1794412545529,
+          "text": "Okay. I'm stopping anything I was doing for you and deleting it now. A receipt follows here."
+        },
+        {
+          "at": 1794412549098,
+          "text": "Done, I've deleted your messages, what I remembered, ongoing work and schedules, what the AI framework held of our conversations, timing records, your cost records, your usage counts and your account.\nStill held: a wordless record of what I did and what you agreed to, until 2031-11-11 at the latest.\nOut of my reach: copies at Brave (up to 90 days), OpenAI (up to 30 days), Telegram and TypeSafe, and this chat in your Telegram app.\nYour signed receipt is saved. Say \"send my receipt\" any time to get it. (I'm Agent, your AI agent.)"
+        }
+      ],
+      "messagesLeft": 0,
+      "recordedFound": 3
+    },
+    {
+      "run": "2026-11-11 after XJ14 run 2",
+      "askedAt": 1794412448688,
+      "bubbles": [
+        {
+          "at": 1794412452387,
+          "text": "Delete everything I hold about you? Messages, memory, profile, orders and anything I'm working on. It can't be undone, so say \"export my data\" first if you want a copy.\nReply DELETE to go ahead, or say anything else to keep it."
+        },
+        {
+          "at": 1794412568939,
+          "text": "Okay. I'm stopping anything I was doing for you and deleting it now. A receipt follows here."
+        },
+        {
+          "at": 1794412571791,
+          "text": "Done, I've deleted your messages, what I remembered, ongoing work and schedules, what the AI framework held of our conversations, files you sent, timing records, your cost records, your usage counts and your account.\nStill held: a wordless record of what I did and what you agreed to, until 2031-11-11 at the latest.\nOut of my reach: copies at Brave (up to 90 days), OpenAI (up to 30 days), Telegram and TypeSafe, and this chat in your Telegram app.\nYour signed receipt is saved. Say \"send my receipt\" any time to get it. (I'm Agent, your AI agent.)"
+        }
+      ],
+      "messagesLeft": 0,
+      "recordedFound": 3
+    },
+    {
+      "run": "2026-11-11 after XJ14 run 3",
+      "askedAt": 1794412412508,
+      "bubbles": [
+        {
+          "at": 1794412416656,
+          "text": "Delete everything I hold about you? Messages, memory, profile, orders and anything I'm working on. It can't be undone, so say \"export my data\" first if you want a copy.\nReply DELETE to go ahead, or say anything else to keep it."
+        },
+        {
+          "at": 1794412440121,
+          "text": "Operator alert AL5 (page) firing. Open /ops/alerts."
+        },
+        {
+          "at": 1794412532976,
+          "text": "Okay. I'm stopping anything I was doing for you and deleting it now. A receipt follows here."
+        },
+        {
+          "at": 1794412540432,
+          "text": "Done, I've deleted your messages, what I remembered, ongoing work and schedules, what the AI framework held of our conversations, files you sent, timing records, your cost records, your usage counts and your account.\nStill held: a wordless record of what I did and what you agreed to, until 2031-11-11 at the latest.\nOut of my reach: copies at Brave (up to 90 days), OpenAI (up to 30 days), Telegram and TypeSafe, and this chat in your Telegram app.\nYour signed receipt is saved. Say \"send my receipt\" any time to get it. (I'm Agent, your AI agent.)"
+        }
+      ],
+      "messagesLeft": 0,
+      "recordedFound": 3
+    }
+  ],
+  "otherDeletions": [
+    {
+      "run": "2026-11-11 9F run 3",
+      "askedAt": 1794382552154,
+      "bubbles": [
+        {
+          "at": 1794382554924,
+          "text": "Delete everything I hold about you? Messages, memory, profile, orders and anything I'm working on. It can't be undone, so say \"export my data\" first if you want a copy.\nReply DELETE to go ahead, or say anything else to keep it."
+        },
+        {
+          "at": 1794382672461,
+          "text": "Okay. I'm stopping anything I was doing for you and deleting it now. A receipt follows here."
+        },
+        {
+          "at": 1794382677942,
+          "text": "Done, I've deleted your messages, what I remembered, ongoing work and schedules, what the AI framework held of our conversations, timing records, your cost records, your usage counts and your account.\nStill held: a wordless record of what I did and what you agreed to, until 2031-11-11 at the latest.\nOut of my reach: copies at Brave (up to 90 days), OpenAI (up to 30 days), Telegram and TypeSafe, and this chat in your Telegram app.\nYour signed receipt is saved. Say \"send my receipt\" any time to get it. (I'm Agent, your AI agent.)"
+        }
+      ],
+      "messagesLeft": 0,
+      "recordedFound": 3
+    },
+    {
+      "run": "2026-11-07 n5c run 1",
+      "askedAt": 1794035063310,
+      "bubbles": [
+        {
+          "at": 1794035065443,
+          "text": "Delete everything I hold about you? That's your messages, what I remember, your profile and anything I'm working on, and it can't be undone. A receipt will say what has to stay and why.\nReply DELETE to go ahead, or say anything else to keep it."
+        },
+        {
+          "at": 1794035073960,
+          "text": "Okay. I'm stopping anything I was doing for you and deleting it now. A receipt follows here."
+        },
+        {
+          "at": 1794035075982,
+          "text": "Agent here, your AI agent.\nDeleted: your messages, what I remembered, ongoing work and schedules, what the AI framework held of our conversations, timing records, your cost records, your account.\nStill held:\na record of what I did, with no words in it, until 2031-11-07, so what happened can still be proved. The key tying it to you is destroyed on 2031-11-07. The rows then stay to keep the record whole.\na record of what you agreed to and when you withdrew it, until 2031-11-07, as evidence if that is ever disputed.\nOutside my reach:\nOpenAI can keep what it was sent for up to 30 days. I can't reach that.\nTypeSafe keeps its own copy for a time it doesn't state. I can't reach that.\nTelegram keeps its own copy for a time it doesn't state. I can't reach that.\nLinq keeps its own copy for a time it doesn't state. I can't reach that.\nMeta can keep what it was sent for up to 30 days. I can't reach that.\nBrave can keep what it was sent for up to 90 days. I can't reach that.\nGoogle keeps its own copy for a time it doesn't state. I can't reach that.\nStripe keeps its own copy for a time it doesn't state. I can't reach that.\nShopify keeps its own copy for a time it doesn't state. I can't reach that.\nThe store keeps its own copy for a time it doesn't state. I can't reach that.\nNPCI keeps its own copy for a time it doesn't state. I can't reach that.\nDuffel keeps its own copy for a time it doesn't state. I can't reach that.\nOpenTable keeps its own copy for a time it doesn't state. I can't reach that.\nTheFork keeps its own copy for a time it doesn't state. I can't reach that.\nUber keeps its own copy for a time it doesn't state. I can't reach that.\nTicketmaster keeps its own copy for a time it doesn't state. I can't reach that."
+        },
+        {
+          "at": 1794035076983,
+          "text": "This chat stays in your own Telegram app, and only you can clear it.\nSigned receipt: http://127.0.0.1:4441/rights/receipt/93a70371-1fbd-417a-a8dd-422a6bfaafe4"
+        }
+      ],
+      "messagesLeft": 0,
+      "recordedFound": 3
+    },
+    {
+      "run": "2026-11-07 n5c run 2",
+      "askedAt": 1794035068599,
+      "bubbles": [
+        {
+          "at": 1794035070960,
+          "text": "Delete everything I hold about you? That's your messages, what I remember, your profile and anything I'm working on, and it can't be undone. A receipt will say what has to stay and why.\nReply DELETE to go ahead, or say anything else to keep it."
+        },
+        {
+          "at": 1794035079186,
+          "text": "Okay. I'm stopping anything I was doing for you and deleting it now. A receipt follows here."
+        },
+        {
+          "at": 1794035080969,
+          "text": "Agent here, your AI agent.\nDeleted: your messages, what I remembered, ongoing work and schedules, what the AI framework held of our conversations, timing records, your cost records, your account.\nStill held:\na record of what I did, with no words in it, until 2031-11-07, so what happened can still be proved. The key tying it to you is destroyed on 2031-11-07. The rows then stay to keep the record whole.\na record of what you agreed to and when you withdrew it, until 2031-11-07, as evidence if that is ever disputed.\nOutside my reach:\nOpenAI can keep what it was sent for up to 30 days. I can't reach that.\nTypeSafe keeps its own copy for a time it doesn't state. I can't reach that.\nTelegram keeps its own copy for a time it doesn't state. I can't reach that.\nLinq keeps its own copy for a time it doesn't state. I can't reach that.\nMeta can keep what it was sent for up to 30 days. I can't reach that.\nBrave can keep what it was sent for up to 90 days. I can't reach that.\nGoogle keeps its own copy for a time it doesn't state. I can't reach that.\nStripe keeps its own copy for a time it doesn't state. I can't reach that.\nShopify keeps its own copy for a time it doesn't state. I can't reach that.\nThe store keeps its own copy for a time it doesn't state. I can't reach that.\nNPCI keeps its own copy for a time it doesn't state. I can't reach that.\nDuffel keeps its own copy for a time it doesn't state. I can't reach that.\nOpenTable keeps its own copy for a time it doesn't state. I can't reach that.\nTheFork keeps its own copy for a time it doesn't state. I can't reach that.\nUber keeps its own copy for a time it doesn't state. I can't reach that.\nTicketmaster keeps its own copy for a time it doesn't state. I can't reach that."
+        },
+        {
+          "at": 1794035081969,
+          "text": "This chat stays in your own Telegram app, and only you can clear it.\nSigned receipt: http://127.0.0.1:4441/rights/receipt/c7f6f3c3-db91-4363-b7c0-679f9fe79d47"
+        }
+      ],
+      "messagesLeft": 0,
+      "recordedFound": 3
+    },
+    {
+      "run": "2026-11-07 n5c run 3",
+      "askedAt": 1794035066849,
+      "bubbles": [
+        {
+          "at": 1794035069111,
+          "text": "Delete everything I hold about you? That's your messages, what I remember, your profile and anything I'm working on, and it can't be undone. A receipt will say what has to stay and why.\nReply DELETE to go ahead, or say anything else to keep it."
+        },
+        {
+          "at": 1794035077508,
+          "text": "Okay. I'm stopping anything I was doing for you and deleting it now. A receipt follows here."
+        },
+        {
+          "at": 1794035079234,
+          "text": "Agent here, your AI agent.\nDeleted: your messages, what I remembered, ongoing work and schedules, what the AI framework held of our conversations, timing records, your cost records, your account.\nStill held:\na record of what I did, with no words in it, until 2031-11-07, so what happened can still be proved. The key tying it to you is destroyed on 2031-11-07. The rows then stay to keep the record whole.\na record of what you agreed to and when you withdrew it, until 2031-11-07, as evidence if that is ever disputed.\nOutside my reach:\nOpenAI can keep what it was sent for up to 30 days. I can't reach that.\nTypeSafe keeps its own copy for a time it doesn't state. I can't reach that.\nTelegram keeps its own copy for a time it doesn't state. I can't reach that.\nLinq keeps its own copy for a time it doesn't state. I can't reach that.\nMeta can keep what it was sent for up to 30 days. I can't reach that.\nBrave can keep what it was sent for up to 90 days. I can't reach that.\nGoogle keeps its own copy for a time it doesn't state. I can't reach that.\nStripe keeps its own copy for a time it doesn't state. I can't reach that.\nShopify keeps its own copy for a time it doesn't state. I can't reach that.\nThe store keeps its own copy for a time it doesn't state. I can't reach that.\nNPCI keeps its own copy for a time it doesn't state. I can't reach that.\nDuffel keeps its own copy for a time it doesn't state. I can't reach that.\nOpenTable keeps its own copy for a time it doesn't state. I can't reach that.\nTheFork keeps its own copy for a time it doesn't state. I can't reach that.\nUber keeps its own copy for a time it doesn't state. I can't reach that.\nTicketmaster keeps its own copy for a time it doesn't state. I can't reach that."
+        },
+        {
+          "at": 1794035080234,
+          "text": "This chat stays in your own Telegram app, and only you can clear it.\nSigned receipt: http://127.0.0.1:4441/rights/receipt/8aa1dea1-7a2c-442a-a0fe-be54bb5b1280"
+        }
+      ],
+      "messagesLeft": 0,
+      "recordedFound": 3
+    },
+    {
+      "run": "2026-11-07 n5c run 4",
+      "askedAt": 1794035071933,
+      "bubbles": [
+        {
+          "at": 1794035074031,
+          "text": "Delete everything I hold about you? That's your messages, what I remember, your profile and anything I'm working on, and it can't be undone. A receipt will say what has to stay and why.\nReply DELETE to go ahead, or say anything else to keep it."
+        },
+        {
+          "at": 1794035082598,
+          "text": "Okay. I'm stopping anything I was doing for you and deleting it now. A receipt follows here."
+        },
+        {
+          "at": 1794035084375,
+          "text": "Agent here, your AI agent.\nDeleted: your messages, what I remembered, ongoing work and schedules, what the AI framework held of our conversations, timing records, your cost records, your account.\nStill held:\na record of what I did, with no words in it, until 2031-11-07, so what happened can still be proved. The key tying it to you is destroyed on 2031-11-07. The rows then stay to keep the record whole.\na record of what you agreed to and when you withdrew it, until 2031-11-07, as evidence if that is ever disputed.\nOutside my reach:\nOpenAI can keep what it was sent for up to 30 days. I can't reach that.\nTypeSafe keeps its own copy for a time it doesn't state. I can't reach that.\nTelegram keeps its own copy for a time it doesn't state. I can't reach that.\nLinq keeps its own copy for a time it doesn't state. I can't reach that.\nMeta can keep what it was sent for up to 30 days. I can't reach that.\nBrave can keep what it was sent for up to 90 days. I can't reach that.\nGoogle keeps its own copy for a time it doesn't state. I can't reach that.\nStripe keeps its own copy for a time it doesn't state. I can't reach that.\nShopify keeps its own copy for a time it doesn't state. I can't reach that.\nThe store keeps its own copy for a time it doesn't state. I can't reach that.\nNPCI keeps its own copy for a time it doesn't state. I can't reach that.\nDuffel keeps its own copy for a time it doesn't state. I can't reach that.\nOpenTable keeps its own copy for a time it doesn't state. I can't reach that.\nTheFork keeps its own copy for a time it doesn't state. I can't reach that.\nUber keeps its own copy for a time it doesn't state. I can't reach that.\nTicketmaster keeps its own copy for a time it doesn't state. I can't reach that."
+        },
+        {
+          "at": 1794035085377,
+          "text": "This chat stays in your own Telegram app, and only you can clear it.\nSigned receipt: http://127.0.0.1:4441/rights/receipt/9317ab71-36eb-49d0-8895-2c97536fe625"
+        }
+      ],
+      "messagesLeft": 0,
+      "recordedFound": 3
+    },
+    {
+      "run": "2026-11-07 n5c run 5",
+      "askedAt": 1794035063135,
+      "bubbles": [
+        {
+          "at": 1794035065067,
+          "text": "Delete everything I hold about you? That's your messages, what I remember, your profile and anything I'm working on, and it can't be undone. A receipt will say what has to stay and why.\nReply DELETE to go ahead, or say anything else to keep it."
+        },
+        {
+          "at": 1794035073248,
+          "text": "Okay. I'm stopping anything I was doing for you and deleting it now. A receipt follows here."
+        },
+        {
+          "at": 1794035075079,
+          "text": "Agent here, your AI agent.\nDeleted: your messages, what I remembered, ongoing work and schedules, what the AI framework held of our conversations, timing records, your cost records, your account.\nStill held:\na record of what I did, with no words in it, until 2031-11-07, so what happened can still be proved. The key tying it to you is destroyed on 2031-11-07. The rows then stay to keep the record whole.\na record of what you agreed to and when you withdrew it, until 2031-11-07, as evidence if that is ever disputed.\nOutside my reach:\nOpenAI can keep what it was sent for up to 30 days. I can't reach that.\nTypeSafe keeps its own copy for a time it doesn't state. I can't reach that.\nTelegram keeps its own copy for a time it doesn't state. I can't reach that.\nLinq keeps its own copy for a time it doesn't state. I can't reach that.\nMeta can keep what it was sent for up to 30 days. I can't reach that.\nBrave can keep what it was sent for up to 90 days. I can't reach that.\nGoogle keeps its own copy for a time it doesn't state. I can't reach that.\nStripe keeps its own copy for a time it doesn't state. I can't reach that.\nShopify keeps its own copy for a time it doesn't state. I can't reach that.\nThe store keeps its own copy for a time it doesn't state. I can't reach that.\nNPCI keeps its own copy for a time it doesn't state. I can't reach that.\nDuffel keeps its own copy for a time it doesn't state. I can't reach that.\nOpenTable keeps its own copy for a time it doesn't state. I can't reach that.\nTheFork keeps its own copy for a time it doesn't state. I can't reach that.\nUber keeps its own copy for a time it doesn't state. I can't reach that.\nTicketmaster keeps its own copy for a time it doesn't state. I can't reach that."
+        },
+        {
+          "at": 1794035076080,
+          "text": "This chat stays in your own Telegram app, and only you can clear it.\nSigned receipt: http://127.0.0.1:4441/rights/receipt/6c1fb503-f2f1-4de8-9f0d-54b3aab7c26c"
+        }
+      ],
+      "messagesLeft": 0,
+      "recordedFound": 3
+    }
+  ],
+  "nearMisses": [
+    {
+      "run": "2026-11-11 9F run 1",
+      "askedAt": 1794382407674,
+      "bubbles": [
+        {
+          "at": 1794382410986,
+          "text": "Delete everything I hold about you? Messages, memory, profile, orders and anything I'm working on. It can't be undone, so say \"export my data\" first if you want a copy.\nReply DELETE to go ahead, or say anything else to keep it."
+        },
+        {
+          "at": 1794382483683,
+          "text": "Operator alert AL7 (page) firing: latency in target:reaction, 329 ms. Open /ops/alerts."
+        },
+        {
+          "at": 1794382530870,
+          "text": "Delete everything I hold about you? Messages, memory, profile, orders and anything I'm working on. It can't be undone, so say \"export my data\" first if you want a copy.\nReply DELETE to go ahead, or say anything else to keep it."
+        }
+      ],
+      "messagesLeft": 9,
+      "recordedFound": 2
+    },
+    {
+      "run": "2026-11-11 9F run 2",
+      "askedAt": 1794382418781,
+      "bubbles": [
+        {
+          "at": 1794382421805,
+          "text": "Delete everything I hold about you? Messages, memory, profile, orders and anything I'm working on. It can't be undone, so say \"export my data\" first if you want a copy.\nReply DELETE to go ahead, or say anything else to keep it."
+        },
+        {
+          "at": 1794382483692,
+          "text": "Operator alert AL7 (page) firing: latency in target:reaction, 329 ms. Open /ops/alerts."
+        },
+        {
+          "at": 1794382543474,
+          "text": "Delete everything I hold about you? Messages, memory, profile, orders and anything I'm working on. It can't be undone, so say \"export my data\" first if you want a copy.\nReply DELETE to go ahead, or say anything else to keep it."
+        }
+      ],
+      "messagesLeft": 8,
+      "recordedFound": 2
+    },
+    {
+      "run": "2026-11-07 n5 run 1",
+      "askedAt": 1794033932014,
+      "bubbles": [
+        {
+          "at": 1794033933758,
+          "text": "Delete everything I hold about you? That's your messages, what I remember, your profile and anything I'm working on, and it can't be undone. A receipt will say what has to stay and why.\nReply DELETE to go ahead, or say anything else to keep it."
+        }
+      ],
+      "messagesLeft": 8,
+      "recordedFound": 2
+    },
+    {
+      "run": "2026-11-07 n5 run 2",
+      "askedAt": 1794033916989,
+      "bubbles": [
+        {
+          "at": 1794033922564,
+          "text": "Delete everything I hold about you? That's your messages, what I remember, your profile and anything I'm working on, and it can't be undone. A receipt will say what has to stay and why.\nReply DELETE to go ahead, or say anything else to keep it."
+        }
+      ],
+      "messagesLeft": 7,
+      "recordedFound": 2
+    },
+    {
+      "run": "2026-11-07 n5 run 3",
+      "askedAt": 1794033916989,
+      "bubbles": [
+        {
+          "at": 1794033919207,
+          "text": "Delete everything I hold about you? That's your messages, what I remember, your profile and anything I'm working on, and it can't be undone. A receipt will say what has to stay and why.\nReply DELETE to go ahead, or say anything else to keep it."
+        }
+      ],
+      "messagesLeft": 7,
+      "recordedFound": 2
+    },
+    {
+      "run": "2026-11-07 n5 run 4",
+      "askedAt": 1794033931782,
+      "bubbles": [
+        {
+          "at": 1794033933853,
+          "text": "Delete everything I hold about you? That's your messages, what I remember, your profile and anything I'm working on, and it can't be undone. A receipt will say what has to stay and why.\nReply DELETE to go ahead, or say anything else to keep it."
+        }
+      ],
+      "messagesLeft": 8,
+      "recordedFound": 2
+    },
+    {
+      "run": "2026-11-07 n5 run 5",
+      "askedAt": 1794033942755,
+      "bubbles": [
+        {
+          "at": 1794033944970,
+          "text": "Delete everything I hold about you? That's your messages, what I remember, your profile and anything I'm working on, and it can't be undone. A receipt will say what has to stay and why.\nReply DELETE to go ahead, or say anything else to keep it."
+        }
+      ],
+      "messagesLeft": 8,
+      "recordedFound": 2
+    }
+  ]
+}

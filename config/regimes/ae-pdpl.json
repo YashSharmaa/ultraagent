@@ -1,0 +1,169 @@
+{
+  "id": "ae-pdpl",
+  "name": "Federal Decree-Law No. 45 of 2021 on Personal Data Protection",
+  "jurisdictions": ["AE"],
+  "subnational": [],
+  "type": "privacy",
+  "status": "in_force",
+  "appliesWhen": "Art 2(1)(c): covers a controller or processor outside the State that processes personal data of data subjects inside the State. It does not cover DIFC and ADGM entities with their own laws, government data, or health and banking data under other laws. The law is in force, but executive regulations and penalties were still missing as of the latest sources.",
+  "applicabilityConfidence": "high",
+  "effectiveDates": [
+    {
+      "what": "In force",
+      "date": "2022-01-02",
+      "source": "https://uaelegislation.gov.ae/en/legislations/1972/download"
+    },
+    {
+      "what": "Federal Authority for AI and Data established, absorbing the Data Office",
+      "date": "2026-06-14",
+      "source": "https://intelligence.dlapiper.com/artificial-intelligence/?t=01-law&c=AE"
+    }
+  ],
+  "obligations": [
+    {
+      "id": "art23-transfer-route",
+      "category": "cross_border",
+      "summary": "No adequate-country list exists. Without one, Art 23 allows a contract applying the law's requirements, or explicit consent where it does not contradict public or security interest, or necessity for a contract with the data subject.",
+      "requirement": "Explicit transfer consent as a separate step before first model call, plus a contract with each vendor. Log it. Re-check when regulations issue.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "consent.transfer_step",
+      "blocksLive": true,
+      "source": "https://uaelegislation.gov.ae/en/legislations/1972/download",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "art4-consent-basis",
+      "category": "consent",
+      "summary": "Processing without consent is barred outside the Art 4 list. Consent must be specific, clear and withdrawable.",
+      "requirement": "Consent ledger row at onboarding. Withdrawal in chat.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "consent.ledger",
+      "blocksLive": true,
+      "source": "https://uaelegislation.gov.ae/en/legislations/1972/download",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel",
+        "supportedBy": "consent.ledger"
+      }
+    },
+    {
+      "id": "art13-18-rights",
+      "category": "rights",
+      "summary": "Rights to information, access, portability, correction and erasure, restriction, stopping processing including direct marketing, and objection to automated decisions (Art 18). No response period yet.",
+      "requirement": "Rights in chat, using a 30-day internal timer until the regulations set one.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "rights.request_timer",
+      "blocksLive": true,
+      "source": "https://uaelegislation.gov.ae/en/legislations/1972/download",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "unmet",
+        "supportedBy": "rights.request_timer",
+        "note": "The flow and its wording are in English only for now, and this asks for more than that."
+      },
+      "requestClock": {
+        "amount": 30,
+        "unit": "calendar_days",
+        "words": "A 30-day internal timer, until the regulations set one."
+      }
+    },
+    {
+      "id": "art9-breach",
+      "category": "breach",
+      "summary": "On becoming aware of a breach, notify the Bureau within a period the regulations will set, and inform data subjects.",
+      "requirement": "Incident entry with a 72-hour internal target until a period is set. Confirm whom to notify, given the regulator change.",
+      "deadline": "Period not yet set",
+      "kind": "automatable",
+      "suggestedControl": "incident.deadline_engine",
+      "blocksLive": true,
+      "source": "https://uaelegislation.gov.ae/en/legislations/1972/download",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      },
+      "clocks": [
+        {
+          "to": "UAE Data Office (the Bureau)",
+          "amount": 72,
+          "unit": "hours",
+          "words": "An internal target of 72 hours until the regulations set a period",
+          "from": "discovery"
+        },
+        {
+          "to": "Affected people",
+          "amount": null,
+          "unit": null,
+          "words": "Inform data subjects, with the period not yet set",
+          "from": "discovery"
+        }
+      ]
+    },
+    {
+      "id": "art10-dpo",
+      "category": "representative",
+      "summary": "A DPO is required for high-risk processing with new technology, or large-scale sensitive data. They may sit outside the UAE. Our agent likely fits (a reading).",
+      "requirement": "Name a DPO, publish contact.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": true,
+      "source": "https://www.dlapiperdataprotection.com/index.html?t=law&c=AE",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "art5-20-security-minimise",
+      "category": "security",
+      "summary": "Purpose limits, minimisation, accuracy and security apply. Impact assessment for high-risk processing (Art 21 from general knowledge, not re-read).",
+      "requirement": "Reuse global controls. Add a UAE section to the DPIA.",
+      "deadline": null,
+      "kind": "document",
+      "suggestedControl": null,
+      "blocksLive": true,
+      "source": "https://uaelegislation.gov.ae/en/legislations/1972/download",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    }
+  ],
+  "retention": {
+    "minimum": null,
+    "maximum": null,
+    "notes": ""
+  },
+  "penalties": "Art 26: the Cabinet will set penalties. None found issued. Cyber Crime Decree-Law 34/2021 carries fines of AED 150,000 to 5,000,000 for some conduct (DLA, general reference).",
+  "notes": "Conflict: business-ciso.com (Sept 2026) says regulations are not issued. Two weaker sites say they were, one with a 2027-01-01 deadline. Treated as not issued. The regulator was renamed in June 2026 and no decree number was found. OpenAI's `ae.` host offers local inference on a subset of models only. No AI statute (DLA, 2026-08-11). DIFC and ADGM are separate regimes. Law read from an Internet Archive copy of the official portal's PDF."
+}

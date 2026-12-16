@@ -1,0 +1,86 @@
+{
+  "id": "us-ia-sf2417",
+  "name": "Iowa SF 2417, conversational AI (Iowa Code ch. 554J)",
+  "jurisdictions": ["US"],
+  "subnational": ["US-IA"],
+  "type": "ai",
+  "status": "future",
+  "appliesWhen": "AI available to the public with the primary purpose of simulating human conversation. Exclusions include features within another product, narrow topics, voice assistants for widely available devices, and tools primarily designed and marketed for use by businesses to assist customers in obtaining services or purchasing goods from the business. That last one is first-party commerce, so a user-side agent does not fit it (a reading). Whether our primary purpose is conversation is arguable.",
+  "applicabilityConfidence": "medium",
+  "effectiveDates": [
+    {
+      "what": "Act applies",
+      "date": "2027-07-01",
+      "source": "https://www.legis.iowa.gov/docs/publications/LGE/91/attachments/SF2417.html"
+    }
+  ],
+  "obligations": [
+    {
+      "id": "disclose-if-human-belief",
+      "category": "ai_transparency",
+      "summary": "Disclose if a reasonable individual would believe they are talking to a human.",
+      "requirement": "Disclosure engine.",
+      "deadline": "2027-07-01",
+      "kind": "automatable",
+      "suggestedControl": "disclosure.engine",
+      "blocksLive": false,
+      "source": "https://www.legis.iowa.gov/docs/publications/LGE/91/attachments/SF2417.html",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": false,
+      "inForceFrom": "2027-07-01",
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "automated",
+        "control": "disclosure.engine"
+      }
+    },
+    {
+      "id": "crisis-protocol",
+      "category": "content_safety",
+      "summary": "Adopt protocols for suicidal ideation or self-harm prompts, with reasonable efforts to refer to crisis services.",
+      "requirement": "Crisis protocol.",
+      "deadline": "2027-07-01",
+      "kind": "automatable",
+      "suggestedControl": "crisis-protocol",
+      "blocksLive": false,
+      "source": "https://www.legis.iowa.gov/docs/publications/LGE/91/attachments/SF2417.html",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": false,
+      "inForceFrom": "2027-07-01",
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "automated",
+        "control": "crisis.protocol"
+      }
+    },
+    {
+      "id": "minor-account-measures",
+      "category": "age",
+      "summary": "For minors: persistent or 3-hourly disclosure, no unpredictable rewards, measures against sexual visuals, human claims and adult-minor romance, plus privacy tools.",
+      "requirement": "Minor signal ends the session.",
+      "deadline": "2027-07-01",
+      "kind": "automatable",
+      "suggestedControl": "age.gate_18_stop_on_signal",
+      "blocksLive": false,
+      "source": "https://www.legis.iowa.gov/docs/publications/LGE/91/attachments/SF2417.html",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": false,
+      "inForceFrom": "2027-07-01",
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "automated",
+        "control": "age.stop_on_signal"
+      }
+    }
+  ],
+  "retention": {
+    "minimum": null,
+    "maximum": null,
+    "notes": ""
+  },
+  "penalties": "Injunction and the greater of actual damages or $1,000 per violation, up to $500,000 per operator. Attorney general only, no private right.",
+  "notes": "Attorney general must adopt rules. Text read directly. Not blocking until 2027-07-01."
+}

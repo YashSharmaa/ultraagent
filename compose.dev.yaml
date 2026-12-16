@@ -1,0 +1,36 @@
+# The local database `pnpm dev` and the evals start. compose.yaml is the deployment.
+services:
+  postgres:
+    image: postgres:17-alpine
+    # Terse errors, and no failing statement in the log, as in the deployment (OV14, A2).
+    command:
+      [
+        "postgres",
+        "-c",
+        "log_error_verbosity=terse",
+        "-c",
+        "log_min_error_statement=panic",
+      ]
+    # In development the log rotates by size; the deployment keeps the host's journal (OV14).
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: "3"
+    environment:
+      POSTGRES_DB: agent
+      # A fixed password, published on loopback only: never use this file on a server.
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_USER: postgres
+    ports:
+      - "127.0.0.1::5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d agent"]
+      interval: 2s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  postgres-data:

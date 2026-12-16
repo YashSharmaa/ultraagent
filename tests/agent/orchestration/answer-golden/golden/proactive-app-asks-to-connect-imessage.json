@@ -1,0 +1,83 @@
+{
+  "wire": [
+    {
+      "to": "linq",
+      "method": "GET",
+      "path": "/api/partner/v3/chats/<chat>",
+      "body": null,
+      "files": []
+    },
+    {
+      "to": "linq",
+      "method": "GET",
+      "path": "/api/partner/v3/phone_numbers",
+      "body": null,
+      "files": []
+    },
+    {
+      "to": "linq",
+      "method": "POST",
+      "path": "/api/partner/v3/chats/<chat>/messages",
+      "body": {
+        "message": {
+          "parts": [
+            {
+              "type": "text",
+              "value": "The app at errands.kestrel-notes.example asks to connect to me for you, to hand me errands to look into and read how they're going.\n\nIt can never say yes for you: anything that sends, books, buys or changes something is still asked here. Didn't ask for this? Ignore it."
+            }
+          ],
+          "idempotency_key": "<tok hex64-1>"
+        }
+      },
+      "files": []
+    },
+    {
+      "to": "linq",
+      "method": "POST",
+      "path": "/api/partner/v3/chats/<chat>/messages",
+      "body": {
+        "message": {
+          "parts": [
+            {
+              "type": "text",
+              "value": "https://app.example.test/oauth/allow/golden-allow-link"
+            }
+          ],
+          "idempotency_key": "<tok hex64-2>"
+        }
+      },
+      "files": []
+    }
+  ],
+  "messages": [
+    {
+      "direction": "out",
+      "status": "sent",
+      "idempotencyKey": "proactive:mcp-consent:<key>:1796166000000",
+      "body": "The app at errands.kestrel-notes.example asks to connect to me for you, to hand me errands to look into and read how they're going. It can never say yes for you: anything that sends, books, buys or changes something is still asked here. Didn't ask for this? Ignore it.\nhttps://app.example.test/oauth/allow/golden-allow-link",
+      "cutAt": null,
+      "offer": null,
+      "attempt": null,
+      "providerMessageId": "<id-1>",
+      "laterProviderMessageIds": null
+    }
+  ],
+  "offers": [],
+  "resultSets": [],
+  "made": [],
+  "reactions": [],
+  "ledger": [
+    {
+      "call": "require",
+      "type": "send.proactive",
+      "effectClass": "irreversible",
+      "reasonCode": "result",
+      "dedupeKey": "send.proactive:mcp-consent:<key>:1796166000000"
+    }
+  ],
+  "asked": [],
+  "returned": {
+    "outcome": "sent"
+  },
+  "failures": []
+}

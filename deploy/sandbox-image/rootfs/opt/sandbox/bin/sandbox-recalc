@@ -1,0 +1,3 @@
+#!/bin/sh
+# See /opt/sandbox/python/sandbox_tools/recalc.py, or run with --help.
+exec /opt/sandbox/venv/bin/python -m sandbox_tools.recalc "$@"

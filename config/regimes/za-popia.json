@@ -1,0 +1,203 @@
+{
+  "id": "za-popia",
+  "name": "Protection of Personal Information Act 4 of 2013 (POPIA) and Regulations (amended 2025)",
+  "jurisdictions": ["ZA"],
+  "subnational": [],
+  "type": "privacy",
+  "status": "in_force",
+  "appliesWhen": "s3(1)(b): a responsible party domiciled in South Africa, or not domiciled but which 'makes use of automated or non-automated means in the Republic', unless those means only forward information through. This is a means test, not a targeting test. Whether a user's phone, a local line or a hand-off page counts is for counsel. Plan as if covered if we serve South Africa on purpose (a reading).",
+  "applicabilityConfidence": "medium",
+  "effectiveDates": [
+    {
+      "what": "Duties in force after grace",
+      "date": "2021-07-01",
+      "source": "https://www.dlapiperdataprotection.com/index.html?t=law&c=ZA"
+    },
+    {
+      "what": "Amended Regulations (GN 6126)",
+      "date": "2025-04-17",
+      "source": "https://itlawco.com/focus-areas/data-protection-and-privacy/popia-compliance-south-africa/popia-rules-and-regulations/guidance-note-on-direct-marketing-information-regulator/"
+    }
+  ],
+  "obligations": [
+    {
+      "id": "s55-information-officer",
+      "category": "registration",
+      "summary": "Register an Information Officer with the Regulator. It is treated as mandatory and is the first thing assessments check.",
+      "requirement": "Register. Publish contact.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": true,
+      "source": "https://itlawco.com/information-regulator-briefing-2026/",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "s57-prior-authorisation-transfers",
+      "category": "cross_border",
+      "summary": "Prior authorisation is required before transferring special personal information or children's information to a third party in a foreign country without adequate protection. Processing must stop until decided. Mailbox and chat content can contain special personal information, and our route is to the US.",
+      "requirement": "Counsel opinion on s57(1)(d). If it applies: apply to the Regulator before launch, or keep special personal information off the route, which is hard for an agent.",
+      "deadline": "Before processing",
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": true,
+      "source": "https://popia.co.za/section-57-processing-subject-to-prior-authorisation/",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "s72-transfer-basis",
+      "category": "cross_border",
+      "summary": "Transfers abroad need a binding law, agreement or rules with adequate protection, or consent, or contract necessity, or benefit where consent is impractical. The text refers to a responsible party 'in South Africa', so application to a foreign party is unclear.",
+      "requirement": "DPA with each vendor plus consent step, which covers both readings.",
+      "deadline": null,
+      "kind": "document",
+      "suggestedControl": "consent.transfer_step",
+      "blocksLive": true,
+      "source": "https://popia.co.za/section-72-transfers-of-personal-information-outside-republic/",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "s69-direct-marketing",
+      "category": "marketing",
+      "summary": "Electronic direct marketing needs consent, or the customer exception for own similar goods with an opt-out at collection and in each message. Non-customers may be approached once only. Each message needs identity and contact details. The statute says any form of electronic communication, and the Regulator treats phone calls as covered. One search extract adds social media direct messages, unconfirmed. Treat our channels as covered (a reading).",
+      "requirement": "Promotional off without a consent row. One approach only, tracked per person. Opt-out at once.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "promo.written_optin_gate",
+      "blocksLive": true,
+      "source": "https://popia.co.za/section-69-direct-marketing-by-means-of-unsolicited-electronic-communications/",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "s71-automated-decisions",
+      "category": "rights",
+      "summary": "No decision with legal consequences or substantial effect based solely on automated profiling, except under contract with safeguards. People may make representations and must get enough about the logic to do so.",
+      "requirement": "Approval gate. Plain explanation on request.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "approval.human_gate",
+      "blocksLive": true,
+      "source": "https://popia.co.za/section-71-automated-decision-making/",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "unmet"
+      }
+    },
+    {
+      "id": "s22-security-compromise",
+      "category": "breach",
+      "summary": "Notify the Regulator and the person as soon as reasonably possible after discovery. The Regulator reports over 8,000 notifications since commencement.",
+      "requirement": "Incident entry. Use the Regulator's portal (e-Services, from search extract).",
+      "deadline": "As soon as reasonably possible",
+      "kind": "automatable",
+      "suggestedControl": "incident.deadline_engine",
+      "blocksLive": true,
+      "source": "https://popia.co.za/section-22-notification-of-security-compromises/",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "automated",
+        "control": "incident.clocks"
+      },
+      "clocks": [
+        {
+          "to": "Information Regulator",
+          "amount": null,
+          "unit": null,
+          "words": "As soon as reasonably possible after discovery",
+          "from": "discovery"
+        },
+        {
+          "to": "Affected people",
+          "amount": null,
+          "unit": null,
+          "words": "As soon as reasonably possible after discovery",
+          "from": "discovery"
+        }
+      ]
+    },
+    {
+      "id": "s26-35-special-and-children",
+      "category": "consent",
+      "summary": "Special personal information and children's information are barred without a listed ground, such as consent. A child is under 18 (general knowledge, not re-read).",
+      "requirement": "Explicit consent step, memory filter, 18+ with stop-and-delete.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "age.gate_18_stop_on_signal",
+      "blocksLive": true,
+      "source": "https://www.dlapiperdataprotection.com/index.html?t=law&c=ZA",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel",
+        "supportedBy": "age.stop_on_signal"
+      }
+    },
+    {
+      "id": "s14-18-retention-notice",
+      "category": "disclosure",
+      "summary": "Notice at collection (s18) and retention only as long as needed (s14), general knowledge, not re-read.",
+      "requirement": "Generated notice and schedule.",
+      "deadline": null,
+      "kind": "document",
+      "suggestedControl": "retention.schedule_purge",
+      "blocksLive": true,
+      "source": "https://www.dlapiperdataprotection.com/index.html?t=law&c=ZA",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "unmet",
+        "supportedBy": "retention.schedule",
+        "note": "The schedule is generated for /trust. The notice itself is not."
+      }
+    }
+  ],
+  "retention": {
+    "minimum": null,
+    "maximum": null,
+    "notes": "s14: no longer than necessary, general knowledge, not re-read."
+  },
+  "penalties": "Up to R10M administrative fine, and up to 10 years' imprisonment for some offences. Six fines disclosed by the Regulator as of 2026-08-31. OUTsurance and MTN are before its Enforcement Committee on direct marketing.",
+  "notes": "The draft National AI Policy was withdrawn in April 2026 after fictitious references were found, and a revision is unlikely before 2027 (DLA, 2026-09-04). So there is no AI disclosure statute. Global disclosure rule still applies by design. Section text read from popia.co.za, an unofficial mirror. gov.za timed out."
+}

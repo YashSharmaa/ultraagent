@@ -1,0 +1,69 @@
+{
+  "id": "id-pp-tunas",
+  "name": "Government Regulation 17 of 2025 (PP Tunas) and Ministerial Regulation 9 of 2026",
+  "jurisdictions": ["ID"],
+  "subnational": [],
+  "type": "child_safety",
+  "status": "in_force",
+  "appliesWhen": "Reaches electronic systems accessible to children in Indonesia, not only those aimed at them. A vendor recap lists AI products. Whether an 18+ service escapes is unclear to the vendors who discuss it, and a service likely to be accessed by children may stay in scope.",
+  "applicabilityConfidence": "medium",
+  "effectiveDates": [
+    {
+      "what": "First-phase restrictions begin",
+      "date": "2026-03-28",
+      "source": "https://literasihukum.com/berita/pp-tunas-berlaku-kronologi-pembatasan-medsos-anak-bawah-16-tahun"
+    },
+    {
+      "what": "[corrected] Self-assessment deadline as extended",
+      "date": "2026-12-31",
+      "source": "https://www.rajahtannasia.com/?p=198473"
+    }
+  ],
+  "obligations": [
+    {
+      "id": "self-assessment-filing",
+      "category": "registration",
+      "summary": "Providers must file a risk self-assessment with Komdigi under MR 9/2026. Any one high-risk factor makes the whole service high risk. [corrected] Rajah & Tann confirms a ministry release of 2026-09-14 moved the deadline from 2026-06-06 to 2026-12-31, leaving the underlying duties unchanged.",
+      "requirement": "File before launch, with local counsel. Expect high risk given open chat with an AI.",
+      "deadline": "2026-12-31",
+      "kind": "legal_action",
+      "suggestedControl": "id.tunas_self_assessment",
+      "blocksLive": true,
+      "source": "https://www.rajahtannasia.com/?p=198473",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": "2026-12-31",
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "age-check-all-services",
+      "category": "age",
+      "summary": "Vendors read this as requiring age checks for all services, with high risk closed to under-16s and low risk floor at 13, and parental consent under 18. Age bands conflict across sources.",
+      "requirement": "18+ gate with a check method local counsel accepts. Self-declaration is likely not enough (a reading).",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "age.assurance.id",
+      "blocksLive": true,
+      "source": "https://product.k-id.com/p/overview-of-pp-tunas-s-requirements",
+      "retrieved": "2026-11-04",
+      "confidence": "low",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    }
+  ],
+  "retention": {
+    "minimum": null,
+    "maximum": null,
+    "notes": ""
+  },
+  "penalties": "Warnings, feature blocks and ISP-level blocking in use. A 6% revenue penalty was described in September 2026 as not yet operative. The US Library of Congress reports the ministry announced penalties on or about 2026-10-21 (title only, page returned 403): https://www.loc.gov/item/global-legal-monitor/2026-10-21/indonesia-ministry-announces-penalties-for-breaching-digital-child-safety-rules",
+  "notes": "[corrected] The filing date now rests on a law firm. Age bands and whether an 18+ service escapes still rest on age-assurance vendors with a commercial interest, so treat those as low. Regulation text not read. Read it before Wave 5."
+}

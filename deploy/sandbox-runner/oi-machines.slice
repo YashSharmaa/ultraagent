@@ -1,0 +1,12 @@
+# Every machine, through Docker's cgroup parent. Each machine's own memory, CPU and process caps
+# sit beneath this one; this holds them all below what the host must keep (SR3, HX69).
+[Unit]
+Description=Code machines, beneath the host's own services
+Before=slices.target
+
+[Slice]
+MemoryHigh=90%
+MemoryMax=94%
+CPUWeight=100
+IOWeight=100
+TasksMax=20000

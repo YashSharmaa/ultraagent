@@ -1,0 +1,117 @@
+{
+  "id": "ca-casl",
+  "name": "Canada's Anti-Spam Legislation",
+  "jurisdictions": ["CA"],
+  "subnational": [],
+  "type": "marketing",
+  "status": "in_force",
+  "appliesWhen": "A commercial electronic message sent to an electronic address, including instant messaging, phone and email accounts, where a computer system in Canada is used to send or access it. A message is commercial if any purpose is encouraging commercial activity, judged by content, links or contact details. So a deal alert, an upgrade prompt or a sponsored pick counts. Plain replies and status messages do not.",
+  "applicabilityConfidence": "high",
+  "effectiveDates": [],
+  "obligations": [
+    {
+      "id": "consent-for-commercial-messages",
+      "category": "consent",
+      "summary": "No commercial message without express or implied consent. The sender must prove consent. Implied consent from a purchase lasts two years, from an inquiry six months.",
+      "requirement": "Promotional off by default. Written opt-in row per person. The ledger is the proof.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "promo.written_optin_gate",
+      "blocksLive": true,
+      "source": "https://laws-lois.justice.gc.ca/eng/acts/E-1.6/FullText.html",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "identification-and-unsubscribe",
+      "category": "marketing",
+      "summary": "Each commercial message must identify the sender with contact details and offer a free unsubscribe, valid at least 60 days and acted on within 10 business days.",
+      "requirement": "Promotional template carries identity and how to stop. Reply stop works in natural language. Plain-text bubbles need a short version; counsel checks it.",
+      "deadline": "10 business days",
+      "kind": "automatable",
+      "suggestedControl": "natural-language-opt-out",
+      "blocksLive": true,
+      "source": "https://laws-lois.justice.gc.ca/eng/acts/E-1.6/FullText.html",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "exempt-messages-classifier",
+      "category": "marketing",
+      "summary": "Messages that only provide a requested quote, complete a transaction, give warranty or safety information, give factual account or subscription notices, or deliver a purchased service are exempt from consent but still need identification and unsubscribe if commercial. Personal relationships and purely inquiring messages are outside the section.",
+      "requirement": "Outbound classifier labels each proactive message as help, transactional or promotional. Only promotional needs the opt-in row.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "outbound-purpose-classifier",
+      "blocksLive": false,
+      "source": "https://laws-lois.justice.gc.ca/eng/acts/E-1.6/FullText.html",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "third-party-messages",
+      "category": "marketing",
+      "summary": "A message that only inquires about or applies for a commercial activity is excepted. A message pitching something to a stranger is not.",
+      "requirement": "The agent never sends promotional content to third parties. A message to a restaurant asking for a table is fine.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "outbound-purpose-classifier",
+      "blocksLive": true,
+      "source": "https://laws-lois.justice.gc.ca/eng/acts/E-1.6/FullText.html",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "waitlist-launch-text",
+      "category": "marketing",
+      "summary": "A 'we're live' text promotes a service, so it is a commercial message.",
+      "requirement": "The decline flow's YES is the express consent. Store it verbatim. The launch text carries identity and stop.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "promo.written_optin_gate",
+      "blocksLive": true,
+      "source": "https://laws-lois.justice.gc.ca/eng/acts/E-1.6/FullText.html",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel",
+        "supportedBy": "decline.no_marketing_offer",
+        "note": "Decision 24 replaced this seed's YES with a page: nothing is asked in the thread, so no launch text can rest on a reply here."
+      }
+    }
+  ],
+  "retention": {
+    "minimum": null,
+    "maximum": null,
+    "notes": "No fixed period. Keep consent proof as long as you may need to show it (s.13 puts the onus on the sender)."
+  },
+  "penalties": "Up to C$1,000,000 per violation for individuals, C$10,000,000 for others (s.20). The private right of action was suspended by order in 2017.",
+  "notes": "Section 12 limits section 6 to messages using a computer in Canada to send or access, which any Canadian recipient meets. CRTC guidance and the regulations were not read. Voice calls fall under CRTC's Unsolicited Telecommunications Rules, not read."
+}

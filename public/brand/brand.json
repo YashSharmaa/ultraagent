@@ -1,0 +1,38 @@
+{
+  "note": "Written by pnpm brand:render (scripts/render-brand.ts); do not edit. Every picture here is drawn by our own code from public/brand/mark.svg, core/brand/name-outline.ts (outlines of Hubot Sans, OFL 1.1) and, for the home-screen icons, avatar-mascot.jpg, share.jpg and dot.webp, the mascot's own stills, taken from the plush's renderer (site/src/plush/). Nothing is downloaded and nothing is AI-generated.",
+  "master": {
+    "path": "public/brand/mark.svg",
+    "sha256": "97ea50813ea485c38401d7084af455fd45d67989b53b976354f670be28ac7ae2"
+  },
+  "plush": {
+    "site/src/plush/mascot-large.webp": "d92614a121ba49a2078320036b962473477781532f3c920610fd15834713c18d",
+    "site/src/plush/mascot-rest.webp": "c8c776272e9e3cee626db06d8fe8ad0c8284c124245dc9b301bda3b49a067ccf",
+    "site/src/plush/mascot-wait.webp": "c059a61e3f5e412b43f9f3aaa89a407a4a4c22852ee38e15fcc165b1e5625edb",
+    "site/src/plush/dot.webp": "7a5c991fa06454db4926751654b07cb1413caf344a602613aa0d311657d27df3"
+  },
+  "nameSha256": "63083469d572c51cd298a060dfa1c507f0386664ceb8717a6aead8e04c8e8319",
+  "files": {
+    "app/icon.svg": "e4763f72badfd0ca9f1ecd64e33efe0be7acbcb654706962e866e964ae9cc3ba",
+    "app/favicon.ico": "20d98dc9a7db0eb60d60751e2ffc2ba96e9d0cbe80386f8b56782b25ba860017",
+    "app/apple-icon.png": "68b535d208655e05ba68d45313f426a4d7332957d44a2496bba7ad76bc5850bf",
+    "public/brand/mark-dark.svg": "08d5d9de32220ff373a29194af92c7d68c7d0f5a39ced7b512d223f42e779d50",
+    "public/brand/lockup.svg": "a66f64a9c2d3c22353c1c798f5733ea6d5918e8a98b4b6968721d088463aeb3f",
+    "public/brand/lockup-dark.svg": "00ffcf8b292f46e25fdbaa6af61fa477a3aec174b3d910f2b4ac01cefd903412",
+    "public/brand/mark.png": "093bbe81b601d45f03fdd6d6c0a484c0fedf024d0527c5ab398a208095146ef4",
+    "public/brand/mark-dark.png": "df70566e2e736297edec83468b2a223443f9de602633e3fe3e5a486d9f7a0bcd",
+    "public/brand/mark-on-light.png": "179e316f89e6a721a90127155f5425572b11fe585ec630551b6405d784545dac",
+    "public/brand/mark-on-dark.png": "78d22551e28be984a17ad08730711d8158adda02243827e527d9662d09f969f4",
+    "public/brand/lockup-on-light.png": "2741f2c5634f97bb4962e069d03d55f4a0fbfcd40fb55fca605014b3acb7e602",
+    "public/brand/lockup-on-dark.png": "6580395d004edbcd4d731c6f852345dc93d7a1c796a917a756762425cd8c01f5",
+    "public/brand/icon-192.png": "cb99f19cd017c2eb5028e4a1f63c0884b8ee90beb2a11c0fd194301eb2839c8e",
+    "public/brand/icon-512.png": "00cfaddfa300d8ba84dcbec378bc8ea76eeea561ec0439b8b5d44f245972683e",
+    "public/brand/icon-maskable-512.png": "c94a28197d5b3ddea8815a0741bd9f70c86e2a10b333c53d534634b584d614c7",
+    "public/brand/avatar.png": "8a8eb8bed733fa9edc9ed406dbe8ed796526ff0cfbdcea8abbe5ca307ee8a673",
+    "public/brand/avatar-mascot.jpg": "d1d35b40b8a5261f9da329af585c5a2f0948b035fa5720293e2278bf3e6e2d9e",
+    "public/brand/mascot-rest.webp": "c8c776272e9e3cee626db06d8fe8ad0c8284c124245dc9b301bda3b49a067ccf",
+    "public/brand/mascot-wait.webp": "c059a61e3f5e412b43f9f3aaa89a407a4a4c22852ee38e15fcc165b1e5625edb",
+    "public/brand/dot.webp": "7a5c991fa06454db4926751654b07cb1413caf344a602613aa0d311657d27df3",
+    "public/brand/dot.webp.json": "c5e947f5e744eb1f08a0e9332db61e48ef10a615ce4f31a295f16fd1c3d58540",
+    "public/brand/share.jpg": "15d2083fc1151f2deed21dd757b5a42b6b1db86ed4a79ae5b1dfb3b6d16c4ea1"
+  }
+}

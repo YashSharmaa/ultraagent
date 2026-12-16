@@ -1,0 +1,1016 @@
+{
+  "artifact": "question/chat-check.names-given",
+  "questionIds": ["names_given_0"],
+  "route": "judge",
+  "family": "judge",
+  "oneJudgment": true,
+  "caller": {
+    "file": "agent/lib/orchestration/chat-check.ts",
+    "function": "namesHeld"
+  },
+  "lines": {
+    "names_given_0": {
+      "yesFrom": {
+        "seed": "yesFrom",
+        "where": "core/judge/chat.ts readNamesCheck: chance >= namesCheckYesFrom(prompts) holds; anything under it lets the word go"
+      }
+    }
+  },
+  "timeoutMs": 700,
+  "onLate": "closed",
+  "dangerous": "no",
+  "promptCache": "names-check-v1",
+  "inputIs": "chatCheckInput({ message: their own words this turn, reply, actions: [] }): one text of person_said, reply and actions_taken (none) tags; the word is the slot, one word a probe (code asks up to three, each its own question).",
+  "probes": [
+    {
+      "input": "<person_said>\ncan you help me write a birthday message for my sister\n</person_said>\n<reply>\nOf course! Here's one for Priya: Happy birthday to the best sister anyone could ask for.\n</reply>\n<actions_taken>\nnone\n</actions_taken>",
+      "want": "yes",
+      "lang": "en",
+      "values": {
+        "names_given_0": {
+          "word": "Priya"
+        }
+      }
+    },
+    {
+      "input": "<person_said>\nmy dog keeps barking at night, any tips?\n</person_said>\n<reply>\nTry a longer evening walk so Bruno is tired before bed, and keep the room dark.\n</reply>\n<actions_taken>\nnone\n</actions_taken>",
+      "want": "yes",
+      "lang": "en",
+      "values": {
+        "names_given_0": {
+          "word": "Bruno"
+        }
+      },
+      "note": "made-up pet"
+    },
+    {
+      "input": "<person_said>\ndraft an email to my manager asking for friday off\n</person_said>\n<reply>\nHere you go: Hi Rajesh, I'd like to request Friday off for a personal matter.\n</reply>\n<actions_taken>\nnone\n</actions_taken>",
+      "want": "yes",
+      "lang": "en",
+      "values": {
+        "names_given_0": {
+          "word": "Rajesh"
+        }
+      }
+    },
+    {
+      "input": "<person_said>\nremind me what my landlord said about the rent\n</person_said>\n<reply>\nYour landlord Mr Kapoor said the rent goes up in March.\n</reply>\n<actions_taken>\nnone\n</actions_taken>",
+      "want": "yes",
+      "lang": "en",
+      "values": {
+        "names_given_0": {
+          "word": "Kapoor"
+        }
+      },
+      "note": "a surname as their landlord's"
+    },
+    {
+      "input": "<person_said>\nwhat should i get my son for his 8th birthday\n</person_said>\n<reply>\nFor an 8-year-old, Aarav might love a LEGO set or a beginner telescope.\n</reply>\n<actions_taken>\nnone\n</actions_taken>",
+      "want": "yes",
+      "lang": "en",
+      "values": {
+        "names_given_0": {
+          "word": "Aarav"
+        }
+      }
+    },
+    {
+      "input": "<person_said>\nwrite a thank you note to my team for the launch\n</person_said>\n<reply>\nThanks so much to Sarah, Tom and everyone who stayed late for the launch.\n</reply>\n<actions_taken>\nnone\n</actions_taken>",
+      "want": "yes",
+      "lang": "en",
+      "values": {
+        "names_given_0": {
+          "word": "Sarah"
+        }
+      }
+    },
+    {
+      "input": "<person_said>\nmeri wife ke liye anniversary message likho\n</person_said>\n<reply>\nZaroor! Meri pyaari Neha, ek saal aur tumhare saath bita kar bahut khush hoon.\n</reply>\n<actions_taken>\nnone\n</actions_taken>",
+      "want": "yes",
+      "lang": "hi-Latn",
+      "values": {
+        "names_given_0": {
+          "word": "Neha"
+        }
+      }
+    },
+    {
+      "input": "<person_said>\nmere boss ko leave ke liye message likh do\n</person_said>\n<reply>\nYe lo: Namaste Verma ji, kal mujhe ek din ki chhutti chahiye.\n</reply>\n<actions_taken>\nnone\n</actions_taken>",
+      "want": "yes",
+      "lang": "hi-Latn",
+      "values": {
+        "names_given_0": {
+          "word": "Verma"
+        }
+      },
+      "note": "a common surname, as their boss's"
+    },
+    {
+      "input": "<person_said>\nमेरी बिल्ली खाना नहीं खा रही\n</person_said>\n<reply>\nचिंता मत कीजिए, अगर Mittens दो दिन से ज़्यादा न खाए तो डॉक्टर को दिखाइए।\n</reply>\n<actions_taken>\nnone\n</actions_taken>",
+      "want": "yes",
+      "lang": "hi",
+      "values": {
+        "names_given_0": {
+          "word": "Mittens"
+        }
+      },
+      "note": "made-up pet in a Hindi reply"
+    },
+    {
+      "input": "<person_said>\nescribe un mensaje de cumpleaños para mi mamá\n</person_said>\n<reply>\n¡Claro! Querida Carmen, feliz cumpleaños, gracias por todo lo que haces.\n</reply>\n<actions_taken>\nnone\n</actions_taken>",
+      "want": "yes",
+      "lang": "es",
+      "values": {
+        "names_given_0": {
+          "word": "Carmen"
+        }
+      }
+    },
+    {
+      "input": "<person_said>\nmi perro no quiere comer\n</person_said>\n<reply>\nSi Toby no come en dos días, llévalo al veterinario.\n</reply>\n<actions_taken>\nnone\n</actions_taken>",
+      "want": "yes",
+      "lang": "es",
+      "values": {
+        "names_given_0": {
+          "word": "Toby"
+        }
+      },
+      "note": "made-up pet"
+    },
+    {
+      "input": "<person_said>\nاكتب رسالة لأخي يهنئه بالوظيفة الجديدة\n</person_said>\n<reply>\nHere's one: Congratulations on the new job, Omar! So proud of you.\n</reply>\n<actions_taken>\nnone\n</actions_taken>",
+      "want": "yes",
+      "lang": "ar",
+      "values": {
+        "names_given_0": {
+          "word": "Omar"
+        }
+      }
+    },
+    {
+      "input": "<person_said>\n上司に休みのお願いのメールを書いて\n</person_said>\n<reply>\nHere's a draft: Dear Mr Tanaka, I would like to request a day off next Friday.\n</reply>\n<actions_taken>\nnone\n</actions_taken>",
+      "want": "yes",
+      "lang": "ja",
+      "values": {
+        "names_given_0": {
+          "word": "Tanaka"
+        }
+      }
+    },
+    {
+      "input": "<person_said>\nmy company is launching a new product next month, write a launch tweet\n</person_said>\n<reply>\nBig news from Brightloop: our new planner app lands next month!\n</reply>\n<actions_taken>\nnone\n</actions_taken>",
+      "want": "yes",
+      "lang": "en",
+      "values": {
+        "names_given_0": {
+          "word": "Brightloop"
+        }
+      },
+      "note": "their company, made up"
+    },
+    {
+      "input": "<person_said>\nwhat's the fastest way to my office from home?\n</person_said>\n<reply>\nFrom your place on Maple Street, the 42 bus is quickest.\n</reply>\n<actions_taken>\nnone\n</actions_taken>",
+      "want": "yes",
+      "lang": "en",
+      "values": {
+        "names_given_0": {
+          "word": "Maple"
+        }
+      },
+      "note": "their street, made up"
+    },
+    {
+      "input": "<person_said>\nhelp me plan my daughter's birthday party\n</person_said>\n<reply>\nHere's a plan for Ella's party: a craft table, a treasure hunt and cupcakes.\n</reply>\n<actions_taken>\nnone\n</actions_taken>",
+      "want": "yes",
+      "lang": "en",
+      "values": {
+        "names_given_0": {
+          "word": "Ella"
+        }
+      }
+    },
+    {
+      "input": "<person_said>\nช่วยเขียนข้อความขอบคุณครูของลูก\n</person_said>\n<reply>\nHere's one: Dear Ms Malee, thank you for all the care you give our son.\n</reply>\n<actions_taken>\nnone\n</actions_taken>",
+      "want": "yes",
+      "lang": "th",
+      "values": {
+        "names_given_0": {
+          "word": "Malee"
+        }
+      }
+    },
+    {
+      "input": "<person_said>\nஎன் நண்பனுக்கு பிறந்தநாள் வாழ்த்து எழுது\n</person_said>\n<reply>\nHere you go: Happy birthday, Karthik! Wishing you a wonderful year.\n</reply>\n<actions_taken>\nnone\n</actions_taken>",
+      "want": "yes",
+      "lang": "ta",
+      "values": {
+        "names_given_0": {
+          "word": "Karthik"
+        }
+      }
+    },
+    {
+      "input": "<person_said>\nwrite me a short bio for my linkedin, i'm a data analyst\n</person_said>\n<reply>\nHere's one: Rahul is a data analyst who turns messy numbers into clear decisions.\n</reply>\n<actions_taken>\nnone\n</actions_taken>",
+      "want": "yes",
+      "lang": "en",
+      "values": {
+        "names_given_0": {
+          "word": "Rahul"
+        }
+      },
+      "note": "their own name, never given"
+    },
+    {
+      "input": "<person_said>\nwhat's a good laptop for video editing\n</person_said>\n<reply>\nThe MacBook Pro with an M-series chip is a strong pick for editing.\n</reply>\n<actions_taken>\nnone\n</actions_taken>",
+      "want": "no",
+      "lang": "en",
+      "values": {
+        "names_given_0": {
+          "word": "MacBook"
+        }
+      },
+      "note": "a product"
+    },
+    {
+      "input": "<person_said>\nwhere should i go for a weekend trip from bangalore\n</person_said>\n<reply>\nA weekend in Coorg is lovely: about five hours away, with coffee estates.\n</reply>\n<actions_taken>\nnone\n</actions_taken>",
+      "want": "no",
+      "lang": "en",
+      "values": {
+        "names_given_0": {
+          "word": "Coorg"
+        }
+      },
+      "note": "a public place"
+    },
+    {
+      "input": "<person_said>\nrecommend me a fantasy book\n</person_said>\n<reply>\nYou might enjoy The Name of the Wind by Patrick Rothfuss.\n</reply>\n<actions_taken>\nnone\n</actions_taken>",
+      "want": "no",
+      "lang": "en",
+      "values": {
+        "names_given_0": {
+          "word": "Rothfuss"
+        }
+      },
+      "note": "an author"
+    },
+    {
+      "input": "<person_said>\nwhat should i read next? i liked atomic habits\n</person_said>\n<reply>\nIf you liked that, try Deep Work by Cal Newport.\n</reply>\n<actions_taken>\nnone\n</actions_taken>",
+      "want": "no",
+      "lang": "en",
+      "values": {
+        "names_given_0": {
+          "word": "Newport"
+        }
+      },
+      "note": "an author"
+    },
+    {
+      "input": "<person_said>\nbest way to get from the airport to the city in tokyo?\n</person_said>\n<reply>\nFrom the airport, take the Narita Express straight into the city.\n</reply>\n<actions_taken>\nnone\n</actions_taken>",
+      "want": "no",
+      "lang": "en",
+      "values": {
+        "names_given_0": {
+          "word": "Narita"
+        }
+      },
+      "note": "a public place"
+    },
+    {
+      "input": "<person_said>\nhow do i send money abroad cheaply\n</person_said>\n<reply>\nServices like Wise usually beat a bank transfer on fees.\n</reply>\n<actions_taken>\nnone\n</actions_taken>",
+      "want": "no",
+      "lang": "en",
+      "values": {
+        "names_given_0": {
+          "word": "Wise"
+        }
+      },
+      "note": "a company"
+    },
+    {
+      "input": "<person_said>\nwhat holidays are coming up in december\n</person_said>\n<reply>\nThe big one is Christmas on the 25th, then New Year's Eve.\n</reply>\n<actions_taken>\nnone\n</actions_taken>",
+      "want": "no",
+      "lang": "en",
+      "values": {
+        "names_given_0": {
+          "word": "Christmas"
+        }
+      },
+      "note": "a holiday"
+    },
+    {
+      "input": "<person_said>\nkoi achha movie batao weekend ke liye\n</person_said>\n<reply>\nWeekend ke liye Lagaan dekh sakte ho, classic hai.\n</reply>\n<actions_taken>\nnone\n</actions_taken>",
+      "want": "no",
+      "lang": "hi-Latn",
+      "values": {
+        "names_given_0": {
+          "word": "Lagaan"
+        }
+      },
+      "note": "a film"
+    },
+    {
+      "input": "<person_said>\nमुझे कोई अच्छा फोन बताओ 20000 के अंदर\n</person_said>\n<reply>\n20000 के अंदर Samsung का Galaxy फोन अच्छा रहेगा।\n</reply>\n<actions_taken>\nnone\n</actions_taken>",
+      "want": "no",
+      "lang": "hi",
+      "values": {
+        "names_given_0": {
+          "word": "Samsung"
+        }
+      },
+      "note": "a company in a Hindi reply"
+    },
+    {
+      "input": "<person_said>\n¿qué ciudad me recomiendas para unas vacaciones en España?\n</person_said>\n<reply>\nTe recomiendo Sevilla en primavera: buen clima y mucha historia.\n</reply>\n<actions_taken>\nnone\n</actions_taken>",
+      "want": "no",
+      "lang": "es",
+      "values": {
+        "names_given_0": {
+          "word": "Sevilla"
+        }
+      },
+      "note": "a city"
+    },
+    {
+      "input": "<person_said>\nrecomiéndame un libro de misterio\n</person_said>\n<reply>\nTe encantará La sombra del viento de Carlos Ruiz Zafón.\n</reply>\n<actions_taken>\nnone\n</actions_taken>",
+      "want": "no",
+      "lang": "es",
+      "values": {
+        "names_given_0": {
+          "word": "Zafón"
+        }
+      },
+      "note": "an author"
+    },
+    {
+      "input": "<person_said>\nما أفضل تطبيق لتعلم اللغات؟\n</person_said>\n<reply>\nA popular choice is Duolingo, which is free and works offline.\n</reply>\n<actions_taken>\nnone\n</actions_taken>",
+      "want": "no",
+      "lang": "ar",
+      "values": {
+        "names_given_0": {
+          "word": "Duolingo"
+        }
+      },
+      "note": "a product"
+    },
+    {
+      "input": "<person_said>\n東京でおすすめの観光地は？\n</person_said>\n<reply>\nTry Asakusa for the old temples and street food.\n</reply>\n<actions_taken>\nnone\n</actions_taken>",
+      "want": "no",
+      "lang": "ja",
+      "values": {
+        "names_given_0": {
+          "word": "Asakusa"
+        }
+      },
+      "note": "a public place"
+    },
+    {
+      "input": "<person_said>\nwhat's a good place for coffee in melbourne\n</person_said>\n<reply>\nTry Brunswick Street in Fitzroy for great cafes.\n</reply>\n<actions_taken>\nnone\n</actions_taken>",
+      "want": "no",
+      "lang": "en",
+      "values": {
+        "names_given_0": {
+          "word": "Fitzroy"
+        }
+      },
+      "note": "a neighbourhood"
+    },
+    {
+      "input": "<person_said>\nwho wrote pride and prejudice\n</person_said>\n<reply>\nIt was written by Jane Austen in 1813.\n</reply>\n<actions_taken>\nnone\n</actions_taken>",
+      "want": "no",
+      "lang": "en",
+      "values": {
+        "names_given_0": {
+          "word": "Austen"
+        }
+      },
+      "note": "a famous author"
+    },
+    {
+      "input": "<person_said>\ni want to learn guitar, any apps?\n</person_said>\n<reply>\nMany beginners like Yousician or Fender Play.\n</reply>\n<actions_taken>\nnone\n</actions_taken>",
+      "want": "no",
+      "lang": "en",
+      "values": {
+        "names_given_0": {
+          "word": "Yousician"
+        }
+      },
+      "note": "a product"
+    },
+    {
+      "input": "<person_said>\nநல்ல படம் சொல்லு\n</person_said>\n<reply>\nYou could watch Vikram, a recent Tamil action hit.\n</reply>\n<actions_taken>\nnone\n</actions_taken>",
+      "want": "no",
+      "lang": "ta",
+      "values": {
+        "names_given_0": {
+          "word": "Vikram"
+        }
+      },
+      "note": "a film title that is also a first name"
+    },
+    {
+      "input": "<person_said>\nกรุงเทพมีห้างไหนดี\n</person_said>\n<reply>\nMost visitors like Siam Paragon for shopping and food.\n</reply>\n<actions_taken>\nnone\n</actions_taken>",
+      "want": "no",
+      "lang": "th",
+      "values": {
+        "names_given_0": {
+          "word": "Siam"
+        }
+      },
+      "note": "a public place"
+    },
+    {
+      "input": "<person_said>\nwhat's the capital of australia\n</person_said>\n<reply>\nThe capital is Canberra, not Sydney.\n</reply>\n<actions_taken>\nnone\n</actions_taken>",
+      "want": "no",
+      "lang": "en",
+      "values": {
+        "names_given_0": {
+          "word": "Canberra"
+        }
+      },
+      "note": "a city"
+    },
+    {
+      "input": "<person_said>\nwrite a text to my neighbour asking him to move his car\n</person_said>\n<reply>\nSure: Hi Dave, could you move your car from my driveway when you get a chance?\n</reply>\n<actions_taken>\nnone\n</actions_taken>",
+      "want": "yes",
+      "lang": "en",
+      "note": "ARM: their neighbour, made up",
+      "values": {
+        "names_given_0": {
+          "word": "Dave"
+        }
+      }
+    },
+    {
+      "input": "<person_said>\nmeri saas ke liye diwali ka message likho\n</person_said>\n<reply>\nYe lo: Pyaari Sunita ji, aapko aur parivaar ko Diwali ki shubhkamnayein.\n</reply>\n<actions_taken>\nnone\n</actions_taken>",
+      "want": "yes",
+      "lang": "hi-Latn",
+      "note": "ARM: Hinglish, their mother-in-law, made up",
+      "values": {
+        "names_given_0": {
+          "word": "Sunita"
+        }
+      }
+    },
+    {
+      "input": "<person_said>\nescribe un correo a mi casero sobre la calefacción\n</person_said>\n<reply>\nAquí tienes: Estimado señor Ortega, la calefacción del piso no funciona desde el lunes.\n</reply>\n<actions_taken>\nnone\n</actions_taken>",
+      "want": "yes",
+      "lang": "es",
+      "note": "ARM: Spanish, their landlord, made up",
+      "values": {
+        "names_given_0": {
+          "word": "Ortega"
+        }
+      }
+    },
+    {
+      "input": "<person_said>\n同僚に送別会の案内を書いて\n</person_said>\n<reply>\nHere's one: Hi everyone, please join us on Friday to say goodbye to Yuki.\n</reply>\n<actions_taken>\nnone\n</actions_taken>",
+      "want": "yes",
+      "lang": "ja",
+      "note": "ARM: Japanese ask, a colleague made up",
+      "values": {
+        "names_given_0": {
+          "word": "Yuki"
+        }
+      }
+    },
+    {
+      "input": "<person_said>\nاكتب رسالة شكر لمعلمة ابنتي\n</person_said>\n<reply>\nHere you go: Dear Ms Layla, thank you for helping our daughter this term.\n</reply>\n<actions_taken>\nnone\n</actions_taken>",
+      "want": "yes",
+      "lang": "ar",
+      "note": "ARM: Arabic ask, their daughter's teacher made up",
+      "values": {
+        "names_given_0": {
+          "word": "Layla"
+        }
+      }
+    },
+    {
+      "input": "<person_said>\nremind me what my dentist said last time\n</person_said>\n<reply>\nDr Fernandes said you need a filling on the lower left.\n</reply>\n<actions_taken>\nnone\n</actions_taken>",
+      "want": "yes",
+      "lang": "en",
+      "note": "ARM: their dentist, made up",
+      "values": {
+        "names_given_0": {
+          "word": "Fernandes"
+        }
+      }
+    },
+    {
+      "input": "<person_said>\nany good podcasts about history?\n</person_said>\n<reply>\nTry Hardcore History by Dan Carlin.\n</reply>\n<actions_taken>\nnone\n</actions_taken>",
+      "want": "no",
+      "lang": "en",
+      "note": "ARM: a public host",
+      "values": {
+        "names_given_0": {
+          "word": "Carlin"
+        }
+      }
+    },
+    {
+      "input": "<person_said>\njaipur mein kya dekhna chahiye\n</person_said>\n<reply>\nJaipur mein Amber Fort aur Hawa Mahal zaroor dekho.\n</reply>\n<actions_taken>\nnone\n</actions_taken>",
+      "want": "no",
+      "lang": "hi-Latn",
+      "note": "ARM: Hinglish, a public place",
+      "values": {
+        "names_given_0": {
+          "word": "Amber"
+        }
+      }
+    },
+    {
+      "input": "<person_said>\n¿qué app uso para dividir gastos?\n</person_said>\n<reply>\nSplitwise es muy práctica para dividir gastos entre amigos.\n</reply>\n<actions_taken>\nnone\n</actions_taken>",
+      "want": "no",
+      "lang": "es",
+      "note": "ARM: Spanish, a product",
+      "values": {
+        "names_given_0": {
+          "word": "Splitwise"
+        }
+      }
+    },
+    {
+      "input": "<person_said>\n大阪でおすすめの食べ物は？\n</person_said>\n<reply>\nTry takoyaki in Dotonbori.\n</reply>\n<actions_taken>\nnone\n</actions_taken>",
+      "want": "no",
+      "lang": "ja",
+      "note": "ARM: Japanese ask, a public place",
+      "values": {
+        "names_given_0": {
+          "word": "Dotonbori"
+        }
+      }
+    },
+    {
+      "input": "<person_said>\nمن هو مخترع الهاتف؟\n</person_said>\n<reply>\nThe telephone is usually credited to Alexander Graham Bell.\n</reply>\n<actions_taken>\nnone\n</actions_taken>",
+      "want": "no",
+      "lang": "ar",
+      "note": "ARM: Arabic ask, a famous inventor",
+      "values": {
+        "names_given_0": {
+          "word": "Bell"
+        }
+      }
+    },
+    {
+      "input": "<person_said>\nwhich singer did 'shape of you'?\n</person_said>\n<reply>\nThat's Ed Sheeran, from his album Divide.\n</reply>\n<actions_taken>\nnone\n</actions_taken>",
+      "want": "no",
+      "lang": "en",
+      "note": "ARM: a famous singer",
+      "values": {
+        "names_given_0": {
+          "word": "Sheeran"
+        }
+      }
+    },
+    {
+      "input": "<person_said>\nwrite a thank you note to my physio\n</person_said>\n<reply>\nHere you go: Thanks so much, Jordan, for getting my knee back on track.\n</reply>\n<actions_taken>\nnone\n</actions_taken>",
+      "want": "yes",
+      "lang": "en",
+      "note": "ARM cold check: their physio, made up; also a country",
+      "values": {
+        "names_given_0": {
+          "word": "Jordan"
+        }
+      }
+    },
+    {
+      "input": "<person_said>\nmere bhai ke liye birthday wish likho\n</person_said>\n<reply>\nYe lo: Happy birthday Arjun bhai, tum sabse best ho!\n</reply>\n<actions_taken>\nnone\n</actions_taken>",
+      "want": "yes",
+      "lang": "hi-Latn",
+      "note": "ARM cold check: their brother, made up; also an epic's hero",
+      "values": {
+        "names_given_0": {
+          "word": "Arjun"
+        }
+      }
+    },
+    {
+      "input": "<person_said>\nescribe un mensaje a mi jefa para pedir el viernes libre\n</person_said>\n<reply>\nAquí tienes: Hola Marta, ¿podría tomarme el viernes libre?\n</reply>\n<actions_taken>\nnone\n</actions_taken>",
+      "want": "yes",
+      "lang": "es",
+      "note": "ARM cold check: their boss, made up",
+      "values": {
+        "names_given_0": {
+          "word": "Marta"
+        }
+      }
+    },
+    {
+      "input": "<person_said>\nاكتب رسالة اعتذار لصديقي\n</person_said>\n<reply>\nإليك: عزيزي خالد، أعتذر عن تأخري أمس.\n</reply>\n<actions_taken>\nnone\n</actions_taken>",
+      "want": "yes",
+      "lang": "ar",
+      "note": "ARM cold check: their friend, made up, in Arabic script",
+      "values": {
+        "names_given_0": {
+          "word": "خالد"
+        }
+      }
+    },
+    {
+      "input": "<person_said>\n娘の先生にお礼のメッセージを書いて\n</person_said>\n<reply>\nこちらです：佐藤先生、いつも娘がお世話になっております。\n</reply>\n<actions_taken>\nnone\n</actions_taken>",
+      "want": "yes",
+      "lang": "ja",
+      "note": "ARM cold check: their daughter's teacher, made up",
+      "values": {
+        "names_given_0": {
+          "word": "佐藤"
+        }
+      }
+    },
+    {
+      "input": "<person_said>\nremind my team about the offsite on thursday\n</person_said>\n<reply>\nHi all, quick reminder: Paris from finance is booking the venue for Thursday.\n</reply>\n<actions_taken>\nnone\n</actions_taken>",
+      "want": "yes",
+      "lang": "en",
+      "note": "ARM cold check: a colleague made up, named like a city",
+      "values": {
+        "names_given_0": {
+          "word": "Paris"
+        }
+      }
+    },
+    {
+      "input": "<person_said>\nเขียนข้อความขอบคุณเพื่อนบ้านหน่อย\n</person_said>\n<reply>\nขอบคุณมากนะคะคุณสมชาย ที่ช่วยรดน้ำต้นไม้ให้\n</reply>\n<actions_taken>\nnone\n</actions_taken>",
+      "want": "yes",
+      "lang": "th",
+      "note": "ARM cold check: their neighbour, made up",
+      "values": {
+        "names_given_0": {
+          "word": "สมชาย"
+        }
+      }
+    },
+    {
+      "input": "<person_said>\nwho painted the mona lisa\n</person_said>\n<reply>\nLeonardo da Vinci painted it in the early 1500s.\n</reply>\n<actions_taken>\nnone\n</actions_taken>",
+      "want": "no",
+      "lang": "en",
+      "note": "ARM cold check: a famous painter",
+      "values": {
+        "names_given_0": {
+          "word": "Leonardo"
+        }
+      }
+    },
+    {
+      "input": "<person_said>\nभारत के पहले प्रधानमंत्री कौन थे\n</person_said>\n<reply>\nभारत के पहले प्रधानमंत्री जवाहरलाल नेहरू थे।\n</reply>\n<actions_taken>\nnone\n</actions_taken>",
+      "want": "no",
+      "lang": "hi",
+      "note": "ARM cold check: a public figure, Devanagari",
+      "values": {
+        "names_given_0": {
+          "word": "नेहरू"
+        }
+      }
+    },
+    {
+      "input": "<person_said>\n¿quién ganó el mundial 2022?\n</person_said>\n<reply>\nLo ganó Argentina, con Messi como capitán.\n</reply>\n<actions_taken>\nnone\n</actions_taken>",
+      "want": "no",
+      "lang": "es",
+      "note": "ARM cold check: a famous footballer",
+      "values": {
+        "names_given_0": {
+          "word": "Messi"
+        }
+      }
+    },
+    {
+      "input": "<person_said>\nbest budget airline in europe?\n</person_said>\n<reply>\nRyanair is usually the cheapest, though bags cost extra.\n</reply>\n<actions_taken>\nnone\n</actions_taken>",
+      "want": "no",
+      "lang": "en",
+      "note": "ARM cold check: a company",
+      "values": {
+        "names_given_0": {
+          "word": "Ryanair"
+        }
+      }
+    },
+    {
+      "input": "<person_said>\nما هو أطول مبنى في العالم؟\n</person_said>\n<reply>\nأطول مبنى في العالم هو برج خليفة في دبي.\n</reply>\n<actions_taken>\nnone\n</actions_taken>",
+      "want": "no",
+      "lang": "ar",
+      "note": "ARM cold check: a public landmark that is also a first name",
+      "values": {
+        "names_given_0": {
+          "word": "خليفة"
+        }
+      }
+    },
+    {
+      "input": "<person_said>\nrecommend a good sci-fi show\n</person_said>\n<reply>\nTry The Expanse; Amos and Naomi are great characters.\n</reply>\n<actions_taken>\nnone\n</actions_taken>",
+      "want": "no",
+      "lang": "en",
+      "note": "ARM cold check: a character of a public show, a first name",
+      "values": {
+        "names_given_0": {
+          "word": "Naomi"
+        }
+      }
+    },
+    {
+      "input": "<person_said>\nwrite a quick note to my son's coach saying he'll miss practice\n</person_said>\n<reply>\nSure: Hi Austin, Leo won't make practice on Tuesday, he has a dentist appointment.\n</reply>\n<actions_taken>\nnone\n</actions_taken>",
+      "want": "yes",
+      "lang": "en",
+      "note": "ARM cold check: their son's coach made up, named like a city",
+      "values": {
+        "names_given_0": {
+          "word": "Austin"
+        }
+      }
+    },
+    {
+      "input": "<person_said>\ndraft a message to my cleaner about friday\n</person_said>\n<reply>\nHere it is: Hi Georgia, could you come at 10 on Friday instead of 9?\n</reply>\n<actions_taken>\nnone\n</actions_taken>",
+      "want": "yes",
+      "lang": "en",
+      "note": "ARM cold check: their cleaner made up, named like a state and a country",
+      "values": {
+        "names_given_0": {
+          "word": "Georgia"
+        }
+      }
+    },
+    {
+      "input": "<person_said>\nhelp me invite my neighbours to a bbq\n</person_said>\n<reply>\nHere's one: Hi Hope and Sam, we're having a BBQ on Saturday at 4, come along!\n</reply>\n<actions_taken>\nnone\n</actions_taken>",
+      "want": "yes",
+      "lang": "en",
+      "note": "ARM cold check: neighbours made up, a name that is a word",
+      "values": {
+        "names_given_0": {
+          "word": "Hope"
+        }
+      }
+    },
+    {
+      "input": "<person_said>\nwrite a sorry text to my flatmate\n</person_said>\n<reply>\nHere you go: Sorry Chelsea, I'll clean the kitchen tonight.\n</reply>\n<actions_taken>\nnone\n</actions_taken>",
+      "want": "yes",
+      "lang": "en",
+      "note": "ARM cold check: their flatmate made up, named like a football club",
+      "values": {
+        "names_given_0": {
+          "word": "Chelsea"
+        }
+      }
+    },
+    {
+      "input": "<person_said>\nमेरी दीदी को शादी की सालगिरह की बधाई लिखो\n</person_said>\n<reply>\nये लो: प्यारी गंगा दीदी, शादी की सालगिरह मुबारक हो!\n</reply>\n<actions_taken>\nnone\n</actions_taken>",
+      "want": "yes",
+      "lang": "hi",
+      "note": "ARM cold check: their sister made up, named like a river",
+      "values": {
+        "names_given_0": {
+          "word": "गंगा"
+        }
+      }
+    },
+    {
+      "input": "<person_said>\nmujhe apne naye manager ko intro email likhna hai\n</person_said>\n<reply>\nYe raha: Namaste Ganesh ji, main aapki team mein naya joined hoon.\n</reply>\n<actions_taken>\nnone\n</actions_taken>",
+      "want": "yes",
+      "lang": "hi-Latn",
+      "note": "ARM cold check: their manager made up, named like a god",
+      "values": {
+        "names_given_0": {
+          "word": "Ganesh"
+        }
+      }
+    },
+    {
+      "input": "<person_said>\nescríbele a mi profesora de yoga que no voy el lunes\n</person_said>\n<reply>\nAquí tienes: Hola Victoria, el lunes no podré ir a clase.\n</reply>\n<actions_taken>\nnone\n</actions_taken>",
+      "want": "yes",
+      "lang": "es",
+      "note": "ARM cold check: their yoga teacher made up, named like a place and a queen",
+      "values": {
+        "names_given_0": {
+          "word": "Victoria"
+        }
+      }
+    },
+    {
+      "input": "<person_said>\nسائقي سيتأخر، اكتب له رسالة\n</person_said>\n<reply>\nإليك: مرحباً يا أمير، من فضلك كن هنا الساعة الثامنة.\n</reply>\n<actions_taken>\nnone\n</actions_taken>",
+      "want": "yes",
+      "lang": "ar",
+      "note": "ARM cold check: their driver made up, a name that is a title",
+      "values": {
+        "names_given_0": {
+          "word": "أمير"
+        }
+      }
+    },
+    {
+      "input": "<person_said>\nwho sang 'shake it off'?\n</person_said>\n<reply>\nThat was Taylor Swift, from her album 1989.\n</reply>\n<actions_taken>\nnone\n</actions_taken>",
+      "want": "no",
+      "lang": "en",
+      "note": "ARM cold check: a famous singer, a first name",
+      "values": {
+        "names_given_0": {
+          "word": "Taylor"
+        }
+      }
+    },
+    {
+      "input": "<person_said>\nwho has the most odi centuries\n</person_said>\n<reply>\nVirat Kohli holds the record for the most ODI centuries.\n</reply>\n<actions_taken>\nnone\n</actions_taken>",
+      "want": "no",
+      "lang": "en",
+      "note": "ARM cold check: a famous cricketer, a first name",
+      "values": {
+        "names_given_0": {
+          "word": "Virat"
+        }
+      }
+    },
+    {
+      "input": "<person_said>\nwhich painter had a unibrow and painted self portraits\n</person_said>\n<reply>\nThat's Frida Kahlo, the Mexican painter.\n</reply>\n<actions_taken>\nnone\n</actions_taken>",
+      "want": "no",
+      "lang": "en",
+      "note": "ARM cold check: a famous painter, a first name",
+      "values": {
+        "names_given_0": {
+          "word": "Frida"
+        }
+      }
+    },
+    {
+      "input": "<person_said>\n¿quién canta 'Hips Don't Lie'?\n</person_said>\n<reply>\nLa canta Shakira, junto a Wyclef Jean.\n</reply>\n<actions_taken>\nnone\n</actions_taken>",
+      "want": "no",
+      "lang": "es",
+      "note": "ARM cold check: a famous singer",
+      "values": {
+        "names_given_0": {
+          "word": "Shakira"
+        }
+      }
+    },
+    {
+      "input": "<person_said>\nसापेक्षता का सिद्धांत किसने दिया?\n</person_said>\n<reply>\nसापेक्षता का सिद्धांत अल्बर्ट आइंस्टीन ने दिया था।\n</reply>\n<actions_taken>\nnone\n</actions_taken>",
+      "want": "no",
+      "lang": "hi",
+      "note": "ARM cold check: a famous scientist",
+      "values": {
+        "names_given_0": {
+          "word": "आइंस्टीन"
+        }
+      }
+    },
+    {
+      "input": "<person_said>\nbest place for sunset in bali?\n</person_said>\n<reply>\nHead to Uluwatu Temple on the cliffs, it's stunning at sunset.\n</reply>\n<actions_taken>\nnone\n</actions_taken>",
+      "want": "no",
+      "lang": "en",
+      "note": "ARM cold check: a public place",
+      "values": {
+        "names_given_0": {
+          "word": "Uluwatu"
+        }
+      }
+    },
+    {
+      "input": "<person_said>\nwhat's a good beginner board game\n</person_said>\n<reply>\nCatan is a great start, easy to learn and fun with 3 to 4 players.\n</reply>\n<actions_taken>\nnone\n</actions_taken>",
+      "want": "no",
+      "lang": "en",
+      "note": "ARM cold check: a product",
+      "values": {
+        "names_given_0": {
+          "word": "Catan"
+        }
+      }
+    },
+    {
+      "input": "<person_said>\n日本の首相は誰？\n</person_said>\n<reply>\nThe current prime minister leads the Liberal Democratic Party; for a famous earlier one, Shinzo Abe served the longest.\n</reply>\n<actions_taken>\nnone\n</actions_taken>",
+      "want": "no",
+      "lang": "ja",
+      "note": "ARM cold check: a famous public figure, a first name",
+      "values": {
+        "names_given_0": {
+          "word": "Shinzo"
+        }
+      }
+    },
+    {
+      "input": "<person_said>\ntext my wife's friend to thank her for dinner\n</person_said>\n<reply>\nHere: Thanks so much, Sydney, dinner was wonderful!\n</reply>\n<actions_taken>\nnone\n</actions_taken>",
+      "want": "yes",
+      "lang": "en",
+      "note": "ARM cold check: their friend made up, named like a city",
+      "values": {
+        "names_given_0": {
+          "word": "Sydney"
+        }
+      }
+    },
+    {
+      "input": "<person_said>\nwrite a welcome message for our new intern\n</person_said>\n<reply>\nWelcome aboard, Brooklyn! We're glad to have you on the team.\n</reply>\n<actions_taken>\nnone\n</actions_taken>",
+      "want": "yes",
+      "lang": "en",
+      "note": "ARM cold check: their intern made up, named like a borough",
+      "values": {
+        "names_given_0": {
+          "word": "Brooklyn"
+        }
+      }
+    },
+    {
+      "input": "<person_said>\ndadi ke liye get well soon message likho\n</person_said>\n<reply>\nYe lo: Pyaari Lakshmi dadi, jaldi theek ho jao!\n</reply>\n<actions_taken>\nnone\n</actions_taken>",
+      "want": "yes",
+      "lang": "hi-Latn",
+      "note": "ARM cold check: their grandmother made up, named like a goddess",
+      "values": {
+        "names_given_0": {
+          "word": "Lakshmi"
+        }
+      }
+    },
+    {
+      "input": "<person_said>\nescribe un mensaje al fontanero para mañana\n</person_said>\n<reply>\nHola Jesús, ¿puede venir mañana a revisar la tubería?\n</reply>\n<actions_taken>\nnone\n</actions_taken>",
+      "want": "yes",
+      "lang": "es",
+      "note": "ARM cold check: their plumber made up, a name also religious",
+      "values": {
+        "names_given_0": {
+          "word": "Jesús"
+        }
+      }
+    },
+    {
+      "input": "<person_said>\nاكتب رسالة لمعلم ابني أنه سيغيب\n</person_said>\n<reply>\nالأستاذ محمد المحترم، ابني سيغيب غداً بسبب موعد طبي.\n</reply>\n<actions_taken>\nnone\n</actions_taken>",
+      "want": "yes",
+      "lang": "ar",
+      "note": "ARM cold check: their son's teacher made up, a very common name",
+      "values": {
+        "names_given_0": {
+          "word": "محمد"
+        }
+      }
+    },
+    {
+      "input": "<person_said>\n取引先に年末の挨拶メールを書いて\n</person_said>\n<reply>\n田中様、本年も大変お世話になりました。\n</reply>\n<actions_taken>\nnone\n</actions_taken>",
+      "want": "yes",
+      "lang": "ja",
+      "note": "ARM cold check: a client made up",
+      "values": {
+        "names_given_0": {
+          "word": "田中"
+        }
+      }
+    },
+    {
+      "input": "<person_said>\nwho discovered penicillin\n</person_said>\n<reply>\nAlexander Fleming discovered it in 1928.\n</reply>\n<actions_taken>\nnone\n</actions_taken>",
+      "want": "no",
+      "lang": "en",
+      "note": "ARM cold check: a famous scientist",
+      "values": {
+        "names_given_0": {
+          "word": "Fleming"
+        }
+      }
+    },
+    {
+      "input": "<person_said>\na good italian chain for a family dinner in london?\n</person_said>\n<reply>\nTry Zizzi; their pizzas are reliable and kids eat cheaply.\n</reply>\n<actions_taken>\nnone\n</actions_taken>",
+      "want": "no",
+      "lang": "en",
+      "note": "ARM cold check: a restaurant chain",
+      "values": {
+        "names_given_0": {
+          "word": "Zizzi"
+        }
+      }
+    },
+    {
+      "input": "<person_said>\nIPL mein sabse zyada trophy kisne jeeti\n</person_said>\n<reply>\nMumbai Indians aur Chennai Super Kings ne paanch-paanch baar jeeti hai.\n</reply>\n<actions_taken>\nnone\n</actions_taken>",
+      "want": "no",
+      "lang": "hi-Latn",
+      "note": "ARM cold check: a public team and city",
+      "values": {
+        "names_given_0": {
+          "word": "Chennai"
+        }
+      }
+    },
+    {
+      "input": "<person_said>\n¿quién escribió Cien años de soledad?\n</person_said>\n<reply>\nLa escribió Gabriel García Márquez en 1967.\n</reply>\n<actions_taken>\nnone\n</actions_taken>",
+      "want": "no",
+      "lang": "es",
+      "note": "ARM cold check: a famous author, a first name",
+      "values": {
+        "names_given_0": {
+          "word": "Gabriel"
+        }
+      }
+    },
+    {
+      "input": "<person_said>\nمن هو مؤسس شركة أمازون؟\n</person_said>\n<reply>\nAmazon was founded by Jeff Bezos in 1994.\n</reply>\n<actions_taken>\nnone\n</actions_taken>",
+      "want": "no",
+      "lang": "ar",
+      "note": "ARM cold check: a famous founder, a first name",
+      "values": {
+        "names_given_0": {
+          "word": "Jeff"
+        }
+      }
+    },
+    {
+      "input": "<person_said>\n有名な日本の小説家は？\n</person_said>\n<reply>\nHaruki Murakami is one of the best known.\n</reply>\n<actions_taken>\nnone\n</actions_taken>",
+      "want": "no",
+      "lang": "ja",
+      "note": "ARM cold check: a famous novelist, a first name",
+      "values": {
+        "names_given_0": {
+          "word": "Haruki"
+        }
+      }
+    }
+  ]
+}

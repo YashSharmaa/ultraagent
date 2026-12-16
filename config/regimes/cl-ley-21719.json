@@ -1,0 +1,195 @@
+{
+  "id": "cl-ley-21719",
+  "name": "Chile Law 21,719 on personal data and the Data Protection Agency",
+  "jurisdictions": ["CL"],
+  "subnational": [],
+  "type": "privacy",
+  "status": "future",
+  "appliesWhen": "Article 1 bis: applies when a controller or processor outside Chile offers goods or services to people in Chile, paid or not, or monitors their behaviour, including analysis or profiling. Plainly reaches us if we offer in Chile. Takes effect 2026-12-01, under four weeks away.",
+  "applicabilityConfidence": "high",
+  "effectiveDates": [
+    {
+      "what": "Law takes effect: first day of the 24th month after publication. Still the legal date on 2026-11-04",
+      "date": "2026-12-01",
+      "source": "https://www.leychile.cl/Consulta/obtxml?opt=7&idNorma=1209272"
+    },
+    {
+      "what": "[corrected] Bill 18.623-07 filed in the Senate to postpone the law. Original text moved it to 2027-12-01. Proposed, not law",
+      "date": "2026-09-01",
+      "source": "https://www.cuatrecasas.com/es/latam/art/proyecto-que-modifica-ley-proteccion-datos-personales"
+    },
+    {
+      "what": "[corrected] New start in the bill after the Senate Constitution Committee vote of 2026-10-26. Next is the Finance Committee. Proposed, not law",
+      "date": "2027-10-15",
+      "source": "https://www.az.cl/?p=264338"
+    }
+  ],
+  "obligations": [
+    {
+      "id": "consent-free-specific",
+      "category": "consent",
+      "summary": "Consent must be free, informed, specific to purpose, prior and unequivocal, by statement or clear affirmative act. It can be withdrawn.",
+      "requirement": "Consent step in Spanish, logged.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "consent.ledger",
+      "blocksLive": true,
+      "source": "https://www.leychile.cl/Consulta/obtxml?opt=7&idNorma=1209272",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": false,
+      "inForceFrom": "2026-12-01",
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "unmet",
+        "supportedBy": "consent.ledger",
+        "note": "The flow and its wording are in English only for now, and this asks for more than that."
+      }
+    },
+    {
+      "id": "sensitive-express",
+      "category": "consent",
+      "summary": "Sensitive data needs express consent, in writing, verbally or by equivalent technology. Biometric data includes voice when used to identify someone.",
+      "requirement": "Sensitive-data consent step. No voiceprints from voice notes.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "sensitive-data-consent",
+      "blocksLive": true,
+      "source": "https://www.leychile.cl/Consulta/obtxml?opt=7&idNorma=1209272",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": false,
+      "inForceFrom": "2026-12-01",
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "unmet"
+      }
+    },
+    {
+      "id": "rights-30-days",
+      "category": "rights",
+      "summary": "Acknowledge and decide within 30 calendar days, once extendable by 30. Reply in writing and keep proof of the response. Tell the person of the 30 working days to complain to the Agency.",
+      "requirement": "Timers for CL. Keep proof of sending, but not content, unless the rule requires it (counsel).",
+      "deadline": "30 calendar days",
+      "kind": "automatable",
+      "suggestedControl": "rights.timer",
+      "blocksLive": true,
+      "source": "https://www.leychile.cl/Consulta/obtxml?opt=7&idNorma=1209272",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": "2026-12-01",
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel",
+        "supportedBy": "rights.request_timer"
+      },
+      "requestClock": {
+        "amount": 30,
+        "unit": "calendar_days",
+        "words": "30 calendar days."
+      }
+    },
+    {
+      "id": "breach-report",
+      "category": "breach",
+      "summary": "Report security breaches to the Agency without undue delay where there is reasonable risk. Keep a register. Notify affected people where sensitive, under-14 or financial data is involved.",
+      "requirement": "Incident engine adds the Agency.",
+      "deadline": "Without undue delay",
+      "kind": "automatable",
+      "suggestedControl": "incident.register",
+      "blocksLive": true,
+      "source": "https://www.leychile.cl/Consulta/obtxml?opt=7&idNorma=1209272",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": false,
+      "inForceFrom": "2026-12-01",
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "automated",
+        "control": "incident.clocks"
+      },
+      "clocks": [
+        {
+          "to": "Agencia de Protección de Datos Personales",
+          "amount": null,
+          "unit": null,
+          "words": "Without undue delay, where there is reasonable risk",
+          "from": "discovery"
+        },
+        {
+          "to": "Affected people",
+          "amount": null,
+          "unit": null,
+          "words": "Where sensitive, under-14 or financial data is involved",
+          "from": "discovery"
+        }
+      ]
+    },
+    {
+      "id": "transfer-safeguards",
+      "category": "cross_border",
+      "summary": "International transfers need adequacy, or contractual clauses, binding rules or similar, or a compliance model.",
+      "requirement": "Contract clauses with each vendor. The Agency publishes model contracts per the law.",
+      "deadline": "Before first transfer",
+      "kind": "legal_action",
+      "suggestedControl": "vendor.declarations",
+      "blocksLive": true,
+      "source": "https://www.dlapiperdataprotection.com/index.html?t=law&c=CL",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": "2026-12-01",
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "automated-decision-opposition",
+      "category": "ai_transparency",
+      "summary": "A person may object to decisions based solely on automated processing, including profiling, with legal or similarly significant effects.",
+      "requirement": "Human review path for gates.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "human-review-path",
+      "blocksLive": false,
+      "source": "https://www.dlapiperdataprotection.com/index.html?t=law&c=CL",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": false,
+      "inForceFrom": "2026-12-01",
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "unmet"
+      }
+    },
+    {
+      "id": "children",
+      "category": "age",
+      "summary": "Under 14s need parental consent. Sensitive data of under 16s needs parental consent.",
+      "requirement": "18+ stands. A signal of minority ends the session.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "age.gate_18_stop_on_signal",
+      "blocksLive": true,
+      "source": "https://www.leychile.cl/Consulta/obtxml?opt=7&idNorma=1209272",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": false,
+      "inForceFrom": "2026-12-01",
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "automated",
+        "control": "age.stop_on_signal"
+      }
+    }
+  ],
+  "retention": {
+    "minimum": null,
+    "maximum": null,
+    "notes": "No fixed period found in the sources read. Keep proof of rights responses."
+  },
+  "penalties": "Fines up to 5,000, 10,000 or 20,000 monthly tax units by gravity. Repeat offenders up to three times that, and large companies 2% or 4% of prior-year gross revenue. Compensation and collective suits through SERNAC. In the first 12 months, small companies can get a written warning.",
+  "notes": "[corrected] This seed gave 2026-12-01 with no mention of the postponement bill. Plan for either date: the committee vote did not change substantive duties, per AZ. The bill as filed would also extend the written warning in the first year to all companies, per Cuatrecasas. The Agency's first council was rejected by the Senate in May 2026, per a search extract of the same coverage. Read directly from the official Ley Chile XML. The penalty articles were not located in that file, so penalties are from DLA (2026-02-05). Chile is not on any wave yet. AI bill 16821-19 is still in Congress per DLA (2026-07-02)."
+}

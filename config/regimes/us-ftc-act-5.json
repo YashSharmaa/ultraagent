@@ -1,0 +1,157 @@
+{
+  "id": "us-ftc-act-5",
+  "name": "FTC Act section 5, AI chatbot actions, and ROSCA",
+  "jurisdictions": ["US"],
+  "subnational": [],
+  "type": "consumer",
+  "status": "in_force",
+  "appliesWhen": "Any statement or practice aimed at US consumers. Covers claims about capability, privacy, retention and human identity, surprise charges or actions by the agent, and any paid subscription.",
+  "applicabilityConfidence": "high",
+  "effectiveDates": [
+    {
+      "what": "DoNotPay order finalized",
+      "date": "2025-02-11",
+      "source": "https://www.ftc.gov/legal-library/browse/cases-proceedings/donotpay"
+    },
+    {
+      "what": "Rytr order set aside",
+      "date": "2025-12-22",
+      "source": "https://www.ftc.gov/news-events/news/press-releases/2025/12/ftc-reopens-sets-aside-rytr-final-order-response-trump-administrations-ai-action-plan"
+    },
+    {
+      "what": "Air AI settlement announced",
+      "date": "2026-03-24",
+      "source": "https://www.ftc.gov/news-events/news/press-releases/2026/03/air-ai-its-owners-will-be-banned-marketing-business-opportunities-settle-ftc-charges-company-misled"
+    },
+    {
+      "what": "Comment deadline on the proposed AI accuracy statement, a proposal only",
+      "date": "2026-07-31",
+      "source": "https://www.ftc.gov/news-events/news/press-releases/2026/07/ftc-seeks-public-comment-policy-statement-addressing-ai-accuracy"
+    }
+  ],
+  "obligations": [
+    {
+      "id": "no-human-identity-deception",
+      "category": "ai_transparency",
+      "summary": "Presenting an AI as human, or implying a person is reading, is a plain deception risk (a reading of section 5).",
+      "requirement": "Deterministic output guard plus evals block claims of being human, alive, having feelings or having a person reading. Sincere questions get a plain answer at once.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "output-guard-identity",
+      "blocksLive": true,
+      "source": "https://www.law.cornell.edu/uscode/text/15/45",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "automated",
+        "control": "output_guard.identity"
+      }
+    },
+    {
+      "id": "capability-claims-substantiated",
+      "category": "disclosure",
+      "summary": "AI capability claims need competent evidence. DoNotPay paid $193,000 and may not claim to replace a professional without proof. Air AI drew an $18 million judgment, mostly suspended, and a business-opportunity marketing ban over earnings claims. The FTC set aside its Rytr order in December 2025, finding no section 5 violation in that complaint, so tool-supply theories have cooled but deceptive claims have not.",
+      "requirement": "Keep an evidence file per public claim: task success, speed, no training, retention, deletion. Generate claims from adapter declarations so they cannot drift. Do not claim task success numbers without a benchmark.",
+      "deadline": null,
+      "kind": "document",
+      "suggestedControl": "claims-from-declarations",
+      "blocksLive": true,
+      "source": "https://www.ftc.gov/legal-library/browse/cases-proceedings/donotpay",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "unmet"
+      }
+    },
+    {
+      "id": "privacy-promises-kept",
+      "category": "disclosure",
+      "summary": "A privacy or retention promise that is not true is deceptive.",
+      "requirement": "Sales copy reads retention.mode from config. Do not claim zero retention while OpenAI keeps abuse logs up to 30 days. Re-check account attestations every 90 days, as architecture section 5 already requires.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "claims-from-declarations",
+      "blocksLive": true,
+      "source": "https://www.law.cornell.edu/uscode/text/15/45",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "automated",
+        "control": "retention.claim_gate"
+      }
+    },
+    {
+      "id": "no-surprise-actions",
+      "category": "consent",
+      "summary": "An agent that charges, cancels or commits a user without clear approval risks an unfairness or deception claim under section 5.",
+      "requirement": "Irreversible actions need chat approval bound to a hash of price, payee, terms and fee. Log the approval.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "payments.approval-binding",
+      "blocksLive": true,
+      "source": "https://www.law.cornell.edu/uscode/text/15/45",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "rosca-subscription",
+      "category": "consent",
+      "summary": "An online negative-option sale must clearly disclose all material terms before taking billing details, get express informed consent, and offer a simple way to stop charges. The FTC still enforces this after the 2024 click-to-cancel rule was vacated, and opened a new rulemaking in March 2026.",
+      "requirement": "Met today if no paid plan is on. Before any paid plan: terms shown on a hosted page before billing, a separate yes, and cancel by chat. Add state auto-renewal review.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "paid-plan-gate",
+      "blocksLive": true,
+      "source": "https://www.law.cornell.edu/uscode/text/15/8403",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "ai-accuracy-statement-watch",
+      "category": "ai_transparency",
+      "summary": "A proposed FTC statement says steering a model to distort outputs may be deceptive, even if done to meet state law, and that hallucinations alone do not raise section 5 issues though misrepresenting their likelihood can.",
+      "requirement": "Proposal only. Track it, because it may interact with state rules such as New York's limits on opinions.",
+      "deadline": null,
+      "kind": "document",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "https://www.ftc.gov/news-events/news/press-releases/2026/07/ftc-seeks-public-comment-policy-statement-addressing-ai-accuracy",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    }
+  ],
+  "retention": {
+    "minimum": null,
+    "maximum": null,
+    "notes": "No fixed retention period under section 5."
+  },
+  "penalties": "Consent orders, monetary relief, and up to $53,088 per violation for rule or order violations (unchanged for 2026). State attorneys general have parallel unfair and deceptive practice laws.",
+  "notes": "The FTC's 6(b) study on companion chatbots (2025-09-11) is a study, not a rule."
+}

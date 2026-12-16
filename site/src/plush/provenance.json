@@ -1,0 +1,68 @@
+{
+  "about": "Taken by pnpm site:render (scripts/render-plush.ts) from the plush's own renderer (site/src/fur.ts) through its studio page (site/src/plush/studio.ts), in Chrome on this machine's GPU, at each pose below, with the canvas's own alpha, and encoded with cwebp. Since the landing redesign (LND2) the plush is the mascot, small: the landing page ships no WebGL, and these stills are all of it a page shows. Nothing downloaded: no model, texture or lighting image. Not AI-generated.",
+  "renderer": "site/src/fur.ts",
+  "studio": "site/src/plush/studio.ts",
+  "poses": {
+    "face": {
+      "yaw": 336,
+      "pitch": 2,
+      "dotTurn": 24,
+      "margin": 0.06
+    },
+    "rest": {
+      "yaw": 352,
+      "pitch": -10,
+      "dotTurn": 40,
+      "margin": 0.06
+    },
+    "wait": {
+      "yaw": 300,
+      "pitch": 4,
+      "dotTurn": 70,
+      "margin": 0.06
+    },
+    "lost": {
+      "yaw": 18,
+      "pitch": 0,
+      "dotTurn": 110,
+      "margin": 0.06,
+      "dotAt": {
+        "x": 0.79,
+        "y": 0.8
+      }
+    }
+  },
+  "files": {
+    "mascot-face.webp": {
+      "size": 192,
+      "quality": 86,
+      "bytes": 6042
+    },
+    "mascot-rest.webp": {
+      "size": 320,
+      "quality": 86,
+      "bytes": 12320
+    },
+    "mascot-wait.webp": {
+      "size": 320,
+      "quality": 86,
+      "bytes": 9496
+    },
+    "mascot-lost.webp": {
+      "size": 400,
+      "quality": 86,
+      "bytes": 14476
+    },
+    "dot.webp": {
+      "size": 200,
+      "quality": 86,
+      "bytes": 8186
+    },
+    "mascot-large.webp": {
+      "size": 640,
+      "quality": 90,
+      "bytes": 39100
+    }
+  },
+  "licence": "Ours, PolyForm Noncommercial 1.0.0, like the rest of the repository."
+}

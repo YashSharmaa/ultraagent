@@ -1,0 +1,236 @@
+{
+  "id": "ng-ndpa",
+  "name": "Nigeria Data Protection Act 2023 and General Application and Implementation Directive (GAID) 2025",
+  "jurisdictions": ["NG"],
+  "subnational": [],
+  "type": "privacy",
+  "status": "in_force",
+  "appliesWhen": "Reaches controllers not domiciled in Nigeria that target data subjects in Nigeria, which GAID treats as 'operating in Nigeria'. Rights apply regardless of nationality. Applies once we serve Nigeria.",
+  "applicabilityConfidence": "high",
+  "effectiveDates": [
+    {
+      "what": "Act in force",
+      "date": "2023-06-12",
+      "source": "https://www.dlapiperdataprotection.com/index.html?t=law&c=NG"
+    },
+    {
+      "what": "GAID issued",
+      "date": "2025-03-20",
+      "source": "https://privacymatters.dlapiper.com/2025/06/nigeria-ndpc-issues-gaid-key-compliance-insights/"
+    },
+    {
+      "what": "GAID effective",
+      "date": "2025-09-19",
+      "source": "https://privacymatters.dlapiper.com/2025/06/nigeria-ndpc-issues-gaid-key-compliance-insights/"
+    },
+    {
+      "what": "Next compliance audit return due",
+      "date": "2027-03-31",
+      "source": "https://o3legal.com/briefing-data-protection-audit-returns"
+    }
+  ],
+  "obligations": [
+    {
+      "id": "major-importance-registration",
+      "category": "registration",
+      "summary": "Controllers processing data of more than 200 people in six months are of major importance and must register, whatever their location if targeting Nigeria. Tier fees are N10,000, N100,000 or N250,000, and a 6-month window is reported. Upper tiers are often cited at 1,000 and 5,000 (general knowledge).",
+      "requirement": "Register early, since 200 users is reached in days. Report significant changes within 60 days (secondary).",
+      "deadline": "6 months from qualifying (secondary)",
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": true,
+      "source": "https://www.dlapiperdataprotection.com/index.html?t=law&c=NG",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "dpo",
+      "category": "representative",
+      "summary": "Controllers of major importance designate a DPO, who may be staff or a contracted provider. GAID ties DPIA vetting to an accredited DPO.",
+      "requirement": "Contract a Nigerian accredited DPO or a DPCO.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": true,
+      "source": "https://www.dlapiperdataprotection.com/index.html?t=law&c=NG",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "dpia-before-ai",
+      "category": "record_keeping",
+      "summary": "A DPIA is required for high-risk processing, including profiling, automated decisions and sensitive data, and emerging-technology deployments such as AI should be preceded by one. It must be submitted before processing starts, or within six months for existing processing, and vetted by an accredited DPO.",
+      "requirement": "Nigerian DPIA, vetted and submitted before launch. Counsel confirms where it is filed.",
+      "deadline": "Before processing",
+      "kind": "document",
+      "suggestedControl": null,
+      "blocksLive": true,
+      "source": "https://www.banwo-ighodalo.com/grey-matter/synoptic-analysis-of-the-nigeria-data-protection-act-general-application-and-implementation-directive-gaid-2025/",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "car-annual-return",
+      "category": "record_keeping",
+      "summary": "Upper tiers file a compliance audit return through a licensed DPCO by 31 March each year. Late filing pays a 50% penalty. An audit is due within 15 months of starting.",
+      "requirement": "Calendar entry and a DPCO contract. Generate evidence from the audit ledger.",
+      "deadline": "31 March each year",
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": true,
+      "source": "https://o3legal.com/briefing-data-protection-audit-returns",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "cross-border-instrument",
+      "category": "cross_border",
+      "summary": "Transfers need an adequacy decision, or an approved instrument such as NDPC-approved clauses or BCRs, or another lawful basis such as consent or contract. No approved-country list exists.",
+      "requirement": "Consent step plus DPA. Ask the DPCO whether clauses need NDPC approval.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": "consent.transfer_step",
+      "blocksLive": true,
+      "source": "https://www.banwo-ighodalo.com/grey-matter/synoptic-analysis-of-the-nigeria-data-protection-act-general-application-and-implementation-directive-gaid-2025/",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "breach-72h",
+      "category": "breach",
+      "summary": "Notify the Commission within 72 hours if risk is likely, and tell people immediately if high.",
+      "requirement": "Incident entry.",
+      "deadline": "72 hours",
+      "kind": "automatable",
+      "suggestedControl": "incident.deadline_engine",
+      "blocksLive": true,
+      "source": "https://www.dlapiperdataprotection.com/index.html?t=law&c=NG",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "automated",
+        "control": "incident.clocks"
+      },
+      "clocks": [
+        {
+          "to": "Nigeria Data Protection Commission",
+          "amount": 72,
+          "unit": "hours",
+          "words": "Within 72 hours if risk is likely",
+          "from": "discovery"
+        },
+        {
+          "to": "Affected people",
+          "amount": null,
+          "unit": null,
+          "words": "Immediately if risk is high",
+          "from": "discovery"
+        }
+      ]
+    },
+    {
+      "id": "rights-and-complaints",
+      "category": "rights",
+      "summary": "Rights including objection to direct marketing at any time, plus a complaint route. GAID sets a standard notice for addressing grievances.",
+      "requirement": "Rights in chat. Complaint intake. Timer: confirm the period with counsel.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "rights.request_timer",
+      "blocksLive": true,
+      "source": "https://uubo.org/wp-content/uploads/2025/03/REGULATORY-UPDATE-NDPC-ISSUES-GAID-2025.pdf",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel",
+        "supportedBy": "rights.request_timer"
+      },
+      "requestClock": {
+        "amount": null,
+        "unit": null,
+        "words": "No period confirmed. Counsel is to confirm one."
+      }
+    },
+    {
+      "id": "processing-reports",
+      "category": "record_keeping",
+      "summary": "Organisations keep detailed processing reports every six months, per a firm's reading of GAID Art 7.",
+      "requirement": "Generated half-yearly report from records and telemetry.",
+      "deadline": "6 months",
+      "kind": "automatable",
+      "suggestedControl": "ropa.generated",
+      "blocksLive": false,
+      "source": "https://uubo.org/wp-content/uploads/2025/03/REGULATORY-UPDATE-NDPC-ISSUES-GAID-2025.pdf",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "children-under-18",
+      "category": "age",
+      "summary": "A child is under 18. Parental consent and age checks apply under the Act (s31, general knowledge, not re-read).",
+      "requirement": "18+ with stop-and-delete.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "age.gate_18_stop_on_signal",
+      "blocksLive": true,
+      "source": "https://www.dlapiperdataprotection.com/index.html?t=law&c=NG",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel",
+        "supportedBy": "age.stop_on_signal"
+      }
+    }
+  ],
+  "retention": {
+    "minimum": null,
+    "maximum": null,
+    "notes": ""
+  },
+  "penalties": "Greater of N10M or 2% of annual gross revenue for major-importance controllers, N2M or 2% for others. Non-compliance with orders can be an offence, up to one year. Published fines include MultiChoice N766.2M, Fidelity Bank N555.8M and Meta US$32.8M, compromised in November 2025 and under challenge.",
+  "notes": "No AI statute (DLA, 2026-07-02). The Internet Code of Practice 2026 binds NCC licensees, with its date stated inconsistently. National Digital Economy and E-Governance Bill is in final Senate stage: a proposal. The GAID text itself was not read, only firm notes. Section numbers conflict across summaries, so none are relied on."
+}

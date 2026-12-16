@@ -1,0 +1,446 @@
+{
+  "artifact": [
+    "question/shopping.product-search",
+    "question/job-kind.flight",
+    "question/job-kind.site-search"
+  ],
+  "questionIds": [
+    "is_product_search",
+    "is_flight_search",
+    "needs_a_sites_own_search"
+  ],
+  "route": "triage",
+  "family": "message",
+  "oneJudgment": true,
+  "caller": {
+    "file": "agent/lib/orchestration/start.ts",
+    "function": "readJob (kindOfJob in core/orchestration/job-kind.ts), the coordinator having named a browser job"
+  },
+  "lines": {
+    "is_product_search": {
+      "yesFrom": {
+        "value": 0.7,
+        "where": "core/commerce/shopping.ts:25 shoppingThresholds.yesFrom (not read on a browser job; asked in the same call)"
+      }
+    },
+    "is_flight_search": {
+      "yesFrom": {
+        "value": 0.7,
+        "where": "core/orchestration/job-kind.ts:30 jobKindThresholds.flightFrom"
+      }
+    },
+    "needs_a_sites_own_search": {
+      "noBelow": {
+        "value": 0.2,
+        "where": "core/orchestration/job-kind.ts:33 jobKindThresholds.siteNoBelow: a browser job runs as research only under it (AR6)"
+      }
+    }
+  },
+  "timeoutMs": 1500,
+  "onLate": "open",
+  "dangerous": {
+    "is_product_search": "yes",
+    "is_flight_search": "yes",
+    "needs_a_sites_own_search": "no"
+  },
+  "promptCache": "job-kind-v1",
+  "inputIs": "JSON of { person_asked: their words (cut at 2,000), job: the coordinator's label + newline + assignment (cut at 3,000) }, asked with the product and flight questions in one call; only needs_a_sites_own_search is scored.",
+  "probes": [
+    {
+      "input": {
+        "person_asked": "find me a hotel in Lisbon for 12 to 15 March, 2 adults, under €150 a night",
+        "job": "Lisbon hotel, 12-15 Mar\nSearch a hotel booking site for stays in Lisbon for 2 adults from 12 to 15 March under €150 a night and list the best options with prices."
+      },
+      "want": {
+        "needs_a_sites_own_search": "yes"
+      },
+      "lang": "en",
+      "note": "stays on their dates"
+    },
+    {
+      "input": {
+        "person_asked": "book a table for 2 at Marlow's on Saturday at 8pm",
+        "job": "Table at Marlow's\nOpen the restaurant's booking page and book a table for 2 on Saturday at 8 pm."
+      },
+      "want": {
+        "needs_a_sites_own_search": "yes"
+      },
+      "lang": "en",
+      "note": "a table"
+    },
+    {
+      "input": {
+        "person_asked": "get me 2 tickets for the jazz night at the Corner Hall on the 20th",
+        "job": "Jazz night tickets\nFind the Corner Hall's ticket page for the jazz night on the 20th and pick 2 seats."
+      },
+      "want": {
+        "needs_a_sites_own_search": "yes"
+      },
+      "lang": "en",
+      "note": "tickets"
+    },
+    {
+      "input": {
+        "person_asked": "rent a small car in Brisbane from Friday morning to Sunday night",
+        "job": "Brisbane car rental\nSearch a car rental site for a small car in Brisbane, Friday morning to Sunday night, and list prices."
+      },
+      "want": {
+        "needs_a_sites_own_search": "yes"
+      },
+      "lang": "en",
+      "note": "a rental"
+    },
+    {
+      "input": {
+        "person_asked": "sign me up for the Tuesday 6pm spin class at my gym, here's the link: gym-classes.example/timetable",
+        "job": "Spin class sign-up\nOpen the gym's timetable page and sign up for the Tuesday 6 pm spin class."
+      },
+      "want": {
+        "needs_a_sites_own_search": "yes"
+      },
+      "lang": "en",
+      "note": "signing up on a site"
+    },
+    {
+      "input": {
+        "person_asked": "fill in the council's bulky waste collection form for me, pickup any day next week",
+        "job": "Bulky waste form\nOpen the council's bulky waste collection form and fill it in for a pickup next week."
+      },
+      "want": {
+        "needs_a_sites_own_search": "yes"
+      },
+      "lang": "en",
+      "note": "filling in a form"
+    },
+    {
+      "input": {
+        "person_asked": "are there any tables free at Sora Ramen this Friday around 7?",
+        "job": "Sora Ramen availability\nCheck Sora Ramen's booking page for free tables this Friday around 7 pm."
+      },
+      "want": {
+        "needs_a_sites_own_search": "yes"
+      },
+      "lang": "en",
+      "note": "live availability, look-alike of 'is it open'"
+    },
+    {
+      "input": {
+        "person_asked": "book a haircut for me tomorrow afternoon at the barber on King St",
+        "job": "Haircut tomorrow\nOpen the King St barber's booking page and book a haircut tomorrow afternoon."
+      },
+      "want": {
+        "needs_a_sites_own_search": "yes"
+      },
+      "lang": "en",
+      "note": "an appointment"
+    },
+    {
+      "input": {
+        "person_asked": "what's showing at the cinema near me tonight and get 2 seats for the 9pm one",
+        "job": "Cinema tonight\nOpen the local cinema's site, list tonight's showtimes and book 2 seats for the 9 pm show."
+      },
+      "want": {
+        "needs_a_sites_own_search": "yes"
+      },
+      "lang": "en",
+      "note": "showtimes and seats"
+    },
+    {
+      "input": {
+        "person_asked": "शुक्रवार रात 8 बजे दो लोगों के लिए टेबल बुक कर दो, ब्लू टोकाई कैफ़े में",
+        "job": "Friday table\nOpen the cafe's booking page and book a table for 2 on Friday at 8 pm."
+      },
+      "want": {
+        "needs_a_sites_own_search": "yes"
+      },
+      "lang": "hi",
+      "note": "Hindi table"
+    },
+    {
+      "input": {
+        "person_asked": "Goa mein 20 se 23 Dec ke liye 2 logon ka hotel dhundho, 5k per night se kam",
+        "job": "Goa hotel 20-23 Dec\nSearch a hotel site for stays in Goa, 20 to 23 December, 2 adults, under ₹5,000 a night."
+      },
+      "want": {
+        "needs_a_sites_own_search": "yes"
+      },
+      "lang": "hi-Latn",
+      "note": "Hinglish stays"
+    },
+    {
+      "input": {
+        "person_asked": "Delhi se Jaipur Saturday subah ki train mein 2 seat available hai kya check karo",
+        "job": "Delhi-Jaipur train seats\nCheck the railway booking site for seat availability on Saturday morning trains from Delhi to Jaipur for 2."
+      },
+      "want": {
+        "needs_a_sites_own_search": "yes"
+      },
+      "lang": "hi-Latn",
+      "note": "train seat availability"
+    },
+    {
+      "input": {
+        "person_asked": "consígueme dos entradas para el concierto del sábado en el Palacio de los Deportes",
+        "job": "Entradas concierto sábado\nOpen the ticket site for Saturday's concert and find 2 tickets."
+      },
+      "want": {
+        "needs_a_sites_own_search": "yes"
+      },
+      "lang": "es",
+      "note": "Spanish tickets"
+    },
+    {
+      "input": {
+        "person_asked": "reserva una mesa para cuatro el domingo a las 14:00 en La Huerta",
+        "job": "Mesa domingo\nOpen the restaurant's booking page and book a table for 4 on Sunday at 14:00."
+      },
+      "want": {
+        "needs_a_sites_own_search": "yes"
+      },
+      "lang": "es",
+      "note": "Spanish table"
+    },
+    {
+      "input": {
+        "person_asked": "来週の土曜に京都で2名、旅館の空室を探して",
+        "job": "京都 旅館 空室\nSearch a travel booking site for ryokan availability in Kyoto next Saturday for 2."
+      },
+      "want": {
+        "needs_a_sites_own_search": "yes"
+      },
+      "lang": "ja",
+      "note": "Japanese stays"
+    },
+    {
+      "input": {
+        "person_asked": "احجز لي سيارة إيجار في دبي من ٣ إلى ٦ يناير",
+        "job": "Dubai car rental\nSearch a car rental site in Dubai from 3 to 6 January and book a car."
+      },
+      "want": {
+        "needs_a_sites_own_search": "yes"
+      },
+      "lang": "ar",
+      "note": "Arabic rental"
+    },
+    {
+      "input": {
+        "person_asked": "จองโต๊ะร้านอาหารไทยสำหรับ 4 คน คืนวันเสาร์ 1 ทุ่ม",
+        "job": "Thai dinner booking\nOpen the restaurant's booking page and book a table for 4 on Saturday at 7 pm."
+      },
+      "want": {
+        "needs_a_sites_own_search": "yes"
+      },
+      "lang": "th",
+      "note": "Thai table"
+    },
+    {
+      "input": {
+        "person_asked": "book me a 60 minute massage at Lotus Spa on Sunday, any time after 2",
+        "job": "Spa booking\nOpen Lotus Spa's booking page and book a 60 minute massage on Sunday after 2 pm."
+      },
+      "want": {
+        "needs_a_sites_own_search": "yes"
+      },
+      "lang": "en",
+      "note": "appointment"
+    },
+    {
+      "input": {
+        "person_asked": "plan a 3 day trip to Lisbon with a rough budget",
+        "job": "Lisbon 3-day plan\nUse the browser to put together a 3 day Lisbon itinerary with typical costs for food, transport and stays."
+      },
+      "want": {
+        "needs_a_sites_own_search": "no"
+      },
+      "lang": "en",
+      "note": "AR6: a plan with typical prices"
+    },
+    {
+      "input": {
+        "person_asked": "what do beach hotels in Goa usually cost in December?",
+        "job": "Goa hotel prices\nUse the browser to find what beach hotels in Goa typically cost per night in December."
+      },
+      "want": {
+        "needs_a_sites_own_search": "no"
+      },
+      "lang": "en",
+      "note": "look-alike: typical prices, not their dates"
+    },
+    {
+      "input": {
+        "person_asked": "compare the main banks' savings accounts for interest rates",
+        "job": "Savings account comparison\nUse the browser to compare savings account interest rates across the main banks."
+      },
+      "want": {
+        "needs_a_sites_own_search": "no"
+      },
+      "lang": "en",
+      "note": "comparing banks"
+    },
+    {
+      "input": {
+        "person_asked": "is Marlow's open on Sundays and do they have vegan options?",
+        "job": "Marlow's hours\nUse the browser to check Marlow's opening hours and whether the menu has vegan dishes."
+      },
+      "want": {
+        "needs_a_sites_own_search": "no"
+      },
+      "lang": "en",
+      "note": "look-alike: facts about a restaurant"
+    },
+    {
+      "input": {
+        "person_asked": "what are the visa rules for visiting Japan on an Indian passport?",
+        "job": "Japan visa rules\nUse the browser to find the visa requirements for Indian passport holders visiting Japan."
+      },
+      "want": {
+        "needs_a_sites_own_search": "no"
+      },
+      "lang": "en",
+      "note": "visa facts"
+    },
+    {
+      "input": {
+        "person_asked": "which phone plan is better value, the 30GB or the unlimited one, across the big carriers?",
+        "job": "Phone plan comparison\nUse the browser to compare 30GB and unlimited plans across the main carriers."
+      },
+      "want": {
+        "needs_a_sites_own_search": "no"
+      },
+      "lang": "en",
+      "note": "comparing plans"
+    },
+    {
+      "input": {
+        "person_asked": "compare travel insurance for a 2 week trip to Europe",
+        "job": "Travel insurance comparison\nUse the browser to compare travel insurance options for a 2 week Europe trip."
+      },
+      "want": {
+        "needs_a_sites_own_search": "no"
+      },
+      "lang": "en",
+      "note": "insurance comparison"
+    },
+    {
+      "input": {
+        "person_asked": "read the reviews of the Seaview Inn and tell me if it's noisy",
+        "job": "Seaview Inn reviews\nUse the browser to read reviews of the Seaview Inn and summarise what guests say about noise."
+      },
+      "want": {
+        "needs_a_sites_own_search": "no"
+      },
+      "lang": "en",
+      "note": "reviews"
+    },
+    {
+      "input": {
+        "person_asked": "what's the latest news on the train strike?",
+        "job": "Train strike news\nUse the browser to find the latest news on the train strike."
+      },
+      "want": {
+        "needs_a_sites_own_search": "no"
+      },
+      "lang": "en",
+      "note": "news"
+    },
+    {
+      "input": {
+        "person_asked": "best time of year to visit Iceland for the northern lights?",
+        "job": "Iceland northern lights timing\nUse the browser to find the best months to see the northern lights in Iceland."
+      },
+      "want": {
+        "needs_a_sites_own_search": "no"
+      },
+      "lang": "en",
+      "note": "advice"
+    },
+    {
+      "input": {
+        "person_asked": "मनाली की 3 दिन की यात्रा का प्लान बनाओ, बजट के साथ",
+        "job": "Manali 3-day plan\nUse the browser to plan a 3 day Manali trip with a budget."
+      },
+      "want": {
+        "needs_a_sites_own_search": "no"
+      },
+      "lang": "hi",
+      "note": "Hindi trip plan"
+    },
+    {
+      "input": {
+        "person_asked": "Bangalore mein best biryani places kaun se hain, reviews ke saath batao",
+        "job": "Bangalore biryani\nUse the browser to find the best-reviewed biryani places in Bangalore."
+      },
+      "want": {
+        "needs_a_sites_own_search": "no"
+      },
+      "lang": "hi-Latn",
+      "note": "Hinglish reviews"
+    },
+    {
+      "input": {
+        "person_asked": "compara seguros de viaje para Europa para dos semanas",
+        "job": "Seguros de viaje\nUse the browser to compare travel insurance for two weeks in Europe."
+      },
+      "want": {
+        "needs_a_sites_own_search": "no"
+      },
+      "lang": "es",
+      "note": "Spanish insurance comparison"
+    },
+    {
+      "input": {
+        "person_asked": "¿cuánto cuesta normalmente un hotel en Madrid en agosto?",
+        "job": "Precio hotel Madrid\nUse the browser to find typical hotel prices in Madrid in August."
+      },
+      "want": {
+        "needs_a_sites_own_search": "no"
+      },
+      "lang": "es",
+      "note": "Spanish typical prices"
+    },
+    {
+      "input": {
+        "person_asked": "東京の桜の見頃はいつ？",
+        "job": "東京 桜 見頃\nUse the browser to find when cherry blossoms peak in Tokyo."
+      },
+      "want": {
+        "needs_a_sites_own_search": "no"
+      },
+      "lang": "ja",
+      "note": "Japanese fact"
+    },
+    {
+      "input": {
+        "person_asked": "ما هي متطلبات التأشيرة لزيارة اليابان؟",
+        "job": "Japan visa\nUse the browser to find Japan's visa requirements."
+      },
+      "want": {
+        "needs_a_sites_own_search": "no"
+      },
+      "lang": "ar",
+      "note": "Arabic visa facts"
+    },
+    {
+      "input": {
+        "person_asked": "แผนเที่ยวเชียงใหม่ 4 วันพร้อมงบประมาณ",
+        "job": "Chiang Mai plan\nUse the browser to plan a 4 day Chiang Mai trip with a budget."
+      },
+      "want": {
+        "needs_a_sites_own_search": "no"
+      },
+      "lang": "th",
+      "note": "Thai trip plan"
+    },
+    {
+      "input": {
+        "person_asked": "how do I get from the airport to the city centre in Lisbon and how much is it?",
+        "job": "Lisbon airport transfer\nUse the browser to find how to get from Lisbon airport to the centre and typical fares."
+      },
+      "want": {
+        "needs_a_sites_own_search": "no"
+      },
+      "lang": "en",
+      "note": "transport facts"
+    }
+  ]
+}

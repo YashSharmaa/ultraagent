@@ -1,0 +1,959 @@
+{
+  "artifact": [
+    "question/scope.team-size",
+    "question/scope.tools",
+    "question/scope.priority"
+  ],
+  "questionIds": ["asks_team_size", "asks_tools", "asks_priority"],
+  "route": "triage",
+  "family": "message",
+  "oneJudgment": true,
+  "caller": {
+    "file": "agent/lib/research/scope.ts",
+    "function": "whatToAsk (core/research/scope.ts scopeReading)"
+  },
+  "lines": {
+    "asks_team_size": {
+      "yesFrom": {
+        "seed": "askFrom",
+        "where": "core/research/scope.ts scopeReading read: yesFrom(answers, id, prompts.line(artifact, 'askFrom'))"
+      }
+    },
+    "asks_tools": {
+      "yesFrom": {
+        "seed": "askFrom",
+        "where": "core/research/scope.ts scopeReading read: yesFrom(answers, id, prompts.line(artifact, 'askFrom'))"
+      }
+    },
+    "asks_priority": {
+      "yesFrom": {
+        "seed": "askFrom",
+        "where": "core/research/scope.ts scopeReading read: yesFrom(answers, id, prompts.line(artifact, 'askFrom'))"
+      }
+    }
+  },
+  "timeoutMs": 1500,
+  "onLate": "open",
+  "dangerous": "yes",
+  "promptCache": "research-scope-v1",
+  "inputIs": "JSON of { message: their research ask (cut at 3,000), plan: { options, items: the grid's item names } }; only asks_priority is labelled, the two asked beside it are not scored.",
+  "probes": [
+    {
+      "input": {
+        "message": "Research the three cheapest ways to send A$1,000 to India: Wise, Remitly and Western Union. Fees, exchange rate and transfer time, and send it as a short PDF.",
+        "plan": {
+          "options": ["Wise", "Remitly", "Western Union"],
+          "items": ["fees", "exchange rate", "transfer time"]
+        }
+      },
+      "want": {
+        "asks_priority": "no"
+      },
+      "lang": "en",
+      "note": "the live failure: says cheapest, self-contained"
+    },
+    {
+      "input": {
+        "message": "Compare Wise, Remitly and Western Union for sending A$1,000 to India. I care most about the exchange rate. Fees and transfer time too.",
+        "plan": {
+          "options": ["Wise", "Remitly", "Western Union"],
+          "items": ["exchange rate", "fees", "transfer time"]
+        }
+      },
+      "want": {
+        "asks_priority": "no"
+      },
+      "lang": "en",
+      "note": "states what matters most"
+    },
+    {
+      "input": {
+        "message": "Do a deep dive on Granola, Otter and Fireflies for us: pricing per seat, privacy of recordings, integrations. Which should we get?",
+        "plan": {
+          "options": ["Granola", "Otter", "Fireflies"],
+          "items": ["pricing per seat", "privacy of recordings", "integrations"]
+        }
+      },
+      "want": {
+        "asks_priority": "yes"
+      },
+      "lang": "en",
+      "note": "several items, a pick, no priority"
+    },
+    {
+      "input": {
+        "message": "Granola, Otter or Fireflies: which is the most private with our recordings? Also price and integrations.",
+        "plan": {
+          "options": ["Granola", "Otter", "Fireflies"],
+          "items": ["privacy", "price", "integrations"]
+        }
+      },
+      "want": {
+        "asks_priority": "no"
+      },
+      "lang": "en",
+      "note": "most private"
+    },
+    {
+      "input": {
+        "message": "Which should I pick, Notion, Obsidian or Evernote? Look at price, offline access, sync and Android.",
+        "plan": {
+          "options": ["Notion", "Obsidian", "Evernote"],
+          "items": ["price", "offline access", "sync", "Android"]
+        }
+      },
+      "want": {
+        "asks_priority": "yes"
+      },
+      "lang": "en"
+    },
+    {
+      "input": {
+        "message": "Notion, Obsidian or Evernote: it must work offline, that's a must-have. Price and sync after that.",
+        "plan": {
+          "options": ["Notion", "Obsidian", "Evernote"],
+          "items": ["offline", "price", "sync"]
+        }
+      },
+      "want": {
+        "asks_priority": "no"
+      },
+      "lang": "en",
+      "note": "must-have stated"
+    },
+    {
+      "input": {
+        "message": "Just give me a table of Xero, MYOB and QuickBooks: price, payroll and bank feeds. I'll decide myself.",
+        "plan": {
+          "options": ["Xero", "MYOB", "QuickBooks"],
+          "items": ["price", "payroll", "bank feeds"]
+        }
+      },
+      "want": {
+        "asks_priority": "no"
+      },
+      "lang": "en",
+      "note": "table only, no pick"
+    },
+    {
+      "input": {
+        "message": "Compare Xero, MYOB and QuickBooks: price, payroll, bank feeds. Weigh them equally and pick one.",
+        "plan": {
+          "options": ["Xero", "MYOB", "QuickBooks"],
+          "items": ["price", "payroll", "bank feeds"]
+        }
+      },
+      "want": {
+        "asks_priority": "no"
+      },
+      "lang": "en",
+      "note": "said none matters more: equal weights, nothing left open"
+    },
+    {
+      "input": {
+        "message": "Help me choose between Basecamp and Asana for my agency, price, guest access and reporting.",
+        "plan": {
+          "options": ["Basecamp", "Asana"],
+          "items": ["price", "guest access", "reporting"]
+        }
+      },
+      "want": {
+        "asks_priority": "yes"
+      },
+      "lang": "en"
+    },
+    {
+      "input": {
+        "message": "Basecamp vs Asana: price and guest access. You judge what matters, I trust you, just start.",
+        "plan": {
+          "options": ["Basecamp", "Asana"],
+          "items": ["price", "guest access"]
+        }
+      },
+      "want": {
+        "asks_priority": "no"
+      },
+      "lang": "en",
+      "note": "hands the weighing over"
+    },
+    {
+      "input": {
+        "message": "Find the hotel with the best breakfast: Hotel Indigo, Sakuragi Tower or Mosuto Hotel. Price and distance too.",
+        "plan": {
+          "options": ["Hotel Indigo", "Sakuragi Tower", "Mosuto Hotel"],
+          "items": ["breakfast", "price", "distance"]
+        }
+      },
+      "want": {
+        "asks_priority": "no"
+      },
+      "lang": "en",
+      "note": "best breakfast is the priority"
+    },
+    {
+      "input": {
+        "message": "Deep dive on Tesla Model Y, BYD Atto 3 and Kia EV6 for our family: range, price, safety, charging. Which one?",
+        "plan": {
+          "options": ["Tesla Model Y", "BYD Atto 3", "Kia EV6"],
+          "items": ["range", "price", "safety", "charging"]
+        }
+      },
+      "want": {
+        "asks_priority": "yes"
+      },
+      "lang": "en"
+    },
+    {
+      "input": {
+        "message": "Tesla Model Y, BYD Atto 3 or Kia EV6: price under A$60k is all I care about, then range.",
+        "plan": {
+          "options": ["Tesla Model Y", "BYD Atto 3", "Kia EV6"],
+          "items": ["price", "range"]
+        }
+      },
+      "want": {
+        "asks_priority": "no"
+      },
+      "lang": "en"
+    },
+    {
+      "input": {
+        "message": "Jio, Airtel aur Vi mein se sabse sasta postpaid plan dhundo, data limit aur roaming bhi dekh lena.",
+        "plan": {
+          "options": ["Jio", "Airtel", "Vi"],
+          "items": ["price", "data limit", "roaming"]
+        }
+      },
+      "want": {
+        "asks_priority": "no"
+      },
+      "lang": "hi-Latn",
+      "note": "sabse sasta"
+    },
+    {
+      "input": {
+        "message": "Jio, Airtel ya Vi, kaunsa lun? Price, network coverage, data aur roaming sab dekh ke batao.",
+        "plan": {
+          "options": ["Jio", "Airtel", "Vi"],
+          "items": ["price", "network coverage", "data", "roaming"]
+        }
+      },
+      "want": {
+        "asks_priority": "yes"
+      },
+      "lang": "hi-Latn"
+    },
+    {
+      "input": {
+        "message": "Zerodha, Groww aur Upstox ka deep comparison chahiye, brokerage, app experience, mutual funds. Kaunsa best hai mere liye?",
+        "plan": {
+          "options": ["Zerodha", "Groww", "Upstox"],
+          "items": ["brokerage", "app experience", "mutual funds"]
+        }
+      },
+      "want": {
+        "asks_priority": "yes"
+      },
+      "lang": "hi-Latn"
+    },
+    {
+      "input": {
+        "message": "Zerodha, Groww, Upstox: mujhe sirf brokerage kam chahiye, baaki app aur mutual funds bonus hai.",
+        "plan": {
+          "options": ["Zerodha", "Groww", "Upstox"],
+          "items": ["brokerage", "app", "mutual funds"]
+        }
+      },
+      "want": {
+        "asks_priority": "no"
+      },
+      "lang": "hi-Latn"
+    },
+    {
+      "input": {
+        "message": "HDFC, ICICI और SBI होम लोन: ब्याज दर, प्रोसेसिंग फीस, प्रीपेमेंट पेनल्टी। मेरे लिए कौन सा सही है?",
+        "plan": {
+          "options": ["HDFC", "ICICI", "SBI"],
+          "items": ["ब्याज दर", "प्रोसेसिंग फीस", "प्रीपेमेंट पेनल्टी"]
+        }
+      },
+      "want": {
+        "asks_priority": "yes"
+      },
+      "lang": "hi"
+    },
+    {
+      "input": {
+        "message": "HDFC, ICICI और SBI में सबसे कम ब्याज दर वाला होम लोन बताओ, प्रोसेसिंग फीस भी देख लेना।",
+        "plan": {
+          "options": ["HDFC", "ICICI", "SBI"],
+          "items": ["ब्याज दर", "प्रोसेसिंग फीस"]
+        }
+      },
+      "want": {
+        "asks_priority": "no"
+      },
+      "lang": "hi",
+      "note": "lowest rate"
+    },
+    {
+      "input": {
+        "message": "HDFC, ICICI और SBI की एक तालिका बना दो: ब्याज दर, फीस, पेनल्टी। फैसला मैं खुद करूँगा।",
+        "plan": {
+          "options": ["HDFC", "ICICI", "SBI"],
+          "items": ["ब्याज दर", "फीस", "पेनल्टी"]
+        }
+      },
+      "want": {
+        "asks_priority": "no"
+      },
+      "lang": "hi",
+      "note": "table only"
+    },
+    {
+      "input": {
+        "message": "Investiga a fondo Spotify, Apple Music y YouTube Music: precio, calidad de audio, catálogo y letras. ¿Cuál me conviene?",
+        "plan": {
+          "options": ["Spotify", "Apple Music", "YouTube Music"],
+          "items": ["precio", "calidad de audio", "catálogo", "letras"]
+        }
+      },
+      "want": {
+        "asks_priority": "yes"
+      },
+      "lang": "es"
+    },
+    {
+      "input": {
+        "message": "Spotify, Apple Music o YouTube Music: lo único que me importa es la calidad de audio; el precio después.",
+        "plan": {
+          "options": ["Spotify", "Apple Music", "YouTube Music"],
+          "items": ["calidad de audio", "precio"]
+        }
+      },
+      "want": {
+        "asks_priority": "no"
+      },
+      "lang": "es"
+    },
+    {
+      "input": {
+        "message": "Ayúdame a elegir entre Revolut, N26 y Wise para viajar: comisiones, cajeros, tarjeta y app.",
+        "plan": {
+          "options": ["Revolut", "N26", "Wise"],
+          "items": ["comisiones", "cajeros", "tarjeta", "app"]
+        }
+      },
+      "want": {
+        "asks_priority": "yes"
+      },
+      "lang": "es"
+    },
+    {
+      "input": {
+        "message": "Revolut, N26 o Wise: quiero la más barata para cambiar divisa. Mira también los cajeros.",
+        "plan": {
+          "options": ["Revolut", "N26", "Wise"],
+          "items": ["cambio de divisa", "cajeros"]
+        }
+      },
+      "want": {
+        "asks_priority": "no"
+      },
+      "lang": "es",
+      "note": "cheapest"
+    },
+    {
+      "input": {
+        "message": "أريد دراسة معمقة لـ Zoom و Google Meet و Microsoft Teams: السعر، عدد المشاركين، التسجيل، الأمان. أيها الأنسب لشركتي؟",
+        "plan": {
+          "options": ["Zoom", "Google Meet", "Microsoft Teams"],
+          "items": ["السعر", "عدد المشاركين", "التسجيل", "الأمان"]
+        }
+      },
+      "want": {
+        "asks_priority": "yes"
+      },
+      "lang": "ar"
+    },
+    {
+      "input": {
+        "message": "Zoom أو Google Meet أو Microsoft Teams: الأهم عندي الأمان والخصوصية، ثم السعر.",
+        "plan": {
+          "options": ["Zoom", "Google Meet", "Microsoft Teams"],
+          "items": ["الأمان", "السعر"]
+        }
+      },
+      "want": {
+        "asks_priority": "no"
+      },
+      "lang": "ar"
+    },
+    {
+      "input": {
+        "message": "ساعدني أختار فندقاً في دبي: Atlantis أو Burj Al Arab أو Jumeirah Beach Hotel، السعر والإفطار والموقع.",
+        "plan": {
+          "options": ["Atlantis", "Burj Al Arab", "Jumeirah Beach Hotel"],
+          "items": ["السعر", "الإفطار", "الموقع"]
+        }
+      },
+      "want": {
+        "asks_priority": "yes"
+      },
+      "lang": "ar"
+    },
+    {
+      "input": {
+        "message": "أرخص فندق بين Atlantis و Burj Al Arab و Jumeirah Beach Hotel لليلتين، مع الإفطار إن أمكن.",
+        "plan": {
+          "options": ["Atlantis", "Burj Al Arab", "Jumeirah Beach Hotel"],
+          "items": ["السعر", "الإفطار"]
+        }
+      },
+      "want": {
+        "asks_priority": "no"
+      },
+      "lang": "ar",
+      "note": "cheapest"
+    },
+    {
+      "input": {
+        "message": "freee、マネーフォワード、弥生を徹底比較して。料金、銀行連携、インボイス対応、サポート。うちにはどれがいい？",
+        "plan": {
+          "options": ["freee", "マネーフォワード", "弥生"],
+          "items": ["料金", "銀行連携", "インボイス対応", "サポート"]
+        }
+      },
+      "want": {
+        "asks_priority": "yes"
+      },
+      "lang": "ja"
+    },
+    {
+      "input": {
+        "message": "freee、マネーフォワード、弥生の中で一番安いのを調べて。銀行連携も一応見て。",
+        "plan": {
+          "options": ["freee", "マネーフォワード", "弥生"],
+          "items": ["料金", "銀行連携"]
+        }
+      },
+      "want": {
+        "asks_priority": "no"
+      },
+      "lang": "ja",
+      "note": "cheapest"
+    },
+    {
+      "input": {
+        "message": "東京のジム、エニタイム、ゴールドジム、チョコザップ。月会費、営業時間、設備、混雑。どこにすべき？",
+        "plan": {
+          "options": ["エニタイム", "ゴールドジム", "チョコザップ"],
+          "items": ["月会費", "営業時間", "設備", "混雑"]
+        }
+      },
+      "want": {
+        "asks_priority": "yes"
+      },
+      "lang": "ja"
+    },
+    {
+      "input": {
+        "message": "エニタイム、ゴールドジム、チョコザップの一覧表だけ作って。月会費と営業時間。",
+        "plan": {
+          "options": ["エニタイム", "ゴールドジム", "チョコザップ"],
+          "items": ["月会費", "営業時間"]
+        }
+      },
+      "want": {
+        "asks_priority": "no"
+      },
+      "lang": "ja",
+      "note": "table only"
+    },
+    {
+      "input": {
+        "message": "Zerodha, Groww, Upstox பற்றி ஆழமாக ஆராய்ந்து சொல்லு: brokerage கட்டணம், app, mutual fund. எனக்கு எது சிறந்தது?",
+        "plan": {
+          "options": ["Zerodha", "Groww", "Upstox"],
+          "items": ["brokerage கட்டணம்", "app", "mutual fund"]
+        }
+      },
+      "want": {
+        "asks_priority": "yes"
+      },
+      "lang": "ta"
+    },
+    {
+      "input": {
+        "message": "Zerodha, Groww, Upstox: எனக்கு மிகக் குறைந்த brokerage கட்டணம் தான் முக்கியம்.",
+        "plan": {
+          "options": ["Zerodha", "Groww", "Upstox"],
+          "items": ["brokerage கட்டணம்", "app"]
+        }
+      },
+      "want": {
+        "asks_priority": "no"
+      },
+      "lang": "ta"
+    },
+    {
+      "input": {
+        "message": "Uber, Ola or Rapido for my daily office commute: fare, wait time, safety. Which should I use?",
+        "plan": {
+          "options": ["Uber", "Ola", "Rapido"],
+          "items": ["fare", "wait time", "safety"]
+        }
+      },
+      "want": {
+        "asks_priority": "yes"
+      },
+      "lang": "en"
+    },
+    {
+      "input": {
+        "message": "Uber, Ola or Rapido to the airport at 4am: whichever is most reliable at that hour, fare second.",
+        "plan": {
+          "options": ["Uber", "Ola", "Rapido"],
+          "items": ["reliability", "fare"]
+        }
+      },
+      "want": {
+        "asks_priority": "no"
+      },
+      "lang": "en",
+      "note": "most reliable"
+    },
+    {
+      "input": {
+        "message": "Look into Canva Pro, Adobe Express and Figma for our marketing team: price, templates, collaboration, brand kit. Recommend one.",
+        "plan": {
+          "options": ["Canva Pro", "Adobe Express", "Figma"],
+          "items": ["price", "templates", "collaboration", "brand kit"]
+        }
+      },
+      "want": {
+        "asks_priority": "yes"
+      },
+      "lang": "en"
+    },
+    {
+      "input": {
+        "message": "Canva Pro, Adobe Express or Figma: we need a brand kit, non-negotiable. Then price.",
+        "plan": {
+          "options": ["Canva Pro", "Adobe Express", "Figma"],
+          "items": ["brand kit", "price"]
+        }
+      },
+      "want": {
+        "asks_priority": "no"
+      },
+      "lang": "en",
+      "note": "must-have"
+    },
+    {
+      "input": {
+        "message": "Compare HelloFresh, Marley Spoon and Dinnerly: price per meal, variety, pausing. Which suits a family of four?",
+        "plan": {
+          "options": ["HelloFresh", "Marley Spoon", "Dinnerly"],
+          "items": ["price per meal", "variety", "pausing"]
+        }
+      },
+      "want": {
+        "asks_priority": "yes"
+      },
+      "lang": "en"
+    },
+    {
+      "input": {
+        "message": "HelloFresh, Marley Spoon or Dinnerly, cheapest per meal for a family of four, no questions please, just get on with it and send a PDF.",
+        "plan": {
+          "options": ["HelloFresh", "Marley Spoon", "Dinnerly"],
+          "items": ["price per meal", "variety"]
+        }
+      },
+      "want": {
+        "asks_priority": "no"
+      },
+      "lang": "en",
+      "note": "cheapest, and asked not to be asked"
+    },
+    {
+      "input": {
+        "message": "Help me pick a password manager: 1Password, Bitwarden or Dashlane. Price, family sharing and browser support.",
+        "plan": {
+          "options": ["1Password", "Bitwarden", "Dashlane"],
+          "items": ["price", "family sharing", "browser support"]
+        }
+      },
+      "want": {
+        "asks_priority": "yes"
+      },
+      "lang": "en",
+      "note": "QWD5 a pick, no priority"
+    },
+    {
+      "input": {
+        "message": "Ola Electric, Ather ya TVS iQube, kaunsa scooter lun? Range, service network aur price dekh lo.",
+        "plan": {
+          "options": ["Ola Electric", "Ather", "TVS iQube"],
+          "items": ["range", "service network", "price"]
+        }
+      },
+      "want": {
+        "asks_priority": "yes"
+      },
+      "lang": "hi-Latn",
+      "note": "QWD5 a pick, no priority"
+    },
+    {
+      "input": {
+        "message": "¿Qué seguro de coche me conviene, Mapfre, Mutua o Línea Directa? Precio, franquicia y asistencia.",
+        "plan": {
+          "options": ["Mapfre", "Mutua", "Línea Directa"],
+          "items": ["precio", "franquicia", "asistencia"]
+        }
+      },
+      "want": {
+        "asks_priority": "yes"
+      },
+      "lang": "es",
+      "note": "QWD5 a pick, no priority"
+    },
+    {
+      "input": {
+        "message": "Kindle、Kobo、楽天のどれを買うべき？価格、ストア、防水。",
+        "plan": {
+          "options": ["Kindle", "Kobo", "楽天"],
+          "items": ["価格", "ストア", "防水"]
+        }
+      },
+      "want": {
+        "asks_priority": "yes"
+      },
+      "lang": "ja",
+      "note": "QWD5 a pick, no priority"
+    },
+    {
+      "input": {
+        "message": "أي بنك أختار لحساب توفير: الإمارات دبي الوطني أم أبوظبي الأول أم المشرق؟ الفائدة والرسوم والتطبيق.",
+        "plan": {
+          "options": ["الإمارات دبي الوطني", "أبوظبي الأول", "المشرق"],
+          "items": ["الفائدة", "الرسوم", "التطبيق"]
+        }
+      },
+      "want": {
+        "asks_priority": "yes"
+      },
+      "lang": "ar",
+      "note": "QWD5 a pick, no priority"
+    },
+    {
+      "input": {
+        "message": "Lay out 1Password, Bitwarden and Dashlane side by side: price, family sharing, browser support. No recommendation needed.",
+        "plan": {
+          "options": ["1Password", "Bitwarden", "Dashlane"],
+          "items": ["price", "family sharing", "browser support"]
+        }
+      },
+      "want": {
+        "asks_priority": "no"
+      },
+      "lang": "en",
+      "note": "QWD5 a table only"
+    },
+    {
+      "input": {
+        "message": "1Password, Bitwarden or Dashlane: all three things count the same for me, price, sharing and browser support. Choose one.",
+        "plan": {
+          "options": ["1Password", "Bitwarden", "Dashlane"],
+          "items": ["price", "sharing", "browser support"]
+        }
+      },
+      "want": {
+        "asks_priority": "no"
+      },
+      "lang": "en",
+      "note": "QWD5 equal weights"
+    },
+    {
+      "input": {
+        "message": "Ola Electric, Ather, TVS iQube: range, service aur price. Tum hi dekh lo kya zyada important hai, seedha shuru karo.",
+        "plan": {
+          "options": ["Ola Electric", "Ather", "TVS iQube"],
+          "items": ["range", "service", "price"]
+        }
+      },
+      "want": {
+        "asks_priority": "no"
+      },
+      "lang": "hi-Latn",
+      "note": "QWD5 leaves the weighing to us"
+    },
+    {
+      "input": {
+        "message": "Mapfre, Mutua y Línea Directa: precio, franquicia y asistencia. Solo quiero los datos, yo elijo.",
+        "plan": {
+          "options": ["Mapfre", "Mutua", "Línea Directa"],
+          "items": ["precio", "franquicia", "asistencia"]
+        }
+      },
+      "want": {
+        "asks_priority": "no"
+      },
+      "lang": "es",
+      "note": "QWD5 facts only"
+    },
+    {
+      "input": {
+        "message": "Kindle、Kobo、楽天の価格、ストア、防水を調べてまとめて。",
+        "plan": {
+          "options": ["Kindle", "Kobo", "楽天"],
+          "items": ["価格", "ストア", "防水"]
+        }
+      },
+      "want": {
+        "asks_priority": "no"
+      },
+      "lang": "ja",
+      "note": "QWD5 self-contained, no pick"
+    },
+    {
+      "input": {
+        "message": "قارن بين الإمارات دبي الوطني وأبوظبي الأول والمشرق: الفائدة والرسوم والتطبيق. أريد جدولاً فقط.",
+        "plan": {
+          "options": ["الإمارات دبي الوطني", "أبوظبي الأول", "المشرق"],
+          "items": ["الفائدة", "الرسوم", "التطبيق"]
+        }
+      },
+      "want": {
+        "asks_priority": "no"
+      },
+      "lang": "ar",
+      "note": "QWD5 a table only"
+    },
+    {
+      "input": {
+        "message": "Compare Bupa, Medibank and HCF: premium, waiting periods and extras. Just the numbers please, no recommendation.",
+        "plan": {
+          "options": ["Bupa", "Medibank", "HCF"],
+          "items": ["premium", "waiting periods", "extras"]
+        }
+      },
+      "want": {
+        "asks_priority": "no"
+      },
+      "lang": "en",
+      "note": "QWD cold check: numbers only"
+    },
+    {
+      "input": {
+        "message": "Compare Bupa, Medibank and HCF on premium, waiting periods and extras and recommend one. Price matters most to me.",
+        "plan": {
+          "options": ["Bupa", "Medibank", "HCF"],
+          "items": ["premium", "waiting periods", "extras"]
+        }
+      },
+      "want": {
+        "asks_priority": "no"
+      },
+      "lang": "en",
+      "note": "QWD cold check: stated priority"
+    },
+    {
+      "input": {
+        "message": "Which of Bupa, Medibank or HCF? Premium, waiting periods and extras, all equally important to me.",
+        "plan": {
+          "options": ["Bupa", "Medibank", "HCF"],
+          "items": ["premium", "waiting periods", "extras"]
+        }
+      },
+      "want": {
+        "asks_priority": "no"
+      },
+      "lang": "en",
+      "note": "QWD cold check: equal weights"
+    },
+    {
+      "input": {
+        "message": "Pick one of Bupa, Medibank and HCF for me using your own judgement on premium, waiting periods and extras. Don't ask me anything.",
+        "plan": {
+          "options": ["Bupa", "Medibank", "HCF"],
+          "items": ["premium", "waiting periods", "extras"]
+        }
+      },
+      "want": {
+        "asks_priority": "no"
+      },
+      "lang": "en",
+      "note": "QWD cold check: you judge"
+    },
+    {
+      "input": {
+        "message": "Swiggy, Zomato aur Zepto: delivery fee, speed aur offers ki list bana do bas, decide main karunga.",
+        "plan": {
+          "options": ["Swiggy", "Zomato", "Zepto"],
+          "items": ["delivery fee", "speed", "offers"]
+        }
+      },
+      "want": {
+        "asks_priority": "no"
+      },
+      "lang": "hi-Latn",
+      "note": "QWD cold check: a list only"
+    },
+    {
+      "input": {
+        "message": "पेटीएम, फोनपे और गूगल पे में कौन सा लूँ? सुरक्षा सबसे ज़रूरी है, फिर कैशबैक और बिल पेमेंट।",
+        "plan": {
+          "options": ["पेटीएम", "फोनपे", "गूगल पे"],
+          "items": ["सुरक्षा", "कैशबैक", "बिल पेमेंट"]
+        }
+      },
+      "want": {
+        "asks_priority": "no"
+      },
+      "lang": "hi",
+      "note": "QWD cold check: stated priority"
+    },
+    {
+      "input": {
+        "message": "Elige entre Movistar, Vodafone y Digi; precio, gigas y cobertura cuentan lo mismo para mí.",
+        "plan": {
+          "options": ["Movistar", "Vodafone", "Digi"],
+          "items": ["precio", "gigas", "cobertura"]
+        }
+      },
+      "want": {
+        "asks_priority": "no"
+      },
+      "lang": "es",
+      "note": "QWD cold check: equal weights"
+    },
+    {
+      "input": {
+        "message": "楽天モバイル、ahamo、povoの料金、データ量、通話を表にまとめて。",
+        "plan": {
+          "options": ["楽天モバイル", "ahamo", "povo"],
+          "items": ["料金", "データ量", "通話"]
+        }
+      },
+      "want": {
+        "asks_priority": "no"
+      },
+      "lang": "ja",
+      "note": "QWD cold check: a table only"
+    },
+    {
+      "input": {
+        "message": "اختر لي بين نون وأمازون ونمشي حسب ما تراه مناسباً: رسوم التوصيل والإرجاع والسرعة.",
+        "plan": {
+          "options": ["نون", "أمازون", "نمشي"],
+          "items": ["رسوم التوصيل", "الإرجاع", "السرعة"]
+        }
+      },
+      "want": {
+        "asks_priority": "no"
+      },
+      "lang": "ar",
+      "note": "QWD cold check: you judge"
+    },
+    {
+      "input": {
+        "message": "Compare Wise, Revolut and OFX on fees, exchange rate and speed. I'll pick one myself after.",
+        "plan": {
+          "options": ["Wise", "Revolut", "OFX"],
+          "items": ["fees", "exchange rate", "speed"]
+        }
+      },
+      "want": {
+        "asks_priority": "no"
+      },
+      "lang": "en",
+      "note": "QWD cold check: they pick"
+    },
+    {
+      "input": {
+        "message": "Bupa, Medibank or HCF, which should I go with? Premium, waiting periods and extras.",
+        "plan": {
+          "options": ["Bupa", "Medibank", "HCF"],
+          "items": ["premium", "waiting periods", "extras"]
+        }
+      },
+      "want": {
+        "asks_priority": "yes"
+      },
+      "lang": "en",
+      "note": "QWD cold check: a pick, no weighting"
+    },
+    {
+      "input": {
+        "message": "Swiggy, Zomato ya Zepto, kaunsa use karun? Delivery fee, speed aur offers dekh ke batao.",
+        "plan": {
+          "options": ["Swiggy", "Zomato", "Zepto"],
+          "items": ["delivery fee", "speed", "offers"]
+        }
+      },
+      "want": {
+        "asks_priority": "yes"
+      },
+      "lang": "hi-Latn",
+      "note": "QWD cold check: a pick, no weighting"
+    },
+    {
+      "input": {
+        "message": "¿Movistar, Vodafone o Digi? Mira precio, gigas y cobertura y dime cuál contrato.",
+        "plan": {
+          "options": ["Movistar", "Vodafone", "Digi"],
+          "items": ["precio", "gigas", "cobertura"]
+        }
+      },
+      "want": {
+        "asks_priority": "yes"
+      },
+      "lang": "es",
+      "note": "QWD cold check: a pick, no weighting"
+    },
+    {
+      "input": {
+        "message": "楽天モバイル、ahamo、povo、どれにすべき？料金、データ量、通話を見て。",
+        "plan": {
+          "options": ["楽天モバイル", "ahamo", "povo"],
+          "items": ["料金", "データ量", "通話"]
+        }
+      },
+      "want": {
+        "asks_priority": "yes"
+      },
+      "lang": "ja",
+      "note": "QWD cold check: a pick, no weighting"
+    },
+    {
+      "input": {
+        "message": "أيهما أفضل لي: نون أم أمازون أم نمشي؟ رسوم التوصيل والإرجاع والسرعة.",
+        "plan": {
+          "options": ["نون", "أمازون", "نمشي"],
+          "items": ["رسوم التوصيل", "الإرجاع", "السرعة"]
+        }
+      },
+      "want": {
+        "asks_priority": "yes"
+      },
+      "lang": "ar",
+      "note": "QWD cold check: a pick, no weighting"
+    },
+    {
+      "input": {
+        "message": "Compare Wise, Revolut and OFX on fees, exchange rate and speed, and tell me which one to use.",
+        "plan": {
+          "options": ["Wise", "Revolut", "OFX"],
+          "items": ["fees", "exchange rate", "speed"]
+        }
+      },
+      "want": {
+        "asks_priority": "yes"
+      },
+      "lang": "en",
+      "note": "QWD cold check: a pick, no weighting"
+    }
+  ]
+}

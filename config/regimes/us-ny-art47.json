@@ -1,0 +1,86 @@
+{
+  "id": "us-ny-art47",
+  "name": "New York General Business Law Article 47, AI companions",
+  "jurisdictions": ["US"],
+  "subnational": ["US-NY"],
+  "type": "ai",
+  "status": "in_force",
+  "appliesWhen": "A system designed to simulate a sustained human-like relationship by all of: keeping prior sessions and preferences, asking unprompted emotion-based questions, and sustaining dialogue on personal matters. Excludes systems primarily designed and marketed for efficiency improvements, research or technical assistance, and solely customer service or internal use. An agent that never asks unprompted emotional questions and is marketed for getting things done has a reasonable argument for exclusion (a reading). We follow the duties anyway.",
+  "applicabilityConfidence": "medium",
+  "effectiveDates": [
+    {
+      "what": "In force",
+      "date": "2025-11-05",
+      "source": "https://astraea.law/insights/ai-companion-chatbot-laws-by-state"
+    }
+  ],
+  "obligations": [
+    {
+      "id": "notice-start-and-3-hours",
+      "category": "ai_transparency",
+      "summary": "Notify the user at the start of an interaction, not more than once a day, and every 3 hours in continuing use, that they are not talking to a human.",
+      "requirement": "Disclosure engine. A contact name alone may not meet this.",
+      "deadline": "Start of interaction; every 3 hours",
+      "kind": "automatable",
+      "suggestedControl": "disclosure.engine",
+      "blocksLive": true,
+      "source": "https://www.nysenate.gov/legislation/laws/GBS/1702",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "automated",
+        "control": "disclosure.engine"
+      }
+    },
+    {
+      "id": "crisis-protocol",
+      "category": "content_safety",
+      "summary": "Keep a protocol for detecting suicidal ideation or self-harm and referring to crisis services such as 988.",
+      "requirement": "Crisis protocol applies in all US markets.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "crisis-protocol",
+      "blocksLive": true,
+      "source": "https://www.nysenate.gov/legislation/laws/GBS/1702",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "automated",
+        "control": "crisis.protocol"
+      }
+    },
+    {
+      "id": "no-unprompted-emotional-questions",
+      "category": "content_safety",
+      "summary": "Unprompted emotion-based questions are one of the three defining features.",
+      "requirement": "Fixed copy and notes checked against the voice layer's lists (proactive.no_feelings_questions), and the same lists trim feelings questions from every reply on every turn but a crisis one, which keeps the exclusion argument intact and also meets Article 48. Whether a follow-up worded as a wish stays outside the definition is counsel's.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "proactive.no_feelings_questions",
+      "blocksLive": false,
+      "source": "https://www.nysenate.gov/legislation/laws/GBS/1700",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel",
+        "supportedBy": "proactive.no_feelings_questions"
+      }
+    }
+  ],
+  "retention": {
+    "minimum": null,
+    "maximum": null,
+    "notes": ""
+  },
+  "penalties": "Attorney general, up to $15,000 a day. No private right in the Act.",
+  "notes": "Exclusion text read directly in GBL 1700(4)(c). Rhode Island copies this definition."
+}

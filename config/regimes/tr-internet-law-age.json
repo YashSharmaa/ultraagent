@@ -1,0 +1,55 @@
+{
+  "id": "tr-internet-law-age",
+  "name": "Internet Law No. 5651, as amended by Law No. 7578, and the 2026 Regulation on child services and age verification by social network providers",
+  "jurisdictions": ["TR"],
+  "subnational": [],
+  "type": "child_safety",
+  "status": "in_force",
+  "appliesWhen": "Bars social network providers from serving under-15s, with verification through an e-Government token. A social network provider is reported as one that enables users to create, view or share content for social interaction. A one-to-one assistant is likely not one (a reading). No list of covered services exists, so group or sharing features could change the answer. Telegram and WhatsApp may be covered as platforms, which would affect them rather than us.",
+  "applicabilityConfidence": "low",
+  "effectiveDates": [
+    {
+      "what": "Regulation published in Official Gazette 33396",
+      "date": "2026-10-10",
+      "source": "https://www.ozdagistanliekici.com/no-access-under-15-turkiyes-new-age-verification-regime-for-social-network-platforms/"
+    },
+    {
+      "what": "Applies to new accounts",
+      "date": "2026-11-01",
+      "source": "https://www.biometricupdate.com/202610/turkiyes-age-assurance-law-sets-minimum-age-of-15-for-having-social-media-accounts"
+    },
+    {
+      "what": "Existing accounts must be verified",
+      "date": "2027-03-31",
+      "source": "https://www.biometricupdate.com/202610/turkiyes-age-assurance-law-sets-minimum-age-of-15-for-having-social-media-accounts"
+    }
+  ],
+  "obligations": [
+    {
+      "id": "not-a-social-network-position",
+      "category": "age",
+      "summary": "Keep a written position that we are not a social network provider. Our 18+ rule is stricter than the 15 limit, and the state token is not offered to us on what was read.",
+      "requirement": "No public feeds or profile sharing in Türkiye without counsel. Counsel confirms the position.",
+      "deadline": null,
+      "kind": "document",
+      "suggestedControl": "feature.no_social_sharing",
+      "blocksLive": false,
+      "source": "https://gun.av.tr/insights/updates/recent-amendments-to-the-internet-law-numbered-5651-concerning-social-media-and-game-platforms",
+      "retrieved": "2026-11-04",
+      "confidence": "low",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    }
+  ],
+  "retention": {
+    "minimum": null,
+    "maximum": null,
+    "notes": ""
+  },
+  "penalties": "Reported as bandwidth throttling and fines under Law 5651: not verified on this pass.",
+  "notes": "Not in earlier reports. One report lists WhatsApp and Telegram among covered platforms, and it could not be confirmed. Regulation text was not read: Turkish firm notes only."
+}

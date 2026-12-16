@@ -1,0 +1,7 @@
+# The code machine's matplotlib defaults (decision HX55), named by MATPLOTLIBRC.
+# Charts draw off-screen, and a label in an Indian script falls back from
+# DejaVu Sans to the Noto font for its script instead of rendering as boxes.
+backend: Agg
+# Fallback runs through font.family itself; the generic sans-serif alias stops at its first font.
+font.family: DejaVu Sans, Noto Sans, Noto Sans Devanagari, Noto Sans Bengali, Noto Sans Tamil, Noto Sans Telugu, Noto Sans Kannada, Noto Sans Gujarati, Noto Sans Malayalam, Noto Sans Gurmukhi, Noto Sans Oriya, Liberation Sans
+savefig.dpi: 150

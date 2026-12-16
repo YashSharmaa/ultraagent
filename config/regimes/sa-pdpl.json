@@ -1,0 +1,228 @@
+{
+  "id": "sa-pdpl",
+  "name": "Personal Data Protection Law (Royal Decree M/19, amended M/148), Implementing Regulation, and Regulation on Personal Data Transfer outside the Kingdom",
+  "jurisdictions": ["SA"],
+  "subnational": [],
+  "type": "privacy",
+  "status": "in_force",
+  "appliesWhen": "Applies to any processing in the Kingdom by any means, 'including the Processing of Personal Data related to individuals residing in the Kingdom by any means from any party outside the Kingdom'. SDAIA says residing is not limited by citizenship, status or duration. So a US deployment serving people in Saudi Arabia is covered.",
+  "applicabilityConfidence": "high",
+  "effectiveDates": [
+    {
+      "what": "Law in force (enforcement from one year later)",
+      "date": "2023-09-14",
+      "source": "https://www.dlapiperdataprotection.com/index.html?t=law&c=SA"
+    },
+    {
+      "what": "Updated Transfer Regulation and standard clauses",
+      "date": "2024-09-01",
+      "source": "https://insightplus.bakermckenzie.com/bm/data-technology/saudi-arabia-updates-data-transfer-regulations-and-introduces-the-first-set-of-standard-contractual-clauses"
+    }
+  ],
+  "obligations": [
+    {
+      "id": "transfer-safeguard-and-assessment",
+      "category": "cross_border",
+      "summary": "With no adequacy list found, transfers rest on SDAIA standard clauses, binding common rules, certification or binding codes of conduct (Art 5). Art 6 allows necessity for a contract with the data subject where safeguards cannot be used. A risk assessment is required for transfers under Art 5 or 6, and for continuous or large-scale sensitive data. Transfers must be limited to the minimum, using data maps, and stop if risk is high.",
+      "requirement": "Sign SDAIA clauses unchanged with each vendor. Importer submits to Saudi jurisdiction, so check vendor willingness. Written risk assessment and data map per route. Kill switch on the route.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": "transfer.register",
+      "blocksLive": true,
+      "source": "https://sdaia.gov.sa/en/SDAIA/about/Documents/ImplementingRegulation.pdf",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "art11-consent-and-notice",
+      "category": "consent",
+      "summary": "Consent or another lawful ground, and notice at collection under Art 4. Withdrawal must be possible (Art 12).",
+      "requirement": "Notice in Arabic and English. Consent ledger. Withdrawal in chat.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "consent.ledger",
+      "blocksLive": true,
+      "source": "https://sdaia.gov.sa/en/SDAIA/about/Documents/ImplementingRegulation.pdf",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "unmet",
+        "supportedBy": "consent.ledger",
+        "note": "The flow and its wording are in English only for now, and this asks for more than that."
+      }
+    },
+    {
+      "id": "art3-rights-30-days",
+      "category": "rights",
+      "summary": "Act on requests within 30 days, with one 30-day extension on notice for disproportionate effort.",
+      "requirement": "Rights in chat with the timer.",
+      "deadline": "30 days, extendable by 30",
+      "kind": "automatable",
+      "suggestedControl": "rights.request_timer",
+      "blocksLive": true,
+      "source": "https://sdaia.gov.sa/en/SDAIA/about/Documents/ImplementingRegulation.pdf",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "unmet",
+        "supportedBy": "rights.request_timer",
+        "note": "The flow and its wording are in English only for now, and this asks for more than that."
+      },
+      "requestClock": {
+        "amount": 30,
+        "unit": "calendar_days",
+        "words": "30 days, extendable by 30."
+      }
+    },
+    {
+      "id": "art24-breach-72h",
+      "category": "breach",
+      "summary": "Notify SDAIA within 72 hours of becoming aware, if the incident may cause harm. Tell individuals without undue delay where required.",
+      "requirement": "Incident entry. Use the National Data Governance portal. Draft amendments would drop the harm threshold, so treat all as notifiable.",
+      "deadline": "72 hours",
+      "kind": "automatable",
+      "suggestedControl": "incident.deadline_engine",
+      "blocksLive": true,
+      "source": "https://sdaia.gov.sa/en/SDAIA/about/Documents/ImplementingRegulation.pdf",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      },
+      "clocks": [
+        {
+          "to": "SDAIA",
+          "amount": 72,
+          "unit": "hours",
+          "words": "Within 72 hours of becoming aware, if the incident may cause harm",
+          "from": "discovery"
+        },
+        {
+          "to": "Affected people",
+          "amount": null,
+          "unit": null,
+          "words": "Without undue delay where required",
+          "from": "discovery"
+        }
+      ]
+    },
+    {
+      "id": "art25-impact-assessment",
+      "category": "record_keeping",
+      "summary": "Written assessment for sensitive data, linking data from different sources, new technologies, continuous monitoring and automated decisions. Our agent hits several (a reading).",
+      "requirement": "Saudi section of the DPIA before launch.",
+      "deadline": "Before processing",
+      "kind": "document",
+      "suggestedControl": null,
+      "blocksLive": true,
+      "source": "https://sdaia.gov.sa/en/SDAIA/about/Documents/ImplementingRegulation.pdf",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "unmet"
+      }
+    },
+    {
+      "id": "art28-29-marketing",
+      "category": "marketing",
+      "summary": "Marketing needs consent, documented so it can be verified, with the sender identified and an opt-out at least as easy as opt-in. Sensitive data may not be used for marketing even with consent, per SDAIA's guide.",
+      "requirement": "Promotional off without consent row. Stop at once. Health and similar data never reach promotion.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "promo.written_optin_gate",
+      "blocksLive": true,
+      "source": "https://sdaia.gov.sa/en/SDAIA/about/Documents/ImplementingRegulation.pdf",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "automated",
+        "control": "promo.off"
+      }
+    },
+    {
+      "id": "art32-dpo",
+      "category": "representative",
+      "summary": "A DPO is needed if primary activities need regular, large-scale monitoring or core activities consist of sensitive data. May be an external contractor.",
+      "requirement": "Counsel decides whether we fit. Plan on appointing one.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": true,
+      "source": "https://sdaia.gov.sa/en/SDAIA/about/Documents/ImplementingRegulation.pdf",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "art33-records-5-years",
+      "category": "record_keeping",
+      "summary": "Keep the record of processing during processing and five years after it ends, including transfers.",
+      "requirement": "Generated records with a five-year tail, surviving erasure of the person's key.",
+      "deadline": "5 years after processing ends",
+      "kind": "automatable",
+      "suggestedControl": "ropa.generated",
+      "blocksLive": true,
+      "source": "https://sdaia.gov.sa/en/SDAIA/about/Documents/ImplementingRegulation.pdf",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "unmet"
+      }
+    },
+    {
+      "id": "art34-national-register",
+      "category": "registration",
+      "summary": "SDAIA sets who must register in the National Register of Controllers. DLA says in practice most controllers must.",
+      "requirement": "Check the current rules with counsel, then register. No local representative duty appears in the Regulation read (0 hits).",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": true,
+      "source": "https://www.dlapiperdataprotection.com/index.html?t=law&c=SA",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    }
+  ],
+  "retention": {
+    "minimum": "Records of processing: processing period plus 5 years (Art 33)",
+    "maximum": null,
+    "notes": "Destroy data when the purpose ends unless a law requires keeping it. This sits alongside erasure: keep the record, not the content."
+  },
+  "penalties": "Up to SAR 5M, or a warning. Disclosing sensitive data with intent to harm or gain: up to 2 years and/or SAR 3M. Reports of 48 SDAIA decisions come from vendor blogs and are unverified (L).",
+  "notes": "Representative conflict: a 2021 note says foreign controllers must appoint one, deferred up to five years. The 2023 amendment, Regulation and SDAIA guide searched show no such duty. For counsel. No AI statute: SDAIA's Generative AI Guidelines are non-binding, and a draft Responsible AI Policy closed consultation on 2026-05-03 (DLA, 2026-06-19). See sa-pdpl-draft-2026."
+}

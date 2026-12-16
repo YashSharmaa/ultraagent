@@ -1,0 +1,110 @@
+{
+  "id": "kr-ai-basic-act",
+  "name": "Framework Act on AI Development and Trust (AI Basic Act) and Enforcement Decree",
+  "jurisdictions": ["KR"],
+  "subnational": [],
+  "type": "ai",
+  "status": "in_force",
+  "appliesWhen": "In force 2026-01-22. Reaches AI systems outside Korea that affect Korean users or markets (Cooley), and foreign operators serving Korean users per the ministry (Newsis). We are an 'AI use business' and a generative AI business operator. MSIT defers fact-finding and fines for at least a year, except for serious harm.",
+  "applicabilityConfidence": "high",
+  "effectiveDates": [
+    {
+      "what": "Act and Decree in force",
+      "date": "2026-01-22",
+      "source": "https://www.cooley.com/news/insight/2026/2026-01-27-south-koreas-ai-basic-act-overview-and-key-takeaways"
+    },
+    {
+      "what": "Earliest possible end of grace period, minimum one year, end date not fixed",
+      "date": "2027-01-22",
+      "source": "https://www.trade.gov/market-intelligence/south-korea-ai-basic-act"
+    }
+  ],
+  "obligations": [
+    {
+      "id": "advance-generative-ai-notice",
+      "category": "ai_transparency",
+      "summary": "Art 31: tell users in advance that the service runs on generative AI, by terms, contract or service screen. Exempt where it is obvious from name or screen, or for internal use.",
+      "requirement": "First-message disclosure and contact name '(AI)', plus Korean terms. Do not lean on the 'obvious' exemption.",
+      "deadline": "Before use",
+      "kind": "automatable",
+      "suggestedControl": "disclosure.engine",
+      "blocksLive": true,
+      "source": "https://shinkim.com/kor/media/newsletter/pdf/3114",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "unmet",
+        "supportedBy": "disclosure.engine",
+        "note": "The first message and the contact name are built. The Korean terms are not."
+      }
+    },
+    {
+      "id": "external-output-label",
+      "category": "ai_transparency",
+      "summary": "Art 31 and Decree Art 23: label output as AI-generated. Inside the service, a notice before or during use is enough with no per-output label. Output leaving the service by download or sharing needs a visible or machine-readable mark, with text allowed a notice at provision. Deepfakes need a clearly perceivable mark.",
+      "requirement": "Third-party messages and shared files the agent sends carry 'I'm an AI assistant for [User]' in Korean. Any generated image or audio gets a visible mark.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "label.third_party_output",
+      "blocksLive": true,
+      "source": "https://www.newsis.com/view/NISX20260121_0003485509",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel",
+        "supportedBy": "disclosure.third_party_label"
+      }
+    },
+    {
+      "id": "high-impact-self-check",
+      "category": "sector",
+      "summary": "Art 33: review in advance whether a service is high-impact AI, such as hiring or lending. Those services carry risk management, explanation, human oversight, and 5-year document retention.",
+      "requirement": "One-page record that the agent is not high-impact. Block use as a decision tool for hiring or credit in KR. MSIT confirmation is available on request.",
+      "deadline": null,
+      "kind": "document",
+      "suggestedControl": "safety.kr_high_impact_check",
+      "blocksLive": false,
+      "source": "https://shinkim.com/kor/media/newsletter/pdf/3114",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "domestic-agent-threshold",
+      "category": "representative",
+      "summary": "A foreign operator with no Korean address must appoint a domestic agent at prior-year revenue of KRW 1T or more, AI service revenue of KRW 10B or more, or average 1M daily Korean users over three months, or after being fined for ignoring a suspension or corrective order.",
+      "requirement": "Watch list on revenue and user count.",
+      "deadline": null,
+      "kind": "document",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "https://shinkim.com/kor/media/newsletter/pdf/3114",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "unmet"
+      }
+    }
+  ],
+  "retention": {
+    "minimum": null,
+    "maximum": null,
+    "notes": "5-year records for high-impact safety measures only."
+  },
+  "penalties": "Up to KRW 30M for failing notice or a domestic agent, and corrective orders for labelling (Art 40(3), Art 43). MSIT can suspend a service that threatens safety.",
+  "notes": "Newsis and Sejong read in Korean. Final MSIT guideline text not read: one source says some subordinate notices started 2026-07-21 (search extract), conflicting with others. One source mentions a domestic agent filing date around 31 October, unverified."
+}

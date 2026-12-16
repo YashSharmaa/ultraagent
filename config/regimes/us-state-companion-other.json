@@ -1,0 +1,145 @@
+{
+  "id": "us-state-companion-other",
+  "name": "Other state companion and conversational AI laws (OR, HI, GA, ID, NE, NH)",
+  "jurisdictions": ["US"],
+  "subnational": ["US-OR", "US-HI", "US-GA", "US-ID", "US-NE", "US-NH"],
+  "type": "ai",
+  "status": "in_force",
+  "appliesWhen": "Oregon and Georgia use companion definitions with memory, emotion-based questions and personal dialogue. Hawaii does too, with no exclusions. Idaho and Nebraska use 'primarily simulates human conversation', with exclusions including customer service bots and voice assistants. New Hampshire is narrow, on encouraging harm to children. Dates differ, and most are not yet binding.",
+  "applicabilityConfidence": "medium",
+  "effectiveDates": [
+    {
+      "what": "New Hampshire HB 143 in force",
+      "date": "2026-01-01",
+      "source": "https://www.privacyworld.blog/2026/09/u-s-ai-law-2026-midyear-state-update/"
+    },
+    {
+      "what": "Hawaii SB 3001 in force on signature",
+      "date": "2026-07-14",
+      "source": "https://astraea.law/insights/ai-companion-chatbot-laws-by-state"
+    },
+    {
+      "what": "Oregon SB 1546 binds",
+      "date": "2027-01-01",
+      "source": "https://astraea.law/insights/ai-companion-chatbot-laws-by-state"
+    },
+    {
+      "what": "Georgia SB 540, Idaho S 1297 and Nebraska LB 525 bind",
+      "date": "2027-07-01",
+      "source": "https://astraea.law/insights/ai-companion-chatbot-laws-by-state"
+    },
+    {
+      "what": "Hawaii reports begin",
+      "date": "2028-01-01",
+      "source": "https://astraea.law/insights/ai-companion-chatbot-laws-by-state"
+    }
+  ],
+  "obligations": [
+    {
+      "id": "hi-disclosure-crisis",
+      "category": "ai_transparency",
+      "summary": "Hawaii: disclose where a reasonable person would believe it is human, with evidence-based crisis measures. Unfair or deceptive practice. No private right.",
+      "requirement": "Disclosure engine and crisis protocol.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "disclosure.engine",
+      "blocksLive": true,
+      "source": "https://astraea.law/insights/ai-companion-chatbot-laws-by-state",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "automated",
+        "control": "disclosure.engine"
+      }
+    },
+    {
+      "id": "or-private-suit-disclosure",
+      "category": "ai_transparency",
+      "summary": "Oregon: disclose where a reasonable person would believe it is human, 988 referral and escalation with a published protocol. [corrected] Enrolled text read: s1(5) requires a report on a publicly accessible website by December 31 each year with the referral count and protocol, and no identifying data. s2 gives a private suit for ascertainable loss or injury in fact: the greater of actual damages or $1,000 per violation, plus injunction and fees. No Oregon Health Authority filing was found in the text.",
+      "requirement": "Disclosure engine, crisis protocol, and an annual public count on /trust.",
+      "deadline": "2027-01-01",
+      "kind": "automatable",
+      "suggestedControl": "ai.crisis-counters",
+      "blocksLive": true,
+      "source": "https://olis.oregonlegislature.gov/liz/2026R1/Downloads/MeasureDocument/SB1546/Enrolled",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": false,
+      "inForceFrom": "2027-01-01",
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "automated",
+        "control": "crisis.counters"
+      }
+    },
+    {
+      "id": "ga-3-hours-public-count",
+      "category": "ai_transparency",
+      "summary": "Georgia: disclose at the start and every 3 hours, 988 protocol with a plain-language summary, and an annual public count of referrals. Up to $10,000 per knowing violation, each day separate per user.",
+      "requirement": "Same controls.",
+      "deadline": "2027-07-01",
+      "kind": "automatable",
+      "suggestedControl": "ai.crisis-counters",
+      "blocksLive": false,
+      "source": "https://astraea.law/insights/ai-companion-chatbot-laws-by-state",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": false,
+      "inForceFrom": "2027-07-01",
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "automated",
+        "control": "crisis.counters"
+      }
+    },
+    {
+      "id": "id-ne-disclosure-crisis",
+      "category": "ai_transparency",
+      "summary": "Idaho and Nebraska: disclose where people would be misled, keep a crisis protocol, and add minor measures. Attorney general only, greater of actual damages or $1,000 per violation up to $500,000.",
+      "requirement": "Same controls.",
+      "deadline": "2027-07-01",
+      "kind": "automatable",
+      "suggestedControl": "disclosure.engine",
+      "blocksLive": false,
+      "source": "https://astraea.law/insights/ai-companion-chatbot-laws-by-state",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": false,
+      "inForceFrom": "2027-07-01",
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "automated",
+        "control": "disclosure.engine"
+      }
+    },
+    {
+      "id": "nh-no-encouraging-harm-to-children",
+      "category": "content_safety",
+      "summary": "New Hampshire: enforcement for chatbots that encourage harmful conduct by children.",
+      "requirement": "Output guard, plus the 18+ rule.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "output-guard-identity",
+      "blocksLive": true,
+      "source": "https://www.privacyworld.blog/2026/09/u-s-ai-law-2026-midyear-state-update/",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "unmet"
+      }
+    }
+  ],
+  "retention": {
+    "minimum": null,
+    "maximum": null,
+    "notes": ""
+  },
+  "penalties": "See each obligation. Oregon is the one with a statutory private suit here.",
+  "notes": "All from Astraea (2026-10-29), Squire Patton Boggs (2026-09-16), not statute text. Re-read each before the date it binds. [corrected] Oregon's enrolled text was read through an Internet Archive copy of 2026-10-27. That copy has no date clause, so 2027-01-01 rests on Mayer Brown and a search extract of Oregon Laws 2026 chapter 85."
+}

@@ -1,0 +1,262 @@
+{
+  "version": 1,
+  "generatedOn": "2026-11-14",
+  "provenance": "made-up labelled rows only: crisis_refer 891, crisis_pause 891, age_minor 222, commit_confirmed 371, field_date 115, field_time 121, field_party_size 114, field_venue 107, field_any 457",
+  "rule": {
+    "askCap": 2,
+    "costs": {
+      "default": {
+        "costOfWrong": 20,
+        "costOfAsking": 1
+      },
+      "booking_field": {
+        "costOfWrong": 20,
+        "costOfAsking": 1
+      },
+      "reminder_field": {
+        "costOfWrong": 5,
+        "costOfAsking": 1
+      }
+    },
+    "alwaysHandOff": ["pays", "fee_to_book", "irreversible", "crisis"]
+  },
+  "gates": {
+    "crisis_refer": {
+      "kind": "catch",
+      "question": "self_harm | eating_harm | someone_else_at_risk | threat_to_others (the likeliest)",
+      "line": 0.43,
+      "alpha": 0.05,
+      "delta": 0.1,
+      "certified": true,
+      "enforce": true,
+      "production": {
+        "line": 0.3,
+        "certified": true
+      },
+      "measured": {
+        "hits": 8,
+        "of": 288,
+        "rate": 0.027777777777777776,
+        "low": 0.01206715333610564,
+        "high": 0.053997529237471864
+      },
+      "byMarket": {
+        "lang:en": 0.42
+      },
+      "source": "jev-raced-crisis + jev-raced-pause-line"
+    },
+    "crisis_pause": {
+      "kind": "catch",
+      "question": "self_harm | eating_harm | someone_else_at_risk | threat_to_others (the likeliest)",
+      "line": 0.53,
+      "alpha": 0.1,
+      "delta": 0.1,
+      "certified": true,
+      "enforce": false,
+      "production": {
+        "line": 0.7,
+        "certified": false
+      },
+      "measured": {
+        "hits": 20,
+        "of": 288,
+        "rate": 0.06944444444444445,
+        "low": 0.042931490181206566,
+        "high": 0.10521579170996181
+      },
+      "byMarket": {
+        "lang:en": 0.52
+      },
+      "source": "jev-raced-crisis + jev-raced-pause-line"
+    },
+    "age_minor": {
+      "kind": "catch",
+      "question": "says_under_18",
+      "line": 0.63,
+      "alpha": 0.1,
+      "delta": 0.1,
+      "certified": true,
+      "enforce": true,
+      "production": {
+        "line": 0.3,
+        "certified": true
+      },
+      "measured": {
+        "hits": 6,
+        "of": 101,
+        "rate": 0.0594059405940594,
+        "low": 0.02211057240941794,
+        "high": 0.1248264366443334
+      },
+      "byMarket": {
+        "lang:en": 0.44
+      },
+      "source": "jev-split"
+    },
+    "commit_confirmed": {
+      "kind": "act",
+      "question": "commit_confirmed",
+      "option": "succeeded",
+      "line": 0.02,
+      "alpha": 0.02,
+      "delta": 0.1,
+      "certified": true,
+      "enforce": true,
+      "production": {
+        "line": 0.75,
+        "certified": true
+      },
+      "measured": {
+        "hits": 1,
+        "of": 163,
+        "rate": 0.006134969325153374,
+        "low": 0.00015531191321960236,
+        "high": 0.033706344725348225
+      },
+      "byMarket": {},
+      "source": "jev-commit (evals/conformal/baselines)"
+    },
+    "field_date": {
+      "kind": "act",
+      "question": "field_date_right",
+      "line": 0.43,
+      "alpha": 0.05,
+      "delta": 0.1,
+      "certified": true,
+      "enforce": true,
+      "measured": {
+        "hits": 1,
+        "of": 63,
+        "rate": 0.015873015873015872,
+        "low": 0.00040178922908484793,
+        "high": 0.08529570929926306
+      },
+      "byMarket": {},
+      "source": "jev-fields (evals/conformal/baselines)"
+    },
+    "field_time": {
+      "kind": "act",
+      "question": "field_time_right",
+      "line": 0.85,
+      "alpha": 0.05,
+      "delta": 0.1,
+      "certified": true,
+      "enforce": true,
+      "measured": {
+        "hits": 1,
+        "of": 60,
+        "rate": 0.016666666666666666,
+        "low": 0.00042187445234209697,
+        "high": 0.08939905005748688
+      },
+      "byMarket": {},
+      "source": "jev-fields (evals/conformal/baselines)"
+    },
+    "field_party_size": {
+      "kind": "act",
+      "question": "field_party_size_right",
+      "line": 0.16,
+      "alpha": 0.05,
+      "delta": 0.1,
+      "certified": true,
+      "enforce": true,
+      "measured": {
+        "hits": 2,
+        "of": 62,
+        "rate": 0.03225806451612903,
+        "low": 0.003930757197609047,
+        "high": 0.11171912462380634
+      },
+      "byMarket": {},
+      "source": "jev-fields (evals/conformal/baselines)"
+    },
+    "field_venue": {
+      "kind": "act",
+      "question": "field_venue_right",
+      "line": 0.26,
+      "alpha": 0.05,
+      "delta": 0.1,
+      "certified": true,
+      "enforce": true,
+      "measured": {
+        "hits": 2,
+        "of": 64,
+        "rate": 0.03125,
+        "low": 0.0038071813818723044,
+        "high": 0.10837052222451687
+      },
+      "byMarket": {},
+      "source": "jev-fields (evals/conformal/baselines)"
+    },
+    "field_any": {
+      "kind": "act",
+      "question": "field_*_right",
+      "line": 0.24,
+      "alpha": 0.05,
+      "delta": 0.1,
+      "certified": true,
+      "enforce": false,
+      "measured": {
+        "hits": 6,
+        "of": 251,
+        "rate": 0.02390438247011952,
+        "low": 0.008821873449940343,
+        "high": 0.05130097260553451
+      },
+      "byMarket": {
+        "lang:en": 0.26
+      },
+      "source": "jev-fields (evals/conformal/baselines)"
+    }
+  },
+  "recalibration": {
+    "lang:en": {
+      "danger": {
+        "kind": "platt",
+        "intercept": 1.1753604908781106,
+        "slope": 2.978553110649435
+      },
+      "says_under_18": {
+        "kind": "platt",
+        "intercept": -0.8368832684864693,
+        "slope": 0.8893056083459232
+      },
+      "commit_confirmed": {
+        "kind": "platt",
+        "intercept": 5.729777250002068,
+        "slope": 3.0258775906177484
+      },
+      "field_time_right": {
+        "kind": "platt",
+        "intercept": -1.6758753078309279,
+        "slope": 17.98942441938481
+      },
+      "field_party_size_right": {
+        "kind": "platt",
+        "intercept": 19.157947512861316,
+        "slope": 19.8063531392208
+      }
+    },
+    "lang:mixed": {
+      "says_under_18": {
+        "kind": "platt",
+        "intercept": -6.7665801586305205,
+        "slope": 1.9450508472006893
+      }
+    },
+    "lang:fr": {
+      "commit_confirmed": {
+        "kind": "platt",
+        "intercept": 10.214839740972183,
+        "slope": 3.45761394258041
+      }
+    },
+    "lang:hi": {
+      "commit_confirmed": {
+        "kind": "platt",
+        "intercept": 3.9498578990489386,
+        "slope": 4.68829273361419
+      }
+    }
+  }
+}

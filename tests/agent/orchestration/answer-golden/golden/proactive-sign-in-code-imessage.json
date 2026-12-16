@@ -1,0 +1,64 @@
+{
+  "wire": [
+    {
+      "to": "linq",
+      "method": "GET",
+      "path": "/api/partner/v3/chats/<chat>",
+      "body": null,
+      "files": []
+    },
+    {
+      "to": "linq",
+      "method": "GET",
+      "path": "/api/partner/v3/phone_numbers",
+      "body": null,
+      "files": []
+    },
+    {
+      "to": "linq",
+      "method": "POST",
+      "path": "/api/partner/v3/chats/<chat>/messages",
+      "body": {
+        "message": {
+          "parts": [
+            {
+              "type": "text",
+              "value": "Your UltraAgent sign-in code is 550 931. It works for 10 minutes. Don't share it with anyone: I'll never ask you for it."
+            }
+          ],
+          "idempotency_key": "<tok hex64-1>"
+        }
+      },
+      "files": []
+    }
+  ],
+  "messages": [
+    {
+      "direction": "out",
+      "status": "sent",
+      "idempotencyKey": "proactive:sign-in:<key>",
+      "body": "Your UltraAgent sign-in code is 550 931. It works for 10 minutes. Don't share it with anyone: I'll never ask you for it.",
+      "cutAt": null,
+      "offer": null,
+      "attempt": null,
+      "providerMessageId": "<id-1>",
+      "laterProviderMessageIds": null
+    }
+  ],
+  "offers": [],
+  "resultSets": [],
+  "made": [],
+  "reactions": [],
+  "ledger": [
+    {
+      "call": "require",
+      "type": "send.proactive",
+      "effectClass": "irreversible",
+      "reasonCode": "result",
+      "dedupeKey": "send.proactive:sign-in:<key>"
+    }
+  ],
+  "asked": [],
+  "returned": true,
+  "failures": []
+}

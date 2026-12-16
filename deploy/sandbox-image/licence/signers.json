@@ -1,0 +1,5 @@
+{
+  "schema": 1,
+  "description": "Who may sign licence/allowlist.json (decision HX11): counsel's Ed25519 public keys, added in a reviewed change. Empty until counsel gives one, so the allow-list stands unsigned and its 'permissive' and 'copyleft' licences pass at internal only. Counsel makes a key with `openssl genpkey -algorithm ed25519 -out counsel.pem`, sends `openssl pkey -in counsel.pem -pubout`, and signs with `node deploy/sandbox-image/tools/cli.ts sign --key counsel.pem --signer <id>`, which writes licence/allowlist.sig.json over the file's exact bytes.",
+  "signers": []
+}

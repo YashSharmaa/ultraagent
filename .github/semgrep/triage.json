@@ -1,0 +1,209 @@
+{
+  "about": "Every Semgrep finding on this tree that is not fixed, with why (decision EV12). scripts/semgrep-gate.ts fails on a finding not here, on a count that differs, and on an entry nothing matches any more, so this list only shrinks.",
+  "unscanned": [
+    {
+      "path": "scripts/gate/parallel-gate.sh",
+      "reason": "A zsh script (zsh-only expansions, glob qualifiers and array forms) that Semgrep's bash grammar cannot parse from its first line. It is the developers' release-gate runner, started by hand on a developer's machine; the product never runs it. Its sibling scripts are read in part and scanned (decision GTM23)."
+    }
+  ],
+  "findings": [
+    {
+      "rule": "direct-response-write",
+      "path": "scripts/lib/scenarios/app/front.ts",
+      "count": 1,
+      "reason": "False: the app lane's own proxy (pipeThrough), moved here from scripts/e2e-app.ts so its journey shares it, relays the fake Bot API's response to the server it started itself, or to the journey's app in the same process, on this machine. Nothing anyone sends reaches it, no page is written from a request, and it never runs in a deployment."
+    },
+    {
+      "rule": "direct-response-write",
+      "path": "scripts/e2e-async.ts",
+      "count": 1,
+      "reason": "False: a real-stack harness's own proxy (pipeThrough) relays the response of the server it built and started itself to its own scripted client on this machine. Nothing anyone sends reaches it, no page is written from a request, and it never runs in a deployment."
+    },
+    {
+      "rule": "direct-response-write",
+      "path": "scripts/e2e-automations.ts",
+      "count": 1,
+      "reason": "False: a real-stack harness's own proxy (pipeThrough) relays the response of the server it built and started itself to its own scripted client on this machine. Nothing anyone sends reaches it, no page is written from a request, and it never runs in a deployment."
+    },
+    {
+      "rule": "direct-response-write",
+      "path": "scripts/e2e-booking.ts",
+      "count": 1,
+      "reason": "False: a real-stack harness's own proxy (pipeThrough) relays the response of the server it built and started itself to its own scripted client on this machine. Nothing anyone sends reaches it, no page is written from a request, and it never runs in a deployment."
+    },
+    {
+      "rule": "direct-response-write",
+      "path": "scripts/e2e-browser.ts",
+      "count": 1,
+      "reason": "False: a real-stack harness's own proxy (pipeThrough) relays the response of the server it built and started itself to its own scripted client on this machine. Nothing anyone sends reaches it, no page is written from a request, and it never runs in a deployment."
+    },
+    {
+      "rule": "direct-response-write",
+      "path": "scripts/e2e-chains.ts",
+      "count": 1,
+      "reason": "False: a real-stack harness's own proxy (pipeThrough) relays the response of the server it built and started itself to its own scripted client on this machine. Nothing anyone sends reaches it, no page is written from a request, and it never runs in a deployment."
+    },
+    {
+      "rule": "direct-response-write",
+      "path": "scripts/e2e-connect.ts",
+      "count": 1,
+      "reason": "False: a real-stack harness's own proxy (pipeThrough) relays the response of the server it built and started itself to its own scripted client on this machine. Nothing anyone sends reaches it, no page is written from a request, and it never runs in a deployment."
+    },
+    {
+      "rule": "direct-response-write",
+      "path": "scripts/e2e-connectors.ts",
+      "count": 1,
+      "reason": "False: a real-stack harness's own proxy (pipeThrough) relays the response of the server it built and started itself to its own scripted client on this machine. Nothing anyone sends reaches it, no page is written from a request, and it never runs in a deployment."
+    },
+    {
+      "rule": "direct-response-write",
+      "path": "scripts/lib/scenarios/decide/front.ts",
+      "count": 1,
+      "reason": "False: the decide lane's own proxy (pipeThrough), moved here from scripts/e2e-decide.ts so its journey shares it, relays its fakes' responses to the server it started itself, or to the journey's app in the same process, on this machine. Nothing anyone sends reaches it, no page is written from a request, and it never runs in a deployment."
+    },
+    {
+      "rule": "direct-response-write",
+      "path": "scripts/e2e-documents.ts",
+      "count": 1,
+      "reason": "False: a real-stack harness's own proxy (pipeThrough) relays the response of the server it built and started itself to its own scripted client on this machine. Nothing anyone sends reaches it, no page is written from a request, and it never runs in a deployment."
+    },
+    {
+      "rule": "direct-response-write",
+      "path": "scripts/e2e-eq.ts",
+      "count": 1,
+      "reason": "False: a real-stack harness's own proxy (pipeThrough) relays the response of the server it built and started itself to its own scripted client on this machine. Nothing anyone sends reaches it, no page is written from a request, and it never runs in a deployment."
+    },
+    {
+      "rule": "direct-response-write",
+      "path": "scripts/e2e-errands.ts",
+      "count": 1,
+      "reason": "False: a real-stack harness's own proxy (pipeThrough) relays the response of the server it built and started itself to its own scripted client on this machine. Nothing anyone sends reaches it, no page is written from a request, and it never runs in a deployment."
+    },
+    {
+      "rule": "direct-response-write",
+      "path": "scripts/e2e-gate.ts",
+      "count": 1,
+      "reason": "False: a real-stack harness's own proxy (pipeThrough) relays the response of the server it built and started itself to its own scripted client on this machine. Nothing anyone sends reaches it, no page is written from a request, and it never runs in a deployment."
+    },
+    {
+      "rule": "direct-response-write",
+      "path": "scripts/e2e-groups.ts",
+      "count": 1,
+      "reason": "False: a real-stack harness's own proxy (pipeThrough) relays the response of the server it built and started itself to its own scripted client on this machine. Nothing anyone sends reaches it, no page is written from a request, and it never runs in a deployment."
+    },
+    {
+      "rule": "direct-response-write",
+      "path": "scripts/e2e-acceptance.ts",
+      "count": 1,
+      "reason": "False: a real-stack harness's own proxy (pipeThrough) relays the response of the server it built and started itself to its own scripted client on this machine. Nothing anyone sends reaches it, no page is written from a request, and it never runs in a deployment."
+    },
+    {
+      "rule": "direct-response-write",
+      "path": "scripts/e2e-live.ts",
+      "count": 1,
+      "reason": "False: a real-stack harness's own proxy (pipeThrough) relays the response of the server it built and started itself to its own scripted client on this machine. Nothing anyone sends reaches it, no page is written from a request, and it never runs in a deployment."
+    },
+    {
+      "rule": "direct-response-write",
+      "path": "scripts/e2e-market.ts",
+      "count": 1,
+      "reason": "False: a real-stack harness's own proxy (pipeThrough) relays the response of the server it built and started itself to its own scripted client on this machine. Nothing anyone sends reaches it, no page is written from a request, and it never runs in a deployment."
+    },
+    {
+      "rule": "direct-response-write",
+      "path": "scripts/e2e-monitors.ts",
+      "count": 1,
+      "reason": "False: a real-stack harness's own proxy (pipeThrough) relays the response of the server it built and started itself to its own scripted client on this machine. Nothing anyone sends reaches it, no page is written from a request, and it never runs in a deployment."
+    },
+    {
+      "rule": "direct-response-write",
+      "path": "scripts/e2e-people.ts",
+      "count": 1,
+      "reason": "False: a real-stack harness's own proxy (pipeThrough) relays the response of the server it built and started itself to its own scripted client on this machine. Nothing anyone sends reaches it, no page is written from a request, and it never runs in a deployment."
+    },
+    {
+      "rule": "direct-response-write",
+      "path": "scripts/e2e-protocols.ts",
+      "count": 1,
+      "reason": "False: a real-stack harness's own proxy (pipeThrough) relays the answers of its own fakes (the Bot API and a made-up agent) to the server it built and started itself, on this machine. Nothing anyone sends reaches it, no page is written from a request, and it never runs in a deployment."
+    },
+    {
+      "rule": "direct-response-write",
+      "path": "scripts/e2e-made.ts",
+      "count": 1,
+      "reason": "False: a real-stack harness's own proxy (pipeThrough) relays what its own fakes (the Bot API and the sound vendor) answered the server it built and started itself, on this machine. Nothing anyone sends reaches it, no page is written from a request, and it never runs in a deployment (decision HKC3)."
+    },
+    {
+      "rule": "direct-response-write",
+      "path": "scripts/e2e-real-sites.ts",
+      "count": 1,
+      "reason": "False: a real-stack harness's own proxy (pipeThrough) relays the response of the server it built and started itself to its own scripted client on this machine. Nothing anyone sends reaches it, no page is written from a request, and it never runs in a deployment."
+    },
+    {
+      "rule": "direct-response-write",
+      "path": "scripts/e2e-render.ts",
+      "count": 1,
+      "reason": "False: a real-stack harness's own proxy (pipeThrough) relays the response of the server it built and started itself to its own scripted client on this machine. Nothing anyone sends reaches it, no page is written from a request, and it never runs in a deployment."
+    },
+    {
+      "rule": "direct-response-write",
+      "path": "scripts/e2e-rights.ts",
+      "count": 1,
+      "reason": "False: a real-stack harness's own proxy (pipeThrough) relays the response of the server it built and started itself to its own scripted client on this machine. Nothing anyone sends reaches it, no page is written from a request, and it never runs in a deployment."
+    },
+    {
+      "rule": "direct-response-write",
+      "path": "scripts/e2e-speed.ts",
+      "count": 1,
+      "reason": "False: a real-stack harness's own proxy (pipeThrough) relays the response of the server it built and started itself to its own scripted client on this machine. Nothing anyone sends reaches it, no page is written from a request, and it never runs in a deployment."
+    },
+    {
+      "rule": "direct-response-write",
+      "path": "scripts/e2e-tasks.ts",
+      "count": 1,
+      "reason": "False: a real-stack harness's own proxy (pipeThrough) relays the response of the server it built and started itself to its own scripted client on this machine. Nothing anyone sends reaches it, no page is written from a request, and it never runs in a deployment."
+    },
+    {
+      "rule": "direct-response-write",
+      "path": "scripts/e2e-trips.ts",
+      "count": 1,
+      "reason": "False: a real-stack harness's own proxy (pipeThrough) relays the response of the server it built and started itself to its own scripted client on this machine. Nothing anyone sends reaches it, no page is written from a request, and it never runs in a deployment."
+    },
+    {
+      "rule": "direct-response-write",
+      "path": "scripts/e2e-work-apps.ts",
+      "count": 1,
+      "reason": "False: a real-stack harness's own proxy (pipeThrough) relays the response of the server it built and started itself to its own scripted client on this machine. Nothing anyone sends reaches it, no page is written from a request, and it never runs in a deployment."
+    },
+    {
+      "rule": "direct-response-write",
+      "path": "scripts/e2e-work.ts",
+      "count": 1,
+      "reason": "False: a real-stack harness's own proxy (pipeThrough) relays the response of the server it built and started itself to its own scripted client on this machine. Nothing anyone sends reaches it, no page is written from a request, and it never runs in a deployment."
+    },
+    {
+      "rule": "direct-response-write",
+      "path": "scripts/stress-run.ts",
+      "count": 1,
+      "reason": "False: a real-stack harness's own proxy (pipeThrough) relays the response of the server it built and started itself to its own scripted client on this machine. Nothing anyone sends reaches it, no page is written from a request, and it never runs in a deployment."
+    },
+    {
+      "rule": "express-res-sendfile",
+      "path": "agent/lib/documents/files.ts",
+      "count": 1,
+      "reason": "False: this is the channel port's sendFile, which sends the bytes of a file we made to the person's own chat, not Express's res.sendFile; the file is passed as a name, a media type and bytes, no file path is read and nothing is served over HTTP."
+    },
+    {
+      "rule": "express-res-sendfile",
+      "path": "agent/subagents/browser-agent/lib/proof.ts",
+      "count": 1,
+      "reason": "False: this is the channel port's sendFile, which sends a picture's bytes to the person's own chat, not Express's res.sendFile; no file path is read and nothing is served over HTTP."
+    },
+    {
+      "rule": "express-res-sendfile",
+      "path": "scripts/lib/scenarios/people/gifs.ts",
+      "count": 1,
+      "reason": "False: this is the channel port's sendFile, called by a lane's scenario on its own fake channel to hand a made GIF's bytes to a made-up chat, not Express's res.sendFile; no file path is read, nothing is served over HTTP, and it never runs in a deployment."
+    }
+  ]
+}

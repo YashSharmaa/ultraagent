@@ -1,0 +1,203 @@
+{
+  "id": "vn-pdpl",
+  "name": "Law on Personal Data Protection (91/2025/QH15) and Decree 356/2025",
+  "jurisdictions": ["VN"],
+  "subnational": [],
+  "type": "privacy",
+  "status": "in_force",
+  "appliesWhen": "Covers foreign parties directly involved in processing data of Vietnamese citizens and certain people of Vietnamese origin in Vietnam (Art 1(2)). Decree 356 is reported to include foreign entities wherever processing occurs. Storing on overseas servers or processing on overseas platforms counts as cross-border transfer (Art 20).",
+  "applicabilityConfidence": "high",
+  "effectiveDates": [
+    {
+      "what": "Law and Decree 356 in force",
+      "date": "2026-01-01",
+      "source": "https://www.vietnam-briefing.com/news/vietnam-personal-data-protection-regulation-decree-356.html/"
+    }
+  ],
+  "obligations": [
+    {
+      "id": "explicit-purpose-consent",
+      "category": "consent",
+      "summary": "Consent must be explicit, per purpose and provable, with silence not counting and pre-ticked boxes barred (Art 9, Decree 356).",
+      "requirement": "Vietnamese-language consent step per purpose with records.",
+      "deadline": "Before processing",
+      "kind": "automatable",
+      "suggestedControl": "consent.ledger",
+      "blocksLive": true,
+      "source": "https://english.luatvietnam.vn/dan-su/law-on-personal-data-protection-law-no-91-2025-qh15-405135-d1.html",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "unmet",
+        "supportedBy": "consent.ledger",
+        "note": "The flow and its wording are in English only for now, and this asks for more than that."
+      }
+    },
+    {
+      "id": "transfer-impact-dossier",
+      "category": "cross_border",
+      "summary": "File a cross-border transfer impact assessment dossier with the Ministry of Public Security within 60 days of the first transfer. The authority reviews in 15 days and can inspect yearly (Art 20).",
+      "requirement": "Prepare before launch. File within 60 days. Local counsel files.",
+      "deadline": "60 days from first transfer",
+      "kind": "legal_action",
+      "suggestedControl": "vn.cross_border_dossier",
+      "blocksLive": true,
+      "source": "https://english.luatvietnam.vn/dan-su/law-on-personal-data-protection-law-no-91-2025-qh15-405135-d1.html",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "processing-impact-dossier",
+      "category": "record_keeping",
+      "summary": "Prepare a processing impact assessment from the start of processing and submit within 60 days, per VILAF.",
+      "requirement": "Same counsel pack.",
+      "deadline": "60 days from start",
+      "kind": "legal_action",
+      "suggestedControl": "vn.processing_dossier",
+      "blocksLive": true,
+      "source": "https://www.vilaf.com.vn/blog/vietnams-new-personal-data-protection-decree-key-compliance-requirements-effective-immediately/",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "breach-72-hours",
+      "category": "breach",
+      "summary": "Notify the authority within 72 hours of discovering a breach that could harm state interests or data subjects. Biometric, location, and finance cases also go to data subjects in 72 hours.",
+      "requirement": "Incident clock for VN.",
+      "deadline": "72 hours",
+      "kind": "automatable",
+      "suggestedControl": "incident.clock.vn",
+      "blocksLive": true,
+      "source": "https://www.vilaf.com.vn/blog/vietnams-new-personal-data-protection-decree-key-compliance-requirements-effective-immediately/",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      },
+      "clocks": [
+        {
+          "to": "The data protection authority",
+          "amount": 72,
+          "unit": "hours",
+          "words": "Within 72 hours of discovering a breach that could harm state interests or data subjects",
+          "from": "discovery"
+        },
+        {
+          "to": "Affected people in biometric, location or finance cases",
+          "amount": 72,
+          "unit": "hours",
+          "words": "Within 72 hours",
+          "from": "discovery"
+        }
+      ]
+    },
+    {
+      "id": "request-response-times",
+      "category": "rights",
+      "summary": "Respond to requests within 2 business days, with fulfilment between 10 and 30 days by type, one extension allowed. Deletion in 20 days, extendable with third parties involved.",
+      "requirement": "Rights timer per request type for VN.",
+      "deadline": "2 business days; 10 to 30 days",
+      "kind": "automatable",
+      "suggestedControl": "rights.request_timer",
+      "blocksLive": true,
+      "source": "https://www.vilaf.com.vn/blog/vietnams-new-personal-data-protection-decree-key-compliance-requirements-effective-immediately/",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel",
+        "supportedBy": "rights.request_timer"
+      },
+      "requestClock": {
+        "amount": 2,
+        "unit": "business_days",
+        "words": "2 business days for some requests, 10 to 30 days for others. This holds the tightest."
+      }
+    },
+    {
+      "id": "dpo-or-department",
+      "category": "representative",
+      "summary": "Set up a data protection department or DPO with stated qualifications, outsourced allowed. Small enterprises and startups have a five-year grace from 2026-01-01 unless they process sensitive data directly, exceed 100,000 people or sell processing services. Whether a foreign startup qualifies is unclear.",
+      "requirement": "Counsel. An agent holding mail likely processes sensitive data.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": true,
+      "source": "https://www.vietnam-briefing.com/news/vietnam-personal-data-protection-regulation-decree-356.html/",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "advertising-consent",
+      "category": "marketing",
+      "summary": "Advertising using personal data needs consent, with a way to refuse and stop. Behavioural targeting needs consent (Art 28).",
+      "requirement": "Promotional off by default, written opt-in.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "promo.written_optin",
+      "blocksLive": true,
+      "source": "https://english.luatvietnam.vn/dan-su/law-on-personal-data-protection-law-no-91-2025-qh15-405135-d1.html",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "automated",
+        "control": "promo.off"
+      }
+    },
+    {
+      "id": "processing-services-status",
+      "category": "sector",
+      "summary": "VILAF says data processing service providers must be Vietnamese entities with a Ministry certificate. This could touch vendors, not obviously us.",
+      "requirement": "Counsel checks effect on OpenAI and relays as foreign processors.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "https://www.vilaf.com.vn/blog/vietnams-new-personal-data-protection-decree-key-compliance-requirements-effective-immediately/",
+      "retrieved": "2026-11-04",
+      "confidence": "low",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    }
+  ],
+  "retention": {
+    "minimum": null,
+    "maximum": null,
+    "notes": "Period suited to the purpose (Art 3(3)). Delete when purpose fulfilled (Art 14)."
+  },
+  "penalties": "Cross-border violations up to 5% of prior-year revenue, sources conflicting on global or Vietnamese revenue. Trading data up to 10 times the proceeds. Others up to VND 3B (Art 8).",
+  "notes": "Read through luatvietnam's English version, with Decree 356 only via firm notes. One secondary source says foreign organisations must designate a domestic representative: unverified. Telegram was ordered blocked on 2025-05-21: OONI shows it lifted on 2025-07-10, while a VPN vendor claims it continued. [corrected] Cybersecurity Law 2025 storage rules are now in the separate seed vn-cybersecurity-law."
+}

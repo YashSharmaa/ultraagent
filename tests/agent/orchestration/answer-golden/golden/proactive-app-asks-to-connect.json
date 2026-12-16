@@ -1,0 +1,58 @@
+{
+  "wire": [
+    {
+      "to": "telegram",
+      "method": "POST",
+      "path": "/bot<token>/sendMessage",
+      "body": {
+        "chat_id": "<chat>",
+        "link_preview_options": {
+          "is_disabled": true
+        },
+        "text": "The app at errands.kestrel-notes.example asks to connect to me for you, to hand me errands to look into and read how they're going.\n\nIt can never say yes for you: anything that sends, books, buys or changes something is still asked here. Didn't ask for this? Ignore it.",
+        "reply_markup": {
+          "inline_keyboard": [
+            [
+              {
+                "text": "Allow or don't allow",
+                "url": "https://app.example.test/oauth/allow/golden-allow-link"
+              }
+            ]
+          ]
+        }
+      },
+      "files": []
+    }
+  ],
+  "messages": [
+    {
+      "direction": "out",
+      "status": "sent",
+      "idempotencyKey": "proactive:mcp-consent:<key>:1796166000000",
+      "body": "The app at errands.kestrel-notes.example asks to connect to me for you, to hand me errands to look into and read how they're going. It can never say yes for you: anything that sends, books, buys or changes something is still asked here. Didn't ask for this? Ignore it.",
+      "cutAt": null,
+      "offer": null,
+      "attempt": null,
+      "providerMessageId": "<msg-1>",
+      "laterProviderMessageIds": null
+    }
+  ],
+  "offers": [],
+  "resultSets": [],
+  "made": [],
+  "reactions": [],
+  "ledger": [
+    {
+      "call": "require",
+      "type": "send.proactive",
+      "effectClass": "irreversible",
+      "reasonCode": "result",
+      "dedupeKey": "send.proactive:mcp-consent:<key>:1796166000000"
+    }
+  ],
+  "asked": [],
+  "returned": {
+    "outcome": "sent"
+  },
+  "failures": []
+}

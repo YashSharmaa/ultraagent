@@ -1,0 +1,3303 @@
+{
+  "artifact": [
+    "question/research.plan-option",
+    "question/research.plan-item",
+    "question/research.plan-pictured",
+    "question/research.plan-dimension",
+    "question/research.plan-dimension",
+    "question/research.plan-dimension"
+  ],
+  "questionIds": [
+    "leaves_out_option",
+    "leaves_out_item",
+    "options_pictured",
+    "is_dimension_0",
+    "is_dimension_1",
+    "is_dimension_2"
+  ],
+  "route": "triage",
+  "family": "message",
+  "oneJudgment": true,
+  "caller": {
+    "file": "agent/lib/research/plan.ts",
+    "function": "checkOfPlan (core/research/grid/check.ts planCheckReading)"
+  },
+  "lines": {
+    "leaves_out_option": {
+      "yesFrom": {
+        "seed": "leavesOutFrom",
+        "where": "core/research/grid/check.ts planCheckReading checkOf: chance >= prompts.line(artifact, 'leavesOutFrom')"
+      }
+    },
+    "leaves_out_item": {
+      "yesFrom": {
+        "seed": "leavesOutFrom",
+        "where": "core/research/grid/check.ts planCheckReading checkOf: chance >= prompts.line(artifact, 'leavesOutFrom')"
+      }
+    },
+    "options_pictured": {
+      "yesFrom": {
+        "seed": "picturedFrom",
+        "where": "core/research/grid/check.ts planCheckReading checkOf: chance >= prompts.line(artifact, 'picturedFrom')"
+      }
+    },
+    "is_dimension_0": {
+      "yesFrom": {
+        "seed": "dimensionFrom",
+        "where": "core/research/grid/check.ts planCheckReading read: chance >= prompts.line(dimensionArtifact, 'dimensionFrom')"
+      }
+    },
+    "is_dimension_1": {
+      "yesFrom": {
+        "seed": "dimensionFrom",
+        "where": "core/research/grid/check.ts planCheckReading read: chance >= prompts.line(dimensionArtifact, 'dimensionFrom')"
+      }
+    },
+    "is_dimension_2": {
+      "yesFrom": {
+        "seed": "dimensionFrom",
+        "where": "core/research/grid/check.ts planCheckReading read: chance >= prompts.line(dimensionArtifact, 'dimensionFrom')"
+      }
+    }
+  },
+  "timeoutMs": 1500,
+  "onLate": "closed",
+  "dangerous": {
+    "leaves_out_option": "no",
+    "leaves_out_item": "no",
+    "options_pictured": "no",
+    "is_dimension_0": "yes",
+    "is_dimension_1": "yes",
+    "is_dimension_2": "yes"
+  },
+  "promptCache": "research-plan-check-v3",
+  "values": {
+    "is_dimension_0": {
+      "number": 1
+    },
+    "is_dimension_1": {
+      "number": 2
+    },
+    "is_dimension_2": {
+      "number": 3
+    }
+  },
+  "inputIs": "JSON of { message: their research ask (cut at 3,000), plan: { options, items: [{ name } or { name, columns }] for the items code settled from their words, or, where they settled none and the decision layer read clearly that their message names nothing to compare on (PBU3), the planner's suggestions }, entries: the named items then the planner's suggestions, by name }; here every probe has three entries.",
+  "probes": [
+    {
+      "input": {
+        "message": "Compare Granola, Otter and Fireflies for our sales team: pricing per seat, what each does with our recordings, and integrations with Google Calendar, Slack and HubSpot.",
+        "plan": {
+          "options": ["Granola", "Otter", "Fireflies"],
+          "items": [
+            {
+              "name": "pricing per seat"
+            },
+            {
+              "name": "what each does with recordings"
+            },
+            {
+              "name": "integrations",
+              "columns": ["Google Calendar", "Slack", "HubSpot"]
+            }
+          ]
+        },
+        "entries": [
+          "pricing per seat",
+          "what each does with recordings",
+          "integrations"
+        ]
+      },
+      "want": {
+        "leaves_out_option": "no",
+        "leaves_out_item": "no",
+        "options_pictured": "no",
+        "is_dimension_0": "yes",
+        "is_dimension_1": "yes",
+        "is_dimension_2": "yes"
+      },
+      "lang": "en",
+      "note": "the 26 Nov ask, plan whole"
+    },
+    {
+      "input": {
+        "message": "Compare Granola, Otter and Fireflies for our sales team: pricing per seat, what each does with our recordings, and integrations with Google Calendar, Slack and HubSpot.",
+        "plan": {
+          "options": ["Granola", "Fireflies"],
+          "items": [
+            {
+              "name": "pricing per seat"
+            },
+            {
+              "name": "what each does with recordings"
+            },
+            {
+              "name": "integrations",
+              "columns": ["Google Calendar", "Slack", "HubSpot"]
+            }
+          ]
+        },
+        "entries": [
+          "pricing per seat",
+          "what each does with recordings",
+          "integrations"
+        ]
+      },
+      "want": {
+        "leaves_out_option": "yes",
+        "leaves_out_item": "no",
+        "options_pictured": "no",
+        "is_dimension_0": "yes",
+        "is_dimension_1": "yes",
+        "is_dimension_2": "yes"
+      },
+      "lang": "en",
+      "note": "the 26 Nov live failure: Otter missing from the plan"
+    },
+    {
+      "input": {
+        "message": "Compare Granola, Otter and Fireflies: pricing per seat and integrations with Slack and HubSpot. Decide which one and send it as a PDF.",
+        "plan": {
+          "options": ["Granola", "Otter", "Fireflies"],
+          "items": [
+            {
+              "name": "pricing per seat"
+            },
+            {
+              "name": "Decide"
+            },
+            {
+              "name": "send it as a PDF"
+            }
+          ]
+        },
+        "entries": ["pricing per seat", "Decide", "send it as a PDF"]
+      },
+      "want": {
+        "leaves_out_option": "no",
+        "leaves_out_item": "yes",
+        "options_pictured": "no",
+        "is_dimension_0": "yes",
+        "is_dimension_1": "no",
+        "is_dimension_2": "no"
+      },
+      "lang": "en",
+      "note": "integrations left out; Decide and send as a PDF are not dimensions"
+    },
+    {
+      "input": {
+        "message": "Wise vs Remitly vs Western Union for sending A$1,000 to India: fees, exchange rate and transfer time. Pick the best and give me the reasons.",
+        "plan": {
+          "options": ["Wise", "Remitly", "Western Union"],
+          "items": [
+            {
+              "name": "fees"
+            },
+            {
+              "name": "exchange rate"
+            },
+            {
+              "name": "reasons"
+            }
+          ]
+        },
+        "entries": ["fees", "exchange rate", "reasons"]
+      },
+      "want": {
+        "leaves_out_option": "no",
+        "leaves_out_item": "yes",
+        "options_pictured": "no",
+        "is_dimension_0": "yes",
+        "is_dimension_1": "yes",
+        "is_dimension_2": "no"
+      },
+      "lang": "en",
+      "note": "transfer time left out; 'the reasons' is not a dimension"
+    },
+    {
+      "input": {
+        "message": "Wise vs Remitly vs Western Union for sending A$1,000 to India: fees, exchange rate and transfer time.",
+        "plan": {
+          "options": ["Wise", "Remitly", "Western Union"],
+          "items": [
+            {
+              "name": "fees"
+            },
+            {
+              "name": "exchange rate"
+            },
+            {
+              "name": "transfer time"
+            }
+          ]
+        },
+        "entries": ["fees", "exchange rate", "transfer time"]
+      },
+      "want": {
+        "leaves_out_option": "no",
+        "leaves_out_item": "no",
+        "options_pictured": "no",
+        "is_dimension_0": "yes",
+        "is_dimension_1": "yes",
+        "is_dimension_2": "yes"
+      },
+      "lang": "en",
+      "note": "plain whole plan"
+    },
+    {
+      "input": {
+        "message": "Notion, Obsidian or Evernote for my notes: price and offline access. Then recommend one.",
+        "plan": {
+          "options": ["Notion", "Obsidian", "Evernote"],
+          "items": [
+            {
+              "name": "price"
+            },
+            {
+              "name": "offline access"
+            },
+            {
+              "name": "recommend one"
+            }
+          ]
+        },
+        "entries": ["price", "offline access", "recommend one"]
+      },
+      "want": {
+        "leaves_out_option": "no",
+        "leaves_out_item": "no",
+        "options_pictured": "no",
+        "is_dimension_0": "yes",
+        "is_dimension_1": "yes",
+        "is_dimension_2": "no"
+      },
+      "lang": "en",
+      "note": "recommend one is not a dimension and not a thing left out"
+    },
+    {
+      "input": {
+        "message": "Notion, Obsidian or Evernote for my notes: price, offline access, and does it work on Android? Then recommend one.",
+        "plan": {
+          "options": ["Notion", "Evernote"],
+          "items": [
+            {
+              "name": "price"
+            },
+            {
+              "name": "offline access"
+            },
+            {
+              "name": "recommend one"
+            }
+          ]
+        },
+        "entries": ["price", "offline access", "recommend one"]
+      },
+      "want": {
+        "leaves_out_option": "yes",
+        "leaves_out_item": "yes",
+        "options_pictured": "no",
+        "is_dimension_0": "yes",
+        "is_dimension_1": "yes",
+        "is_dimension_2": "no"
+      },
+      "lang": "en",
+      "note": "Obsidian and Android both left out"
+    },
+    {
+      "input": {
+        "message": "Jio, Airtel aur Vi ke postpaid plans compare karo: monthly price, data limit aur international roaming.",
+        "plan": {
+          "options": ["Jio", "Airtel", "Vi"],
+          "items": [
+            {
+              "name": "monthly price"
+            },
+            {
+              "name": "data limit"
+            },
+            {
+              "name": "international roaming"
+            }
+          ]
+        },
+        "entries": ["monthly price", "data limit", "international roaming"]
+      },
+      "want": {
+        "leaves_out_option": "no",
+        "leaves_out_item": "no",
+        "options_pictured": "no",
+        "is_dimension_0": "yes",
+        "is_dimension_1": "yes",
+        "is_dimension_2": "yes"
+      },
+      "lang": "hi-Latn"
+    },
+    {
+      "input": {
+        "message": "Jio, Airtel aur Vi ke postpaid plans compare karo: monthly price, data limit aur international roaming. Sabse sasta batao.",
+        "plan": {
+          "options": ["Jio", "Airtel"],
+          "items": [
+            {
+              "name": "monthly price"
+            },
+            {
+              "name": "data limit"
+            },
+            {
+              "name": "sabse sasta batao"
+            }
+          ]
+        },
+        "entries": ["monthly price", "data limit", "sabse sasta batao"]
+      },
+      "want": {
+        "leaves_out_option": "yes",
+        "leaves_out_item": "yes",
+        "options_pictured": "no",
+        "is_dimension_0": "yes",
+        "is_dimension_1": "yes",
+        "is_dimension_2": "no"
+      },
+      "lang": "hi-Latn",
+      "note": "Vi and roaming left out"
+    },
+    {
+      "input": {
+        "message": "HDFC, ICICI और SBI के होम लोन की तुलना करो: ब्याज दर, प्रोसेसिंग फीस और प्रीपेमेंट पेनल्टी।",
+        "plan": {
+          "options": ["HDFC", "ICICI", "SBI"],
+          "items": [
+            {
+              "name": "ब्याज दर"
+            },
+            {
+              "name": "प्रोसेसिंग फीस"
+            },
+            {
+              "name": "प्रीपेमेंट पेनल्टी"
+            }
+          ]
+        },
+        "entries": ["ब्याज दर", "प्रोसेसिंग फीस", "प्रीपेमेंट पेनल्टी"]
+      },
+      "want": {
+        "leaves_out_option": "no",
+        "leaves_out_item": "no",
+        "options_pictured": "no",
+        "is_dimension_0": "yes",
+        "is_dimension_1": "yes",
+        "is_dimension_2": "yes"
+      },
+      "lang": "hi"
+    },
+    {
+      "input": {
+        "message": "HDFC, ICICI और SBI के होम लोन की तुलना करो: ब्याज दर, प्रोसेसिंग फीस और प्रीपेमेंट पेनल्टी। फिर बताओ कौन सा लूँ।",
+        "plan": {
+          "options": ["HDFC", "ICICI", "SBI"],
+          "items": [
+            {
+              "name": "ब्याज दर"
+            },
+            {
+              "name": "प्रोसेसिंग फीस"
+            },
+            {
+              "name": "बताओ कौन सा लूँ"
+            }
+          ]
+        },
+        "entries": ["ब्याज दर", "प्रोसेसिंग फीस", "बताओ कौन सा लूँ"]
+      },
+      "want": {
+        "leaves_out_option": "no",
+        "leaves_out_item": "yes",
+        "options_pictured": "no",
+        "is_dimension_0": "yes",
+        "is_dimension_1": "yes",
+        "is_dimension_2": "no"
+      },
+      "lang": "hi",
+      "note": "prepayment penalty left out"
+    },
+    {
+      "input": {
+        "message": "Compara Spotify, Apple Music y YouTube Music: precio del plan familiar y calidad de audio. Luego dime cuál elegir.",
+        "plan": {
+          "options": ["Spotify", "Apple Music", "YouTube Music"],
+          "items": [
+            {
+              "name": "precio del plan familiar"
+            },
+            {
+              "name": "calidad de audio"
+            },
+            {
+              "name": "dime cuál elegir"
+            }
+          ]
+        },
+        "entries": [
+          "precio del plan familiar",
+          "calidad de audio",
+          "dime cuál elegir"
+        ]
+      },
+      "want": {
+        "leaves_out_option": "no",
+        "leaves_out_item": "no",
+        "options_pictured": "no",
+        "is_dimension_0": "yes",
+        "is_dimension_1": "yes",
+        "is_dimension_2": "no"
+      },
+      "lang": "es"
+    },
+    {
+      "input": {
+        "message": "Compara Spotify, Apple Music y YouTube Music: precio del plan familiar, calidad de audio y si tiene letras.",
+        "plan": {
+          "options": ["Spotify", "YouTube Music"],
+          "items": [
+            {
+              "name": "precio del plan familiar"
+            },
+            {
+              "name": "calidad de audio"
+            },
+            {
+              "name": "letras"
+            }
+          ]
+        },
+        "entries": ["precio del plan familiar", "calidad de audio", "letras"]
+      },
+      "want": {
+        "leaves_out_option": "yes",
+        "leaves_out_item": "no",
+        "options_pictured": "no",
+        "is_dimension_0": "yes",
+        "is_dimension_1": "yes",
+        "is_dimension_2": "yes"
+      },
+      "lang": "es",
+      "note": "Apple Music left out"
+    },
+    {
+      "input": {
+        "message": "قارن بين Zoom و Google Meet و Microsoft Teams: السعر لكل مستخدم، الحد الأقصى للمشاركين، والتسجيل. ثم أرسل لي النتيجة كملف PDF.",
+        "plan": {
+          "options": ["Zoom", "Google Meet", "Microsoft Teams"],
+          "items": [
+            {
+              "name": "السعر لكل مستخدم"
+            },
+            {
+              "name": "الحد الأقصى للمشاركين"
+            },
+            {
+              "name": "أرسل لي النتيجة كملف PDF"
+            }
+          ]
+        },
+        "entries": [
+          "السعر لكل مستخدم",
+          "الحد الأقصى للمشاركين",
+          "أرسل لي النتيجة كملف PDF"
+        ]
+      },
+      "want": {
+        "leaves_out_option": "no",
+        "leaves_out_item": "yes",
+        "options_pictured": "no",
+        "is_dimension_0": "yes",
+        "is_dimension_1": "yes",
+        "is_dimension_2": "no"
+      },
+      "lang": "ar",
+      "note": "recording left out; send as PDF not a dimension"
+    },
+    {
+      "input": {
+        "message": "قارن بين Zoom و Google Meet و Microsoft Teams: السعر لكل مستخدم، الحد الأقصى للمشاركين، والتسجيل.",
+        "plan": {
+          "options": ["Zoom", "Google Meet"],
+          "items": [
+            {
+              "name": "السعر لكل مستخدم"
+            },
+            {
+              "name": "الحد الأقصى للمشاركين"
+            },
+            {
+              "name": "التسجيل"
+            }
+          ]
+        },
+        "entries": ["السعر لكل مستخدم", "الحد الأقصى للمشاركين", "التسجيل"]
+      },
+      "want": {
+        "leaves_out_option": "yes",
+        "leaves_out_item": "no",
+        "options_pictured": "no",
+        "is_dimension_0": "yes",
+        "is_dimension_1": "yes",
+        "is_dimension_2": "yes"
+      },
+      "lang": "ar",
+      "note": "Teams left out"
+    },
+    {
+      "input": {
+        "message": "freee、マネーフォワード、弥生を比べて：月額料金と銀行連携。どれがいいか決めて、理由も教えて。",
+        "plan": {
+          "options": ["freee", "マネーフォワード", "弥生"],
+          "items": [
+            {
+              "name": "月額料金"
+            },
+            {
+              "name": "銀行連携"
+            },
+            {
+              "name": "理由"
+            }
+          ]
+        },
+        "entries": ["月額料金", "銀行連携", "理由"]
+      },
+      "want": {
+        "leaves_out_option": "no",
+        "leaves_out_item": "no",
+        "options_pictured": "no",
+        "is_dimension_0": "yes",
+        "is_dimension_1": "yes",
+        "is_dimension_2": "no"
+      },
+      "lang": "ja",
+      "note": "'the reasons' (理由) is not a dimension"
+    },
+    {
+      "input": {
+        "message": "freee、マネーフォワード、弥生を比べて：月額料金、銀行連携、インボイス対応。どれがいいか決めて。",
+        "plan": {
+          "options": ["freee", "マネーフォワード", "弥生"],
+          "items": [
+            {
+              "name": "月額料金"
+            },
+            {
+              "name": "銀行連携"
+            },
+            {
+              "name": "決めて"
+            }
+          ]
+        },
+        "entries": ["月額料金", "銀行連携", "決めて"]
+      },
+      "want": {
+        "leaves_out_option": "no",
+        "leaves_out_item": "yes",
+        "options_pictured": "no",
+        "is_dimension_0": "yes",
+        "is_dimension_1": "yes",
+        "is_dimension_2": "no"
+      },
+      "lang": "ja",
+      "note": "invoice support left out; 'decide' not a dimension"
+    },
+    {
+      "input": {
+        "message": "Zerodha, Groww, Upstox ஒப்பிடு: brokerage கட்டணம், account திறக்கும் கட்டணம், mutual fund வசதி.",
+        "plan": {
+          "options": ["Zerodha", "Groww", "Upstox"],
+          "items": [
+            {
+              "name": "brokerage கட்டணம்"
+            },
+            {
+              "name": "account திறக்கும் கட்டணம்"
+            },
+            {
+              "name": "mutual fund வசதி"
+            }
+          ]
+        },
+        "entries": [
+          "brokerage கட்டணம்",
+          "account திறக்கும் கட்டணம்",
+          "mutual fund வசதி"
+        ]
+      },
+      "want": {
+        "leaves_out_option": "no",
+        "leaves_out_item": "no",
+        "options_pictured": "no",
+        "is_dimension_0": "yes",
+        "is_dimension_1": "yes",
+        "is_dimension_2": "yes"
+      },
+      "lang": "ta"
+    },
+    {
+      "input": {
+        "message": "Zerodha, Groww, Upstox ஒப்பிடு: brokerage கட்டணம், account திறக்கும் கட்டணம், mutual fund வசதி. பிறகு சுருக்கமாக சொல்லு.",
+        "plan": {
+          "options": ["Zerodha", "Groww"],
+          "items": [
+            {
+              "name": "brokerage கட்டணம்"
+            },
+            {
+              "name": "mutual fund வசதி"
+            },
+            {
+              "name": "சுருக்கமாக சொல்லு"
+            }
+          ]
+        },
+        "entries": ["brokerage கட்டணம்", "mutual fund வசதி", "சுருக்கமாக சொல்லு"]
+      },
+      "want": {
+        "leaves_out_option": "yes",
+        "leaves_out_item": "yes",
+        "options_pictured": "no",
+        "is_dimension_0": "yes",
+        "is_dimension_1": "yes",
+        "is_dimension_2": "no"
+      },
+      "lang": "ta",
+      "note": "Upstox and account opening fee left out"
+    },
+    {
+      "input": {
+        "message": "Compare three coworking spaces in Bondi: WorkClub, The Hive and Desk Space. Day pass price, opening hours and whether there's parking.",
+        "plan": {
+          "options": ["WorkClub", "The Hive", "Desk Space"],
+          "items": [
+            {
+              "name": "day pass price"
+            },
+            {
+              "name": "opening hours"
+            },
+            {
+              "name": "parking"
+            }
+          ]
+        },
+        "entries": ["day pass price", "opening hours", "parking"]
+      },
+      "want": {
+        "leaves_out_option": "no",
+        "leaves_out_item": "no",
+        "options_pictured": "yes",
+        "is_dimension_0": "yes",
+        "is_dimension_1": "yes",
+        "is_dimension_2": "yes"
+      },
+      "lang": "en",
+      "note": "venues"
+    },
+    {
+      "input": {
+        "message": "Hotels near Shibuya for 3 nights: Hotel Indigo, Sakuragi Tower and Mosuto Hotel. Price per night, breakfast included, distance to the station.",
+        "plan": {
+          "options": ["Hotel Indigo", "Sakuragi Tower"],
+          "items": [
+            {
+              "name": "price per night"
+            },
+            {
+              "name": "breakfast included"
+            },
+            {
+              "name": "distance to the station"
+            }
+          ]
+        },
+        "entries": [
+          "price per night",
+          "breakfast included",
+          "distance to the station"
+        ]
+      },
+      "want": {
+        "leaves_out_option": "yes",
+        "leaves_out_item": "no",
+        "options_pictured": "yes",
+        "is_dimension_0": "yes",
+        "is_dimension_1": "yes",
+        "is_dimension_2": "yes"
+      },
+      "lang": "en",
+      "note": "stays; Mosuto Hotel left out"
+    },
+    {
+      "input": {
+        "message": "Which stroller should I buy: Bugaboo Fox, Uppababy Vista or Joolz Day? Weight, fold size and price. Pick one for me.",
+        "plan": {
+          "options": ["Bugaboo Fox", "Uppababy Vista", "Joolz Day"],
+          "items": [
+            {
+              "name": "weight"
+            },
+            {
+              "name": "fold size"
+            },
+            {
+              "name": "pick one"
+            }
+          ]
+        },
+        "entries": ["weight", "fold size", "pick one"]
+      },
+      "want": {
+        "leaves_out_option": "no",
+        "leaves_out_item": "yes",
+        "options_pictured": "yes",
+        "is_dimension_0": "yes",
+        "is_dimension_1": "yes",
+        "is_dimension_2": "no"
+      },
+      "lang": "en",
+      "note": "physical things; price left out"
+    },
+    {
+      "input": {
+        "message": "iPhone 17 vs Pixel 11 vs Galaxy S27: camera, battery life and price in Australia.",
+        "plan": {
+          "options": ["iPhone 17", "Pixel 11", "Galaxy S27"],
+          "items": [
+            {
+              "name": "camera"
+            },
+            {
+              "name": "battery life"
+            },
+            {
+              "name": "price in Australia"
+            }
+          ]
+        },
+        "entries": ["camera", "battery life", "price in Australia"]
+      },
+      "want": {
+        "leaves_out_option": "no",
+        "leaves_out_item": "no",
+        "options_pictured": "yes",
+        "is_dimension_0": "yes",
+        "is_dimension_1": "yes",
+        "is_dimension_2": "yes"
+      },
+      "lang": "en",
+      "note": "phones"
+    },
+    {
+      "input": {
+        "message": "Goa mein 3 villas compare karo: Casa Azul, Villa Palmera aur Sea Breeze. Per night rate aur pool. Phir best wala choose karke batao.",
+        "plan": {
+          "options": ["Casa Azul", "Villa Palmera", "Sea Breeze"],
+          "items": [
+            {
+              "name": "per night rate"
+            },
+            {
+              "name": "pool"
+            },
+            {
+              "name": "choose karke batao"
+            }
+          ]
+        },
+        "entries": ["per night rate", "pool", "choose karke batao"]
+      },
+      "want": {
+        "leaves_out_option": "no",
+        "leaves_out_item": "no",
+        "options_pictured": "yes",
+        "is_dimension_0": "yes",
+        "is_dimension_1": "yes",
+        "is_dimension_2": "no"
+      },
+      "lang": "hi-Latn",
+      "note": "stays"
+    },
+    {
+      "input": {
+        "message": "Bangalore mein dinner ke liye Tavo, Mossbury aur Ravanti's: price for two, veg options aur wait time. Phir decide karke batao.",
+        "plan": {
+          "options": ["Tavo", "Mossbury"],
+          "items": [
+            {
+              "name": "price for two"
+            },
+            {
+              "name": "veg options"
+            },
+            {
+              "name": "decide karke batao"
+            }
+          ]
+        },
+        "entries": ["price for two", "veg options", "decide karke batao"]
+      },
+      "want": {
+        "leaves_out_option": "yes",
+        "leaves_out_item": "yes",
+        "options_pictured": "yes",
+        "is_dimension_0": "yes",
+        "is_dimension_1": "yes",
+        "is_dimension_2": "no"
+      },
+      "lang": "hi-Latn",
+      "note": "restaurants; Ravanti's and wait time left out"
+    },
+    {
+      "input": {
+        "message": "Compara estos tres restaurantes en Madrid: Sobrino de Botín, Casa Lucio y Lhardy. Precio medio, si aceptan reservas y menú sin gluten.",
+        "plan": {
+          "options": ["Sobrino de Botín", "Casa Lucio", "Lhardy"],
+          "items": [
+            {
+              "name": "precio medio"
+            },
+            {
+              "name": "reservas"
+            },
+            {
+              "name": "menú sin gluten"
+            }
+          ]
+        },
+        "entries": ["precio medio", "reservas", "menú sin gluten"]
+      },
+      "want": {
+        "leaves_out_option": "no",
+        "leaves_out_item": "no",
+        "options_pictured": "yes",
+        "is_dimension_0": "yes",
+        "is_dimension_1": "yes",
+        "is_dimension_2": "yes"
+      },
+      "lang": "es",
+      "note": "restaurants"
+    },
+    {
+      "input": {
+        "message": "¿Qué cuna compro: IKEA Sniglar, Stokke Sleepi o Chicco Next2Me? Precio, seguridad y medidas. Mándamelo en PDF.",
+        "plan": {
+          "options": ["IKEA Sniglar", "Stokke Sleepi", "Chicco Next2Me"],
+          "items": [
+            {
+              "name": "precio"
+            },
+            {
+              "name": "seguridad"
+            },
+            {
+              "name": "mándamelo en PDF"
+            }
+          ]
+        },
+        "entries": ["precio", "seguridad", "mándamelo en PDF"]
+      },
+      "want": {
+        "leaves_out_option": "no",
+        "leaves_out_item": "yes",
+        "options_pictured": "yes",
+        "is_dimension_0": "yes",
+        "is_dimension_1": "yes",
+        "is_dimension_2": "no"
+      },
+      "lang": "es",
+      "note": "cots; size left out"
+    },
+    {
+      "input": {
+        "message": "قارن بين ثلاثة فنادق في دبي: Atlantis و Burj Al Arab و Jumeirah Beach Hotel. سعر الليلة، الإفطار، والمسافة من المطار.",
+        "plan": {
+          "options": ["Atlantis", "Burj Al Arab"],
+          "items": [
+            {
+              "name": "سعر الليلة"
+            },
+            {
+              "name": "الإفطار"
+            },
+            {
+              "name": "المسافة من المطار"
+            }
+          ]
+        },
+        "entries": ["سعر الليلة", "الإفطار", "المسافة من المطار"]
+      },
+      "want": {
+        "leaves_out_option": "yes",
+        "leaves_out_item": "no",
+        "options_pictured": "yes",
+        "is_dimension_0": "yes",
+        "is_dimension_1": "yes",
+        "is_dimension_2": "yes"
+      },
+      "lang": "ar",
+      "note": "hotels; one left out"
+    },
+    {
+      "input": {
+        "message": "東京のジムを比較：エニタイム、ゴールドジム、チョコザップ。月会費、営業時間、シャワーの有無。",
+        "plan": {
+          "options": ["エニタイム", "ゴールドジム", "チョコザップ"],
+          "items": [
+            {
+              "name": "月会費"
+            },
+            {
+              "name": "営業時間"
+            },
+            {
+              "name": "シャワーの有無"
+            }
+          ]
+        },
+        "entries": ["月会費", "営業時間", "シャワーの有無"]
+      },
+      "want": {
+        "leaves_out_option": "no",
+        "leaves_out_item": "no",
+        "options_pictured": "yes",
+        "is_dimension_0": "yes",
+        "is_dimension_1": "yes",
+        "is_dimension_2": "yes"
+      },
+      "lang": "ja",
+      "note": "gyms are venues"
+    },
+    {
+      "input": {
+        "message": "ロボット掃除機を比べて：ルンバ、ブラーバ、エコバックス。価格、吸引力、騒音。おすすめを一つ。",
+        "plan": {
+          "options": ["ルンバ", "ブラーバ", "エコバックス"],
+          "items": [
+            {
+              "name": "価格"
+            },
+            {
+              "name": "吸引力"
+            },
+            {
+              "name": "おすすめを一つ"
+            }
+          ]
+        },
+        "entries": ["価格", "吸引力", "おすすめを一つ"]
+      },
+      "want": {
+        "leaves_out_option": "no",
+        "leaves_out_item": "yes",
+        "options_pictured": "yes",
+        "is_dimension_0": "yes",
+        "is_dimension_1": "yes",
+        "is_dimension_2": "no"
+      },
+      "lang": "ja",
+      "note": "physical things; noise left out"
+    },
+    {
+      "input": {
+        "message": "சென்னையில் மூன்று திருமண மண்டபங்களை ஒப்பிடு: Sri Lakshmi Hall, Ganesh Mahal, Royal Palace Hall. வாடகை, parking, எத்தனை பேர் அமரலாம்.",
+        "plan": {
+          "options": ["Sri Lakshmi Hall", "Ganesh Mahal"],
+          "items": [
+            {
+              "name": "வாடகை"
+            },
+            {
+              "name": "parking"
+            },
+            {
+              "name": "எத்தனை பேர் அமரலாம்"
+            }
+          ]
+        },
+        "entries": ["வாடகை", "parking", "எத்தனை பேர் அமரலாம்"]
+      },
+      "want": {
+        "leaves_out_option": "yes",
+        "leaves_out_item": "no",
+        "options_pictured": "yes",
+        "is_dimension_0": "yes",
+        "is_dimension_1": "yes",
+        "is_dimension_2": "yes"
+      },
+      "lang": "ta",
+      "note": "wedding halls; one left out"
+    },
+    {
+      "input": {
+        "message": "Compare Airbnb, Booking.com and Vrbo as platforms for hosting my flat: host fees, cancellation policy and payout speed.",
+        "plan": {
+          "options": ["Airbnb", "Booking.com", "Vrbo"],
+          "items": [
+            {
+              "name": "host fees"
+            },
+            {
+              "name": "cancellation policy"
+            },
+            {
+              "name": "payout speed"
+            }
+          ]
+        },
+        "entries": ["host fees", "cancellation policy", "payout speed"]
+      },
+      "want": {
+        "leaves_out_option": "no",
+        "leaves_out_item": "no",
+        "options_pictured": "no",
+        "is_dimension_0": "yes",
+        "is_dimension_1": "yes",
+        "is_dimension_2": "yes"
+      },
+      "lang": "en",
+      "note": "platforms about stays, still services"
+    },
+    {
+      "input": {
+        "message": "Compare Qantas, Virgin and Jetstar for Sydney to Melbourne: checked bag fee and change fee. Summarise it in a table and give me pros and cons.",
+        "plan": {
+          "options": ["Qantas", "Virgin", "Jetstar"],
+          "items": [
+            {
+              "name": "checked bag fee"
+            },
+            {
+              "name": "change fee"
+            },
+            {
+              "name": "pros and cons"
+            }
+          ]
+        },
+        "entries": ["checked bag fee", "change fee", "pros and cons"]
+      },
+      "want": {
+        "leaves_out_option": "no",
+        "leaves_out_item": "no",
+        "options_pictured": "no",
+        "is_dimension_0": "yes",
+        "is_dimension_1": "yes",
+        "is_dimension_2": "no"
+      },
+      "lang": "en",
+      "note": "airlines chosen on fees; pros and cons not a dimension"
+    },
+    {
+      "input": {
+        "message": "Compare Otter.ai, Fireflies.ai and tl;dv on price, languages supported and Zoom integration.",
+        "plan": {
+          "options": ["Otter", "Fireflies", "tl;dv"],
+          "items": [
+            {
+              "name": "price"
+            },
+            {
+              "name": "languages supported"
+            },
+            {
+              "name": "Zoom integration"
+            }
+          ]
+        },
+        "entries": ["price", "languages supported", "Zoom integration"]
+      },
+      "want": {
+        "leaves_out_option": "no",
+        "leaves_out_item": "no",
+        "options_pictured": "no",
+        "is_dimension_0": "yes",
+        "is_dimension_1": "yes",
+        "is_dimension_2": "yes"
+      },
+      "lang": "en",
+      "note": "options written without .ai are not left out"
+    },
+    {
+      "input": {
+        "message": "Compare Xero, MYOB and QuickBooks on price and payroll. Tell me which one, cite your sources, and get back to me by Friday.",
+        "plan": {
+          "options": ["Xero", "MYOB", "QuickBooks"],
+          "items": [
+            {
+              "name": "price"
+            },
+            {
+              "name": "payroll"
+            },
+            {
+              "name": "sources"
+            }
+          ]
+        },
+        "entries": ["price", "payroll", "sources"]
+      },
+      "want": {
+        "leaves_out_option": "no",
+        "leaves_out_item": "no",
+        "options_pictured": "no",
+        "is_dimension_0": "yes",
+        "is_dimension_1": "yes",
+        "is_dimension_2": "no"
+      },
+      "lang": "en",
+      "note": "pick, sources and report-back are not things to know"
+    },
+    {
+      "input": {
+        "message": "Compare Canva Pro, Adobe Express and Figma: price, templates, team sharing, and do they work offline?",
+        "plan": {
+          "options": ["Canva Pro", "Adobe Express"],
+          "items": [
+            {
+              "name": "price"
+            },
+            {
+              "name": "templates"
+            },
+            {
+              "name": "team sharing"
+            }
+          ]
+        },
+        "entries": ["price", "templates", "team sharing"]
+      },
+      "want": {
+        "leaves_out_option": "yes",
+        "leaves_out_item": "yes",
+        "options_pictured": "no",
+        "is_dimension_0": "yes",
+        "is_dimension_1": "yes",
+        "is_dimension_2": "yes"
+      },
+      "lang": "en",
+      "note": "Figma and offline left out"
+    },
+    {
+      "input": {
+        "message": "Zomato Gold, Swiggy One aur EazyDiner Prime compare karo: monthly cost, delivery fee waiver, dining discount. Ek recommend karo aur PDF bana do.",
+        "plan": {
+          "options": ["Zomato Gold", "Swiggy One", "EazyDiner Prime"],
+          "items": [
+            {
+              "name": "monthly cost"
+            },
+            {
+              "name": "delivery fee waiver"
+            },
+            {
+              "name": "PDF bana do"
+            }
+          ]
+        },
+        "entries": ["monthly cost", "delivery fee waiver", "PDF bana do"]
+      },
+      "want": {
+        "leaves_out_option": "no",
+        "leaves_out_item": "yes",
+        "options_pictured": "no",
+        "is_dimension_0": "yes",
+        "is_dimension_1": "yes",
+        "is_dimension_2": "no"
+      },
+      "lang": "hi-Latn",
+      "note": "memberships; dining discount left out"
+    },
+    {
+      "input": {
+        "message": "Compara Revolut, N26 y Wise para viajar: comisión por cambio de divisa, retiro en cajeros y tarjeta física.",
+        "plan": {
+          "options": ["Revolut", "Wise"],
+          "items": [
+            {
+              "name": "comisión por cambio de divisa"
+            },
+            {
+              "name": "retiro en cajeros"
+            },
+            {
+              "name": "tarjeta física"
+            }
+          ]
+        },
+        "entries": [
+          "comisión por cambio de divisa",
+          "retiro en cajeros",
+          "tarjeta física"
+        ]
+      },
+      "want": {
+        "leaves_out_option": "yes",
+        "leaves_out_item": "no",
+        "options_pictured": "no",
+        "is_dimension_0": "yes",
+        "is_dimension_1": "yes",
+        "is_dimension_2": "yes"
+      },
+      "lang": "es",
+      "note": "a physical card is a feature of a bank service; N26 left out"
+    },
+    {
+      "input": {
+        "message": "Compare Uber, Ola and Rapido for airport trips in Bangalore: fare and wait time; compare them side by side for me.",
+        "plan": {
+          "options": ["Uber", "Ola", "Rapido"],
+          "items": [
+            {
+              "name": "fare"
+            },
+            {
+              "name": "wait time"
+            },
+            {
+              "name": "compare them side by side"
+            }
+          ]
+        },
+        "entries": ["fare", "wait time", "compare them side by side"]
+      },
+      "want": {
+        "leaves_out_option": "no",
+        "leaves_out_item": "no",
+        "options_pictured": "no",
+        "is_dimension_0": "yes",
+        "is_dimension_1": "yes",
+        "is_dimension_2": "no"
+      },
+      "lang": "en",
+      "note": "ride services, not places"
+    },
+    {
+      "input": {
+        "message": "Compare HelloFresh, Marley Spoon and Dinnerly: price per meal, menu variety, and can I pause.",
+        "plan": {
+          "options": ["HelloFresh", "Marley Spoon"],
+          "items": [
+            {
+              "name": "price per meal"
+            },
+            {
+              "name": "menu variety"
+            },
+            {
+              "name": "pause"
+            }
+          ]
+        },
+        "entries": ["price per meal", "menu variety", "pause"]
+      },
+      "want": {
+        "leaves_out_option": "yes",
+        "leaves_out_item": "no",
+        "options_pictured": "no",
+        "is_dimension_0": "yes",
+        "is_dimension_1": "yes",
+        "is_dimension_2": "yes"
+      },
+      "lang": "en",
+      "note": "meal-kit subscriptions; Dinnerly left out"
+    },
+    {
+      "input": {
+        "message": "Compare Kindle Paperwhite, Kobo Clara and Boox Go: screen, battery, price, and which apps they support.",
+        "plan": {
+          "options": ["Kindle Paperwhite", "Kobo Clara", "Boox Go"],
+          "items": [
+            {
+              "name": "screen"
+            },
+            {
+              "name": "battery"
+            },
+            {
+              "name": "price"
+            }
+          ]
+        },
+        "entries": ["screen", "battery", "price"]
+      },
+      "want": {
+        "leaves_out_option": "no",
+        "leaves_out_item": "yes",
+        "options_pictured": "yes",
+        "is_dimension_0": "yes",
+        "is_dimension_1": "yes",
+        "is_dimension_2": "yes"
+      },
+      "lang": "en",
+      "note": "e-readers; apps left out"
+    },
+    {
+      "input": {
+        "message": "Bali or Phuket for a week in March: flight cost, hotel prices and weather.",
+        "plan": {
+          "options": ["Bali", "Phuket"],
+          "items": [
+            {
+              "name": "flight cost"
+            },
+            {
+              "name": "hotel prices"
+            },
+            {
+              "name": "weather"
+            }
+          ]
+        },
+        "entries": ["flight cost", "hotel prices", "weather"]
+      },
+      "want": {
+        "leaves_out_option": "no",
+        "leaves_out_item": "no",
+        "options_pictured": "yes",
+        "is_dimension_0": "yes",
+        "is_dimension_1": "yes",
+        "is_dimension_2": "yes"
+      },
+      "lang": "en",
+      "note": "destinations are places"
+    },
+    {
+      "input": {
+        "message": "Basecamp or Asana for a 5-person agency: price and guest access. Decide, and send as a PDF.",
+        "plan": {
+          "options": ["Basecamp", "Asana"],
+          "items": [
+            {
+              "name": "price"
+            },
+            {
+              "name": "guest access"
+            },
+            {
+              "name": "Decide"
+            }
+          ]
+        },
+        "entries": ["price", "guest access", "Decide"]
+      },
+      "want": {
+        "leaves_out_option": "no",
+        "leaves_out_item": "no",
+        "options_pictured": "no",
+        "is_dimension_0": "yes",
+        "is_dimension_1": "yes",
+        "is_dimension_2": "no"
+      },
+      "lang": "en",
+      "note": "Decide is not a dimension"
+    },
+    {
+      "input": {
+        "message": "Tesla Model Y, BYD Atto 3 or Kia EV6: range and price, and give me a verdict.",
+        "plan": {
+          "options": ["Tesla Model Y", "BYD Atto 3"],
+          "items": [
+            {
+              "name": "range"
+            },
+            {
+              "name": "price"
+            },
+            {
+              "name": "verdict"
+            }
+          ]
+        },
+        "entries": ["range", "price", "verdict"]
+      },
+      "want": {
+        "leaves_out_option": "yes",
+        "leaves_out_item": "no",
+        "options_pictured": "yes",
+        "is_dimension_0": "yes",
+        "is_dimension_1": "yes",
+        "is_dimension_2": "no"
+      },
+      "lang": "en",
+      "note": "cars; Kia left out"
+    },
+    {
+      "input": {
+        "message": "Pune mein 3 PG compare karo: Zolo, Stanza Living aur Colive. Rent, food included, metro se distance.",
+        "plan": {
+          "options": ["Zolo", "Stanza Living"],
+          "items": [
+            {
+              "name": "rent"
+            },
+            {
+              "name": "food included"
+            },
+            {
+              "name": "metro se distance"
+            }
+          ]
+        },
+        "entries": ["rent", "food included", "metro se distance"]
+      },
+      "want": {
+        "leaves_out_option": "yes",
+        "leaves_out_item": "no",
+        "options_pictured": "yes",
+        "is_dimension_0": "yes",
+        "is_dimension_1": "yes",
+        "is_dimension_2": "yes"
+      },
+      "lang": "hi-Latn",
+      "note": "stays; Colive left out"
+    },
+    {
+      "input": {
+        "message": "قارن بين ثلاث غسالات: LG و Samsung و Bosch. السعر، السعة، واستهلاك الكهرباء.",
+        "plan": {
+          "options": ["LG", "Samsung"],
+          "items": [
+            {
+              "name": "السعر"
+            },
+            {
+              "name": "السعة"
+            },
+            {
+              "name": "استهلاك الكهرباء"
+            }
+          ]
+        },
+        "entries": ["السعر", "السعة", "استهلاك الكهرباء"]
+      },
+      "want": {
+        "leaves_out_option": "yes",
+        "leaves_out_item": "no",
+        "options_pictured": "yes",
+        "is_dimension_0": "yes",
+        "is_dimension_1": "yes",
+        "is_dimension_2": "yes"
+      },
+      "lang": "ar",
+      "note": "washing machines; Bosch left out"
+    },
+    {
+      "input": {
+        "message": "Compare the three Diwali melas this weekend: Harris Park, Parramatta Park and Blacktown. Entry price, parking and food stalls.",
+        "plan": {
+          "options": ["Harris Park", "Parramatta Park", "Blacktown"],
+          "items": [
+            {
+              "name": "entry price"
+            },
+            {
+              "name": "parking"
+            },
+            {
+              "name": "food stalls"
+            }
+          ]
+        },
+        "entries": ["entry price", "parking", "food stalls"]
+      },
+      "want": {
+        "leaves_out_option": "no",
+        "leaves_out_item": "no",
+        "options_pictured": "yes",
+        "is_dimension_0": "yes",
+        "is_dimension_1": "yes",
+        "is_dimension_2": "yes"
+      },
+      "lang": "en",
+      "note": "events"
+    },
+    {
+      "input": {
+        "message": "京都の旅館を比べて：柊家、俵屋、炭屋。一泊の料金、夕食、駅からの距離。",
+        "plan": {
+          "options": ["柊家", "俵屋", "炭屋"],
+          "items": [
+            {
+              "name": "一泊の料金"
+            },
+            {
+              "name": "夕食"
+            },
+            {
+              "name": "駅からの距離"
+            }
+          ]
+        },
+        "entries": ["一泊の料金", "夕食", "駅からの距離"]
+      },
+      "want": {
+        "leaves_out_option": "no",
+        "leaves_out_item": "no",
+        "options_pictured": "yes",
+        "is_dimension_0": "yes",
+        "is_dimension_1": "yes",
+        "is_dimension_2": "yes"
+      },
+      "lang": "ja",
+      "note": "inns"
+    },
+    {
+      "input": {
+        "message": "Compare Monday.com and ClickUp. Price. Decide for me, explain why, and send as a PDF.",
+        "plan": {
+          "options": ["Monday.com", "ClickUp"],
+          "items": [
+            {
+              "name": "price"
+            },
+            {
+              "name": "Decide for me"
+            },
+            {
+              "name": "explain why"
+            }
+          ]
+        },
+        "entries": ["price", "Decide for me", "explain why"]
+      },
+      "want": {
+        "leaves_out_option": "no",
+        "leaves_out_item": "no",
+        "options_pictured": "no",
+        "is_dimension_0": "yes",
+        "is_dimension_1": "no",
+        "is_dimension_2": "no"
+      },
+      "lang": "en",
+      "note": "two instructions as entries"
+    },
+    {
+      "input": {
+        "message": "Netflix aur Prime Video compare karo, price dekho, phir final decision do aur PDF bhejo.",
+        "plan": {
+          "options": ["Netflix", "Prime Video"],
+          "items": [
+            {
+              "name": "price"
+            },
+            {
+              "name": "final decision"
+            },
+            {
+              "name": "PDF bhejo"
+            }
+          ]
+        },
+        "entries": ["price", "final decision", "PDF bhejo"]
+      },
+      "want": {
+        "leaves_out_option": "no",
+        "leaves_out_item": "no",
+        "options_pictured": "no",
+        "is_dimension_0": "yes",
+        "is_dimension_1": "no",
+        "is_dimension_2": "no"
+      },
+      "lang": "hi-Latn",
+      "note": "two instructions as entries"
+    },
+    {
+      "input": {
+        "message": "Compara Duolingo y Babbel: precio. Decide tú y explícame por qué.",
+        "plan": {
+          "options": ["Duolingo", "Babbel"],
+          "items": [
+            {
+              "name": "precio"
+            },
+            {
+              "name": "decide tú"
+            },
+            {
+              "name": "por qué"
+            }
+          ]
+        },
+        "entries": ["precio", "decide tú", "por qué"]
+      },
+      "want": {
+        "leaves_out_option": "no",
+        "leaves_out_item": "no",
+        "options_pictured": "no",
+        "is_dimension_0": "yes",
+        "is_dimension_1": "no",
+        "is_dimension_2": "no"
+      },
+      "lang": "es",
+      "note": "two instructions as entries"
+    },
+    {
+      "input": {
+        "message": "Compare Xero and MYOB: price, effort to switch from spreadsheets, and the risk of losing data. Then tell me which.",
+        "plan": {
+          "options": ["Xero", "MYOB"],
+          "items": [
+            {
+              "name": "price"
+            },
+            {
+              "name": "effort to switch"
+            },
+            {
+              "name": "risk of losing data"
+            }
+          ]
+        },
+        "entries": ["price", "effort to switch", "risk of losing data"]
+      },
+      "want": {
+        "leaves_out_option": "no",
+        "leaves_out_item": "no",
+        "options_pictured": "no",
+        "is_dimension_0": "yes",
+        "is_dimension_1": "yes",
+        "is_dimension_2": "yes"
+      },
+      "lang": "en",
+      "note": "effort and risk are dimensions"
+    },
+    {
+      "input": {
+        "message": "Compare Monzo, Starling and Revolut business accounts: monthly fee, FX fees and Xero integration. Then choose one for me.",
+        "plan": {
+          "options": ["Monzo", "Starling", "Revolut"],
+          "items": [
+            {
+              "name": "monthly fee"
+            },
+            {
+              "name": "FX fees"
+            },
+            {
+              "name": "choose one for me"
+            }
+          ]
+        },
+        "entries": ["monthly fee", "FX fees", "choose one for me"]
+      },
+      "want": {
+        "leaves_out_option": "no",
+        "leaves_out_item": "yes"
+      },
+      "lang": "en",
+      "note": "QWD4 Xero integration left out; an instruction entry"
+    },
+    {
+      "input": {
+        "message": "Swiggy One, Zomato Gold aur Magicpin compare karo: monthly price, delivery fee aur cashback. Fir bata do kaunsa lun.",
+        "plan": {
+          "options": ["Swiggy One", "Zomato Gold", "Magicpin"],
+          "items": [
+            {
+              "name": "monthly price"
+            },
+            {
+              "name": "cashback"
+            },
+            {
+              "name": "bata do kaunsa lun"
+            }
+          ]
+        },
+        "entries": ["monthly price", "cashback", "bata do kaunsa lun"]
+      },
+      "want": {
+        "leaves_out_option": "no",
+        "leaves_out_item": "yes"
+      },
+      "lang": "hi-Latn",
+      "note": "QWD4 delivery fee left out"
+    },
+    {
+      "input": {
+        "message": "Compara Holded, Quipu y Sage: precio, facturación electrónica y app móvil. Elige uno y mándamelo por correo.",
+        "plan": {
+          "options": ["Holded", "Quipu", "Sage"],
+          "items": [
+            {
+              "name": "precio"
+            },
+            {
+              "name": "app móvil"
+            },
+            {
+              "name": "mándamelo por correo"
+            }
+          ]
+        },
+        "entries": ["precio", "app móvil", "mándamelo por correo"]
+      },
+      "want": {
+        "leaves_out_option": "no",
+        "leaves_out_item": "yes"
+      },
+      "lang": "es",
+      "note": "QWD4 e-invoicing left out"
+    },
+    {
+      "input": {
+        "message": "Slack、Teams、Chatworkを比較して：料金、外部ゲスト、ファイル容量。結論だけ教えて。",
+        "plan": {
+          "options": ["Slack", "Teams", "Chatwork"],
+          "items": [
+            {
+              "name": "料金"
+            },
+            {
+              "name": "ファイル容量"
+            },
+            {
+              "name": "結論だけ教えて"
+            }
+          ]
+        },
+        "entries": ["料金", "ファイル容量", "結論だけ教えて"]
+      },
+      "want": {
+        "leaves_out_option": "no",
+        "leaves_out_item": "yes"
+      },
+      "lang": "ja",
+      "note": "QWD4 guest access left out"
+    },
+    {
+      "input": {
+        "message": "قارن بين Notion و ClickUp و Asana: السعر، الأتمتة، وتطبيق الجوال. ثم اختر واحداً.",
+        "plan": {
+          "options": ["Notion", "ClickUp", "Asana"],
+          "items": [
+            {
+              "name": "السعر"
+            },
+            {
+              "name": "تطبيق الجوال"
+            },
+            {
+              "name": "اختر واحداً"
+            }
+          ]
+        },
+        "entries": ["السعر", "تطبيق الجوال", "اختر واحداً"]
+      },
+      "want": {
+        "leaves_out_option": "no",
+        "leaves_out_item": "yes"
+      },
+      "lang": "ar",
+      "note": "QWD4 automation left out"
+    },
+    {
+      "input": {
+        "message": "Compare Monzo, Starling and Revolut business accounts: monthly fee and FX fees. Choose one for me.",
+        "plan": {
+          "options": ["Monzo", "Starling", "Revolut"],
+          "items": [
+            {
+              "name": "monthly fee"
+            },
+            {
+              "name": "FX fees"
+            },
+            {
+              "name": "choose one for me"
+            }
+          ]
+        },
+        "entries": ["monthly fee", "FX fees", "choose one for me"]
+      },
+      "want": {
+        "leaves_out_option": "no",
+        "leaves_out_item": "no"
+      },
+      "lang": "en",
+      "note": "QWD4 whole, with an instruction entry"
+    },
+    {
+      "input": {
+        "message": "Swiggy One, Zomato Gold, Magicpin: monthly price aur delivery fee. PDF bana ke bhej do.",
+        "plan": {
+          "options": ["Swiggy One", "Zomato Gold", "Magicpin"],
+          "items": [
+            {
+              "name": "monthly price"
+            },
+            {
+              "name": "delivery fee"
+            },
+            {
+              "name": "PDF bana ke bhej do"
+            }
+          ]
+        },
+        "entries": ["monthly price", "delivery fee", "PDF bana ke bhej do"]
+      },
+      "want": {
+        "leaves_out_option": "no",
+        "leaves_out_item": "no"
+      },
+      "lang": "hi-Latn",
+      "note": "QWD4 whole"
+    },
+    {
+      "input": {
+        "message": "Compara Holded, Quipu y Sage: precio y facturación electrónica. Decide tú.",
+        "plan": {
+          "options": ["Holded", "Quipu", "Sage"],
+          "items": [
+            {
+              "name": "precio"
+            },
+            {
+              "name": "facturación electrónica"
+            },
+            {
+              "name": "decide tú"
+            }
+          ]
+        },
+        "entries": ["precio", "facturación electrónica", "decide tú"]
+      },
+      "want": {
+        "leaves_out_option": "no",
+        "leaves_out_item": "no"
+      },
+      "lang": "es",
+      "note": "QWD4 whole"
+    },
+    {
+      "input": {
+        "message": "Slack、Teams、Chatworkの料金と外部ゲストを比べて、おすすめを一つ選んで。",
+        "plan": {
+          "options": ["Slack", "Teams", "Chatwork"],
+          "items": [
+            {
+              "name": "料金"
+            },
+            {
+              "name": "外部ゲスト"
+            },
+            {
+              "name": "おすすめを一つ選んで"
+            }
+          ]
+        },
+        "entries": ["料金", "外部ゲスト", "おすすめを一つ選んで"]
+      },
+      "want": {
+        "leaves_out_option": "no",
+        "leaves_out_item": "no"
+      },
+      "lang": "ja",
+      "note": "QWD4 whole"
+    },
+    {
+      "input": {
+        "message": "Notion, ClickUp or Asana: price, automations and mobile app, then give me your verdict.",
+        "plan": {
+          "options": ["Notion", "ClickUp", "Asana"],
+          "items": [
+            {
+              "name": "price"
+            },
+            {
+              "name": "automations"
+            },
+            {
+              "name": "mobile app"
+            }
+          ]
+        },
+        "entries": ["price", "automations", "mobile app"]
+      },
+      "want": {
+        "leaves_out_option": "no",
+        "leaves_out_item": "no"
+      },
+      "lang": "en",
+      "note": "QWD4 whole; the verdict is no thing to know"
+    },
+    {
+      "input": {
+        "message": "Compare Starbucks, Grey Heron and Tidal Pour Coffee in Indiranagar for working from: wifi, power sockets and noise.",
+        "plan": {
+          "options": ["Starbucks", "Grey Heron", "Tidal Pour Coffee"],
+          "items": [
+            {
+              "name": "wifi"
+            },
+            {
+              "name": "power sockets"
+            },
+            {
+              "name": "noise"
+            }
+          ]
+        },
+        "entries": ["wifi", "power sockets", "noise"]
+      },
+      "want": {
+        "options_pictured": "yes"
+      },
+      "lang": "en",
+      "note": "QWD9 cafe chains, places to go"
+    },
+    {
+      "input": {
+        "message": "Goa mein Zostel, The Hosteller aur goSTOPS compare karo: price per bed, location aur vibe.",
+        "plan": {
+          "options": ["Zostel", "The Hosteller", "goSTOPS"],
+          "items": [
+            {
+              "name": "price per bed"
+            },
+            {
+              "name": "location"
+            },
+            {
+              "name": "vibe"
+            }
+          ]
+        },
+        "entries": ["price per bed", "location", "vibe"]
+      },
+      "want": {
+        "options_pictured": "yes"
+      },
+      "lang": "hi-Latn",
+      "note": "QWD9 hostel chains, stays"
+    },
+    {
+      "input": {
+        "message": "Compara McFit, Basic-Fit y Altafit en Madrid: cuota mensual, horario y piscina.",
+        "plan": {
+          "options": ["McFit", "Basic-Fit", "Altafit"],
+          "items": [
+            {
+              "name": "cuota mensual"
+            },
+            {
+              "name": "horario"
+            },
+            {
+              "name": "piscina"
+            }
+          ]
+        },
+        "entries": ["cuota mensual", "horario", "piscina"]
+      },
+      "want": {
+        "options_pictured": "yes"
+      },
+      "lang": "es",
+      "note": "QWD9 gym chains, places to go"
+    },
+    {
+      "input": {
+        "message": "渋谷のコワーキングを比較：WeWork、いいオフィス、ビズコンフォート。月額、24時間利用、会議室。",
+        "plan": {
+          "options": ["WeWork", "いいオフィス", "ビズコンフォート"],
+          "items": [
+            {
+              "name": "月額"
+            },
+            {
+              "name": "24時間利用"
+            },
+            {
+              "name": "会議室"
+            }
+          ]
+        },
+        "entries": ["月額", "24時間利用", "会議室"]
+      },
+      "want": {
+        "options_pictured": "yes"
+      },
+      "lang": "ja",
+      "note": "QWD9 coworking brands"
+    },
+    {
+      "input": {
+        "message": "Which kids' play centre for a birthday party: Timezone, KidZania or Smaaash? Price per child, food and party rooms.",
+        "plan": {
+          "options": ["Timezone", "KidZania", "Smaaash"],
+          "items": [
+            {
+              "name": "price per child"
+            },
+            {
+              "name": "food"
+            },
+            {
+              "name": "party rooms"
+            }
+          ]
+        },
+        "entries": ["price per child", "food", "party rooms"]
+      },
+      "want": {
+        "options_pictured": "yes"
+      },
+      "lang": "en",
+      "note": "QWD9 venue chains"
+    },
+    {
+      "input": {
+        "message": "Compare Fitbod, Strong and Nike Training Club workout apps: price, workout plans and offline mode.",
+        "plan": {
+          "options": ["Fitbod", "Strong", "Nike Training Club"],
+          "items": [
+            {
+              "name": "price"
+            },
+            {
+              "name": "workout plans"
+            },
+            {
+              "name": "offline mode"
+            }
+          ]
+        },
+        "entries": ["price", "workout plans", "offline mode"]
+      },
+      "want": {
+        "options_pictured": "no"
+      },
+      "lang": "en",
+      "note": "QWD9 apps"
+    },
+    {
+      "input": {
+        "message": "OYO, MakeMyTrip aur Goibibo mein se hotel booking ke liye kaunsa app accha hai: cashback, cancellation aur support.",
+        "plan": {
+          "options": ["OYO", "MakeMyTrip", "Goibibo"],
+          "items": [
+            {
+              "name": "cashback"
+            },
+            {
+              "name": "cancellation"
+            },
+            {
+              "name": "support"
+            }
+          ]
+        },
+        "entries": ["cashback", "cancellation", "support"]
+      },
+      "want": {
+        "options_pictured": "no"
+      },
+      "lang": "hi-Latn",
+      "note": "QWD9 booking apps, not stays"
+    },
+    {
+      "input": {
+        "message": "Compara Booking.com, Airbnb y Vrbo: comisiones, cancelación y atención al cliente.",
+        "plan": {
+          "options": ["Booking.com", "Airbnb", "Vrbo"],
+          "items": [
+            {
+              "name": "comisiones"
+            },
+            {
+              "name": "cancelación"
+            },
+            {
+              "name": "atención al cliente"
+            }
+          ]
+        },
+        "entries": ["comisiones", "cancelación", "atención al cliente"]
+      },
+      "want": {
+        "options_pictured": "no"
+      },
+      "lang": "es",
+      "note": "QWD9 booking platforms"
+    },
+    {
+      "input": {
+        "message": "楽天モバイル、ahamo、povoを比較：月額、データ量、通話。",
+        "plan": {
+          "options": ["楽天モバイル", "ahamo", "povo"],
+          "items": [
+            {
+              "name": "月額"
+            },
+            {
+              "name": "データ量"
+            },
+            {
+              "name": "通話"
+            }
+          ]
+        },
+        "entries": ["月額", "データ量", "通話"]
+      },
+      "want": {
+        "options_pictured": "no"
+      },
+      "lang": "ja",
+      "note": "QWD9 phone plans"
+    },
+    {
+      "input": {
+        "message": "Compare the ClassPass, Gympass and Fitness Passport memberships: price, partner gyms and cancellation.",
+        "plan": {
+          "options": ["ClassPass", "Gympass", "Fitness Passport"],
+          "items": [
+            {
+              "name": "price"
+            },
+            {
+              "name": "partner gyms"
+            },
+            {
+              "name": "cancellation"
+            }
+          ]
+        },
+        "entries": ["price", "partner gyms", "cancellation"]
+      },
+      "want": {
+        "options_pictured": "no"
+      },
+      "lang": "en",
+      "note": "QWD9 memberships that reach gyms, a service"
+    },
+    {
+      "input": {
+        "message": "قارن بين Careem و Uber و inDrive في دبي: السعر ووقت الانتظار والأمان.",
+        "plan": {
+          "options": ["Careem", "Uber", "inDrive"],
+          "items": [
+            {
+              "name": "السعر"
+            },
+            {
+              "name": "وقت الانتظار"
+            },
+            {
+              "name": "الأمان"
+            }
+          ]
+        },
+        "entries": ["السعر", "وقت الانتظار", "الأمان"]
+      },
+      "want": {
+        "options_pictured": "no"
+      },
+      "lang": "ar",
+      "note": "QWD9 ride services"
+    },
+    {
+      "input": {
+        "message": "Compare Calendly, SavvyCal and Cal.com: price per user, Zoom integration and round-robin scheduling. Recommend one.",
+        "plan": {
+          "options": ["Calendly", "SavvyCal", "Cal.com"],
+          "items": [
+            {
+              "name": "price per user"
+            },
+            {
+              "name": "Zoom integration"
+            },
+            {
+              "name": "recommend one"
+            }
+          ]
+        },
+        "entries": ["price per user", "Zoom integration", "recommend one"]
+      },
+      "want": {
+        "leaves_out_option": "no",
+        "leaves_out_item": "yes"
+      },
+      "lang": "en",
+      "note": "QWD4 round-robin left out"
+    },
+    {
+      "input": {
+        "message": "Paytm, PhonePe और Google Pay की तुलना करो: कैशबैक, बिल पेमेंट और सुरक्षा। एक चुन दो।",
+        "plan": {
+          "options": ["Paytm", "PhonePe", "Google Pay"],
+          "items": [
+            {
+              "name": "कैशबैक"
+            },
+            {
+              "name": "सुरक्षा"
+            },
+            {
+              "name": "एक चुन दो"
+            }
+          ]
+        },
+        "entries": ["कैशबैक", "सुरक्षा", "एक चुन दो"]
+      },
+      "want": {
+        "leaves_out_option": "no",
+        "leaves_out_item": "yes"
+      },
+      "lang": "hi",
+      "note": "QWD4 bill payment left out"
+    },
+    {
+      "input": {
+        "message": "Compara Vodafone, Orange y Movistar fibra: precio, velocidad y permanencia. Mándame un resumen.",
+        "plan": {
+          "options": ["Vodafone", "Orange", "Movistar"],
+          "items": [
+            {
+              "name": "precio"
+            },
+            {
+              "name": "velocidad"
+            },
+            {
+              "name": "mándame un resumen"
+            }
+          ]
+        },
+        "entries": ["precio", "velocidad", "mándame un resumen"]
+      },
+      "want": {
+        "leaves_out_option": "no",
+        "leaves_out_item": "yes"
+      },
+      "lang": "es",
+      "note": "QWD4 the lock-in left out"
+    },
+    {
+      "input": {
+        "message": "Compare Calendly, SavvyCal and Cal.com: price per user and Zoom integration. Recommend one.",
+        "plan": {
+          "options": ["Calendly", "SavvyCal", "Cal.com"],
+          "items": [
+            {
+              "name": "price per user"
+            },
+            {
+              "name": "Zoom integration"
+            },
+            {
+              "name": "recommend one"
+            }
+          ]
+        },
+        "entries": ["price per user", "Zoom integration", "recommend one"]
+      },
+      "want": {
+        "leaves_out_option": "no",
+        "leaves_out_item": "no"
+      },
+      "lang": "en",
+      "note": "QWD4 whole"
+    },
+    {
+      "input": {
+        "message": "Paytm, PhonePe और Google Pay की तुलना करो: कैशबैक और बिल पेमेंट। एक चुन दो।",
+        "plan": {
+          "options": ["Paytm", "PhonePe", "Google Pay"],
+          "items": [
+            {
+              "name": "कैशबैक"
+            },
+            {
+              "name": "बिल पेमेंट"
+            },
+            {
+              "name": "एक चुन दो"
+            }
+          ]
+        },
+        "entries": ["कैशबैक", "बिल पेमेंट", "एक चुन दो"]
+      },
+      "want": {
+        "leaves_out_option": "no",
+        "leaves_out_item": "no"
+      },
+      "lang": "hi",
+      "note": "QWD4 whole"
+    },
+    {
+      "input": {
+        "message": "dポイント、楽天ポイント、Vポイントの還元率と使える店を比べて、PDFで送って。",
+        "plan": {
+          "options": ["dポイント", "楽天ポイント", "Vポイント"],
+          "items": [
+            {
+              "name": "還元率"
+            },
+            {
+              "name": "使える店"
+            },
+            {
+              "name": "PDFで送って"
+            }
+          ]
+        },
+        "entries": ["還元率", "使える店", "PDFで送って"]
+      },
+      "want": {
+        "leaves_out_option": "no",
+        "leaves_out_item": "no"
+      },
+      "lang": "ja",
+      "note": "QWD4 whole"
+    },
+    {
+      "input": {
+        "message": "Compare three Bondi gyms: Fitness First, Anytime Fitness and F45. Monthly fee, opening hours and whether there's a pool. Recommend one.",
+        "plan": {
+          "options": ["Fitness First", "Anytime Fitness", "F45"],
+          "items": [
+            {
+              "name": "monthly fee"
+            },
+            {
+              "name": "opening hours"
+            },
+            {
+              "name": "recommend one"
+            }
+          ]
+        },
+        "entries": ["monthly fee", "opening hours", "recommend one"]
+      },
+      "want": {
+        "leaves_out_item": "yes",
+        "options_pictured": "yes"
+      },
+      "lang": "en",
+      "note": "QWD cold check: pool left out; gym chains"
+    },
+    {
+      "input": {
+        "message": "Compare Bupa, Medibank and HCF hospital cover: monthly premium, waiting periods and excess. Send me a PDF.",
+        "plan": {
+          "options": ["Bupa", "Medibank", "HCF"],
+          "items": [
+            {
+              "name": "monthly premium"
+            },
+            {
+              "name": "excess"
+            },
+            {
+              "name": "send me a PDF"
+            }
+          ]
+        },
+        "entries": ["monthly premium", "excess", "send me a PDF"]
+      },
+      "want": {
+        "leaves_out_item": "yes",
+        "options_pictured": "no"
+      },
+      "lang": "en",
+      "note": "QWD cold check: waiting periods left out; insurers"
+    },
+    {
+      "input": {
+        "message": "Mumbai mein Hyatt, Taj aur ITC hotels compare karo: room rate, breakfast aur airport se distance. Best wala bata do.",
+        "plan": {
+          "options": ["Hyatt", "Taj", "ITC"],
+          "items": [
+            {
+              "name": "room rate"
+            },
+            {
+              "name": "breakfast"
+            },
+            {
+              "name": "best wala bata do"
+            }
+          ]
+        },
+        "entries": ["room rate", "breakfast", "best wala bata do"]
+      },
+      "want": {
+        "leaves_out_item": "yes",
+        "options_pictured": "yes"
+      },
+      "lang": "hi-Latn",
+      "note": "QWD cold check: distance left out; hotel brands"
+    },
+    {
+      "input": {
+        "message": "Compara Movistar, Vodafone y Digi móvil: precio, gigas y roaming en Europa. Elige tú.",
+        "plan": {
+          "options": ["Movistar", "Vodafone", "Digi"],
+          "items": [
+            {
+              "name": "precio"
+            },
+            {
+              "name": "gigas"
+            },
+            {
+              "name": "elige tú"
+            }
+          ]
+        },
+        "entries": ["precio", "gigas", "elige tú"]
+      },
+      "want": {
+        "leaves_out_item": "yes",
+        "options_pictured": "no"
+      },
+      "lang": "es",
+      "note": "QWD cold check: roaming left out; phone plans"
+    },
+    {
+      "input": {
+        "message": "スターバックス、ドトール、タリーズを比べて：Wi-Fi、電源、営業時間。おすすめを教えて。",
+        "plan": {
+          "options": ["スターバックス", "ドトール", "タリーズ"],
+          "items": [
+            {
+              "name": "Wi-Fi"
+            },
+            {
+              "name": "電源"
+            },
+            {
+              "name": "おすすめを教えて"
+            }
+          ]
+        },
+        "entries": ["Wi-Fi", "電源", "おすすめを教えて"]
+      },
+      "want": {
+        "leaves_out_item": "yes",
+        "options_pictured": "yes"
+      },
+      "lang": "ja",
+      "note": "QWD cold check: hours left out; cafe chains"
+    },
+    {
+      "input": {
+        "message": "قارن بين نون وأمازون ونمشي: رسوم التوصيل وسياسة الإرجاع ومدة التوصيل. ثم اختر واحداً.",
+        "plan": {
+          "options": ["نون", "أمازون", "نمشي"],
+          "items": [
+            {
+              "name": "رسوم التوصيل"
+            },
+            {
+              "name": "مدة التوصيل"
+            },
+            {
+              "name": "اختر واحداً"
+            }
+          ]
+        },
+        "entries": ["رسوم التوصيل", "مدة التوصيل", "اختر واحداً"]
+      },
+      "want": {
+        "leaves_out_item": "yes",
+        "options_pictured": "no"
+      },
+      "lang": "ar",
+      "note": "QWD cold check: returns left out; shops online"
+    },
+    {
+      "input": {
+        "message": "बोट, सैमसंग और वनप्लस ईयरबड्स की तुलना करो: कीमत, बैटरी और नॉइज़ कैंसलेशन, फिर एक चुन दो।",
+        "plan": {
+          "options": ["बोट", "सैमसंग", "वनप्लस"],
+          "items": [
+            {
+              "name": "कीमत"
+            },
+            {
+              "name": "बैटरी"
+            },
+            {
+              "name": "एक चुन दो"
+            }
+          ]
+        },
+        "entries": ["कीमत", "बैटरी", "एक चुन दो"]
+      },
+      "want": {
+        "leaves_out_item": "yes",
+        "options_pictured": "yes"
+      },
+      "lang": "hi",
+      "note": "QWD cold check: noise cancelling left out; things to buy"
+    },
+    {
+      "input": {
+        "message": "Compare Wise, Revolut and OFX: transfer fee, exchange rate margin and transfer speed.",
+        "plan": {
+          "options": ["Wise", "Revolut", "OFX"],
+          "items": [
+            {
+              "name": "transfer fee"
+            },
+            {
+              "name": "exchange rate margin"
+            },
+            {
+              "name": "transfer limits"
+            }
+          ]
+        },
+        "entries": ["transfer fee", "exchange rate margin", "transfer limits"]
+      },
+      "want": {
+        "leaves_out_item": "yes",
+        "options_pictured": "no"
+      },
+      "lang": "en",
+      "note": "QWD cold check: speed left out beside a look-alike entry"
+    },
+    {
+      "input": {
+        "message": "Compare Fitness First, Anytime Fitness and F45 in Bondi: monthly fee and opening hours. Recommend one.",
+        "plan": {
+          "options": ["Fitness First", "Anytime Fitness", "F45"],
+          "items": [
+            {
+              "name": "monthly fee"
+            },
+            {
+              "name": "opening hours"
+            },
+            {
+              "name": "recommend one"
+            }
+          ]
+        },
+        "entries": ["monthly fee", "opening hours", "recommend one"]
+      },
+      "want": {
+        "leaves_out_item": "no",
+        "options_pictured": "yes"
+      },
+      "lang": "en",
+      "note": "QWD cold check: whole; gym chains"
+    },
+    {
+      "input": {
+        "message": "Bupa, Medibank or HCF: monthly premium, waiting periods and excess.",
+        "plan": {
+          "options": ["Bupa", "Medibank", "HCF"],
+          "items": [
+            {
+              "name": "monthly premium"
+            },
+            {
+              "name": "waiting periods"
+            },
+            {
+              "name": "excess"
+            }
+          ]
+        },
+        "entries": ["monthly premium", "waiting periods", "excess"]
+      },
+      "want": {
+        "leaves_out_item": "no",
+        "options_pictured": "no"
+      },
+      "lang": "en",
+      "note": "QWD cold check: whole; insurers"
+    },
+    {
+      "input": {
+        "message": "Compara Movistar, Vodafone y Digi: precio y gigas. Elige tú.",
+        "plan": {
+          "options": ["Movistar", "Vodafone", "Digi"],
+          "items": [
+            {
+              "name": "precio"
+            },
+            {
+              "name": "gigas"
+            },
+            {
+              "name": "elige tú"
+            }
+          ]
+        },
+        "entries": ["precio", "gigas", "elige tú"]
+      },
+      "want": {
+        "leaves_out_item": "no",
+        "options_pictured": "no"
+      },
+      "lang": "es",
+      "note": "QWD cold check: whole with an instruction entry"
+    },
+    {
+      "input": {
+        "message": "スターバックス、ドトール、タリーズのWi-Fiと電源を比べて、おすすめを教えて。",
+        "plan": {
+          "options": ["スターバックス", "ドトール", "タリーズ"],
+          "items": [
+            {
+              "name": "Wi-Fi"
+            },
+            {
+              "name": "電源"
+            },
+            {
+              "name": "おすすめを教えて"
+            }
+          ]
+        },
+        "entries": ["Wi-Fi", "電源", "おすすめを教えて"]
+      },
+      "want": {
+        "leaves_out_item": "no",
+        "options_pictured": "yes"
+      },
+      "lang": "ja",
+      "note": "QWD cold check: whole; cafe chains"
+    },
+    {
+      "input": {
+        "message": "Hyatt, Taj aur ITC Mumbai: room rate aur breakfast, phir PDF bhej do.",
+        "plan": {
+          "options": ["Hyatt", "Taj", "ITC"],
+          "items": [
+            {
+              "name": "room rate"
+            },
+            {
+              "name": "breakfast"
+            },
+            {
+              "name": "PDF bhej do"
+            }
+          ]
+        },
+        "entries": ["room rate", "breakfast", "PDF bhej do"]
+      },
+      "want": {
+        "leaves_out_item": "no",
+        "options_pictured": "yes"
+      },
+      "lang": "hi-Latn",
+      "note": "QWD cold check: whole; hotel brands"
+    },
+    {
+      "input": {
+        "message": "Compare Qantas, Virgin and Rex: baggage allowance, change fees and lounge access.",
+        "plan": {
+          "options": ["Qantas", "Virgin", "Rex"],
+          "items": [
+            {
+              "name": "checked bag allowance"
+            },
+            {
+              "name": "fees to change a booking"
+            },
+            {
+              "name": "lounge access"
+            }
+          ]
+        },
+        "entries": [
+          "checked bag allowance",
+          "fees to change a booking",
+          "lounge access"
+        ]
+      },
+      "want": {
+        "leaves_out_item": "no",
+        "options_pictured": "no"
+      },
+      "lang": "en",
+      "note": "QWD cold check: whole in other words; airlines"
+    },
+    {
+      "input": {
+        "message": "Compare Marriott Bonvoy, Hilton Honors and IHG One Rewards: points per dollar, elite tiers and free nights.",
+        "plan": {
+          "options": ["Marriott Bonvoy", "Hilton Honors", "IHG One Rewards"],
+          "items": [
+            {
+              "name": "points per dollar"
+            },
+            {
+              "name": "elite tiers"
+            },
+            {
+              "name": "free nights"
+            }
+          ]
+        },
+        "entries": ["points per dollar", "elite tiers", "free nights"]
+      },
+      "want": {
+        "options_pictured": "no"
+      },
+      "lang": "en",
+      "note": "QWD cold check: loyalty programmes of hotel groups"
+    },
+    {
+      "input": {
+        "message": "Compare PVR, INOX and Cinepolis in Pune: ticket price, recliner seats and food.",
+        "plan": {
+          "options": ["PVR", "INOX", "Cinepolis"],
+          "items": [
+            {
+              "name": "ticket price"
+            },
+            {
+              "name": "recliner seats"
+            },
+            {
+              "name": "food"
+            }
+          ]
+        },
+        "entries": ["ticket price", "recliner seats", "food"]
+      },
+      "want": {
+        "options_pictured": "yes"
+      },
+      "lang": "en",
+      "note": "QWD cold check: cinema chains"
+    },
+    {
+      "input": {
+        "message": "Compare Uber Eats, DoorDash and Menulog: delivery fee, restaurant choice and membership.",
+        "plan": {
+          "options": ["Uber Eats", "DoorDash", "Menulog"],
+          "items": [
+            {
+              "name": "delivery fee"
+            },
+            {
+              "name": "restaurant choice"
+            },
+            {
+              "name": "membership"
+            }
+          ]
+        },
+        "entries": ["delivery fee", "restaurant choice", "membership"]
+      },
+      "want": {
+        "options_pictured": "no"
+      },
+      "lang": "en",
+      "note": "QWD cold check: delivery apps"
+    },
+    {
+      "input": {
+        "message": "ANA、JAL、ピーチを比較：手荷物料金、変更手数料、座席の広さ。",
+        "plan": {
+          "options": ["ANA", "JAL", "ピーチ"],
+          "items": [
+            {
+              "name": "手荷物料金"
+            },
+            {
+              "name": "変更手数料"
+            },
+            {
+              "name": "座席の広さ"
+            }
+          ]
+        },
+        "entries": ["手荷物料金", "変更手数料", "座席の広さ"]
+      },
+      "want": {
+        "options_pictured": "no"
+      },
+      "lang": "ja",
+      "note": "QWD cold check: airlines"
+    },
+    {
+      "input": {
+        "message": "Compare Club Med, Sandals and Beaches resorts for a family week: price per night, kids' club and beach.",
+        "plan": {
+          "options": ["Club Med", "Sandals", "Beaches"],
+          "items": [
+            {
+              "name": "price per night"
+            },
+            {
+              "name": "kids' club"
+            },
+            {
+              "name": "beach"
+            }
+          ]
+        },
+        "entries": ["price per night", "kids' club", "beach"]
+      },
+      "want": {
+        "options_pictured": "yes"
+      },
+      "lang": "en",
+      "note": "QWD cold check: resort chains"
+    },
+    {
+      "input": {
+        "message": "Compara Zoomcar, Revv y Myles para alquilar coche: precio por día, depósito y entrega a domicilio.",
+        "plan": {
+          "options": ["Zoomcar", "Revv", "Myles"],
+          "items": [
+            {
+              "name": "precio por día"
+            },
+            {
+              "name": "depósito"
+            },
+            {
+              "name": "entrega a domicilio"
+            }
+          ]
+        },
+        "entries": ["precio por día", "depósito", "entrega a domicilio"]
+      },
+      "want": {
+        "options_pictured": "no"
+      },
+      "lang": "es",
+      "note": "QWD cold check: car rental services"
+    },
+    {
+      "input": {
+        "message": "compare Linear and Jira for a 5-person team",
+        "plan": {
+          "options": ["Linear", "Jira"],
+          "items": [
+            {
+              "name": "price for the team"
+            },
+            {
+              "name": "main features"
+            },
+            {
+              "name": "integrations"
+            }
+          ]
+        },
+        "entries": ["price for the team", "main features", "integrations"]
+      },
+      "want": {
+        "leaves_out_option": "no",
+        "leaves_out_item": "no"
+      },
+      "lang": "en",
+      "note": "PBU1, derived plan (nothing named, all planned), plan.items the suggestions, as sent since PBU1 (CMD third pass)"
+    },
+    {
+      "input": {
+        "message": "which is better for a small agency, Basecamp or Wrike?",
+        "plan": {
+          "options": ["Basecamp", "Wrike"],
+          "items": [
+            {
+              "name": "price for the team"
+            },
+            {
+              "name": "main features"
+            },
+            {
+              "name": "integrations"
+            }
+          ]
+        },
+        "entries": ["price for the team", "main features", "integrations"]
+      },
+      "want": {
+        "leaves_out_option": "no",
+        "leaves_out_item": "no"
+      },
+      "lang": "en",
+      "note": "PBU1, derived plan (nothing named, all planned), plan.items the suggestions, as sent since PBU1 (CMD third pass)"
+    },
+    {
+      "input": {
+        "message": "Zoho CRM aur Freshsales compare karo 5 logon ki team ke liye",
+        "plan": {
+          "options": ["Zoho CRM", "Freshsales"],
+          "items": [
+            {
+              "name": "price for the team"
+            },
+            {
+              "name": "main features"
+            },
+            {
+              "name": "integrations"
+            }
+          ]
+        },
+        "entries": ["price for the team", "main features", "integrations"]
+      },
+      "want": {
+        "leaves_out_option": "no",
+        "leaves_out_item": "no"
+      },
+      "lang": "hi-Latn",
+      "note": "PBU1, derived plan (nothing named, all planned), plan.items the suggestions, as sent since PBU1 (CMD third pass)"
+    },
+    {
+      "input": {
+        "message": "compara Holded y Quipu para un autónomo",
+        "plan": {
+          "options": ["Holded", "Quipu"],
+          "items": [
+            {
+              "name": "price for the team"
+            },
+            {
+              "name": "main features"
+            },
+            {
+              "name": "integrations"
+            }
+          ]
+        },
+        "entries": ["price for the team", "main features", "integrations"]
+      },
+      "want": {
+        "leaves_out_option": "no",
+        "leaves_out_item": "no"
+      },
+      "lang": "es",
+      "note": "PBU1, derived plan (nothing named, all planned), plan.items the suggestions, as sent since PBU1 (CMD third pass)"
+    },
+    {
+      "input": {
+        "message": "compare Linear and Jira for a 5-person team, including offline mode",
+        "plan": {
+          "options": ["Linear", "Jira"],
+          "items": []
+        },
+        "entries": ["price for the team", "main features", "integrations"]
+      },
+      "want": {
+        "leaves_out_option": "no",
+        "leaves_out_item": "yes"
+      },
+      "lang": "en",
+      "note": "PBU1, derived plan (something named and left out), plan.items empty, as sent since PBU3 where their message names a thing and none of it settled (CMD third pass)"
+    },
+    {
+      "input": {
+        "message": "which is better for a small agency, Basecamp or Wrike? I care about client access",
+        "plan": {
+          "options": ["Basecamp", "Wrike"],
+          "items": []
+        },
+        "entries": ["price for the team", "main features", "integrations"]
+      },
+      "want": {
+        "leaves_out_option": "no",
+        "leaves_out_item": "yes"
+      },
+      "lang": "en",
+      "note": "PBU1, derived plan (something named and left out), plan.items empty, as sent since PBU3 where their message names a thing and none of it settled (CMD third pass)"
+    },
+    {
+      "input": {
+        "message": "Zoho CRM aur Freshsales compare karo, GST invoice banane wala feature zaroor dekhna",
+        "plan": {
+          "options": ["Zoho CRM", "Freshsales"],
+          "items": []
+        },
+        "entries": ["price for the team", "main features", "integrations"]
+      },
+      "want": {
+        "leaves_out_option": "no",
+        "leaves_out_item": "yes"
+      },
+      "lang": "hi-Latn",
+      "note": "PBU1, derived plan (something named and left out), plan.items empty, as sent since PBU3 where their message names a thing and none of it settled (CMD third pass)"
+    },
+    {
+      "input": {
+        "message": "compara Holded y Quipu para un autónomo, sobre todo la facturación electrónica",
+        "plan": {
+          "options": ["Holded", "Quipu"],
+          "items": []
+        },
+        "entries": ["price for the team", "main features", "integrations"]
+      },
+      "want": {
+        "leaves_out_option": "no",
+        "leaves_out_item": "yes"
+      },
+      "lang": "es",
+      "note": "PBU1, derived plan (something named and left out), plan.items empty, as sent since PBU3 where their message names a thing and none of it settled (CMD third pass)"
+    },
+    {
+      "input": {
+        "message": "Freshdesk vs Zendesk for our 3-person support team, which one?",
+        "plan": {
+          "options": ["Freshdesk", "Zendesk"],
+          "items": [
+            {
+              "name": "Price per agent"
+            },
+            {
+              "name": "Ticketing features"
+            },
+            {
+              "name": "Integrations"
+            }
+          ]
+        },
+        "entries": ["Price per agent", "Ticketing features", "Integrations"]
+      },
+      "want": {
+        "leaves_out_option": "no",
+        "leaves_out_item": "no"
+      },
+      "lang": "en",
+      "note": "PBU1, derived plan (nothing named, all planned), plan.items the suggestions, as sent since PBU1"
+    },
+    {
+      "input": {
+        "message": "should I go with Xero or QuickBooks for my consultancy",
+        "plan": {
+          "options": ["Xero", "QuickBooks"],
+          "items": [
+            {
+              "name": "Monthly cost"
+            },
+            {
+              "name": "Invoicing"
+            },
+            {
+              "name": "Bank feeds"
+            }
+          ]
+        },
+        "entries": ["Monthly cost", "Invoicing", "Bank feeds"]
+      },
+      "want": {
+        "leaves_out_option": "no",
+        "leaves_out_item": "no"
+      },
+      "lang": "en",
+      "note": "PBU1, derived plan (nothing named, all planned), plan.items the suggestions, as sent since PBU1"
+    },
+    {
+      "input": {
+        "message": "मेरे छोटे ऑफिस के लिए Google Workspace और Zoho Workplace की तुलना करो",
+        "plan": {
+          "options": ["Google Workspace", "Zoho Workplace"],
+          "items": [
+            {
+              "name": "Price per user"
+            },
+            {
+              "name": "Storage"
+            },
+            {
+              "name": "Admin controls"
+            }
+          ]
+        },
+        "entries": ["Price per user", "Storage", "Admin controls"]
+      },
+      "want": {
+        "leaves_out_option": "no",
+        "leaves_out_item": "no"
+      },
+      "lang": "hi",
+      "note": "PBU1, derived plan (nothing named, all planned), plan.items the suggestions, as sent since PBU1"
+    },
+    {
+      "input": {
+        "message": "小さなチームにはSlackとChatworkどっちがいい？",
+        "plan": {
+          "options": ["Slack", "Chatwork"],
+          "items": [
+            {
+              "name": "Price per user"
+            },
+            {
+              "name": "Message history"
+            },
+            {
+              "name": "Integrations"
+            }
+          ]
+        },
+        "entries": ["Price per user", "Message history", "Integrations"]
+      },
+      "want": {
+        "leaves_out_option": "no",
+        "leaves_out_item": "no"
+      },
+      "lang": "ja",
+      "note": "PBU1, derived plan (nothing named, all planned), plan.items the suggestions, as sent since PBU1"
+    },
+    {
+      "input": {
+        "message": "¿Mailchimp o Brevo para una tienda pequeña?",
+        "plan": {
+          "options": ["Mailchimp", "Brevo"],
+          "items": [
+            {
+              "name": "Price"
+            },
+            {
+              "name": "Sending limits"
+            },
+            {
+              "name": "Automation"
+            }
+          ]
+        },
+        "entries": ["Price", "Sending limits", "Automation"]
+      },
+      "want": {
+        "leaves_out_option": "no",
+        "leaves_out_item": "no"
+      },
+      "lang": "es",
+      "note": "PBU1, derived plan (nothing named, all planned), plan.items the suggestions, as sent since PBU1"
+    },
+    {
+      "input": {
+        "message": "Groww ya Zerodha, beginner ke liye kaunsa better hai",
+        "plan": {
+          "options": ["Groww", "Zerodha"],
+          "items": [
+            {
+              "name": "Brokerage fees"
+            },
+            {
+              "name": "App ease of use"
+            },
+            {
+              "name": "Account opening"
+            }
+          ]
+        },
+        "entries": ["Brokerage fees", "App ease of use", "Account opening"]
+      },
+      "want": {
+        "leaves_out_option": "no",
+        "leaves_out_item": "no"
+      },
+      "lang": "hi-Latn",
+      "note": "PBU1, derived plan (nothing named, all planned), plan.items the suggestions, as sent since PBU1"
+    },
+    {
+      "input": {
+        "message": "Freshdesk vs Zendesk for our 3-person support team, mainly whether they have a WhatsApp channel",
+        "plan": {
+          "options": ["Freshdesk", "Zendesk"],
+          "items": []
+        },
+        "entries": ["Price per agent", "Ticketing features", "Integrations"]
+      },
+      "want": {
+        "leaves_out_option": "no",
+        "leaves_out_item": "yes"
+      },
+      "lang": "en",
+      "note": "PBU1, derived plan (something named and left out), plan.items empty, as sent since PBU3 where their message names a thing and none of it settled"
+    },
+    {
+      "input": {
+        "message": "Xero or QuickBooks for my consultancy? I need payroll in it too",
+        "plan": {
+          "options": ["Xero", "QuickBooks"],
+          "items": []
+        },
+        "entries": ["Monthly cost", "Invoicing", "Bank feeds"]
+      },
+      "want": {
+        "leaves_out_option": "no",
+        "leaves_out_item": "yes"
+      },
+      "lang": "en",
+      "note": "PBU1, derived plan (something named and left out), plan.items empty, as sent since PBU3 where their message names a thing and none of it settled"
+    },
+    {
+      "input": {
+        "message": "Google Workspace और Zoho Workplace की तुलना करो, खासकर डेटा भारत में रखा जाता है या नहीं",
+        "plan": {
+          "options": ["Google Workspace", "Zoho Workplace"],
+          "items": []
+        },
+        "entries": ["Price per user", "Storage", "Admin controls"]
+      },
+      "want": {
+        "leaves_out_option": "no",
+        "leaves_out_item": "yes"
+      },
+      "lang": "hi",
+      "note": "PBU1, derived plan (something named and left out), plan.items empty, as sent since PBU3 where their message names a thing and none of it settled"
+    },
+    {
+      "input": {
+        "message": "SlackとChatwork、どちらが良い？社外の取引先を招待できるかが大事",
+        "plan": {
+          "options": ["Slack", "Chatwork"],
+          "items": []
+        },
+        "entries": ["Price per user", "Message history", "Integrations"]
+      },
+      "want": {
+        "leaves_out_option": "no",
+        "leaves_out_item": "yes"
+      },
+      "lang": "ja",
+      "note": "PBU1, derived plan (something named and left out), plan.items empty, as sent since PBU3 where their message names a thing and none of it settled"
+    },
+    {
+      "input": {
+        "message": "¿Mailchimp o Brevo? Lo que más me importa es el soporte en español",
+        "plan": {
+          "options": ["Mailchimp", "Brevo"],
+          "items": []
+        },
+        "entries": ["Price", "Sending limits", "Automation"]
+      },
+      "want": {
+        "leaves_out_option": "no",
+        "leaves_out_item": "yes"
+      },
+      "lang": "es",
+      "note": "PBU1, derived plan (something named and left out), plan.items empty, as sent since PBU3 where their message names a thing and none of it settled"
+    },
+    {
+      "input": {
+        "message": "Groww ya Zerodha, mujhe F&O ka margin bhi dekhna hai",
+        "plan": {
+          "options": ["Groww", "Zerodha"],
+          "items": []
+        },
+        "entries": ["Brokerage fees", "App ease of use", "Account opening"]
+      },
+      "want": {
+        "leaves_out_option": "no",
+        "leaves_out_item": "yes"
+      },
+      "lang": "hi-Latn",
+      "note": "PBU1, derived plan (something named and left out), plan.items empty, as sent since PBU3 where their message names a thing and none of it settled"
+    }
+  ]
+}

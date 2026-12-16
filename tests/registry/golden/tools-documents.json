@@ -1,0 +1,14 @@
+[
+  {
+    "id": "tool/make-document",
+    "description": "Make a real file and send it to them: pdf, docx, xlsx, pptx, csv, ics (calendar invite) or vcf (contact cards), when they ask for a file or an answer is too long for chat. Load the design skill before your first file in a chat. For their own bank or card export, set xlsx and from_their_file before writing anything about it: every row is kept and categorised, suspect rows marked, never removed, with summary and subscription tabs, and a code check goes to them before the file. The result says what the file holds, read back from it: describe it from that in a line; never paste the file into chat. Nothing in a file can run: a value starting with = shows as text.",
+    "beforeSchemaSha256": "9b332dd530ae7958ff3274816692098482e71f78328688bad4a9407ced594bf2",
+    "schemaSha256": "b2bec0f7263cfe40d74d7bfa5a87b0b1140d43569978e54e0c636e77e8eba9f2"
+  },
+  {
+    "id": "tool/make-document.plain",
+    "description": "Make a real file and send it to them: pdf, docx, xlsx, pptx, csv or ics (calendar invite), when they ask for a file or an answer is too long for chat. Load the design skill before your first file in a chat. For their own bank or card export, set xlsx and from_their_file before writing anything about it: every row is kept and categorised, suspect rows marked, never removed, with summary and subscription tabs, and a code check goes to them before the file. The result says what the file holds, read back from it: describe it from that in a line; never paste the file into chat. Nothing in a file can run: a value starting with = shows as text.",
+    "beforeSchemaSha256": "c034cbfde337394abc4f169f1fa4f0b7f6ec50af956ee4bb01c261f2914a517a",
+    "schemaSha256": "032a42f93171214d36d9f96fceea5a735b4adf6afe3530f23b7c4261ffa1ec27"
+  }
+]

@@ -1,0 +1,88 @@
+{
+  "id": "sg-ai-governance",
+  "name": "IMDA and PDPC AI guidance: Transparency Guidelines for Generative AI Chatbots, PDPC Generative AI Advisory Guidelines, Model AI Governance Framework for Agentic AI",
+  "jurisdictions": ["SG"],
+  "subnational": [],
+  "type": "ai",
+  "status": "in_force",
+  "appliesWhen": "Voluntary and not legally binding. IMDA's guidelines target external-facing chatbots and name general-purpose and agentic forms, with taking actions on a user's behalf raising the transparency expected. PDPC's guidelines say how the PDPA applies, so they colour enforcement of sg-pdpa.",
+  "applicabilityConfidence": "high",
+  "effectiveDates": [
+    {
+      "what": "Agentic AI framework launched",
+      "date": "2026-01-22",
+      "source": "https://www.mddi.gov.sg/newsroom/singapore-launches-new-model-ai-governance-framework-for-agentic-ai--/"
+    },
+    {
+      "what": "IMDA Transparency Guidelines and PDPC Generative AI Advisory Guidelines launched",
+      "date": "2026-07-20",
+      "source": "https://www.imda.gov.sg/-/media/imda/file/emerging-technologies-and-research/artificial-intelligence/transparency-guidelines-for-generative-ai-chatbots.pdf"
+    }
+  ],
+  "obligations": [
+    {
+      "id": "chatbot-info-card",
+      "category": "ai_transparency",
+      "summary": "IMDA encourages an info card covering purpose and limits, safety measures, personal data handling and feedback channels, with at least one substantive disclosure in each, published by launch and kept current.",
+      "requirement": "Render the card from /trust data. Link it with a high-level safety statement at first use, and answer 'info card' in chat.",
+      "deadline": "By launch",
+      "kind": "automatable",
+      "suggestedControl": "trust.chatbot_info_card",
+      "blocksLive": false,
+      "source": "https://www.imda.gov.sg/-/media/imda/file/emerging-technologies-and-research/artificial-intelligence/transparency-guidelines-for-generative-ai-chatbots.pdf",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "unmet"
+      }
+    },
+    {
+      "id": "prompts-as-personal-data",
+      "category": "consent",
+      "summary": "PDPC addresses end-user prompts as an emerging category of personal data, says broad notices do not support training, and puts the main PDPA burden on system deployers, especially for agentic systems.",
+      "requirement": "Keep the no-training position explicit. Periodic review of safeguards on file.",
+      "deadline": null,
+      "kind": "document",
+      "suggestedControl": "trust.no_training_claim",
+      "blocksLive": false,
+      "source": "https://www.stephensonharwood.com/insights/singapores-pdpc-issues-new-advisory-guidance-on-use-of-personal-data-in-generative-ai/",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "agentic-framework-mapping",
+      "category": "ai_transparency",
+      "summary": "The agentic framework expects bounded autonomy, human accountability and end-user responsibility, as voluntary guidance. IMDA is also developing testing guidance.",
+      "requirement": "Map approvals, spend guards and the audit ledger to the framework in one page. Useful sales evidence.",
+      "deadline": null,
+      "kind": "document",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "https://www.mddi.gov.sg/newsroom/singapore-launches-new-model-ai-governance-framework-for-agentic-ai--/",
+      "retrieved": "2026-11-04",
+      "confidence": "low",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "unmet"
+      }
+    }
+  ],
+  "retention": {
+    "minimum": null,
+    "maximum": null,
+    "notes": ""
+  },
+  "penalties": "",
+  "notes": "IMDA PDF read by OCR of a scanned file. Hogan Lovells calls the card an 'AI Information Card', while IMDA and others use 'Chatbot Info Card'. PDPC's own guidelines text was not read, only Stephenson Harwood (2026-07-29) and Hogan Lovells (2026-07-21). Agentic framework read only as search summaries."
+}

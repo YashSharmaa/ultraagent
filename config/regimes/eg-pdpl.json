@@ -1,0 +1,164 @@
+{
+  "id": "eg-pdpl",
+  "name": "Personal Data Protection Law No. 151 of 2020 and Executive Regulations (Decree 816 of 2025)",
+  "jurisdictions": ["EG"],
+  "subnational": [],
+  "type": "privacy",
+  "status": "in_force",
+  "appliesWhen": "Baker McKenzie says the regulator's portal is open to 'all PDPL-subject organisations, including foreign controllers and processors'. The exact territorial test for a foreign service was not read. Plan as if covered once we serve Egypt (a reading).",
+  "applicabilityConfidence": "medium",
+  "effectiveDates": [
+    {
+      "what": "Executive Regulations issued",
+      "date": "2025-11-01",
+      "source": "https://www.bakermckenzie.com/en/insight/publications/2026/10/egypt-personal-data-protection-law-update"
+    },
+    {
+      "what": "One-year compliance period ended (sources say 31 Oct or 1 Nov)",
+      "date": "2026-10-31",
+      "source": "https://www.bakermckenzie.com/en/insight/publications/2026/10/egypt-personal-data-protection-law-update"
+    }
+  ],
+  "obligations": [
+    {
+      "id": "licence-before-processing",
+      "category": "registration",
+      "summary": "Ongoing processing needs a licence, limited processing a permit, from the Personal Data Protection Centre. Fees are tiered by records, with entities at 1 to 100,000 records exempt from fees per one firm. Silence after 90 days counts as rejection.",
+      "requirement": "Apply through the portal. It authenticates through Digital Egypt, tied to a national ID, so a foreign firm needs a local authorised representative.",
+      "deadline": "Before processing",
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": true,
+      "source": "https://www.bakermckenzie.com/en/insight/publications/2026/10/egypt-personal-data-protection-law-update",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "cross-border-licence",
+      "category": "cross_border",
+      "summary": "A separate licence or permit, adequate destination protection and explicit consent are needed. The application lists destination, purpose, data, security, storage and retention. Adding a destination needs an update.",
+      "requirement": "Include each vendor country. 'No processing constraint' on the plain OpenAI host fits this badly: use a named-country route. Explicit consent step.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": "consent.transfer_step",
+      "blocksLive": true,
+      "source": "https://www.shandpartners.com/insights/briefings/telecoms-media-technology/the-issuance-of-the-executive-regulations-of-the-data-protection-law-and-the-establishment-of-the-data-protection-centre/",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "marketing-licence",
+      "category": "marketing",
+      "summary": "Electronic marketing needs a separate licence or permit, explicit consent, sender identity, a marketing label and an easy opt-out. Keep consent records three years.",
+      "requirement": "Promotional off in Egypt.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "promo.off_until_registered",
+      "blocksLive": true,
+      "source": "https://www.dlapiperdataprotection.com/index.html?t=law&c=EG",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "automated",
+        "control": "promo.off"
+      }
+    },
+    {
+      "id": "dpo",
+      "category": "representative",
+      "summary": "Companies appoint a DPO from the Centre's registry, or register their own, and tell the Centre 15 days before ending an appointment.",
+      "requirement": "Appoint through the local representative.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": true,
+      "source": "https://www.shandpartners.com/insights/briefings/telecoms-media-technology/the-issuance-of-the-executive-regulations-of-the-data-protection-law-and-the-establishment-of-the-data-protection-centre/",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "breach-72h-3-days",
+      "category": "breach",
+      "summary": "Notify the Centre within 72 hours, at once if national security is involved, and tell people within 3 working days.",
+      "requirement": "Incident entry.",
+      "deadline": "72 hours; individuals 3 working days",
+      "kind": "automatable",
+      "suggestedControl": "incident.deadline_engine",
+      "blocksLive": true,
+      "source": "https://www.shandpartners.com/insights/briefings/telecoms-media-technology/the-issuance-of-the-executive-regulations-of-the-data-protection-law-and-the-establishment-of-the-data-protection-centre/",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "automated",
+        "control": "incident.clocks"
+      },
+      "clocks": [
+        {
+          "to": "Personal Data Protection Centre",
+          "amount": 72,
+          "unit": "hours",
+          "words": "Within 72 hours, at once if national security is involved",
+          "from": "discovery"
+        },
+        {
+          "to": "Affected people",
+          "amount": 3,
+          "unit": "business_days",
+          "words": "Within 3 working days",
+          "from": "discovery"
+        }
+      ]
+    },
+    {
+      "id": "children",
+      "category": "age",
+      "summary": "Children's data is always sensitive. Under 15s need a guardian's written consent, and 15 to 18 under approved mechanisms. Profiling is restricted.",
+      "requirement": "18+ with stop-and-delete.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "age.gate_18_stop_on_signal",
+      "blocksLive": true,
+      "source": "https://www.shandpartners.com/insights/briefings/telecoms-media-technology/the-issuance-of-the-executive-regulations-of-the-data-protection-law-and-the-establishment-of-the-data-protection-centre/",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel",
+        "supportedBy": "age.stop_on_signal"
+      }
+    }
+  ],
+  "retention": {
+    "minimum": "Marketing consent records 3 years",
+    "maximum": null,
+    "notes": "Erase when the purpose ends."
+  },
+  "penalties": "Up to EGP 5M and/or imprisonment (DLA). One search extract gives a floor of EGP 200,000.",
+  "notes": "Conflict: one tracker marks the Centre 'not operational' with no decisions as of 2026-10-23, while Baker McKenzie says a portal opened in early October 2026. Treat as: the duty is live, and enforcement is untested. No AI statute was verified: DLA's AI page returned another country's content. Not on the rollout list."
+}

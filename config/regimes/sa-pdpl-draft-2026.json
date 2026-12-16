@@ -1,0 +1,155 @@
+{
+  "id": "sa-pdpl-draft-2026",
+  "name": "SDAIA draft amendments to the PDPL Implementing Regulation (consultation)",
+  "jurisdictions": ["SA"],
+  "subnational": [],
+  "type": "privacy",
+  "status": "proposed",
+  "appliesWhen": "Would apply to controllers within the PDPL if adopted, 60 days after Official Gazette publication. Consultation runs to 2026-11-05. Not law.",
+  "applicabilityConfidence": "medium",
+  "effectiveDates": [
+    {
+      "what": "Consultation opens",
+      "date": "2026-10-06",
+      "source": "https://www.clydeco.com/en/insights/2026/10/sdaia-publishes-draft-amendments-to-the-pdpl"
+    },
+    {
+      "what": "Consultation closes",
+      "date": "2026-11-05",
+      "source": "https://www.clydeco.com/en/insights/2026/10/sdaia-publishes-draft-amendments-to-the-pdpl"
+    }
+  ],
+  "obligations": [
+    {
+      "id": "in-kingdom-storage",
+      "category": "cross_border",
+      "summary": "Proposed Art 23: controllers store personal data within the Kingdom, while transfers abroad remain allowed under the PDPL.",
+      "requirement": "If adopted, the single US deployment does not satisfy this. Saudi Arabia then needs an in-Kingdom store before any market status above waitlist. Do not plan a launch until the final text is read.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": "market.requires_local_store",
+      "blocksLive": false,
+      "source": "https://www.clydeco.com/en/insights/2026/10/sdaia-publishes-draft-amendments-to-the-pdpl",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "breach-no-threshold",
+      "category": "breach",
+      "summary": "Proposed Art 24: notify SDAIA within 72 hours regardless of whether harm is likely.",
+      "requirement": "Our incident entry already treats all as notifiable.",
+      "deadline": "72 hours",
+      "kind": "automatable",
+      "suggestedControl": "incident.deadline_engine",
+      "blocksLive": false,
+      "source": "https://www.clydeco.com/en/insights/2026/10/sdaia-publishes-draft-amendments-to-the-pdpl",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "automated",
+        "control": "incident.clocks"
+      },
+      "clocks": [
+        {
+          "to": "SDAIA",
+          "amount": 72,
+          "unit": "hours",
+          "words": "Proposed: within 72 hours whether or not harm is likely",
+          "from": "discovery"
+        }
+      ]
+    },
+    {
+      "id": "dpia-emerging-tech",
+      "category": "record_keeping",
+      "summary": "Proposed Art 25: assessments extend to minors, large-scale monitoring, emerging technologies and automated decisions.",
+      "requirement": "Already planned.",
+      "deadline": null,
+      "kind": "document",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "https://www.clydeco.com/en/insights/2026/10/sdaia-publishes-draft-amendments-to-the-pdpl",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "unmet"
+      }
+    },
+    {
+      "id": "marketing-destroy-on-withdrawal",
+      "category": "marketing",
+      "summary": "Proposed Arts 28 to 29: keep consent evidence, and on withdrawal destroy personal data generated from that processing without undue delay.",
+      "requirement": "Purge job trigger on promotional consent withdrawal.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "retention.schedule_purge",
+      "blocksLive": false,
+      "source": "https://www.clydeco.com/en/insights/2026/10/sdaia-publishes-draft-amendments-to-the-pdpl",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "unmet"
+      }
+    },
+    {
+      "id": "registration-on-transfer",
+      "category": "registration",
+      "summary": "Proposed Art 34: registration becomes mandatory for controllers that transfer or disclose data outside the Kingdom, which would catch us.",
+      "requirement": "Register in any case.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "https://www.clydeco.com/en/insights/2026/10/sdaia-publishes-draft-amendments-to-the-pdpl",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "respond-20-business-days",
+      "category": "record_keeping",
+      "summary": "Proposed Art 36 (Repeated): answer SDAIA requests within 20 business days.",
+      "requirement": "Timer in the incident and regulator-request record.",
+      "deadline": "20 business days",
+      "kind": "automatable",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "https://www.reedsmith.com/our-insights/blogs/viewpoints/102o5at/sdaia-consults-on-extensive-amendments-to-the-saudi-pdpl-implementing-regulation/",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "unmet"
+      }
+    }
+  ],
+  "retention": {
+    "minimum": null,
+    "maximum": null,
+    "notes": ""
+  },
+  "penalties": "As for the PDPL if adopted.",
+  "notes": "Article numbers differ between sources: one says Art 23(2), and Clyde & Co says Art 23. Draft text on Istitlaa was not read. Sources are Clyde & Co and Reed Smith."
+}

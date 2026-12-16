@@ -1,0 +1,74 @@
+{
+  "id": "in-dot-sim-binding",
+  "name": "DoT SIM-binding directions under the Telecom Cyber Security Rules",
+  "jurisdictions": ["IN"],
+  "subnational": [],
+  "type": "telecom",
+  "status": "future",
+  "appliesWhen": "Directions of 2025-11-28 name WhatsApp, Telegram, Snapchat, Arattai, ShareChat, Josh, JioChat and Signal, and also services that use Indian mobile numbers to identify customers. A Telegram bot has no SIM and is not named. A service identifying users by +91 on iMessage is the open question.",
+  "applicabilityConfidence": "low",
+  "effectiveDates": [
+    {
+      "what": "Direction issued",
+      "date": "2025-11-28",
+      "source": "https://www.dot.gov.in/static/uploads/2025/12/4599a9925468a2648d43e3ff724e7f0c.pdf"
+    },
+    {
+      "what": "Reported compliance deadline",
+      "date": "2026-12-31",
+      "source": "https://tele.net.in/dot-extends-deadline-for-ott-app-sim-binding-to-december-31-2026/"
+    },
+    {
+      "what": "Reported effective date, no written extension found",
+      "date": "2027-01-01",
+      "source": "https://inc42.com/buzz/whatsapp-telegram-sim-binding-mandate-to-take-effect-from-january-1-report/"
+    }
+  ],
+  "obligations": [
+    {
+      "id": "telecom-identifier-status-decision",
+      "category": "registration",
+      "summary": "Counsel decides whether identifying users by +91 makes us a covered service or telecom identifier user.",
+      "requirement": "Recorded sign-off before public launch. If in doubt, stop using phone number as the identifier for Indian Telegram users.",
+      "deadline": "Before public launch",
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": true,
+      "source": "https://www.dot.gov.in/static/uploads/2025/12/4599a9925468a2648d43e3ff724e7f0c.pdf",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": "2026-12-31",
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "web-session-independence",
+      "category": "sector",
+      "summary": "Written direction: web sessions logged out at most every 6 hours. The minister said on 2026-04-02 it is risk-based with no fixed time.",
+      "requirement": "Never depend on long Telegram Web or desktop sessions in onboarding or handoff.",
+      "deadline": null,
+      "kind": "document",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "https://www.medianama.com/2026/04/223-whatsapp-sim-binding-testing-regular-indian-users/",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": false,
+      "inForceFrom": "2026-12-31",
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "unmet"
+      }
+    }
+  ],
+  "retention": {
+    "minimum": null,
+    "maximum": null,
+    "notes": ""
+  },
+  "penalties": "Action under the Telecommunications Act 2023 for non-compliance (as reproduced by MediaNama).",
+  "notes": "Telegram had not clarified compliance as of 2026-10-23. A failure to comply could lead to another block. One compliance note cites a risk-based change on 2026-10-22, and it is not verified."
+}

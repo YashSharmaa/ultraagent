@@ -1,0 +1,50 @@
+# The droplet edge (decision RH2): our own TLS for t.<domain>, on a small droplet, in front of a
+# developer's machine, which it reaches over WireGuard. Browsing still leaves from that machine's
+# own home address; only the way in moves. Caddy gets and renews the certificate itself, which needs the
+# name pointing straight here (on Cloudflare: DNS only) and ports 80 and 443 open.
+#
+# It passes the paths in the route table (`scripts/lib/ingress/routes.ts`, checked against this
+# file by `tests/deployment-routing.test.ts`) and refuses everything else before it crosses
+# WireGuard. The machine's own ingress then applies the table exactly: each route's methods, body cap
+# and query. No access log: an address can hold a one-time link or an export token.
+#
+# `deploy/edge/setup.sh` installs this with EDGE_HOST (t.<domain>) and MAC_INGRESS (the machine's
+# WireGuard address and the ingress's port, 10.88.0.2:4319) set for Caddy's service. Its runtime
+# log keeps no header, no path past its first part, no query and no whole address, as the
+# deployment's does (observability plan 3.11, A3).
+{
+	admin off
+	log {
+		format filter {
+			wrap json
+			fields {
+				request>headers delete
+				request>uri regexp ^(/[^/?]*)[^?]*([?].*)?$ ${1}
+				request>remote_ip ip_mask 16 32
+				request>client_ip ip_mask 16 32
+			}
+		}
+	}
+}
+
+{$EDGE_HOST} {
+	request_body {
+		max_size 10MB
+	}
+
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		-Server
+	}
+
+	route {
+		@pass path / /.well-known/agent-card.json /.well-known/http-message-signatures-directory /.well-known/jwks.json /.well-known/oauth-authorization-server /.well-known/oauth-protected-resource/* /_next/static/* /a2a/* /account /account/* /api/trpc/* /app /app-open/* /app/* /apple-icon.png /brand/* /connect/* /eve/v1/health /favicon.ico /files/* /fonts/* /grant/* /i/* /icon.svg /live/* /manifest.webmanifest /mcp /memory /memory/* /oauth/* /pay/* /portal/* /rights/* /status /status/* /trust /trust/* /vault /vault/* /waitlist /waitlist/* /webhooks/agent-mail /webhooks/imessage /webhooks/mail-push/google
+		reverse_proxy @pass {$MAC_INGRESS} {
+			transport http {
+				dial_timeout 5s
+			}
+		}
+
+		respond 404
+	}
+}

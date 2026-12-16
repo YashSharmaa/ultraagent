@@ -1,0 +1,814 @@
+/*
+ * Soft daylight on the app's React screens (face round, decisions FCS2 and FCS8, re-pointed by
+ * FCS20 to FCS30): the trust
+ * pages, the waitlist, the vault and its confirm and expired pages, the memory page, a one-time
+ * link's page and the status emails' pages. Each of those renders inside `WorldFrame`
+ * (`web/components/world/frame.tsx`), whose `.world` element switches the whole document over,
+ * so a dialog that portals out to <body> is in the world too. The ops console never renders one,
+ * so its look, which another round owns, is untouched.
+ *
+ * The values are `world.css`'s. This file only points the primitives' variables (shadcn's and the
+ * `type-*` recipes') at them and adds the world's few parts: the cream ground warming to sand
+ * under the apricot glow, the frame, the mark with its orange dot (which lands as the page arrives,
+ * as it left the landing page's action), the one headline in the display face, fields, pills and
+ * the motion grammar.
+ */
+@import "./world.css";
+
+/* world.css asks for both schemes on :root; a page outside the world keeps the light it had. */
+:root:not(:has(.world)) {
+  color-scheme: normal;
+}
+
+:root:has(.world) {
+  --background: var(--ground);
+  --foreground: var(--ink);
+  --card: var(--ground);
+  --card-foreground: var(--ink);
+  --popover: var(--ground);
+  --popover-foreground: var(--ink);
+  --primary: var(--action);
+  --primary-foreground: var(--on-action);
+  --secondary: var(--ground-sunk);
+  --secondary-foreground: var(--ink);
+  --muted: var(--ground-sunk);
+  --muted-foreground: var(--ink-soft);
+  --accent: var(--ground-sunk);
+  --accent-foreground: var(--ink);
+  --border: var(--line);
+  --input: color-mix(in oklch, var(--ink) 30%, transparent);
+  --ring: var(--focus);
+  --radius: var(--radius-field);
+  /* Signals, never brown (the No Mud Rule): a clear red for what went wrong, and a warning that is
+     ink on sand, marked by the orange dot, not a tan box with brown words. */
+  --destructive: oklch(0.53 0.2 28);
+  --destructive-border: oklch(0.53 0.2 28 / 30%);
+  --destructive-subtle: oklch(0.53 0.2 28 / 8%);
+  --warning: var(--ink);
+  --warning-border: var(--line);
+  --warning-subtle: var(--ground-sunk);
+  --information: var(--ink);
+  --information-border: var(--line);
+  --information-subtle: var(--ground-sunk);
+  --success: oklch(0.46 0.1 150);
+  --success-border: oklch(0.46 0.1 150 / 25%);
+  --success-subtle: oklch(0.93 0.035 150);
+
+  /* Type: the text face everywhere; the display face only for a screen's one headline. */
+  --merit-family-text: var(--face-text);
+  --merit-family-display: var(--face-text);
+  --merit-weight-body: var(--text-weight);
+  --merit-weight-ui: var(--text-weight-strong);
+  --merit-weight-emphasis: 620;
+  --merit-size-supporting: 0.9375rem;
+  --merit-size-caption: var(--size-micro);
+  --merit-recipe-page-title-font-family: var(--face-display);
+  --merit-recipe-page-title-font-size: clamp(2rem, 1.55rem + 1.9vw, 3.25rem);
+  --merit-recipe-page-title-font-weight: var(--display-weight);
+  --merit-recipe-page-title-letter-spacing: -0.035em;
+  --merit-recipe-page-title-line-height: 1.02;
+  --merit-recipe-section-title-font-size: 1.1875rem;
+  --merit-recipe-section-title-font-weight: 600;
+  --merit-recipe-section-title-letter-spacing: -0.008em;
+  --merit-recipe-card-title-font-weight: 600;
+
+  background: var(--ground);
+  accent-color: var(--orange);
+  caret-color: var(--orange);
+  scrollbar-color: color-mix(in oklch, var(--ink) 28%, transparent) transparent;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:has(.world):not([data-theme="light"]) {
+    --destructive: oklch(0.72 0.16 25);
+    --destructive-border: oklch(0.72 0.16 25 / 35%);
+    --destructive-subtle: oklch(0.72 0.16 25 / 10%);
+    --success: oklch(0.8 0.1 150);
+    --success-border: oklch(0.8 0.1 150 / 25%);
+    --success-subtle: oklch(0.25 0.03 150);
+  }
+}
+
+.world {
+  position: relative;
+  z-index: 0;
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  background: var(--ground);
+  color: var(--ink);
+  font-family: var(--face-text);
+  font-weight: var(--text-weight);
+  -webkit-font-smoothing: antialiased;
+  overflow-wrap: anywhere;
+}
+
+/* Soft daylight: cream warming to sand toward the foot, and the apricot glow the plush sat in,
+   dawning once as the screen arrives. Behind the screen, its whole height, so nothing repaints
+   as a phone scrolls. */
+.world::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      52rem 40rem at 86% -8%,
+      color-mix(in oklch, var(--glow) 90%, transparent),
+      transparent 72%
+    ),
+    radial-gradient(
+      40rem 30rem at -10% 112%,
+      color-mix(in oklch, var(--glow) 55%, transparent),
+      transparent 70%
+    ),
+    linear-gradient(to bottom, var(--ground) 30%, var(--ground-sunk));
+  animation: world-dawn 1.4s var(--ease-settle) backwards;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .world::before {
+    opacity: 0.35;
+  }
+}
+
+@keyframes world-dawn {
+  from {
+    opacity: 0.001;
+  }
+}
+
+.world ::selection {
+  background: var(--selection);
+}
+
+.world :focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 4px;
+  border-radius: var(--radius-focus);
+}
+
+.world a:not([data-slot]) {
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.24em;
+  text-decoration-color: color-mix(in oklch, currentColor 38%, transparent);
+  transition: text-decoration-color var(--dur-tap) var(--ease-state);
+}
+
+.world a:not([data-slot]):hover {
+  text-decoration-color: currentColor;
+}
+
+/* The frame: the mark upper left, as on the landing page, then the screen. */
+.world-top {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 1.25rem var(--gutter) 0;
+}
+
+.world-home {
+  display: inline-flex;
+  margin: -0.5rem;
+  padding: 0.5rem;
+  border-radius: 0.5rem;
+}
+
+/* The dock and the menu of a signed-in page (WD1, WD2; `dockRules` in core/brand/dock.ts, which the
+   web account's short pages carry): a frosted bar floating at the foot with the four places, the
+   current one in Ink with the mark's orange dot settling under it, and the page keeping room under
+   its last row so the bar never covers it; a disclosure at the far end of the mark's row. */
+.world-docked {
+  padding-bottom: calc(7rem + env(safe-area-inset-bottom, 0px));
+}
+
+.world-dock {
+  position: fixed;
+  inset-inline: 0;
+  bottom: calc(0.875rem + env(safe-area-inset-bottom, 0px));
+  z-index: 20;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.world-dock ul {
+  display: flex;
+  gap: 0.125rem;
+  margin: 0;
+  padding: 0.3125rem;
+  list-style: none;
+  pointer-events: auto;
+  border-radius: var(--radius-pill);
+  background: color-mix(in oklch, var(--ground) 74%, transparent);
+  backdrop-filter: blur(18px) saturate(1.2);
+  box-shadow:
+    inset 0 0 0 1px var(--card-edge),
+    0 0 0 1px var(--line),
+    var(--card-shadow);
+  animation: world-arrive var(--dur-arrive) var(--ease-settle) 0.2s backwards;
+}
+
+.world .world-dock a {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: var(--radius-pill);
+  color: var(--ink-soft);
+  text-decoration: none;
+  touch-action: manipulation;
+  transition:
+    color var(--dur-tap) var(--ease-state),
+    background-color var(--dur-state) var(--ease-state),
+    transform var(--dur-tap) var(--ease-state);
+}
+
+.world .world-dock a:hover {
+  color: var(--ink);
+  background: color-mix(in oklch, var(--ground-sunk) 82%, transparent);
+}
+
+.world .world-dock a:active {
+  transform: scale(0.94);
+  transition-timing-function: var(--ease-press);
+}
+
+.world .world-dock a[aria-current] {
+  color: var(--ink);
+}
+
+.world .world-dock a[aria-current]::after {
+  content: "";
+  position: absolute;
+  bottom: 0.25rem;
+  left: 50%;
+  width: 0.3125rem;
+  height: 0.3125rem;
+  margin-left: -0.15625rem;
+  border-radius: 50%;
+  background: var(--orange);
+}
+
+.world-dock-art {
+  width: 1.375rem;
+  height: 1.375rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.world-menu {
+  position: relative;
+  margin-inline-start: auto;
+}
+
+/* Scoped under .world so the frame's focus ring (`.world :focus-visible`) keeps it round. */
+.world .world-menu summary {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin-inline-end: -0.5rem;
+  border-radius: var(--radius-pill);
+  color: var(--ink-soft);
+  cursor: pointer;
+  list-style: none;
+  transition:
+    color var(--dur-tap) var(--ease-state),
+    background-color var(--dur-state) var(--ease-state);
+}
+
+.world-menu summary::-webkit-details-marker {
+  display: none;
+}
+
+/* The menu's button is its three dots alone: no disclosure chevron under them. */
+.world .world-menu > summary::after {
+  content: none;
+}
+
+.world-menu summary:hover,
+.world-menu[open] summary {
+  color: var(--ink);
+  background: color-mix(in oklch, var(--ground-sunk) 82%, transparent);
+}
+
+.world-menu-art {
+  width: 1.25rem;
+  height: 1.25rem;
+  fill: currentColor;
+}
+
+.world-menu-panel {
+  position: absolute;
+  inset-inline-end: -0.5rem;
+  top: calc(100% + 0.375rem);
+  z-index: 30;
+  min-width: 11.5rem;
+  margin: 0;
+  padding: 0.375rem;
+  list-style: none;
+  border-radius: var(--radius-field);
+  background: color-mix(in oklch, var(--ground) 92%, transparent);
+  backdrop-filter: blur(18px) saturate(1.2);
+  box-shadow:
+    inset 0 0 0 1px var(--line),
+    var(--card-shadow);
+}
+
+.world .world-menu-panel a,
+.world-menu-panel button {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0 0.875rem;
+  margin: 0;
+  border: 0;
+  border-radius: 0.625rem;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: 520;
+  text-align: start;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.world .world-menu-panel a:hover,
+.world-menu-panel button:hover {
+  background: color-mix(in oklch, var(--ground-sunk) 82%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .world-dock ul {
+    animation: none;
+  }
+}
+
+/* The mascot, small, where a page is quiet: a kept place, a page with nothing in it yet (LND3). */
+.world-mascot {
+  display: block;
+  width: 6.5rem;
+  height: auto;
+  animation: world-arrive var(--dur-arrive) var(--ease-settle) 0.15s backwards;
+}
+
+.world-mark {
+  display: block;
+  width: 1.75rem;
+  height: 1.75rem;
+  color: var(--ink);
+  overflow: visible;
+}
+
+/* The mark's dot is the orange one, and it lands as the screen arrives (FCS21). */
+.world-mark .mark-dot {
+  fill: var(--orange);
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+
+.world-top .world-mark .mark-dot {
+  animation: world-land 1s var(--ease-settle) 0.2s backwards;
+}
+
+@keyframes world-land {
+  0% {
+    opacity: 0;
+    transform: translateY(calc(-14px * var(--travel))) scale(0.7);
+  }
+
+  38% {
+    opacity: 1;
+    transform: translateY(0)
+      scale(calc(1 + 0.22 * var(--travel)), calc(1 - 0.2 * var(--travel)));
+  }
+
+  62% {
+    transform: translateY(calc(-2.5px * var(--travel)))
+      scale(calc(1 - 0.05 * var(--travel)), calc(1 + 0.06 * var(--travel)));
+  }
+
+  100% {
+    transform: none;
+  }
+}
+
+/* A warning is ink on sand, spoken by the orange dot. */
+.world
+  [data-slot="alert"][data-variant="warning"]
+  [data-slot="alert-title"]::before {
+  content: "";
+  display: inline-block;
+  width: 0.5rem;
+  height: 0.5rem;
+  margin-inline-end: 0.5rem;
+  border-radius: 50%;
+  background: var(--orange);
+  vertical-align: 0.1em;
+}
+
+/* Each page's own <main> fills what is left under the mark, and keeps its own layout. */
+.world > main {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  background: transparent;
+}
+
+/* One left edge (WEB-5): a signed-in page's column starts on the gutter under the mark, as the web
+   account's short pages do (`.frame` pads by the gutter, `.column` is 27rem with no auto margin),
+   with the same space above it. Never centred: left is the brand's rule. */
+.world > main.world-column {
+  max-width: calc(27rem + 2 * var(--gutter));
+  padding: clamp(1.5rem, 5vh, 4.5rem) var(--gutter) 3rem;
+}
+
+.world > main.world-wide {
+  max-width: calc(46rem + 2 * var(--gutter));
+  padding: clamp(1.5rem, 5vh, 4.5rem) var(--gutter) 3rem;
+}
+
+/* The one headline: the display face, wide, as the name is set. */
+.world .type-page-title {
+  font-stretch: var(--display-stretch);
+  text-wrap: balance;
+}
+
+.world .type-section-title {
+  text-wrap: balance;
+}
+
+/* Reading pages: body text at a reading size and measure. */
+.world[data-mode="read"] main .type-supporting-body {
+  font-size: var(--size-body);
+  line-height: 1.6;
+}
+
+.world[data-mode="read"] main p {
+  max-width: 68ch;
+}
+
+/* Buttons: pills, the press on contact, the action colour only on the screen's one action. */
+.world [data-slot="button"] {
+  border-radius: var(--radius-pill);
+  transition:
+    transform var(--dur-tap) var(--ease-state),
+    background-color var(--dur-state) var(--ease-state),
+    box-shadow var(--dur-state) var(--ease-state),
+    color var(--dur-state) var(--ease-state);
+}
+
+.world [data-slot="button"]:active {
+  translate: none;
+  transform: scale(0.97);
+  transition-timing-function: var(--ease-press);
+}
+
+.world [data-slot="button"]:is([data-size="default"], [data-size="lg"]) {
+  height: 3.25rem;
+  padding-inline: 1.75rem;
+  font-size: 1.0625rem;
+}
+
+.world [data-slot="button"][data-size="sm"] {
+  height: 2.25rem;
+  padding-inline: 1rem;
+}
+
+.world [data-slot="button"][data-variant="default"]:hover {
+  background: var(--action-press);
+  box-shadow: 0 14px 28px -16px var(--action);
+}
+
+.world [data-slot="button"][data-variant="outline"] {
+  border-color: transparent;
+  background: transparent;
+  box-shadow: inset 0 0 0 1px color-mix(in oklch, var(--ink) 30%, transparent);
+}
+
+.world [data-slot="button"][data-variant="outline"]:hover {
+  background: var(--ground-sunk);
+}
+
+@media (width < 48rem) {
+  .world
+    form
+    > [data-slot="button"]:is([data-size="default"], [data-size="lg"]) {
+    width: 100%;
+  }
+}
+
+@media (width >= 48rem) {
+  .world
+    form
+    > [data-slot="button"]:is([data-size="default"], [data-size="lg"]) {
+    min-width: 14rem;
+  }
+}
+
+/* Fields: a recessed ground with one hairline; focus draws the ink line and a soft ring. */
+.world
+  :is([data-slot="input"], [data-slot="textarea"], [data-slot="input-group"]) {
+  border-color: transparent;
+  border-radius: var(--radius-field);
+  background: var(--ground-sunk);
+  box-shadow: inset 0 0 0 1px var(--line);
+  transition:
+    box-shadow var(--dur-state) var(--ease-state),
+    background-color var(--dur-state) var(--ease-state);
+}
+
+.world :is([data-slot="input"], [data-slot="textarea"]) {
+  font-size: 1.0625rem;
+}
+
+.world [data-slot="input"]:not([data-slot="input-group"] *) {
+  height: 3.25rem;
+  padding-inline: 1rem;
+}
+
+.world [data-slot="textarea"] {
+  padding: 0.875rem 1rem;
+}
+
+.world :is([data-slot="input"], [data-slot="textarea"]):hover {
+  box-shadow: inset 0 0 0 1px color-mix(in oklch, var(--ink) 30%, transparent);
+}
+
+.world :is([data-slot="input"], [data-slot="textarea"]):focus-visible {
+  border-color: transparent;
+  outline: none;
+  background: var(--ground);
+  box-shadow:
+    inset 0 0 0 1.5px var(--ink),
+    0 0 0 4px var(--selection);
+}
+
+.world [data-slot="input-group"] [data-slot="input"],
+.world [data-slot="input-group"] [data-slot="input"]:focus-visible {
+  background: transparent;
+  box-shadow: none;
+}
+
+.world [data-slot="label"] {
+  font-weight: var(--text-weight-strong);
+}
+
+/* Flat surfaces: an alert is a recessed ground, a card is a row between hairlines. */
+.world [data-slot="alert"] {
+  border-color: transparent;
+  border-radius: var(--radius-field);
+  background: var(--ground-sunk);
+  padding: 1rem 1.125rem;
+}
+
+.world [data-slot="alert"][data-variant="warning"] {
+  background: var(--warning-subtle);
+}
+
+.world main [data-slot="card"] {
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  border-top: 1px solid var(--line);
+  padding-block: 1.25rem;
+  transition:
+    opacity var(--dur-move) var(--ease-exit),
+    filter var(--dur-move) var(--ease-exit),
+    transform var(--dur-move) var(--ease-exit);
+}
+
+.world main [data-slot="card"]:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.world main [data-slot="card"] [data-slot="card-content"] {
+  padding-inline: 0;
+}
+
+/* A row's own actions (the memory page's Save and Delete; the fix stage, UIV8): an outline pill
+   and quiet words, never the screen's near-black pill or a red ground, each a 44 px target. Delete
+   is the account page's Disconnect: Ink soft words with a hairline underline, Ink under the
+   pointer, since what it does is said by its word and the melt below, not by a colour. */
+.world .world-row-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.25rem;
+}
+
+.world .world-row-actions [data-slot="button"][data-size="sm"] {
+  height: 2.75rem;
+}
+
+.world .world-row-actions [data-slot="button"][data-variant="quiet"] {
+  padding-inline: 0.25rem;
+  margin-inline: -0.25rem;
+  border-radius: var(--radius-focus);
+  color: var(--ink-soft);
+  font-size: 0.9375rem;
+  font-weight: 520;
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.24em;
+  text-decoration-color: color-mix(in oklch, currentColor 38%, transparent);
+}
+
+.world .world-row-actions [data-slot="button"][data-variant="quiet"]:hover {
+  color: var(--ink);
+  text-decoration-color: currentColor;
+}
+
+/* A signed-in page ends as the account's short pages do: the product's name, quiet, at the foot
+   (the fix stage, design finding 4; `.foot` in core/brand/page.ts). */
+.world-foot {
+  margin-top: auto;
+  padding: 0 var(--gutter) 1.5rem;
+  color: var(--ink-soft);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+
+/* A list of places to go (the vault's four kinds; UIV9): rows between hairlines, flush to the
+   column, the name in Label type over its count in Ink soft and a chevron at the far end. A row
+   is not a pill: it does not shrink on press, it warms to sand under the pointer. */
+.world .world-rows {
+  border-top: 1px solid var(--line);
+}
+
+.world .world-row {
+  display: flex;
+  width: 100%;
+  min-height: 4.5rem;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.75rem;
+  padding: 1.25rem 0;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--ink);
+  text-align: left;
+  white-space: normal;
+}
+
+.world .world-row:hover {
+  background: color-mix(in oklch, var(--ground-sunk) 55%, transparent);
+}
+
+.world .world-row:active {
+  transform: none;
+}
+
+.world .world-row svg {
+  color: var(--ink-soft);
+  transition: translate var(--dur-state) var(--ease-state);
+}
+
+.world .world-row:hover svg {
+  translate: 3px 0;
+}
+
+/* Forget is a melt: while a delete is pressed, its entry softens and sinks into the ground. */
+.world main [data-slot="card"]:has(button[value="delete"]:active) {
+  opacity: 0.55;
+  filter: blur(0.6px);
+  transform: scale(0.985);
+}
+
+/* A disclosure for the secondary task on a screen, so the screen asks one thing. */
+.world details > summary {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  cursor: pointer;
+  list-style: none;
+  color: var(--ink-soft);
+}
+
+.world details > summary::-webkit-details-marker {
+  display: none;
+}
+
+.world details > summary::after {
+  content: "";
+  width: 0.45rem;
+  height: 0.45rem;
+  margin-inline-start: 0.25rem;
+  border-inline-end: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: translateY(-25%) rotate(45deg);
+  transition: transform var(--dur-state) var(--ease-state);
+}
+
+.world details[open] > summary::after {
+  transform: translateY(15%) rotate(225deg);
+}
+
+.world details > summary:hover {
+  color: var(--ink);
+}
+
+.world details[open] > :not(summary) {
+  animation: world-arrive var(--dur-move) var(--ease-settle) backwards;
+}
+
+/* Every entrance starts at 0.001, never 0, so Chrome counts its first and largest contentful
+   paint (FCV11). Arrival: the mark, then the screen's first few blocks, rising by --travel and settling, 60 ms
+   apart and never more than 300 ms in all. Reduced motion keeps only the fade. */
+@keyframes world-arrive {
+  from {
+    opacity: 0.001;
+    transform: translateY(calc(0.875rem * var(--travel)));
+  }
+}
+
+.world-top,
+.world > main > :not(section:only-child),
+.world > main > section:only-child > * {
+  animation: world-arrive var(--dur-arrive) var(--ease-settle) backwards;
+}
+
+.world[data-mode="read"] > main > * {
+  animation-duration: var(--dur-move);
+}
+
+.world > main > :nth-child(2):not(section:only-child),
+.world > main > section:only-child > :nth-child(2) {
+  animation-delay: calc(var(--stagger) * 1);
+}
+
+.world > main > :nth-child(3):not(section:only-child),
+.world > main > section:only-child > :nth-child(3) {
+  animation-delay: calc(var(--stagger) * 2);
+}
+
+.world > main > :nth-child(4):not(section:only-child),
+.world > main > section:only-child > :nth-child(4) {
+  animation-delay: calc(var(--stagger) * 3);
+}
+
+.world > main > :nth-child(n + 5):not(section:only-child),
+.world > main > section:only-child > :nth-child(n + 5) {
+  animation-delay: calc(var(--stagger) * 4);
+}
+
+/* A code to send from the chat: its groups set down one after another, each settling softly. */
+.world-code {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  font-family: var(--face-display);
+  font-stretch: var(--display-stretch);
+  font-weight: 700;
+  font-size: clamp(1.625rem, 1.3rem + 1.6vw, 2.25rem);
+  line-height: 1;
+  letter-spacing: 0.04em;
+  font-variant-numeric: tabular-nums;
+}
+
+.world-code > span {
+  padding: 0.875rem 1rem 0.8rem;
+  border-radius: var(--radius-field);
+  background: var(--ground-sunk);
+  box-shadow: inset 0 0 0 1px var(--line);
+  animation: world-set 620ms var(--ease-settle) backwards;
+  animation-delay: calc(var(--dur-move) + var(--stagger) * 2);
+}
+
+.world-code > span:nth-child(2) {
+  animation-delay: calc(var(--dur-move) + var(--stagger) * 4);
+}
+
+.world-code > span:nth-child(3) {
+  animation-delay: calc(var(--dur-move) + var(--stagger) * 6);
+}
+
+.world-code > span:first-child:not(:last-child) {
+  color: var(--ink-soft);
+}
+
+@keyframes world-set {
+  0% {
+    opacity: 0.001;
+    transform: scale(calc(1 + 0.14 * var(--travel)));
+    filter: blur(calc(4px * var(--travel)));
+  }
+
+  55% {
+    opacity: 1;
+    transform: scale(calc(1 - 0.04 * var(--travel)));
+    filter: blur(0);
+  }
+}

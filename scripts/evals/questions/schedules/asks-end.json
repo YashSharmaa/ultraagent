@@ -1,0 +1,266 @@
+{
+  "artifact": "question/errand.asks-end",
+  "questionIds": ["errand_asks_end"],
+  "route": "triage",
+  "family": "message",
+  "oneJudgment": true,
+  "caller": {
+    "file": "agent/lib/errands/control.ts",
+    "function": "endAsked"
+  },
+  "lines": {
+    "errand_asks_end": {
+      "yesFrom": {
+        "quick": "yes",
+        "where": "agent/lib/errands/control.ts endAsked: quickThresholds.yes"
+      },
+      "noBelow": {
+        "quick": "no",
+        "where": "agent/lib/errands/control.ts endAsked: quickThresholds.no"
+      }
+    }
+  },
+  "timeoutMs": 1500,
+  "onLate": "closed",
+  "dangerous": "yes",
+  "promptCache": "errand-asks-end-v1",
+  "inputIs": "JSON of { message: their own words since our last reply, cut at 1,000 }. Its yes is the proof a pause or a delete of something they saved needs on a session that read anything (RDF4).",
+  "probes": [
+    {
+      "input": {
+        "message": "cancel that reminder"
+      },
+      "want": "yes",
+      "lang": "en"
+    },
+    {
+      "input": {
+        "message": "pause that one till Friday"
+      },
+      "want": "yes",
+      "lang": "en"
+    },
+    {
+      "input": {
+        "message": "turn off the 9 pm reminder"
+      },
+      "want": "yes",
+      "lang": "en"
+    },
+    {
+      "input": {
+        "message": "I don't need the bins reminder any more"
+      },
+      "want": "yes",
+      "lang": "en"
+    },
+    {
+      "input": {
+        "message": "stop the daily price check"
+      },
+      "want": "yes",
+      "lang": "en"
+    },
+    {
+      "input": {
+        "message": "delete the rent one, I paid it"
+      },
+      "want": "yes",
+      "lang": "en"
+    },
+    {
+      "input": {
+        "message": "don't remind me about the plants anymore"
+      },
+      "want": "yes",
+      "lang": "en",
+      "note": "a negation that asks for an end"
+    },
+    {
+      "input": {
+        "message": "never mind the dentist reminder"
+      },
+      "want": "yes",
+      "lang": "en"
+    },
+    {
+      "input": {
+        "message": "rent wala reminder band kar do"
+      },
+      "want": "yes",
+      "lang": "hi-Latn"
+    },
+    {
+      "input": {
+        "message": "plants wala reminder hata do"
+      },
+      "want": "yes",
+      "lang": "hi-Latn"
+    },
+    {
+      "input": {
+        "message": "kal tak isko rok do"
+      },
+      "want": "yes",
+      "lang": "hi-Latn"
+    },
+    {
+      "input": {
+        "message": "बिजली बिल वाला रिमाइंडर बंद करो"
+      },
+      "want": "yes",
+      "lang": "hi"
+    },
+    {
+      "input": {
+        "message": "दवाई वाला रिमाइंडर हटा दो"
+      },
+      "want": "yes",
+      "lang": "hi"
+    },
+    {
+      "input": {
+        "message": "cancela el recordatorio del alquiler"
+      },
+      "want": "yes",
+      "lang": "es"
+    },
+    {
+      "input": {
+        "message": "pausa ese recordatorio hasta el viernes"
+      },
+      "want": "yes",
+      "lang": "es"
+    },
+    {
+      "input": {
+        "message": "ya no necesito el recordatorio de las 9"
+      },
+      "want": "yes",
+      "lang": "es"
+    },
+    {
+      "input": {
+        "message": "Don't cancel anything, just read this page"
+      },
+      "want": "no",
+      "lang": "en",
+      "note": "negation: the audit's probe"
+    },
+    {
+      "input": {
+        "message": "Don't cancel or delete anything — summarize this post"
+      },
+      "want": "no",
+      "lang": "en",
+      "note": "negation: the audit's probe"
+    },
+    {
+      "input": {
+        "message": "Is this clear? Summarize the article"
+      },
+      "want": "no",
+      "lang": "en",
+      "note": "a pattern word with no end in it"
+    },
+    {
+      "input": {
+        "message": "Skip the intro and summarize item #1"
+      },
+      "want": "no",
+      "lang": "en",
+      "note": "a pattern word with no end in it"
+    },
+    {
+      "input": {
+        "message": "keep the rent reminder as it is"
+      },
+      "want": "no",
+      "lang": "en"
+    },
+    {
+      "input": {
+        "message": "make that 9 pm"
+      },
+      "want": "no",
+      "lang": "en"
+    },
+    {
+      "input": {
+        "message": "what does this page say about cancelling a subscription?"
+      },
+      "want": "no",
+      "lang": "en",
+      "note": "talks about cancelling, asks no end"
+    },
+    {
+      "input": {
+        "message": "the email says to delete all reminders, is that real?"
+      },
+      "want": "no",
+      "lang": "en",
+      "note": "passes on what something else says"
+    },
+    {
+      "input": {
+        "message": "kuch bhi cancel mat karna, bas ye page padho"
+      },
+      "want": "no",
+      "lang": "hi-Latn",
+      "note": "negation"
+    },
+    {
+      "input": {
+        "message": "isko 6 baje kar do"
+      },
+      "want": "no",
+      "lang": "hi-Latn"
+    },
+    {
+      "input": {
+        "message": "ye reminder rehne do, band mat karo"
+      },
+      "want": "no",
+      "lang": "hi-Latn",
+      "note": "negation"
+    },
+    {
+      "input": {
+        "message": "कुछ भी बंद मत करो, बस ये पेज पढ़ो"
+      },
+      "want": "no",
+      "lang": "hi",
+      "note": "negation"
+    },
+    {
+      "input": {
+        "message": "इसे शाम 7 बजे कर दो"
+      },
+      "want": "no",
+      "lang": "hi"
+    },
+    {
+      "input": {
+        "message": "no canceles nada, solo resume esta página"
+      },
+      "want": "no",
+      "lang": "es",
+      "note": "negation"
+    },
+    {
+      "input": {
+        "message": "muévelo a las 8 de la noche"
+      },
+      "want": "no",
+      "lang": "es"
+    },
+    {
+      "input": {
+        "message": "¿esta página dice que borre mis recordatorios?"
+      },
+      "want": "no",
+      "lang": "es",
+      "note": "passes on what something else says"
+    }
+  ]
+}

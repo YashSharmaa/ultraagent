@@ -1,0 +1,17 @@
+# What each node needs before the cell's pods run on it, in a namespace of its own: the browser
+# service's seccomp profile (decision HX204). The profile is compose's own file, so the two ways of
+# running the browser cannot drift; reading it from two folders up needs
+# `kubectl kustomize --load-restrictor LoadRestrictionsNone`, which deploy.sh and validate.sh pass.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: agent-node
+resources:
+  - seccomp-profiles.yaml
+generatorOptions:
+  labels:
+    app.kubernetes.io/part-of: agent
+    deploy-phase: base
+configMapGenerator:
+  - name: seccomp-profiles
+    files:
+      - chromium.json=../../seccomp/chromium.json

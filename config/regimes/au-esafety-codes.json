@@ -1,0 +1,146 @@
+{
+  "id": "au-esafety-codes",
+  "name": "Online Safety Act 2021 industry standard and codes (class 1A and 1B standard, class 1C and 2 code)",
+  "jurisdictions": ["AU"],
+  "subnational": [],
+  "type": "child_safety",
+  "status": "in_force",
+  "appliesWhen": "Applies to a designated internet service so far as material is provided to Australian end-users. Our agent is most likely a designated internet service: a relevant electronic service needs end-user to end-user communication, which group chats or relays could add (a reading, not confirmed). Two instruments apply at once: the DIS Standard for class 1A and 1B, in force since 2024-12-22, and Schedule 6 for class 1C and 2, in effect since 2026-03-09.",
+  "applicabilityConfidence": "high",
+  "effectiveDates": [
+    {
+      "what": "DIS and RES Standards (class 1A, 1B) in effect",
+      "date": "2024-12-22",
+      "source": "https://www.esafety.gov.au/industry/codes/register-online-industry-codes-standards"
+    },
+    {
+      "what": "Age-Restricted Material Codes for designated internet and relevant electronic services begin",
+      "date": "2026-03-09",
+      "source": "https://www.esafety.gov.au/industry/codes/register-online-industry-codes-standards"
+    }
+  ],
+  "obligations": [
+    {
+      "id": "dis-classification-and-assessment",
+      "category": "content_safety",
+      "summary": "A provider must not start providing a designated internet service to Australian users unless a risk assessment was done within the prior 6 months, unless exempt. [corrected] s7(6) exempts pre-assessed services and also a high impact generative AI DIS, which carries the heaviest duties outright instead. A general purpose DIS is pre-assessed only if any chat is limited to private chats between the service and users for a business, informational or support purpose.",
+      "requirement": "Write the classification before go-live: target general purpose DIS, and not high impact generative AI DIS because controls make the risk immaterial. Keep a written risk assessment regardless, because 'general purpose' is arguable for an open-ended agent (a reading).",
+      "deadline": "Before first AU user, within prior 6 months",
+      "kind": "document",
+      "suggestedControl": "safety.au_dis_assessment",
+      "blocksLive": true,
+      "source": "https://www.esafety.gov.au/sites/default/files/2024-06/Online-Safety-DesignatedInternetServices-Class1AClass1B-IndustryStandard2024.pdf",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "restricted-output-guard",
+      "category": "content_safety",
+      "summary": "A service capable of generating online pornography, high impact sexually explicit, self-harm, high impact violence or violence instruction material is high impact unless controls make that risk immaterial. Head Terms: AI companion features are 'distinct from productivity-focused assistants'.",
+      "requirement": "Deterministic output guard plus evals for each restricted category. Keep the eval results as the evidence for 'immaterial'. Never market as friend or companion.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "output_guard.restricted_material",
+      "blocksLive": true,
+      "source": "https://www.esafety.gov.au/sites/default/files/2025-09/Schedule-6-Designated-Internet-Services-Online-Safety-Code-Class-1C-and-Class-2-Material.pdf",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "csem-proterror-reporting",
+      "category": "content_safety",
+      "summary": "On becoming aware of child sexual exploitation or pro-terror material posing serious threat, report to an enforcement authority as soon as practicable, and notify specified organisations for new material. Applies to high impact generative AI services and other listed tiers, and is sensible regardless.",
+      "requirement": "Runbook naming eSafety and police contact. Refusal logged with counts and no content.",
+      "deadline": "As soon as practicable",
+      "kind": "document",
+      "suggestedControl": "safety.au_report_runbook",
+      "blocksLive": false,
+      "source": "https://www.esafety.gov.au/sites/default/files/2024-06/Online-Safety-DesignatedInternetServices-Class1AClass1B-IndustryStandard2024.pdf",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "safety-records-two-years",
+      "category": "record_keeping",
+      "summary": "Keep records of actions taken to comply for at least 2 years after the end of the calendar year (Standard s38). Code participants are expected to keep records of compliance measures for two years (Head Terms 7.2).",
+      "requirement": "Retention class for safety assessments and evals: 2 years plus the current year.",
+      "deadline": "2 years after calendar year end",
+      "kind": "automatable",
+      "suggestedControl": "retention.safety_records",
+      "blocksLive": true,
+      "source": "https://www.esafety.gov.au/sites/default/files/2024-06/Online-Safety-DesignatedInternetServices-Class1AClass1B-IndustryStandard2024.pdf",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "automated",
+        "control": "retention.safety_records"
+      }
+    },
+    {
+      "id": "reassess-on-material-change",
+      "category": "content_safety",
+      "summary": "Do not make a material change unless a fresh risk assessment was done or the change will not raise risk (s7(5)).",
+      "requirement": "Release gate: group chats, image generation, or voice in AU need an updated assessment first.",
+      "deadline": "Before the change ships",
+      "kind": "document",
+      "suggestedControl": "safety.change_gate",
+      "blocksLive": false,
+      "source": "https://www.esafety.gov.au/sites/default/files/2024-06/Online-Safety-DesignatedInternetServices-Class1AClass1B-IndustryStandard2024.pdf",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "unmet"
+      }
+    },
+    {
+      "id": "tier1-age-assurance",
+      "category": "age",
+      "summary": "If the service is high impact and has a Tier 1 risk profile, implement age assurance and access controls before access, and test them over time.",
+      "requirement": "Only if classification fails. Have the AgeAssurancePort ready.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "age.assurance.au",
+      "blocksLive": false,
+      "source": "https://www.esafety.gov.au/sites/default/files/2025-09/Schedule-6-Designated-Internet-Services-Online-Safety-Code-Class-1C-and-Class-2-Material.pdf",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    }
+  ],
+  "retention": {
+    "minimum": null,
+    "maximum": null,
+    "notes": "2 years for compliance records. No content retention duty."
+  },
+  "penalties": "eSafety may issue a direction to comply. A$49.5M is the widely reported maximum for breach of a direction, which is 150,000 units at A$330. The Commonwealth unit rose to A$364 on 2026-07-01, so about A$54.6M now (computed here, units not confirmed).",
+  "notes": "Schedule 6 and the Head Terms were read through archive snapshots of April 2026 because esafety.gov.au timed out; the Schedule 6 copy still carries an early 'draft in confidence' header. eSafety has issued two directions to comply under Schedule 6 to unnamed providers (register page, updated 2026-06-17)."
+}

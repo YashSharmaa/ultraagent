@@ -1,0 +1,351 @@
+# The deployment: one host, one command. See docs/deployment.md, and `./scripts/deploy.sh` starts it.
+# Everything secret is in .env beside this file, which nothing commits. Built and run on a Linux VM
+# on 2026-11-08 with made-up keys, on the 4 GB and 8 GB plans, the ingress left out (decision VA10).
+#
+# Every long-running service has a memory and CPU limit (decision ST1). The defaults below are a
+# 4 GB, 2 CPU host's plan from `scripts/stress/limits.ts`; `pnpm stress:limits --memory 8g --cpus 4`
+# prints the lines for .env that size it for another host. Together the limits leave the host a
+# reserve, no container may take over 90% of its CPUs, swap is the same as memory so a full
+# container is killed rather than left thrashing, and each Node heap stops where its whole limit
+# (the young space pinned by --max-semi-space-size), the memory outside it and a margin fit the
+# container, so it fails with its own error first (RLY40). `restart: unless-stopped` brings back
+# any service that exits, the kernel's out-of-memory kill (exit 137) included, with Docker's own
+# growing delay.
+#
+# Every service logs to the host's journal, kept by time rather than size (docs/deployment.md), and
+# its lines are codes, trace ids and size classes, never anyone's words (observability plan 3.11,
+# OV14). Each runs in a slice of its own under `oi.slice`, which the scheduler reads for the
+# database's and the ingress's own memory and CPU (OV30), and every slice's out-of-memory kills,
+# which outlive a container's restart (RLY42); that takes Docker's systemd cgroup driver.
+name: agent
+
+x-app: &app
+  image: agent:local
+  # Built once, by `migrate` below, and never pulled: a registry's `agent:local` is not ours. Built
+  # by every service at once, five exports raced for the one name on Ubuntu's own Docker (29.1.3,
+  # its containerd image store) and one failed, "already exists" (decision HX209).
+  pull_policy: never
+  init: true
+  restart: unless-stopped
+  env_file: .env
+  # Nothing here needs a capability but the browser service (below), whose Chromium sandbox does.
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  # A crash writes no core file: a browser's or a turn's memory holds what people said and typed.
+  ulimits:
+    core: 0
+  logging: &journald
+    driver: journald
+
+x-app-environment: &app-environment
+  NODE_ENV: production
+  DATABASE_URL: postgresql://agent:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}@postgres:5432/agent
+  DATABASE_URL_UNPOOLED: postgresql://agent:${POSTGRES_PASSWORD}@postgres:5432/agent
+  WORKFLOW_POSTGRES_URL: postgresql://agent:${POSTGRES_PASSWORD}@postgres:5432/agent
+  # Where every link this deployment sends starts, and where an OAuth return comes back to.
+  BETTER_AUTH_URL: https://${PUBLIC_HOST:?Set PUBLIC_HOST in .env}
+  # Where pages and files made for someone open, on a host of their own (decision RH3). Empty: on
+  # PUBLIC_HOST, as before.
+  PUBLIC_FILES_ORIGIN: ${PUBLIC_FILES_ORIGIN:-}
+  WORKFLOW_LOCAL_BASE_URL: https://${PUBLIC_HOST}
+  # Where the agent is from inside. It is what keeps `next start` from starting one of its own.
+  EVE_NEXT_PRODUCTION_ORIGIN: http://agent:3100
+  # Who ends TLS in front: here our own Caddy (`ingress` below), so the vault opens and the dock
+  # draws it (core/net/origin.ts). A host behind a vendor's edge states `vendor` in its own file
+  # (deploy/au-host/compose.tunnel.yaml).
+  INGRESS_EDGE: own
+  # The rest of contract section 7. A crashed replica hangs what it held without the first, and
+  # the pool is sized so all of these together stay under Postgres's limit below.
+  WORKFLOW_POSTGRES_JOB_LOCK_STALE_SECONDS: "30"
+  WORKFLOW_POSTGRES_WORKER_CONCURRENCY: "12"
+  WORKFLOW_POSTGRES_MAX_POOL_SIZE: "14"
+  EVE_TELEMETRY_DISABLED: "1"
+  NEXT_TELEMETRY_DISABLED: "1"
+
+x-web-health: &web-health
+  test:
+    - CMD
+    - node
+    - -e
+    - "fetch('http://127.0.0.1:3000/healthz').then((r) => process.exit(r.ok ? 0 : 1), () => process.exit(1))"
+  interval: 10s
+  timeout: 5s
+  retries: 6
+  start_period: 30s
+
+x-agent-health: &agent-health
+  test:
+    - CMD
+    - node
+    - -e
+    - "fetch('http://127.0.0.1:3100/eve/v1/health').then((r) => process.exit(r.ok ? 0 : 1), () => process.exit(1))"
+  interval: 10s
+  timeout: 5s
+  retries: 6
+  start_period: 60s
+
+x-after-migrate: &after-migrate
+  postgres: { condition: service_healthy }
+  migrate: { condition: service_completed_successfully }
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: agent
+      POSTGRES_USER: agent
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    # Terse errors, and no failing statement in the log: a refused row's DETAIL quotes the row
+    # (observability plan 3.11, A2).
+    command:
+      [
+        "postgres",
+        "-c",
+        "max_connections=200",
+        "-c",
+        "log_error_verbosity=terse",
+        "-c",
+        "log_min_error_statement=panic",
+      ]
+    logging: *journald
+    cgroup_parent: oi-postgres.slice
+    mem_limit: ${POSTGRES_MEMORY:-640m}
+    memswap_limit: ${POSTGRES_MEMORY:-640m}
+    cpus: ${POSTGRES_CPUS:-1.8}
+    cpu_shares: 1024
+    pids_limit: 512
+    ulimits:
+      core: 0
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U agent -d agent"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+  # Runs once on every start: the schema, then the workflow world's own tables. The one service that
+  # builds the image every app service runs (HX209).
+  migrate:
+    <<: *app
+    # The one-off runs keep nothing in any log (RLG15's rule, the outside review's D2): a refused
+    # migration's DETAIL quotes a row, and ctl prints numbers, emails and acknowledgements. What
+    # they print goes to the terminal that ran them alone, on every host, the tunnel's or not.
+    logging: { driver: none }
+    build: .
+    pull_policy: missing
+    restart: "no"
+    environment: *app-environment
+    command:
+      - sh
+      - -c
+      - node_modules/.bin/drizzle-kit migrate --config db/drizzle.config.ts && node_modules/.bin/bootstrap
+    depends_on:
+      postgres: { condition: service_healthy }
+
+  # `/trust`, `/ops`, `/waitlist` and the vault's page. It never starts an agent of its own.
+  web:
+    <<: *app
+    environment:
+      <<: *app-environment
+      PORT: "3000"
+      NODE_OPTIONS: --max-old-space-size=${WEB_HEAP_MB:-224} --max-semi-space-size=16
+    command: ["node_modules/.bin/next", "start", "-H", "0.0.0.0", "-p", "3000"]
+    depends_on: *after-migrate
+    healthcheck: *web-health
+    # The operator API reads as its own two login roles (OV21), from OPS_DATABASE_URL and
+    # OPS_PERSON_DATABASE_URL in .env, each a role the migration made with a password set by hand
+    # on this host (docs/deployment.md). Without them the API answers 503, and the console still runs.
+    cgroup_parent: oi-web.slice
+    mem_limit: ${WEB_MEMORY:-320m}
+    memswap_limit: ${WEB_MEMORY:-320m}
+    cpus: ${WEB_CPUS:-1.8}
+    cpu_shares: 256
+    pids_limit: 512
+
+  # Owns every Chromium, so a browser one agent copy opened can be driven from any other (decision
+  # BW15). Reached only on the network behind the ingress, with BROWSER_POD_SECRET from .env. It
+  # logs no request. On a deploy it takes no new browser and ends live views as gone, then exits.
+  browser:
+    <<: *app
+    environment:
+      <<: *app-environment
+      BROWSER_SERVICE_PORT: "3200"
+      NODE_OPTIONS: --max-old-space-size=${BROWSER_HEAP_MB:-704} --max-semi-space-size=16
+      # The supervisor (decision ST2): one browser's processes together, then killed. In here
+      # nothing else runs Chromium, so one a dead service left behind is reaped too.
+      BROWSER_MEMORY_CAP_MB: ${BROWSER_MEMORY_CAP_MB:-432}
+      # How many browsers at once. Past what the container holds the kernel kills all of them
+      # together, so a new one is refused as busy first (decision VA10).
+      BROWSER_MAX_OPEN: ${BROWSER_MAX_OPEN:-2}
+      BROWSER_REAP_ORPHANS: "1"
+    command: ["node_modules/.bin/tsx", "scripts/browser-service.ts"]
+    depends_on: *after-migrate
+    cgroup_parent: oi-browser.slice
+    # Chromium's own sandbox chroots each renderer inside a user namespace, and a namespace keeps
+    # this container's capability bounding set: with every capability dropped it aborts at
+    # `sys_chroot` and no browser starts. Measured on the first run of this image under Docker
+    # (2026-11-08, decision VA10). SYS_CHROOT alone brings it up, sandbox on, as `node`.
+    cap_add: [SYS_CHROOT]
+    # Making that namespace is `clone` or `unshare` with CLONE_NEWUSER, which Docker Engine's
+    # default seccomp allows only with CAP_SYS_ADMIN: on a droplet's Docker no browser started
+    # ("Chromium sandboxing failed!", decision HS11; Podman's default allows it, so VA10 passed).
+    # Docker's default profile with those two allowed (decision RN11), for this service alone.
+    security_opt:
+      - "no-new-privileges:true"
+      - "seccomp=./deploy/seccomp/chromium.json"
+    stop_grace_period: 20s
+    # A browser's renderer needs more shared memory than a container gets by default.
+    shm_size: 1gb
+    # Every browser together, held by the cgroup whatever the supervisor sees. Past it the kernel
+    # killed the whole container, every browser in it, so BROWSER_MAX_OPEN stops short of it.
+    mem_limit: ${BROWSER_MEMORY:-1024m}
+    memswap_limit: ${BROWSER_MEMORY:-1024m}
+    cpus: ${BROWSER_CPUS:-1.8}
+    cpu_shares: 512
+    pids_limit: 2048
+    # On a host out of memory, this container goes before the database and the agent.
+    oom_score_adj: 500
+    # Its own health route, with the secret every caller shows (decision HS10).
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://127.0.0.1:3200/internal/browser/health', { headers: { 'x-browser-pod-secret': process.env.BROWSER_POD_SECRET ?? '' } }).then((r) => process.exit(r.ok ? 0 : 1), () => process.exit(1))"
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 30s
+    deploy:
+      replicas: 1
+
+  # Takes webhooks and runs turns. Add replicas here, and none of them runs schedules.
+  agent:
+    <<: *app
+    environment:
+      <<: *app-environment
+      HOST: 0.0.0.0
+      PORT: "3100"
+      EVE_SCHEDULES_DISABLED: "1"
+      # Every browser is the browser service's. Chromium in this process is for development.
+      BROWSER_POD_URL: http://browser:3200
+      CHROMIUM_PATH: ""
+      NODE_OPTIONS: --max-old-space-size=${AGENT_HEAP_MB:-352} --max-semi-space-size=16
+    command: ["node", ".output/server/index.mjs"]
+    # The drain's whole stop: up to 8 s for the turns in hand, then up to 12 s for the workflow
+    # queue to take back every run this replica holds, so the next process finds none of them
+    # locked (OPH40). Docker's default of 10 s would kill it part way through.
+    stop_grace_period: 30s
+    depends_on: *after-migrate
+    healthcheck: *agent-health
+    cgroup_parent: oi-agent.slice
+    # A browser's renderer needs more shared memory than a container gets by default.
+    shm_size: 1gb
+    # Per replica.
+    mem_limit: ${AGENT_MEMORY:-512m}
+    memswap_limit: ${AGENT_MEMORY:-512m}
+    cpus: ${AGENT_CPUS:-1.8}
+    cpu_shares: 1024
+    pids_limit: 512
+    deploy:
+      replicas: 2
+
+  # Exactly one. The sweep and reminders each minute, the hourly ledger checkpoint, the nightly
+  # verify, and the nightly purge. It also runs queued turns like any other replica, and the
+  # ingress sends it nothing. A second copy would run every job twice.
+  scheduler:
+    <<: *app
+    environment:
+      <<: *app-environment
+      HOST: 0.0.0.0
+      PORT: "3100"
+      BROWSER_POD_URL: http://browser:3200
+      CHROMIUM_PATH: ""
+      NODE_OPTIONS: --max-old-space-size=${SCHEDULER_HEAP_MB:-304} --max-semi-space-size=16
+    command: ["node", ".output/server/index.mjs"]
+    # As the agent's: it runs queued turns too, and hands them back the same way (OPH40).
+    stop_grace_period: 30s
+    depends_on: *after-migrate
+    healthcheck: *agent-health
+    cgroup_parent: oi-scheduler.slice
+    # The `postgres` and `ingress` slices' own memory and CPU, read once a minute (OV30), and every
+    # slice's out-of-memory kills each 15 seconds (RLY42). Read only.
+    volumes:
+      - /sys/fs/cgroup/oi.slice:/run/oi-slices:ro
+    shm_size: 1gb
+    mem_limit: ${SCHEDULER_MEMORY:-448m}
+    memswap_limit: ${SCHEDULER_MEMORY:-448m}
+    cpus: ${SCHEDULER_CPUS:-1.8}
+    cpu_shares: 512
+    pids_limit: 512
+    deploy:
+      replicas: 1
+
+  # The way in. It holds TLS, and it is where the workflow queue route is refused from outside.
+  ingress:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    logging: *journald
+    cgroup_parent: oi-ingress.slice
+    environment:
+      PUBLIC_HOST: ${PUBLIC_HOST:?Set PUBLIC_HOST in .env}
+      # The made-things host (decision RH3). Unset, an address inside this container that no port
+      # reaches, so its block in the Caddyfile serves nobody.
+      PUBLIC_FILES_HOST: ${PUBLIC_FILES_HOST:-http://files.localhost:8099}
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    mem_limit: ${INGRESS_MEMORY:-64m}
+    memswap_limit: ${INGRESS_MEMORY:-64m}
+    cpus: ${INGRESS_CPUS:-1.8}
+    cpu_shares: 512
+    pids_limit: 256
+    ulimits:
+      core: 0
+    # It listens on both ports. With `admin off` there is no status route to ask, and a TLS
+    # handshake from inside needs the public name (decision HS10).
+    healthcheck:
+      test: ["CMD-SHELL", "nc -z 127.0.0.1 443 && nc -z 127.0.0.1 80"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 10s
+    depends_on:
+      web: { condition: service_healthy }
+      agent: { condition: service_healthy }
+      browser: { condition: service_started }
+
+  # `docker compose run --rm preflight` is `pnpm ctl doctor --production` with this deployment's own
+  # environment. `docker compose run --rm ctl <command>` is any other `pnpm ctl` command.
+  preflight:
+    <<: *app
+    logging: { driver: none }
+    profiles: [tools]
+    restart: "no"
+    environment: *app-environment
+    command:
+      ["node_modules/.bin/tsx", "scripts/ctl.ts", "doctor", "--production"]
+    depends_on:
+      postgres: { condition: service_healthy }
+
+  ctl:
+    <<: *app
+    logging: { driver: none }
+    profiles: [tools]
+    restart: "no"
+    environment: *app-environment
+    entrypoint: ["node_modules/.bin/tsx", "scripts/ctl.ts"]
+    depends_on:
+      postgres: { condition: service_healthy }
+
+volumes:
+  postgres-data:
+  caddy-data:
+  caddy-config:

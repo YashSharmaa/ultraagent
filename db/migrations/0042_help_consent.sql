@@ -1,0 +1,2 @@
+ALTER TABLE "consent_records" DROP CONSTRAINT "consent_records_scope_check";--> statement-breakpoint
+ALTER TABLE "consent_records" ADD CONSTRAINT "consent_records_scope_check" CHECK ("consent_records"."scope" IN ('ai_processing', 'proactive', 'health_facts', 'proactive_help'));

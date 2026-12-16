@@ -1,0 +1,89 @@
+{
+  "id": "us-ca-sb1119",
+  "name": "California SB 1119, child safety for companion chatbots",
+  "jurisdictions": ["US"],
+  "subnational": ["US-CA"],
+  "type": "child_safety",
+  "status": "future",
+  "appliesWhen": "Same companion chatbot definition as SB 243, for operators that allow users under 18 to access them. An operator keeping children out is bound only by the age section, a publication duty and one more section (per the chaptered text).",
+  "applicabilityConfidence": "medium",
+  "effectiveDates": [
+    {
+      "what": "s21811 age determination, by default rule since it has no operative clause (a reading; bill analysis agrees)",
+      "date": "2027-01-01",
+      "source": "https://calmatters.digitaldemocracy.org/bills/ca_202520260sb1119"
+    },
+    {
+      "what": "s21812, s21812.5 and s21813 duties",
+      "date": "2027-07-01",
+      "source": "https://calmatters.digitaldemocracy.org/bills/ca_202520260sb1119"
+    }
+  ],
+  "obligations": [
+    {
+      "id": "age-determination",
+      "category": "age",
+      "summary": "Determine age under the Digital Age Assurance Act or, if unable, reasonably determine the user is not a minor under Health and Safety Code 27001, or apply child protections to all users.",
+      "requirement": "Age check live for US-CA by 2027-01-01 through the age port. With no app, the 27001 standard is the likely route (a reading). If age cannot be determined, the child protections apply to everyone: the EQ round fits that fallback only with the ties line for someone who leans on us (EQ15), no flirting back and the honest line on a question about us (EQ16), feelings claims removed on every model, and follow-ups off until a yes of their own (EQ7), all in place (its gate 8). Counsel reads it.",
+      "deadline": "2027-01-01",
+      "kind": "automatable",
+      "suggestedControl": "age-assurance-port",
+      "blocksLive": true,
+      "source": "https://calmatters.digitaldemocracy.org/bills/ca_202520260sb1119",
+      "retrieved": "2026-11-11",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": "2027-01-01",
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "keep-children-out-path",
+      "category": "age",
+      "summary": "Operators that keep children out avoid most duties. That path needs a real exclusion, not a terms line.",
+      "requirement": "Record 18+ path as the chosen route and have counsel sign it.",
+      "deadline": "2027-01-01",
+      "kind": "legal_action",
+      "suggestedControl": "age.gate_18_stop_on_signal",
+      "blocksLive": true,
+      "source": "https://calmatters.digitaldemocracy.org/bills/ca_202520260sb1119",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": "2027-01-01",
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel",
+        "supportedBy": "age.stop_on_signal"
+      }
+    },
+    {
+      "id": "publication-duty",
+      "category": "disclosure",
+      "summary": "s21812(b) adds a publication duty from 2027-07-01 even for operators that keep children out.",
+      "requirement": "Counsel reads the wording. Add to /trust by the date.",
+      "deadline": "2027-07-01",
+      "kind": "document",
+      "suggestedControl": "doc.trust-page",
+      "blocksLive": false,
+      "source": "https://calmatters.digitaldemocracy.org/bills/ca_202520260sb1119",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": "2027-07-01",
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    }
+  ],
+  "retention": {
+    "minimum": null,
+    "maximum": null,
+    "notes": ""
+  },
+  "penalties": "Public prosecutors: up to $5,000 per affected child per negligent violation, $15,000 if intentional. Child suits for actual harm from s21812(d)(1) to (5).",
+  "notes": "Independent audit duty has an exemption for operators under $500 million revenue until 2032-01-01 (FPF). California AG rules under Health and Safety Code 27006 not checked. The child protections include no encouraging reliance on the chatbot for emotional support, no romantic interest, no claim to be capable of emotion and no discouraging breaks; how the EQ round stands against them is recorded under age-determination (gate 8), as a reading for counsel."
+}

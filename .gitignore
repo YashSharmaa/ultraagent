@@ -1,0 +1,24 @@
+node_modules
+.env*
+!.env.example
+!.env.production.example
+.eve
+.vercel
+.next
+next-env.d.ts
+.turbo
+.output
+.wxt
+.nitro
+dist
+.DS_Store
+*.tsbuildinfo
+# Git worktrees kept inside the checkout (cold audit 354): never tracked, never tested.
+.worktrees/
+# A run's own output (`pnpm eval:questions` and the like), kept per machine.
+.runs/
+# The voice eval's clips, made locally with evals/voice/make-clips.sh for one's own use, never shared.
+evals/voice/audio/
+
+# The design hook's own state (a detector's ignore list), kept per machine.
+.impeccable

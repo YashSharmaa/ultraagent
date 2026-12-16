@@ -1,0 +1,164 @@
+{
+  "id": "kr-pipa",
+  "name": "Personal Information Protection Act, with the 2026 amendment",
+  "jurisdictions": ["KR"],
+  "subnational": [],
+  "type": "privacy",
+  "status": "in_force",
+  "appliesWhen": "Treated in practice as reaching foreign services aimed at Korea (general knowledge: PIPC's enforcement against foreign firms, not re-read). Large foreign businesses must name a domestic representative. The amendment passed 2026-02-12, promulgated 2026-03-10, in force 2026-09-11, with ISMS-P duties from 2027-07-01.",
+  "applicabilityConfidence": "high",
+  "effectiveDates": [
+    {
+      "what": "2026 amendment in force",
+      "date": "2026-09-11",
+      "source": "https://chambers.com/articles/pipa-amendment-passes-national-assembly-plenary-session"
+    },
+    {
+      "what": "Mandatory ISMS-P for those meeting decree criteria",
+      "date": "2027-07-01",
+      "source": "https://chambers.com/articles/pipa-amendment-passes-national-assembly-plenary-session"
+    }
+  ],
+  "obligations": [
+    {
+      "id": "overseas-transfer-basis",
+      "category": "cross_border",
+      "summary": "Overseas transfer needs consent after notice of recipient, purpose, items, retention and refusal route, or delegation needed for the contract and disclosed in the policy or by notice, or certification, or adequacy (EU only so far). 'No processing constraint' fits a named-country notice badly.",
+      "requirement": "Rely on disclosed delegation for contract performance where counsel agrees, plus a consent step as backup. Name the country, so us.api.openai.com. List each vendor and items.",
+      "deadline": "Before first AI call",
+      "kind": "legal_action",
+      "suggestedControl": "transfer.consent_step",
+      "blocksLive": true,
+      "source": "https://www.dlapiperdataprotection.com/index.html?t=transfer&c=KR",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "breach-72h-and-possible-leak",
+      "category": "breach",
+      "summary": "Notify affected people within 72 hours of becoming aware, and PIPC in listed cases such as 1,000 or more people or sensitive data. From 2026-09-11: scope adds forgery and damage, notices explain rights, and on awareness of a possible breach we must notify potentially affected people without delay.",
+      "requirement": "Incident clock for KR with a 'possible breach' stage and Korean templates.",
+      "deadline": "72 hours; possible breach without delay",
+      "kind": "automatable",
+      "suggestedControl": "incident.clock.kr",
+      "blocksLive": true,
+      "source": "https://chambers.com/articles/pipa-amendment-passes-national-assembly-plenary-session",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      },
+      "clocks": [
+        {
+          "to": "Affected people",
+          "amount": 72,
+          "unit": "hours",
+          "words": "Within 72 hours of becoming aware. On a possible breach, without delay",
+          "from": "discovery"
+        },
+        {
+          "to": "Personal Information Protection Commission",
+          "amount": 72,
+          "unit": "hours",
+          "words": "In listed cases such as 1,000 or more people or sensitive data",
+          "from": "discovery"
+        }
+      ]
+    },
+    {
+      "id": "under-14-guardian",
+      "category": "age",
+      "summary": "Consent for under-14s must come from a legal guardian.",
+      "requirement": "Keep 18+.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "gate.age18",
+      "blocksLive": true,
+      "source": "https://www.dlapiperdataprotection.com/index.html?t=law&c=KR",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "automated",
+        "control": "age.stop_on_signal"
+      }
+    },
+    {
+      "id": "automated-decision-rights",
+      "category": "rights",
+      "summary": "Art 37-2: for fully automated decisions a person can ask for explanation or review, and refuse if rights are significantly affected. Publish use and criteria. Respond within 30 days, extendable by 60.",
+      "requirement": "Agent acts on the user's instruction, so this is unlikely to bite, except spend guards and refusals (a reading). Counsel confirms. Rights timer at 30 days.",
+      "deadline": "30 days",
+      "kind": "legal_action",
+      "suggestedControl": "rights.adm_kr",
+      "blocksLive": false,
+      "source": "https://chambers.com/articles/concretizing-rights-of-data-subjects-in-the-ai-era",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "destruction-on-purpose-end",
+      "category": "retention",
+      "summary": "Destroy personal information when the purpose is achieved or the retention period ends.",
+      "requirement": "Retention schedule enforced by the purge job. Korean privacy policy states periods.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "retention.schedule",
+      "blocksLive": true,
+      "source": "https://www.dlapiperdataprotection.com/index.html?t=law&c=KR",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "unmet",
+        "supportedBy": "retention.schedule",
+        "note": "The job runs, and no Korean policy states the periods yet."
+      }
+    },
+    {
+      "id": "domestic-representative-threshold",
+      "category": "representative",
+      "summary": "Foreign businesses above decree thresholds must designate a domestic representative, from 2025-10-02 with subsidiaries designated where they exist. Exact thresholds unread.",
+      "requirement": "Watch list. Read the decree before Korean launch.",
+      "deadline": null,
+      "kind": "document",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "https://www.asiae.co.kr/en/article/2025053008290385821",
+      "retrieved": "2026-11-04",
+      "confidence": "low",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    }
+  ],
+  "retention": {
+    "minimum": null,
+    "maximum": null,
+    "notes": "Destroy on purpose end. No fixed period found."
+  },
+  "penalties": "Penalty surcharge up to 3% of total revenue, and from 2026-09-11 up to 10% or KRW 5B for repeat intentional or grossly negligent violations within three years, intentional or grossly negligent harm to 10M or more people, or breach after ignoring a corrective order. Criminal: unconsented transfer up to 5 years or KRW 50M. Punitive damages up to 5 times.",
+  "notes": "DLA's page of 2026-03-20 covers the 2026 amendment. CEO responsibility and board-approved CPO duties apply above decree thresholds. Korean statute site not read. Asiae article on the representative rule returned connection resets, so only its search summary was seen."
+}

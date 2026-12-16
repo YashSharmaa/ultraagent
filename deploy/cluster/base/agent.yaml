@@ -1,0 +1,198 @@
+# The agent's replicas: they take webhooks and run turns, and none runs schedules (compose.yaml's
+# `agent`). The Service has no cluster address of its own: its name answers with every ready
+# replica's address, as compose's network does, so the ingress's `dynamic a agent 3100` spreads
+# requests across them and tries another when one fails (deploy/Caddyfile).
+apiVersion: v1
+kind: Service
+metadata:
+  name: agent
+  namespace: agent
+  labels:
+    app.kubernetes.io/name: agent
+    app.kubernetes.io/part-of: agent
+    deploy-phase: base
+spec:
+  clusterIP: None
+  selector:
+    app.kubernetes.io/name: agent
+  ports:
+    - name: http
+      port: 3100
+      targetPort: http
+      protocol: TCP
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: agent
+  namespace: agent
+  labels:
+    app.kubernetes.io/name: agent
+    app.kubernetes.io/part-of: agent
+    deploy-phase: serve
+spec:
+  replicas: 2
+  # One more replica during a release and never one fewer. Mid-release that is three replicas, the
+  # scheduler and two web pods, each at its pools' most (the world's 14 and the app's own 10): 144
+  # connections, and one job beside them 168, under Postgres's 200 (contract section 7).
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: agent
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: agent
+        app.kubernetes.io/part-of: agent
+        uses-database: "true"
+        egress-public: web
+        egress-runner: "true"
+    spec:
+      serviceAccountName: app
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      imagePullSecrets:
+        - name: registry-agent
+      shareProcessNamespace: true
+      # The server holds a SIGTERM for 8 seconds while the ingress stops sending it anything.
+      terminationGracePeriodSeconds: 30
+      # One replica on each node where there are two, so losing a node leaves one serving.
+      topologySpreadConstraints:
+        - maxSkew: 1
+          topologyKey: kubernetes.io/hostname
+          whenUnsatisfiable: ScheduleAnyway
+          labelSelector:
+            matchLabels:
+              app.kubernetes.io/name: agent
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: agent
+          image: agent:local
+          command: ["/bin/sh", "-c"]
+          args:
+            - ulimit -c 0 && exec node .output/server/index.mjs
+          envFrom:
+            - configMapRef:
+                name: app-environment
+            - secretRef:
+                name: agent-env
+          env:
+            - name: POSTGRES_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: agent-env
+                  key: POSTGRES_PASSWORD
+            - name: DATABASE_URL
+              value: postgresql://agent:$(POSTGRES_PASSWORD)@postgres:5432/agent
+            - name: DATABASE_URL_UNPOOLED
+              value: postgresql://agent:$(POSTGRES_PASSWORD)@postgres:5432/agent
+            - name: WORKFLOW_POSTGRES_URL
+              value: postgresql://agent:$(POSTGRES_PASSWORD)@postgres:5432/agent
+            - name: PUBLIC_HOST
+              valueFrom:
+                configMapKeyRef:
+                  name: cell-environment
+                  key: PUBLIC_HOST
+            - name: BETTER_AUTH_URL
+              value: https://$(PUBLIC_HOST)
+            - name: WORKFLOW_LOCAL_BASE_URL
+              value: https://$(PUBLIC_HOST)
+            - name: PUBLIC_FILES_ORIGIN
+              valueFrom:
+                configMapKeyRef:
+                  name: cell-environment
+                  key: PUBLIC_FILES_ORIGIN
+            - name: CONTROL_PLANE_OVERRIDES
+              valueFrom:
+                configMapKeyRef:
+                  name: cell-environment
+                  key: CONTROL_PLANE_OVERRIDES
+            - name: COMPUTE_POD_URL
+              valueFrom:
+                configMapKeyRef:
+                  name: cell-environment
+                  key: COMPUTE_POD_URL
+            - name: HOST
+              value: 0.0.0.0
+            - name: PORT
+              value: "3100"
+            - name: EVE_SCHEDULES_DISABLED
+              value: "1"
+            # Every browser is the browser service's. Chromium in this process is for development.
+            - name: BROWSER_POD_URL
+              value: http://browser:3200
+            - name: CHROMIUM_PATH
+              value: ""
+            - name: NODE_OPTIONS
+              value: --max-old-space-size=752 --max-semi-space-size=16
+          ports:
+            - name: http
+              containerPort: 3100
+              protocol: TCP
+          # Request: what a replica held at most under the beta gate's soak on Linux (1,032 MB, HS15),
+          # rounded up; limit the 16 GB plan's 1,312 MB (ST1). CPU: compose's `cpu_shares: 1024`.
+          resources:
+            requests:
+              cpu: "1"
+              memory: 1088Mi
+            limits:
+              cpu: 7200m
+              memory: 1312Mi
+          # `/eve/v1/health` says the process is up and touches no database (docs/deployment.md).
+          startupProbe:
+            httpGet:
+              path: /eve/v1/health
+              port: http
+            periodSeconds: 5
+            failureThreshold: 36
+          readinessProbe:
+            httpGet:
+              path: /eve/v1/health
+              port: http
+            periodSeconds: 10
+            timeoutSeconds: 5
+            failureThreshold: 3
+          livenessProbe:
+            httpGet:
+              path: /eve/v1/health
+              port: http
+            periodSeconds: 10
+            timeoutSeconds: 5
+            failureThreshold: 6
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: [ALL]
+          volumeMounts:
+            - name: shm
+              mountPath: /dev/shm
+      volumes:
+        - name: shm
+          emptyDir:
+            medium: Memory
+            sizeLimit: 1Gi
+---
+# A node drain or an upgrade takes one replica at a time, never both.
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: agent
+  namespace: agent
+  labels:
+    app.kubernetes.io/name: agent
+    app.kubernetes.io/part-of: agent
+    deploy-phase: serve
+spec:
+  minAvailable: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: agent

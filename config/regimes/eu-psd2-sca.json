@@ -1,0 +1,107 @@
+{
+  "id": "eu-psd2-sca",
+  "name": "Payment Services Directive (EU) 2015/2366 and Strong Customer Authentication RTS (EU) 2018/389",
+  "jurisdictions": ["EU"],
+  "subnational": [],
+  "type": "payments",
+  "status": "in_force",
+  "appliesWhen": "Binds payment service providers. It reaches us if we provide a payment service: holding funds, or initiating payments from accounts. Art 3(b) excludes a commercial agent only if authorised to negotiate or conclude on behalf of only the payer or only the payee. Art 3(j) excludes technical providers that never possess the funds. Issuers apply SCA to the user whatever the agent does. An agent paying from a vault is exposed through these, not through a separate agent rule. Osborne Clarke: agent models 'remain subject to PSD2'.",
+  "applicabilityConfidence": "medium",
+  "effectiveDates": [
+    {
+      "what": "PSD2 applies",
+      "date": "2018-01-13",
+      "source": "https://eur-lex.europa.eu/eli/dir/2015/2366/oj/eng"
+    },
+    {
+      "what": "PSD3 and PSR: final compromise texts reported. Adoption and OJ not confirmed, with sources conflicting from mid-2026 to January 2027. Application about 21 months after entry into force.",
+      "date": "2026-04-23",
+      "source": "https://www.gpayments.com/blog/article/psd3-payment-services-regulation-issuer-readiness/"
+    }
+  ],
+  "obligations": [
+    {
+      "id": "no-funds-perimeter",
+      "category": "sector",
+      "summary": "Holding or transmitting funds or initiating payments is a regulated service.",
+      "requirement": "Never touch funds. Written perimeter memo covering Art 3(b), Art 3(j) and any partner. Merchant-of-record or wallet flows only through a licensed partner.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": true,
+      "source": "https://eur-lex.europa.eu/eli/dir/2015/2366/oj/eng",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "sca-user-completes",
+      "category": "security",
+      "summary": "Remote payments need SCA with elements dynamically linked to the amount and payee. The challenge belongs to the user.",
+      "requirement": "Agent stops at any 3DS or bank challenge and hands off. No OTP or PIN relay in chat. No automated bypass.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "payment.user_auth_step",
+      "blocksLive": true,
+      "source": "https://eur-lex.europa.eu/eli/dir/2015/2366/oj/eng",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "credentials-safety",
+      "category": "security",
+      "summary": "A payer must keep personalised security credentials safe, and losing that through gross negligence moves losses to them. Issuers must keep them from other parties. Passing them to an unlicensed agent may breach both (a reading).",
+      "requirement": "Vault holds no bank logins, OTPs or PINs. Saved cards only as network tokens where possible. Counsel on whether autofill of a saved card breaches issuer terms.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "vault.no_psc_collection",
+      "blocksLive": true,
+      "source": "https://eur-lex.europa.eu/eli/dir/2015/2366/oj/eng",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "approval-evidence",
+      "category": "record_keeping",
+      "summary": "Disputes will likely turn on whether the user approved payee, amount and timing, with auditable evidence.",
+      "requirement": "Approval row in the audit ledger: payee, amount, currency, time, channel, trace id, keyed to the user.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "audit.payment_approval",
+      "blocksLive": true,
+      "source": "https://www.osborneclarke.com/insights/agentic-payments-new-challenge-europes-payments-ecosystem",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "unmet"
+      }
+    }
+  ],
+  "retention": {
+    "minimum": null,
+    "maximum": null,
+    "notes": ""
+  },
+  "penalties": "National. Unauthorised payment-service activity is a criminal offence in many Member States (general knowledge).",
+  "notes": "No agent-specific EBA opinion was found in earlier work, and this pass could not search further. RTS text not re-read: EUR-Lex refused. Merchant-initiated and trusted-beneficiary routes are from general knowledge: do not build on them without counsel. No self-serve agent wallet exists in the EU today (README)."
+}

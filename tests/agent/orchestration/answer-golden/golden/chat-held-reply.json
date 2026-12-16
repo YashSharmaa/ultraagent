@@ -1,0 +1,36 @@
+{
+  "wire": [],
+  "messages": [
+    {
+      "direction": "in",
+      "status": "received",
+      "idempotencyKey": null,
+      "body": "can you book us a table at Harbour Loft for 7 tonight",
+      "cutAt": null,
+      "offer": null,
+      "attempt": null,
+      "providerMessageId": "<asked>",
+      "laterProviderMessageIds": null
+    }
+  ],
+  "offers": [],
+  "resultSets": [],
+  "made": [],
+  "reactions": [],
+  "ledger": [
+    {
+      "call": "record",
+      "type": "judge.chat_held",
+      "effectClass": null,
+      "reasonCode": "claims_undone_action",
+      "dedupeKey": null
+    }
+  ],
+  "asked": [
+    "decide question/chat-check.claims"
+  ],
+  "turn": {
+    "reply_held": "claims_undone_action"
+  },
+  "failures": []
+}

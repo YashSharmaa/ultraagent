@@ -1,0 +1,50 @@
+{
+  "id": "jp-ai-promotion-act",
+  "name": "AI Promotion Act and Guidelines for Ensuring Appropriateness",
+  "jurisdictions": ["JP"],
+  "subnational": [],
+  "type": "ai",
+  "status": "in_force",
+  "appliesWhen": "A framework law with no fines. 'AI business operators' in the Guidelines include overseas companies providing or using AI services in Japan.",
+  "applicabilityConfidence": "high",
+  "effectiveDates": [
+    {
+      "what": "Act fully in force",
+      "date": "2025-09-01",
+      "source": "https://www.cliffordchance.com/content/dam/cliffordchance/briefings/2026/04/japan-ai-act-guidelines-april-2026.pdf"
+    },
+    {
+      "what": "Guidelines published",
+      "date": "2025-12-19",
+      "source": "https://www.cliffordchance.com/content/dam/cliffordchance/briefings/2026/04/japan-ai-act-guidelines-april-2026.pdf"
+    }
+  ],
+  "obligations": [
+    {
+      "id": "cooperate-and-voluntary-governance",
+      "category": "ai_transparency",
+      "summary": "Operators are expected to cooperate with government measures and take voluntary steps: AI governance, explainability of outputs, information for appropriate use, safety measures, continuity plans.",
+      "requirement": "One-page mapping on file. Contact point for inquiries on /trust.",
+      "deadline": null,
+      "kind": "document",
+      "suggestedControl": "trust.ai_contact",
+      "blocksLive": false,
+      "source": "https://www.cliffordchance.com/content/dam/cliffordchance/briefings/2026/04/japan-ai-act-guidelines-april-2026.pdf",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "unmet"
+      }
+    }
+  ],
+  "retention": {
+    "minimum": null,
+    "maximum": null,
+    "notes": ""
+  },
+  "penalties": "No fines (Clifford Chance, April 2026). The government can investigate and give guidance (general knowledge).",
+  "notes": "Non-binding but may inform directors' duty and regulator scrutiny."
+}

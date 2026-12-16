@@ -1,0 +1,193 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 1252" width="960" height="1252" role="img" aria-labelledby="t d" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">
+<title id="t">System architecture</title><desc id="d">Layers from top to bottom: people and other agents; the edge; the one server with its services, the path of one message, what is enforced outside the model and the data; the ports; and the vendors outside.</desc>
+<rect width="960" height="1252" rx="14" fill="#151311"/>
+<text x="24" y="40" font-size="22" font-weight="700" fill="#f5eee0">System architecture</text>
+<text x="24" y="60" font-size="12.5" fill="#b8b0a3">From a person's chat to the vendors behind the ports. Read top to bottom.</text>
+<rect x="786" y="26" width="150" height="26" rx="13" fill="none" stroke="#3a352f"/><rect x="798" y="34" width="18" height="10" rx="3" fill="none" stroke="#b8b0a3" stroke-dasharray="3 2.5"/><text x="824" y="43.5" font-size="11.5" fill="#b8b0a3">built, switched off</text>
+<rect x="16" y="324" width="928" height="540" rx="14" fill="#1d1a16" stroke="#5a3c1c" stroke-width="1.5"/>
+<rect x="32" y="313" width="300" height="22" rx="11" fill="#fd8722"/><text x="182" y="328.5" font-size="12" font-weight="700" fill="#151311" text-anchor="middle">ONE SERVER · DOCKER COMPOSE</text>
+<text x="24" y="93" font-size="11.5" font-weight="700" letter-spacing="1.1" fill="#fd8722">PEOPLE AND OTHER AGENTS</text>
+<text x="936" y="93" font-size="11.5" fill="#b8b0a3" text-anchor="end">who reaches it</text>
+<rect x="24.0" y="104" width="172.8" height="62" rx="9" fill="#23211f" stroke="#3a352f"/>
+<text x="35.0" y="125" font-size="13.5" font-weight="700" fill="#f5eee0">Telegram</text>
+<text x="35.0" y="142" font-size="11.2" fill="#b8b0a3">live today</text>
+<rect x="208.8" y="104" width="172.8" height="62" rx="9" fill="#23211f" stroke="#3a352f"/>
+<text x="219.8" y="125" font-size="13.5" font-weight="700" fill="#f5eee0">iMessage</text>
+<text x="219.8" y="142" font-size="11.2" fill="#b8b0a3">through Linq</text>
+<rect x="393.6" y="104" width="172.8" height="62" rx="9" fill="#23211f" stroke="#b8b0a3" stroke-dasharray="5 4"/>
+<text x="404.6" y="125" font-size="13.5" font-weight="700" fill="#f5eee0" opacity="0.72">WhatsApp</text>
+<text x="404.6" y="142" font-size="11.2" fill="#b8b0a3" opacity="0.72">built, switched off</text>
+<rect x="578.4" y="104" width="172.8" height="62" rx="9" fill="#23211f" stroke="#3a352f"/>
+<text x="589.4" y="125" font-size="13.5" font-weight="700" fill="#f5eee0">Web pages</text>
+<text x="589.4" y="142" font-size="11.2" fill="#b8b0a3">sign-up, account,</text>
+<text x="589.4" y="156" font-size="11.2" fill="#b8b0a3">trust, status</text>
+<rect x="763.2" y="104" width="172.8" height="62" rx="9" fill="#23211f" stroke="#3a352f"/>
+<text x="774.2" y="125" font-size="13.5" font-weight="700" fill="#f5eee0">Other agents</text>
+<text x="774.2" y="142" font-size="11.2" fill="#b8b0a3">MCP server, A2A</text>
+<path d="M480.0 182 v14 m-4.5 -4.5 l4.5 4.5 l4.5 -4.5" fill="none" stroke="#fd8722" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="24" y="223" font-size="11.5" font-weight="700" letter-spacing="1.1" fill="#fd8722">EDGE</text>
+<text x="936" y="223" font-size="11.5" fill="#b8b0a3" text-anchor="end">the only way in</text>
+<rect x="24.0" y="234" width="296.0" height="62" rx="9" fill="#23211f" stroke="#3a352f"/>
+<text x="35.0" y="255" font-size="13.5" font-weight="700" fill="#f5eee0">Cloudflare</text>
+<text x="35.0" y="272" font-size="11.2" fill="#b8b0a3">DNS and tunnel;</text>
+<text x="35.0" y="286" font-size="11.2" fill="#b8b0a3">no open ports but SSH</text>
+<path d="M321.5 265.0 h7 m-4 -3.5 l4 3.5 l-4 3.5" fill="none" stroke="#fd8722" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="332.0" y="234" width="296.0" height="62" rx="9" fill="#23211f" stroke="#3a352f"/>
+<text x="343.0" y="255" font-size="13.5" font-weight="700" fill="#f5eee0">Ingress</text>
+<text x="343.0" y="272" font-size="11.2" fill="#b8b0a3">Caddy route table:</text>
+<text x="343.0" y="286" font-size="11.2" fill="#b8b0a3">webhooks, pages, /mcp, /a2a</text>
+<path d="M629.5 265.0 h7 m-4 -3.5 l4 3.5 l-4 3.5" fill="none" stroke="#fd8722" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="640.0" y="234" width="296.0" height="62" rx="9" fill="#23211f" stroke="#3a352f"/>
+<text x="651.0" y="255" font-size="13.5" font-weight="700" fill="#f5eee0">Signed webhooks</text>
+<text x="651.0" y="272" font-size="11.2" fill="#b8b0a3">channel, mail push,</text>
+<text x="651.0" y="286" font-size="11.2" fill="#b8b0a3">agent mail</text>
+<path d="M480.0 306 v14 m-4.5 -4.5 l4.5 4.5 l4.5 -4.5" fill="none" stroke="#fd8722" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="38" y="379" font-size="11.5" font-weight="700" letter-spacing="1.1" fill="#fd8722">SERVICES</text>
+<text x="922" y="379" font-size="11.5" fill="#b8b0a3" text-anchor="end">what compose.yaml runs</text>
+<rect x="38.0" y="390" width="167.2" height="62" rx="9" fill="#23211f" stroke="#3a352f"/>
+<text x="49.0" y="411" font-size="13.5" font-weight="700" fill="#f5eee0">Web app</text>
+<text x="49.0" y="428" font-size="11.2" fill="#b8b0a3">Next.js 16: sign-up,</text>
+<text x="49.0" y="442" font-size="11.2" fill="#b8b0a3">account, /trust, /ops</text>
+<rect x="217.2" y="390" width="167.2" height="62" rx="9" fill="#23211f" stroke="#3a352f"/>
+<text x="228.2" y="411" font-size="13.5" font-weight="700" fill="#f5eee0">Agent</text>
+<text x="228.2" y="428" font-size="11.2" fill="#b8b0a3">Eve runtime, two replicas:</text>
+<text x="228.2" y="442" font-size="11.2" fill="#b8b0a3">webhooks and turns</text>
+<rect x="396.4" y="390" width="167.2" height="62" rx="9" fill="#23211f" stroke="#3a352f"/>
+<text x="407.4" y="411" font-size="13.5" font-weight="700" fill="#f5eee0">Scheduler</text>
+<text x="407.4" y="428" font-size="11.2" fill="#b8b0a3">reminders, routines,</text>
+<text x="407.4" y="442" font-size="11.2" fill="#b8b0a3">watches</text>
+<rect x="575.6" y="390" width="167.2" height="62" rx="9" fill="#23211f" stroke="#3a352f"/>
+<text x="586.6" y="411" font-size="13.5" font-weight="700" fill="#f5eee0">Browser service</text>
+<text x="586.6" y="428" font-size="11.2" fill="#b8b0a3">a pool of real</text>
+<text x="586.6" y="442" font-size="11.2" fill="#b8b0a3">Chromium</text>
+<rect x="754.8" y="390" width="167.2" height="62" rx="9" fill="#23211f" stroke="#3a352f"/>
+<text x="765.8" y="411" font-size="13.5" font-weight="700" fill="#f5eee0">Code runner</text>
+<text x="765.8" y="428" font-size="11.2" fill="#b8b0a3">gVisor sandbox,</text>
+<text x="765.8" y="442" font-size="11.2" fill="#b8b0a3">no network</text>
+<path d="M480.0 468 v14 m-4.5 -4.5 l4.5 4.5 l4.5 -4.5" fill="none" stroke="#fd8722" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="38" y="509" font-size="11.5" font-weight="700" letter-spacing="1.1" fill="#fd8722">THE PATH OF ONE MESSAGE</text>
+<text x="922" y="509" font-size="11.5" fill="#b8b0a3" text-anchor="end">inside the agent</text>
+<rect x="38.0" y="520" width="167.2" height="62" rx="9" fill="#23211f" stroke="#3a352f"/>
+<text x="49.0" y="541" font-size="13.5" font-weight="700" fill="#f5eee0">Door</text>
+<text x="49.0" y="558" font-size="11.2" fill="#b8b0a3">consent, market gate,</text>
+<text x="49.0" y="572" font-size="11.2" fill="#b8b0a3">age</text>
+<path d="M206.7 551.0 h7 m-4 -3.5 l4 3.5 l-4 3.5" fill="none" stroke="#fd8722" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="217.2" y="520" width="167.2" height="62" rx="9" fill="#23211f" stroke="#3a352f"/>
+<text x="228.2" y="541" font-size="13.5" font-weight="700" fill="#f5eee0">Turn</text>
+<text x="228.2" y="558" font-size="11.2" fill="#b8b0a3">triage, model,</text>
+<text x="228.2" y="572" font-size="11.2" fill="#b8b0a3">tools, each step saved</text>
+<path d="M385.9 551.0 h7 m-4 -3.5 l4 3.5 l-4 3.5" fill="none" stroke="#fd8722" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="396.4" y="520" width="167.2" height="62" rx="9" fill="#23211f" stroke="#3a352f"/>
+<text x="407.4" y="541" font-size="13.5" font-weight="700" fill="#f5eee0">Background jobs</text>
+<text x="407.4" y="558" font-size="11.2" fill="#b8b0a3">research, browser,</text>
+<text x="407.4" y="572" font-size="11.2" fill="#b8b0a3">code, watches</text>
+<path d="M565.1 551.0 h7 m-4 -3.5 l4 3.5 l-4 3.5" fill="none" stroke="#fd8722" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="575.6" y="520" width="167.2" height="62" rx="9" fill="#23211f" stroke="#3a352f"/>
+<text x="586.6" y="541" font-size="13.5" font-weight="700" fill="#f5eee0">Judge</text>
+<text x="586.6" y="558" font-size="11.2" fill="#b8b0a3">every claim checked</text>
+<text x="586.6" y="572" font-size="11.2" fill="#b8b0a3">against what was read</text>
+<path d="M744.3 551.0 h7 m-4 -3.5 l4 3.5 l-4 3.5" fill="none" stroke="#fd8722" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="754.8" y="520" width="167.2" height="62" rx="9" fill="#23211f" stroke="#3a352f"/>
+<text x="765.8" y="541" font-size="13.5" font-weight="700" fill="#f5eee0">Reply</text>
+<text x="765.8" y="558" font-size="11.2" fill="#b8b0a3">cards, files,</text>
+<text x="765.8" y="572" font-size="11.2" fill="#b8b0a3">voice</text>
+<path d="M480.0 598 v14 m-4.5 -4.5 l4.5 4.5 l4.5 -4.5" fill="none" stroke="#fd8722" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="38" y="639" font-size="11.5" font-weight="700" letter-spacing="1.1" fill="#fd8722">ENFORCED OUTSIDE THE MODEL</text>
+<text x="922" y="639" font-size="11.5" fill="#b8b0a3" text-anchor="end">code decides, not the prompt</text>
+<rect x="38.0" y="650" width="212.0" height="62" rx="9" fill="#23211f" stroke="#3a352f"/>
+<text x="49.0" y="671" font-size="13.5" font-weight="700" fill="#f5eee0">Control plane</text>
+<text x="49.0" y="688" font-size="11.2" fill="#b8b0a3">markets, features, tools,</text>
+<text x="49.0" y="702" font-size="11.2" fill="#b8b0a3">kill switches; unknown is denied</text>
+<rect x="262.0" y="650" width="212.0" height="62" rx="9" fill="#23211f" stroke="#3a352f"/>
+<text x="273.0" y="671" font-size="13.5" font-weight="700" fill="#f5eee0">Content screen</text>
+<text x="273.0" y="688" font-size="11.2" fill="#b8b0a3">everything read is</text>
+<text x="273.0" y="702" font-size="11.2" fill="#b8b0a3">screened before use</text>
+<rect x="486.0" y="650" width="212.0" height="62" rx="9" fill="#23211f" stroke="#3a352f"/>
+<text x="497.0" y="671" font-size="13.5" font-weight="700" fill="#f5eee0">Approvals</text>
+<text x="497.0" y="688" font-size="11.2" fill="#b8b0a3">your yes, bound to</text>
+<text x="497.0" y="702" font-size="11.2" fill="#b8b0a3">the exact values</text>
+<rect x="710.0" y="650" width="212.0" height="62" rx="9" fill="#23211f" stroke="#3a352f"/>
+<text x="721.0" y="671" font-size="13.5" font-weight="700" fill="#f5eee0">Prompt and tool registry</text>
+<text x="721.0" y="688" font-size="11.2" fill="#b8b0a3">versioned, audited,</text>
+<text x="721.0" y="702" font-size="11.2" fill="#b8b0a3">swapped without a rebuild</text>
+<path d="M480.0 728 v14 m-4.5 -4.5 l4.5 4.5 l4.5 -4.5" fill="none" stroke="#fd8722" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="38" y="769" font-size="11.5" font-weight="700" letter-spacing="1.1" fill="#fd8722">DATA</text>
+<text x="922" y="769" font-size="11.5" fill="#b8b0a3" text-anchor="end">kept on the server</text>
+<rect x="38.0" y="780" width="286.7" height="62" rx="9" fill="#23211f" stroke="#3a352f"/>
+<text x="49.0" y="801" font-size="13.5" font-weight="700" fill="#f5eee0">Postgres</text>
+<text x="49.0" y="818" font-size="11.2" fill="#b8b0a3">sessions, memory,</text>
+<text x="49.0" y="832" font-size="11.2" fill="#b8b0a3">jobs, schedules</text>
+<rect x="336.7" y="780" width="286.7" height="62" rx="9" fill="#23211f" stroke="#3a352f"/>
+<text x="347.7" y="801" font-size="13.5" font-weight="700" fill="#f5eee0">Audit ledger</text>
+<text x="347.7" y="818" font-size="11.2" fill="#b8b0a3">hash-chained;</text>
+<text x="347.7" y="832" font-size="11.2" fill="#b8b0a3">sealed copies outside</text>
+<rect x="635.3" y="780" width="286.7" height="62" rx="9" fill="#23211f" stroke="#3a352f"/>
+<text x="646.3" y="801" font-size="13.5" font-weight="700" fill="#f5eee0">Telemetry</text>
+<text x="646.3" y="818" font-size="11.2" fill="#b8b0a3">cost and health;</text>
+<text x="646.3" y="832" font-size="11.2" fill="#b8b0a3">never anyone's words</text>
+<path d="M480.0 874 v14 m-4.5 -4.5 l4.5 4.5 l4.5 -4.5" fill="none" stroke="#fd8722" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="24" y="909" font-size="11.5" font-weight="700" letter-spacing="1.1" fill="#fd8722">PORTS AND ADAPTERS</text>
+<text x="936" y="909" font-size="11.5" fill="#b8b0a3" text-anchor="end">every vendor behind a port, switched per market</text>
+<rect x="24.0" y="920" width="142.0" height="62" rx="9" fill="#23211f" stroke="#3a352f"/>
+<text x="35.0" y="941" font-size="13.5" font-weight="700" fill="#f5eee0">Models</text>
+<text x="35.0" y="958" font-size="11.2" fill="#b8b0a3">thinking and</text>
+<text x="35.0" y="972" font-size="11.2" fill="#b8b0a3">quick decisions</text>
+<rect x="178.0" y="920" width="142.0" height="62" rx="9" fill="#23211f" stroke="#3a352f"/>
+<text x="189.0" y="941" font-size="13.5" font-weight="700" fill="#f5eee0">Web</text>
+<text x="189.0" y="958" font-size="11.2" fill="#b8b0a3">search, page reading,</text>
+<text x="189.0" y="972" font-size="11.2" fill="#b8b0a3">browser</text>
+<rect x="332.0" y="920" width="142.0" height="62" rx="9" fill="#23211f" stroke="#3a352f"/>
+<text x="343.0" y="941" font-size="13.5" font-weight="700" fill="#f5eee0">Work</text>
+<text x="343.0" y="958" font-size="11.2" fill="#b8b0a3">mail, calendar,</text>
+<text x="343.0" y="972" font-size="11.2" fill="#b8b0a3">files, work apps</text>
+<rect x="486.0" y="920" width="142.0" height="62" rx="9" fill="#23211f" stroke="#3a352f"/>
+<text x="497.0" y="941" font-size="13.5" font-weight="700" fill="#f5eee0">Making</text>
+<text x="497.0" y="958" font-size="11.2" fill="#b8b0a3">documents, voice,</text>
+<text x="497.0" y="972" font-size="11.2" fill="#b8b0a3">sound, images</text>
+<rect x="640.0" y="920" width="142.0" height="62" rx="9" fill="#23211f" stroke="#3a352f"/>
+<text x="651.0" y="941" font-size="13.5" font-weight="700" fill="#f5eee0">Messaging</text>
+<text x="651.0" y="958" font-size="11.2" fill="#b8b0a3">the agent's own mail,</text>
+<text x="651.0" y="972" font-size="11.2" fill="#b8b0a3">sign-up codes</text>
+<rect x="794.0" y="920" width="142.0" height="62" rx="9" fill="#23211f" stroke="#b8b0a3" stroke-dasharray="5 4"/>
+<text x="805.0" y="941" font-size="13.5" font-weight="700" fill="#f5eee0" opacity="0.72">Payments</text>
+<text x="805.0" y="958" font-size="11.2" fill="#b8b0a3" opacity="0.72">off; test mode</text>
+<text x="805.0" y="972" font-size="11.2" fill="#b8b0a3" opacity="0.72">only</text>
+<path d="M480.0 998 v14 m-4.5 -4.5 l4.5 4.5 l4.5 -4.5" fill="none" stroke="#fd8722" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="24" y="1039" font-size="11.5" font-weight="700" letter-spacing="1.1" fill="#fd8722">OUTSIDE</text>
+<text x="936" y="1039" font-size="11.5" fill="#b8b0a3" text-anchor="end">the vendors behind the ports</text>
+<rect x="24.0" y="1050" width="172.8" height="62" rx="9" fill="#23211f" stroke="#3a352f"/>
+<text x="35.0" y="1071" font-size="13.5" font-weight="700" fill="#f5eee0">OpenAI</text>
+<text x="35.0" y="1088" font-size="11.2" fill="#b8b0a3">thinking, guard, OCR,</text>
+<text x="35.0" y="1102" font-size="11.2" fill="#b8b0a3">images, transcription</text>
+<rect x="208.8" y="1050" width="172.8" height="62" rx="9" fill="#23211f" stroke="#3a352f"/>
+<text x="219.8" y="1071" font-size="13.5" font-weight="700" fill="#f5eee0">TypeSafe Jev</text>
+<text x="219.8" y="1088" font-size="11.2" fill="#b8b0a3">quick decisions</text>
+<rect x="393.6" y="1050" width="172.8" height="62" rx="9" fill="#23211f" stroke="#3a352f"/>
+<text x="404.6" y="1071" font-size="13.5" font-weight="700" fill="#f5eee0">OpenRouter</text>
+<text x="404.6" y="1088" font-size="11.2" fill="#b8b0a3">fallback, same</text>
+<text x="404.6" y="1102" font-size="11.2" fill="#b8b0a3">models</text>
+<rect x="578.4" y="1050" width="172.8" height="62" rx="9" fill="#23211f" stroke="#3a352f"/>
+<text x="589.4" y="1071" font-size="13.5" font-weight="700" fill="#f5eee0">Brave Search</text>
+<text x="589.4" y="1088" font-size="11.2" fill="#b8b0a3">web search</text>
+<rect x="763.2" y="1050" width="172.8" height="62" rx="9" fill="#23211f" stroke="#3a352f"/>
+<text x="774.2" y="1071" font-size="13.5" font-weight="700" fill="#f5eee0">Google Workspace</text>
+<text x="774.2" y="1088" font-size="11.2" fill="#b8b0a3">mail, calendar,</text>
+<text x="774.2" y="1102" font-size="11.2" fill="#b8b0a3">Drive, Tasks</text>
+<rect x="24.0" y="1124" width="172.8" height="62" rx="9" fill="#23211f" stroke="#3a352f"/>
+<text x="35.0" y="1145" font-size="13.5" font-weight="700" fill="#f5eee0">Microsoft 365</text>
+<text x="35.0" y="1162" font-size="11.2" fill="#b8b0a3">Outlook, Teams</text>
+<rect x="208.8" y="1124" width="172.8" height="62" rx="9" fill="#23211f" stroke="#3a352f"/>
+<text x="219.8" y="1145" font-size="13.5" font-weight="700" fill="#f5eee0">Composio</text>
+<text x="219.8" y="1162" font-size="11.2" fill="#b8b0a3">other work apps</text>
+<rect x="393.6" y="1124" width="172.8" height="62" rx="9" fill="#23211f" stroke="#3a352f"/>
+<text x="404.6" y="1145" font-size="13.5" font-weight="700" fill="#f5eee0">Resend</text>
+<text x="404.6" y="1162" font-size="11.2" fill="#b8b0a3">the agent's mail</text>
+<rect x="578.4" y="1124" width="172.8" height="62" rx="9" fill="#23211f" stroke="#3a352f"/>
+<text x="589.4" y="1145" font-size="13.5" font-weight="700" fill="#f5eee0">ElevenLabs</text>
+<text x="589.4" y="1162" font-size="11.2" fill="#b8b0a3">voice and sound</text>
+<rect x="763.2" y="1124" width="172.8" height="62" rx="9" fill="#23211f" stroke="#3a352f"/>
+<text x="774.2" y="1145" font-size="13.5" font-weight="700" fill="#f5eee0">Object storage</text>
+<text x="774.2" y="1162" font-size="11.2" fill="#b8b0a3">files, sealed</text>
+<text x="774.2" y="1176" font-size="11.2" fill="#b8b0a3">ledger copies</text>
+<text x="24" y="1230" font-size="11.5" fill="#b8b0a3">Drawn from compose.yaml (services), config/stacks.ts (vendors) and docs/architecture.md (the binding contract).</text>
+</svg>

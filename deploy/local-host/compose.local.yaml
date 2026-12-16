@@ -1,0 +1,184 @@
+# The rehearsal's override, for ultra-host only (B1-STACK; decisions HS4 to HS9).
+# `deploy/local-host/stack.sh` runs compose.yaml with this file beside it (COMPOSE_FILE), so
+# `scripts/deploy.sh` starts the stack exactly as on a droplet, unchanged, and this adds only what
+# a rehearsal on made-up keys needs and a droplet never has:
+#
+# - the services that call a vendor (`agent`, `scheduler`, `browser`) run with NODE_ENV=development,
+#   so their trace proxy is honoured (a production process ignores EGRESS_TRACE_PROXY,
+#   compose/egress.ts) and every vendor call reaches the harness's made-up vendors on this network;
+#   the dev market and its simulator channel take the made-up people, as the soak's server does,
+#   and the harness takes a person's look at a page through the stack's browser service, as the
+#   soak does, since the dev market's browser opens nothing and the simulator shows no picture;
+# - the runner droplet stands on this host: `compute` is its machine service, on the second engine
+#   `provision.sh` makes from deploy/sandbox-runner/daemon.json (gVisor by default);
+# - the OpenTelemetry Collector, on a network of its own that the browser never joins;
+# - `harness` (profile `rehearsal`): the made-up vendors, the made-up shop and the made-up people.
+#
+# Never deploy with it: it opens the simulator channel and sends every vendor call to the harness.
+
+x-rehearsal: &rehearsal
+  NODE_ENV: development
+  EGRESS_TRACE_PROXY: http://harness:63102
+  SIMULATOR_WEBHOOK_SECRET: ${SIMULATOR_WEBHOOK_SECRET:?the rehearsal's .env sets it}
+  # The harness's own name, the one place besides loopback the simulator calls back (HS6).
+  SIMULATOR_CALLBACK_HOST: harness:63103
+  COMPUTE_POD_URL: http://compute:3300
+
+services:
+  agent:
+    environment:
+      <<: *rehearsal
+      BLOB_LOCAL_DIR: /home/node/blob
+    volumes:
+      - rehearsal-blob:/home/node
+    networks: [default, telemetry]
+
+  scheduler:
+    environment:
+      <<: *rehearsal
+      BLOB_LOCAL_DIR: /home/node/blob
+    volumes:
+      - rehearsal-blob:/home/node
+    networks: [default, telemetry]
+
+  web:
+    networks: [default, telemetry]
+
+  browser:
+    environment:
+      NODE_ENV: development
+      EGRESS_TRACE_PROXY: http://harness:63102
+
+  # `deploy.sh`'s last step asks every route from outside (`ctl doctor --public-url`). Here the
+  # public name is the ingress on this host, and its certificate comes from Caddy's own authority
+  # for a `.localhost` name, which `rehearsal-ca` copies out where a process may trust it.
+  ctl:
+    extra_hosts:
+      - "${PUBLIC_HOST}:host-gateway"
+    environment:
+      NODE_EXTRA_CA_CERTS: /rehearsal-ca/root.crt
+    volumes:
+      - rehearsal-ca:/rehearsal-ca:ro
+    depends_on:
+      rehearsal-ca: { condition: service_completed_successfully }
+
+  rehearsal-ca:
+    image: caddy:2-alpine@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0
+    restart: "no"
+    logging:
+      driver: journald
+    command:
+      - sh
+      - -c
+      - "i=0; until [ -f /caddy/caddy/pki/authorities/local/root.crt ]; do i=$$((i+1)); [ $$i -gt 60 ] && exit 1; sleep 1; done; cp /caddy/caddy/pki/authorities/local/root.crt /rehearsal-ca/root.crt && chmod 0644 /rehearsal-ca/root.crt"
+    volumes:
+      - caddy-data:/caddy:ro
+      - rehearsal-ca:/rehearsal-ca
+    depends_on:
+      ingress: { condition: service_started }
+
+  # The runner droplet's machine service (deploy/sandbox-runner/oi-compute.service), here in a
+  # container on the runner's own engine socket. Like the runner, it gets no app credential and no
+  # .env: only its own names (SR12).
+  compute:
+    image: agent:local
+    pull_policy: never
+    init: true
+    restart: unless-stopped
+    command: ["node_modules/.bin/tsx", "scripts/compute-service.ts"]
+    environment:
+      NODE_ENV: production
+      COMPUTE_POD_SECRET: ${COMPUTE_POD_SECRET:?the rehearsal's .env sets it}
+      COMPUTE_ENGINE_HOST: unix:///run/docker.sock
+      COMPUTE_RUNNER_RUNTIME: runsc
+      COMPUTE_RUNNER_NODE: dev-vm
+      COMPUTE_RUNNER_MEMORY_MB: "1024"
+      COMPUTE_RUNNER_MACHINES: "2"
+      COMPUTE_SERVICE_PORT: "3300"
+    volumes:
+      - /run/oi-compute/docker.sock:/run/docker.sock
+    group_add:
+      - "${RUNNER_SOCKET_GID:?the rehearsal's .env sets it}"
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    ulimits:
+      core: 0
+    logging:
+      driver: journald
+    mem_limit: 256m
+    memswap_limit: 256m
+    cpus: 1.0
+    pids_limit: 256
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://127.0.0.1:3300/internal/compute/health', { headers: { 'x-compute-pod-secret': process.env.COMPUTE_POD_SECRET ?? '' } }).then((r) => process.exit(r.ok ? 0 : 1), () => process.exit(1))"
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 20s
+
+  # Observability plan 3.12's Collector. Its image has no shell to ask its health route with, so
+  # `stack.sh` asks it from a peer on its network (HS9).
+  otel-collector:
+    image: otel/opentelemetry-collector-contrib:0.165.0@sha256:e40d61f10c9a617cca1ffd1be4d7e2b3a4b0f0001798ff07e58cabe82e618cea
+    restart: unless-stopped
+    command: ["--config", "/etc/otelcol/config.yaml"]
+    environment:
+      OTEL_COLLECTOR_TOKEN: ${OTEL_COLLECTOR_TOKEN:?the rehearsal's .env sets it}
+    volumes:
+      - ./deploy/otel-collector/config.yaml:/etc/otelcol/config.yaml:ro
+    networks: [telemetry]
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    logging:
+      driver: journald
+    mem_limit: 128m
+    memswap_limit: 128m
+    cpus: 0.5
+    pids_limit: 128
+
+  # The made-up world: the vendors every call reaches through EGRESS_TRACE_PROXY, the made-up shop,
+  # and the made-up people writing through the ingress (`scripts/stress-run.ts --stack`). Built
+  # from the image's `check` stage, which holds the test helpers the production image leaves out.
+  harness:
+    profiles: [rehearsal]
+    build:
+      context: .
+      target: check
+    image: agent:check
+    init: true
+    restart: "no"
+    env_file: .env
+    environment:
+      NODE_ENV: development
+      DATABASE_URL: postgresql://agent:${POSTGRES_PASSWORD}@postgres:5432/agent
+      STACK_BASE_URL: https://${PUBLIC_HOST}
+      STACK_FRONT_PORT: "63102"
+      STACK_CALLBACK_HOST: harness:63103
+      BROWSER_POD_URL: http://browser:3200
+      # The runner's machine image, which `stack.sh up` builds on the runner's own engine (HS3).
+      COMPUTE_POD_URL: http://compute:3300
+      STACK_RUNNER_TEMPLATE: ${RUNNER_TEMPLATE:-}
+      NODE_EXTRA_CA_CERTS: /rehearsal-ca/root.crt
+      LOCAL_STATE_DIR: /tmp/harness-state
+    extra_hosts:
+      - "${PUBLIC_HOST}:host-gateway"
+    volumes:
+      - rehearsal-ca:/rehearsal-ca:ro
+      - ${REHEARSAL_OUT:-/opt/agent/shared/out}:/out
+    logging:
+      driver: journald
+
+networks:
+  telemetry:
+    internal: true
+
+volumes:
+  rehearsal-ca:
+  # The dev market keeps a person's files with `local-fs`, which every replica must read alike, and
+  # the image's /app is not the `node` user's to write (production keeps them in the cell's bucket).
+  rehearsal-blob:

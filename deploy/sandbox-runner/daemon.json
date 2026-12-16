@@ -1,0 +1,23 @@
+{
+  "default-runtime": "runsc",
+  "runtimes": {
+    "runsc": {
+      "path": "/usr/local/bin/runsc",
+      "runtimeArgs": ["--platform=systrap"]
+    }
+  },
+  "data-root": "/var/lib/oi-compute/docker",
+  "storage-driver": "overlay2",
+  "exec-opts": ["native.cgroupdriver=systemd"],
+  "cgroup-parent": "oi-machines.slice",
+  "icc": false,
+  "userland-proxy": false,
+  "no-new-privileges": true,
+  "live-restore": true,
+  "log-driver": "none",
+  "ipv6": false,
+  "default-ulimits": {
+    "core": { "Name": "core", "Soft": 0, "Hard": 0 },
+    "nofile": { "Name": "nofile", "Soft": 4096, "Hard": 4096 }
+  }
+}

@@ -1,0 +1,165 @@
+{
+  "id": "sg-pdpa",
+  "name": "Personal Data Protection Act 2012, Parts 3 to 6A",
+  "jurisdictions": ["SG"],
+  "subnational": [],
+  "type": "privacy",
+  "status": "in_force",
+  "appliesWhen": "'Organisation' covers any company or person whether or not formed or resident in Singapore (s2). DLA Piper reads it as reaching organisations handling personal data in Singapore with no physical presence. A market offered to +65 users fits (a reading).",
+  "applicabilityConfidence": "high",
+  "effectiveDates": [
+    {
+      "what": "Mandatory breach notification and other 2020 amendments",
+      "date": "2021-02-01",
+      "source": "https://www.dataprotectionreport.com/2021/02/amendments-to-the-personal-data-protection-act-in-force"
+    }
+  ],
+  "obligations": [
+    {
+      "id": "consent-and-purpose-notice",
+      "category": "consent",
+      "summary": "Collection, use and disclosure need consent or an exception. Notify purposes on or before collection. Consent can be withdrawn on reasonable notice (ss13, 14, 16, 20).",
+      "requirement": "First-run notice and recorded consent per purpose. Withdrawal in chat.",
+      "deadline": "On or before collection",
+      "kind": "automatable",
+      "suggestedControl": "consent.ledger",
+      "blocksLive": true,
+      "source": "https://lawplayer.com/sg/act/PDPA2012",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "unmet",
+        "supportedBy": "consent.ledger",
+        "note": "Consent is recorded where a channel asks first, and a channel that does not has no row for this."
+      }
+    },
+    {
+      "id": "data-protection-officer",
+      "category": "representative",
+      "summary": "Designate at least one person responsible for compliance and publish their business contact (s11(3), (5)). They need not be resident, though PDPC suggests being reachable in Singapore business hours.",
+      "requirement": "Name a DPO on /trust before go-live.",
+      "deadline": null,
+      "kind": "document",
+      "suggestedControl": "trust.dpo_contact",
+      "blocksLive": true,
+      "source": "https://lawplayer.com/sg/act/PDPA2012",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "unmet"
+      }
+    },
+    {
+      "id": "transfer-limitation",
+      "category": "cross_border",
+      "summary": "Transfers out of Singapore must meet prescribed requirements for comparable protection: a data transfer agreement, consent after notice, or a prescribed circumstance such as contract performance (s26). Written agreement needed with data intermediaries.",
+      "requirement": "DPA with each vendor naming comparable protection. Notice lists destination countries.",
+      "deadline": null,
+      "kind": "document",
+      "suggestedControl": "vendor.dpa_on_file",
+      "blocksLive": true,
+      "source": "https://www.dlapiperdataprotection.com/index.html?t=law&c=SG",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "breach-3-calendar-days",
+      "category": "breach",
+      "summary": "Assess a suspected breach promptly. Notify PDPC as soon as practicable and within 3 calendar days of assessing it notifiable, meaning significant harm or 500 or more people. Tell affected people where significant harm is likely. Vendors acting as data intermediaries must tell us without undue delay (ss26A to 26D).",
+      "requirement": "Incident clock for SG. Vendor contract clause for prompt notice.",
+      "deadline": "3 calendar days after assessment",
+      "kind": "automatable",
+      "suggestedControl": "incident.clock.sg",
+      "blocksLive": true,
+      "source": "https://www.dlapiperdataprotection.com/index.html?t=law&c=SG",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      },
+      "clocks": [
+        {
+          "to": "Personal Data Protection Commission",
+          "amount": 3,
+          "unit": "calendar_days",
+          "words": "As soon as practicable and within 3 calendar days of assessing it notifiable",
+          "from": "assessment"
+        },
+        {
+          "to": "Affected people",
+          "amount": null,
+          "unit": null,
+          "words": "Where significant harm is likely",
+          "from": "discovery"
+        }
+      ]
+    },
+    {
+      "id": "access-correction",
+      "category": "rights",
+      "summary": "Provide personal data and how it was used in the past year on request, and correct errors (ss21, 22).",
+      "requirement": "'What do you know about me?' covers disclosures in the past year, answered from the audit ledger.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "rights.request_timer",
+      "blocksLive": true,
+      "source": "https://lawplayer.com/sg/act/PDPA2012",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "automated",
+        "control": "rights.request_timer"
+      },
+      "requestClock": {
+        "amount": null,
+        "unit": null,
+        "words": "No period in ss21 and 22. About 30 days by regulation, unverified."
+      }
+    },
+    {
+      "id": "retention-limitation",
+      "category": "retention",
+      "summary": "Stop retaining or remove identifiers once the purpose is served and there is no legal or business need (s25).",
+      "requirement": "Retention schedule enforced by the purge job.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "retention.schedule",
+      "blocksLive": true,
+      "source": "https://lawplayer.com/sg/act/PDPA2012",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "automated",
+        "control": "retention.schedule"
+      }
+    }
+  ],
+  "retention": {
+    "minimum": null,
+    "maximum": null,
+    "notes": "No fixed period, s25."
+  },
+  "penalties": "Up to 10% of annual Singapore turnover if above S$10M, otherwise S$1M (s48J). Directions. Private action for loss.",
+  "notes": "sso.agc.gov.sg returned 403, so the statute was read through the lawplayer.com mirror and cross-checked against DLA Piper, last modified 2026-02-27. Children's data handling comes from DLA."
+}

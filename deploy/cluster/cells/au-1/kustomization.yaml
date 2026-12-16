@@ -1,0 +1,64 @@
+# The Australia cell, SYD1 (deploy/cells/au-1.conf). It states where it keeps data, so the control
+# plane judges every market against Australia (decision DK9): a market whose policy does not allow
+# data at rest in Australia is refused here. No code runner: no market here turns code jobs on, and
+# the `code-runner` grant keeps its placeholder, which reaches nothing.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - ../../base
+  - ../../logs
+  - ../../node
+labels:
+  - pairs:
+      agent.cell: au-1
+    includeSelectors: false
+    includeTemplates: true
+configMapGenerator:
+  - name: cell-environment
+    namespace: agent
+    behavior: merge
+    literals:
+      - 'CONTROL_PLANE_OVERRIDES={"cell":{"id":"au-1","atRest":"AU","metadata":"AU"}}'
+patches:
+  - patch: |-
+      apiVersion: v1
+      kind: Service
+      metadata:
+        name: ingress
+        namespace: agent
+        annotations:
+          service.beta.kubernetes.io/do-loadbalancer-name: agent-au-1
+  - patch: |-
+      apiVersion: batch/v1
+      kind: CronJob
+      metadata:
+        name: postgres-backup
+        namespace: agent
+      spec:
+        jobTemplate:
+          spec:
+            template:
+              spec:
+                containers:
+                  - name: upload
+                    env:
+                      - name: RCLONE_CONFIG_SPACES_ENDPOINT
+                        value: syd1.digitaloceanspaces.com
+                      - name: RCLONE_CONFIG_SEALED_REMOTE
+                        value: spaces:agent-au-1-backups/postgres
+  - patch: |-
+      apiVersion: apps/v1
+      kind: DaemonSet
+      metadata:
+        name: fluent-bit
+        namespace: agent-logs
+      spec:
+        template:
+          spec:
+            containers:
+              - name: fluent-bit
+                env:
+                  - name: LOGS_BUCKET
+                    value: agent-au-1-logs
+                  - name: LOGS_ENDPOINT
+                    value: syd1.digitaloceanspaces.com

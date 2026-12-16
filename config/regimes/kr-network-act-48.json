@@ -1,0 +1,40 @@
+{
+  "id": "kr-network-act-48",
+  "name": "Network Act Article 48(1), access without legitimate authority",
+  "jurisdictions": ["KR"],
+  "subnational": [],
+  "type": "access",
+  "status": "in_force",
+  "appliesWhen": "Reaches our browser logging in to Korean services. Supreme Court 2005Do870 judges access authority by what the service provider granted, not by the user's consent. It excepts a third party who merely acts as the user's messenger for the user's benefit, or where the provider would have consented. Whether an agent is such a messenger is untested. A reading, not confirmed.",
+  "applicabilityConfidence": "medium",
+  "effectiveDates": [],
+  "obligations": [
+    {
+      "id": "provider-terms-decide",
+      "category": "sector",
+      "summary": "A user's consent alone does not give a third party legitimate access authority, unless an exception applies.",
+      "requirement": "In KR, automate a logged-in flow only where the provider's terms allow it or Korean counsel signs the messenger reading. Otherwise hand off to the user.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": "domain-policy-table",
+      "blocksLive": true,
+      "source": "https://casenote.kr/대법원/2005도870",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel",
+        "supportedBy": "account_automation.gate"
+      }
+    }
+  ],
+  "retention": {
+    "minimum": null,
+    "maximum": null,
+    "notes": ""
+  },
+  "penalties": "Article 48 breach carries criminal penalties under the Network Act (level not read here).",
+  "notes": "The sibling regime kr-network-act covers the advertising rules. Article text read through a statute wiki that links to the national law centre."
+}

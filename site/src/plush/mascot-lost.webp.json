@@ -1,0 +1,4 @@
+{
+  "prompt": "Origin: taken by pnpm site:render (scripts/render-plush.ts) from the plush's own WebGL2 renderer (site/src/fur.ts) through its studio page (site/src/plush/studio.ts), our own code with no third-party model, texture or lighting image; encoded with cwebp. Not AI-generated.",
+  "createdAt": "2026-11-30T10:10:51.611Z"
+}

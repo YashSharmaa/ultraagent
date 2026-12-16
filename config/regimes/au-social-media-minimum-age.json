@@ -1,0 +1,55 @@
+{
+  "id": "au-social-media-minimum-age",
+  "name": "Online Safety Amendment (Social Media Minimum Age) Act 2024 and Rules 2025",
+  "jurisdictions": ["AU"],
+  "subnational": [],
+  "type": "child_safety",
+  "status": "in_force",
+  "appliesWhen": "Applies to services whose sole or a significant purpose is online social interaction between two or more end-users, that let users link or interact and post, with a recommender or logged-in feature. Standalone messaging is excluded, though messaging with social-media-style features may be caught. A one-to-one assistant does not enable user-to-user interaction, so it should fall outside (a reading). Group agents are the question.",
+  "applicabilityConfidence": "low",
+  "effectiveDates": [
+    {
+      "what": "Minimum age obligation commences",
+      "date": "2025-12-10",
+      "source": "https://www.esafety.gov.au/about-us/industry-regulation/social-media-age-restrictions"
+    },
+    {
+      "what": "Rules amended with extra criteria",
+      "date": "2026-03-25",
+      "source": "https://www.esafety.gov.au/about-us/industry-regulation/social-media-age-restrictions"
+    },
+    {
+      "what": "Parliament passed Strengthening Enforcement bill",
+      "date": "2026-09-10",
+      "source": "https://www.esafety.gov.au/about-us/industry-regulation/social-media-age-restrictions"
+    }
+  ],
+  "obligations": [
+    {
+      "id": "smma-self-assessment",
+      "category": "age",
+      "summary": "eSafety does not declare services. Providers self-assess against its guide.",
+      "requirement": "Record a one-page assessment that the agent is not an age-restricted platform. Re-run before group features ship in AU.",
+      "deadline": null,
+      "kind": "document",
+      "suggestedControl": "safety.au_smma_assessment",
+      "blocksLive": false,
+      "source": "https://www.esafety.gov.au/about-us/industry-regulation/social-media-age-restrictions",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    }
+  ],
+  "retention": {
+    "minimum": null,
+    "maximum": null,
+    "notes": ""
+  },
+  "penalties": "Up to 300,000 penalty units for corporations, stated by eSafety as A$109.2M (page updated 2026-09-30).",
+  "notes": "Read through an archive snapshot of 2026-10-18. eSafety has recommended extending the ban to features such as AI chatbots (search result summary, not re-read)."
+}

@@ -1,0 +1,10 @@
+# What Semgrep leaves out of the code scan in the security scans (decision EV12): what git ignores,
+# and test code, which never ships and plants unsafe values on purpose. Everything else is read,
+# the real-stack harnesses under scripts/ included. Written out, so the scan reads the same files
+# with or without git, here and in the scanner's container.
+:include .gitignore
+.git/
+node_modules/
+tests/
+*.test.ts
+*.test.tsx

@@ -1,0 +1,215 @@
+{
+  "id": "au-privacy-act",
+  "name": "Privacy Act 1988 and Australian Privacy Principles",
+  "jurisdictions": ["AU"],
+  "subnational": [],
+  "type": "privacy",
+  "status": "in_force",
+  "appliesWhen": "Applies to an organisation with an Australian link, which includes carrying on business in Australia. OAIC lists a website offering services to Australia or Australia in a country menu as factors, while mere accessibility is not enough (paras B.19 to B.21). A live AU market config is that fact pattern (a reading). Businesses under A$3M turnover may be exempt at first, and the draft Tranche 2 bill keeps that exemption. Build as covered.",
+  "applicabilityConfidence": "medium",
+  "effectiveDates": [
+    {
+      "what": "Automated decision transparency in privacy policies, APP 1.7 to 1.9",
+      "date": "2026-12-10",
+      "source": "https://www.oaic.gov.au/privacy/australian-privacy-principles/australian-privacy-principles-guidelines/chapter-1-app-1-open-and-transparent-management-of-personal-information"
+    },
+    {
+      "what": "Notifiable Data Breaches scheme",
+      "date": "2018-02-22",
+      "source": "https://www.oaic.gov.au/privacy/privacy-guidance-for-organisations-and-government-agencies/preventing-preparing-for-and-responding-to-data-breaches/data-breach-preparation-and-response/part-4-notifiable-data-breach-ndb-scheme"
+    }
+  ],
+  "obligations": [
+    {
+      "id": "app8-vendor-contracts",
+      "category": "cross_border",
+      "summary": "Before disclosing personal information overseas, take reasonable steps so the recipient does not breach the APPs. OAIC generally expects an enforceable contract.",
+      "requirement": "Signed contract with OpenAI, Linq, search and browser vendors requiring APP-equivalent handling, subcontractor flow-down, a complaints path and a breach plan. Record it on each adapter declaration.",
+      "deadline": null,
+      "kind": "document",
+      "suggestedControl": "vendor.dpa_on_file",
+      "blocksLive": true,
+      "source": "https://www.oaic.gov.au/privacy/australian-privacy-principles/australian-privacy-principles-guidelines/chapter-8-app-8-cross-border-disclosure-of-personal-information",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "s16c-accountability-decision",
+      "category": "cross_border",
+      "summary": "Under s16C an overseas recipient's breach of the APPs is treated as ours, even after reasonable steps. Consent under APP 8.2(b) removes this but requires an express warning that APP 8 will not apply and redress is lost.",
+      "requirement": "Counsel records the choice between APP 8.1 with s16C accepted and APP 8.2(b). The preferred route is 8.1. Insurance reviewed.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "https://www.oaic.gov.au/privacy/australian-privacy-principles/australian-privacy-principles-guidelines/chapter-8-app-8-cross-border-disclosure-of-personal-information",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "overseas-recipients-notice",
+      "category": "disclosure",
+      "summary": "The privacy policy and the collection notice must say whether overseas disclosure is likely and, where practicable, name the countries.",
+      "requirement": "Generate the countries and vendor table on /trust from adapter declarations, and link it in the first-run notice.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "trust.vendor_countries",
+      "blocksLive": true,
+      "source": "https://www.oaic.gov.au/privacy/australian-privacy-principles/australian-privacy-principles-guidelines/chapter-1-app-1-open-and-transparent-management-of-personal-information",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "automated",
+        "control": "trust.vendor_countries"
+      }
+    },
+    {
+      "id": "app5-collection-notice",
+      "category": "disclosure",
+      "summary": "Take reasonable steps at or before collection, or as soon as practicable after, to notify the matters in APP 5.2. Where data comes from a third party, the person must be told how and from where.",
+      "requirement": "First-run notice for users. Counsel decides how APP 5 applies to third parties found in mail, calendar and threads, and records any reliance on 'reasonable steps may be none'.",
+      "deadline": "At or before collection",
+      "kind": "document",
+      "suggestedControl": "notice.first_run",
+      "blocksLive": true,
+      "source": "https://www.oaic.gov.au/privacy/australian-privacy-principles/australian-privacy-principles-guidelines/chapter-5-app-5-notification-of-the-collection-of-personal-information",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel",
+        "supportedBy": "notice.usage_counts"
+      }
+    },
+    {
+      "id": "adm-transparency",
+      "category": "ai_transparency",
+      "summary": "From 2026-12-10 the policy must state the kinds of personal information used and the kinds of decisions where a program makes, or does something substantially and directly related to, a decision that could significantly affect rights or interests. Human review does not remove it.",
+      "requirement": "Publish an ADM section: agent selecting and booking within user limits, spend guards, refusals. Kinds of data: messages, calendar, email, location, payment tokens. The OAIC published its final guidance on 30 September 2026: re-check this section against it before go-live.",
+      "deadline": "From 2026-12-10",
+      "kind": "document",
+      "suggestedControl": "trust.adm_section",
+      "blocksLive": true,
+      "source": "https://www.oaic.gov.au/privacy/australian-privacy-principles/australian-privacy-principles-guidelines/chapter-1-app-1-open-and-transparent-management-of-personal-information",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": "2026-12-10",
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "ndb-assess-and-notify",
+      "category": "breach",
+      "summary": "Assess a suspected eligible breach within 30 calendar days, with OAIC treating that as a maximum. Notify OAIC and affected people as soon as practicable. Under s26WC, data disclosed overseas under APP 8.1 counts as held by us, so a vendor's breach is ours to assess and notify.",
+      "requirement": "Incident clock for AU. Vendor contracts must require prompt breach notice to us, and the incident record must include vendor-side events.",
+      "deadline": "Assess within 30 calendar days; notify as soon as practicable",
+      "kind": "automatable",
+      "suggestedControl": "incident.clock.au_ndb",
+      "blocksLive": true,
+      "source": "https://www.oaic.gov.au/privacy/privacy-guidance-for-organisations-and-government-agencies/preventing-preparing-for-and-responding-to-data-breaches/data-breach-preparation-and-response/part-4-notifiable-data-breach-ndb-scheme",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      },
+      "clocks": [
+        {
+          "to": "OAIC",
+          "amount": null,
+          "unit": null,
+          "words": "As soon as practicable, after assessing within 30 calendar days",
+          "from": "discovery"
+        },
+        {
+          "to": "Affected people",
+          "amount": null,
+          "unit": null,
+          "words": "As soon as practicable, after assessing within 30 calendar days",
+          "from": "discovery"
+        },
+        {
+          "to": "Internal assessment finished",
+          "amount": 30,
+          "unit": "calendar_days",
+          "words": "Assess a suspected eligible breach within 30 calendar days",
+          "from": "discovery"
+        }
+      ]
+    },
+    {
+      "id": "app11-security-and-destruction",
+      "category": "security",
+      "summary": "Take reasonable technical and organisational steps to protect personal information, and destroy or de-identify it once no longer needed unless law or a court requires retention.",
+      "requirement": "Retention schedule per data class enforced by the purge job, with evidence on /ops.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "retention.schedule",
+      "blocksLive": true,
+      "source": "https://www.oaic.gov.au/privacy/australian-privacy-principles/australian-privacy-principles-guidelines/chapter-11-app-11-security-of-personal-information",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "automated",
+        "control": "retention.schedule"
+      }
+    },
+    {
+      "id": "app12-access-requests",
+      "category": "rights",
+      "summary": "Respond to access requests within a reasonable period, generally no more than 30 calendar days. No charge for making the request, and any charge for access must not be excessive.",
+      "requirement": "Rights timer set to 30 calendar days for AU. 'What do you know about me?' and export in chat are free.",
+      "deadline": "30 calendar days",
+      "kind": "automatable",
+      "suggestedControl": "rights.request_timer",
+      "blocksLive": true,
+      "source": "https://www.oaic.gov.au/privacy/australian-privacy-principles/australian-privacy-principles-guidelines/chapter-12-app-12-access-to-personal-information",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "automated",
+        "control": "rights.request_timer"
+      },
+      "requestClock": {
+        "amount": 30,
+        "unit": "calendar_days",
+        "words": "A reasonable period, which should not exceed 30 calendar days."
+      }
+    }
+  ],
+  "retention": {
+    "minimum": null,
+    "maximum": null,
+    "notes": "No fixed period. APP 11.2 requires destruction or de-identification when no longer needed."
+  },
+  "penalties": "Serious or repeated interference: for a body corporate the greatest of A$50M, three times the benefit, or 30% of adjusted turnover. Lower-tier civil penalties and infringement notices exist since the 2024 amendments. Secondary sources, statute page did not render.",
+  "notes": "Tranche 2 (Privacy Amendment (Personal Data Protection) Bill 2026) is an exposure draft released 2026-08-31 and not introduced as of the October 2026 sources read: it adds a fair and reasonable test and keeps the small business exemption. No prescribed whitelist country as of May 2026. OAIC ADM guidance consultation page was updated 2026-10-16 and gives no final date."
+}

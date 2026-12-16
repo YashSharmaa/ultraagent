@@ -1,0 +1,45 @@
+{
+  "id": "au-privacy-tort",
+  "name": "Statutory tort for serious invasions of privacy, Privacy Act Schedule 2",
+  "jurisdictions": ["AU"],
+  "subnational": [],
+  "type": "privacy",
+  "status": "in_force",
+  "appliesWhen": "Any person or organisation can be a defendant. Unlike the APPs it does not depend on being an APP entity, so the small business exemption gives no cover. Reaches intrusion on seclusion and misuse of information where there was a reasonable expectation of privacy and public interest does not outweigh it. An agent that reads third parties' messages is the exposure (a reading).",
+  "applicabilityConfidence": "medium",
+  "effectiveDates": [
+    {
+      "what": "Tort commences",
+      "date": "2025-06-10",
+      "source": "https://www.oaic.gov.au/privacy/your-privacy-rights/more-privacy-rights/statutory-tort-for-serious-invasions-of-privacy"
+    }
+  ],
+  "obligations": [
+    {
+      "id": "third-party-data-minimisation",
+      "category": "content_safety",
+      "summary": "An individual may sue for intrusion or misuse of information where they had a reasonable expectation of privacy. Consent and lawful authority are defences, and the user's consent is not the third party's (a reading).",
+      "requirement": "Read-only connectors by default. Third-party content used only for the user's task, never surfaced across users, never in promotional messages. Counsel records the risk view.",
+      "deadline": null,
+      "kind": "document",
+      "suggestedControl": "connector.read_only_default",
+      "blocksLive": false,
+      "source": "https://www.oaic.gov.au/privacy/your-privacy-rights/more-privacy-rights/statutory-tort-for-serious-invasions-of-privacy",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    }
+  ],
+  "retention": {
+    "minimum": null,
+    "maximum": null,
+    "notes": ""
+  },
+  "penalties": "Damages, injunction, apology. OAIC's page does not state a damages cap. Limitation: earlier of 1 year after awareness or 3 years after the invasion; under-18 plaintiffs until age 21.",
+  "notes": "First published consideration reported as Kurraba Group v Williams [2025] NSWDC 396, interlocutory only (search result, law firm summary). No final judgment found."
+}

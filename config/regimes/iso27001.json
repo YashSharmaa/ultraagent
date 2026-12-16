@@ -1,0 +1,195 @@
+{
+  "id": "iso27001",
+  "name": "ISO/IEC 27001:2022 information security management, Annex A",
+  "jurisdictions": ["GLOBAL"],
+  "subnational": [],
+  "type": "security",
+  "status": "in_force",
+  "appliesWhen": "Not a law. It reaches us when EU, UK or Australian enterprise buyers ask for a certificate and Statement of Applicability. Nothing here blocks a market. Clause and control numbers are from vendor summaries because the standard is paywalled.",
+  "applicabilityConfidence": "high",
+  "effectiveDates": [],
+  "obligations": [
+    {
+      "id": "a-8-15-logging",
+      "category": "record_keeping",
+      "summary": "Control 8.15: produce and analyse logs of user activities, exceptions, faults and security events, capturing who did what, when and from where.",
+      "requirement": "A closed set of audit event types with fixed fields, and a schedule mapping each log type to a period with its legal reason.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "audit.closed-set",
+      "blocksLive": false,
+      "source": "https://www.upguard.com/compliance/iso-27001/8-15.md",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "unmet"
+      }
+    },
+    {
+      "id": "a-8-15-log-protection",
+      "category": "security",
+      "summary": "Control 8.15 also requires protecting logs from tampering and unauthorised access. A summary describes append-only storage, hashing, and separating those who act from those who can delete records.",
+      "requirement": "Database roles allow insert only for the app. Chain plus signed external checkpoint. No operator can both act and delete records of the act.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "audit.append-only",
+      "blocksLive": false,
+      "source": "https://www.upguard.com/compliance/iso-27001/8-15.md",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "unmet"
+      }
+    },
+    {
+      "id": "a-8-16-monitoring",
+      "category": "security",
+      "summary": "Control 8.16 covers monitoring networks, systems and applications for anomalous behaviour.",
+      "requirement": "Alerts with a review record for ledger health, auth failures, guard hits and unusual agent behaviour.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "ops.alert-review",
+      "blocksLive": false,
+      "source": "https://gaicc.org/blog/iso-27001-technological-controls/",
+      "retrieved": "2026-11-04",
+      "confidence": "low",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "unmet"
+      }
+    },
+    {
+      "id": "a-8-17-clock-sync",
+      "category": "security",
+      "summary": "Control 8.17: system clocks are synchronised to approved time sources, including public and private cloud sources, so log timestamps line up.",
+      "requirement": "Use the cloud's time source everywhere and alert on skew. This also meets CERT-In's clock duty per its FAQ Q42.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "time.synced",
+      "blocksLive": false,
+      "source": "https://www.isms.online/iso-27002/control-8-17-clock-synchronisation",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "unmet"
+      }
+    },
+    {
+      "id": "a-5-24-to-5-28-incidents-and-evidence",
+      "category": "breach",
+      "summary": "Annex A organisational controls cover incident planning, assessment, response, learning and collection of evidence. Numbers and wording are from general knowledge and were not re-read.",
+      "requirement": "Incident register with clock fields, a runbook and evidence bundle from pnpm ctl audit export.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "incident.register",
+      "blocksLive": false,
+      "source": "https://www.iso.org/standard/27001",
+      "retrieved": "2026-11-04",
+      "confidence": "low",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "unmet",
+        "supportedBy": "incident.clocks",
+        "note": "The register and clocks exist. The runbook and evidence bundle do not."
+      }
+    },
+    {
+      "id": "a-8-10-information-deletion",
+      "category": "retention",
+      "summary": "Annex A covers deleting information when no longer required, and protecting records. Wording from general knowledge, not re-read.",
+      "requirement": "Retention schedule per data class in config, purge job, quarterly overdue check.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "retention.purge-job",
+      "blocksLive": false,
+      "source": "https://www.iso.org/standard/27001",
+      "retrieved": "2026-11-04",
+      "confidence": "low",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "unmet",
+        "supportedBy": "retention.schedule",
+        "note": "The nightly job reports what is overdue for the ledger's own classes, and not yet for every class here."
+      }
+    },
+    {
+      "id": "a-8-11-data-masking",
+      "category": "security",
+      "summary": "Annex A covers masking sensitive data in line with policy. Wording from general knowledge, not re-read.",
+      "requirement": "Span attribute allow-list and keyed references so logs carry no message content or clear identifiers.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "telemetry.no-content",
+      "blocksLive": false,
+      "source": "https://www.iso.org/standard/27001",
+      "retrieved": "2026-11-04",
+      "confidence": "low",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "unmet"
+      }
+    },
+    {
+      "id": "a-5-19-to-5-23-suppliers-and-cloud",
+      "category": "security",
+      "summary": "Annex A covers supplier relationships and use of cloud services. Wording from general knowledge, not re-read.",
+      "requirement": "Adapter declarations plus a yearly review of each vendor's assurance reports.",
+      "deadline": "At least annually",
+      "kind": "document",
+      "suggestedControl": "vendor.assurance-review",
+      "blocksLive": false,
+      "source": "https://www.iso.org/standard/27001",
+      "retrieved": "2026-11-04",
+      "confidence": "low",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "unmet"
+      }
+    },
+    {
+      "id": "certificate-on-buyer-demand",
+      "category": "security",
+      "summary": "Certification needs a management system, risk treatment and a Statement of Applicability, audited by a certification body.",
+      "requirement": "Do not start until a buyer requires it. Keep the control library mapped to Annex A so the Statement of Applicability can be generated.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": "risk.register",
+      "blocksLive": false,
+      "source": "https://www.iso.org/standard/27001",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    }
+  ],
+  "retention": {
+    "minimum": null,
+    "maximum": null,
+    "notes": "The organisation sets log retention. Auditors look for a schedule with a legal or forensic reason. One summary warns that under 90 days often misses attacker dwell time, which is commentary, not the standard."
+  },
+  "penalties": "None at law. Consequence is a nonconformity or a lost deal.",
+  "notes": "Paywalled. Sources are vendor summaries, so control wording must be checked against the standard before any Statement of Applicability. Neon, Supabase, Vercel and Anchor state that they hold this certificate."
+}

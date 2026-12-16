@@ -1,0 +1,58 @@
+{
+  "id": "us-ofac",
+  "name": "OFAC points specific to the Americas (see global-sanctions)",
+  "jurisdictions": ["US"],
+  "subnational": [],
+  "type": "sector",
+  "status": "in_force",
+  "appliesWhen": "The global-sanctions seed already denies embargoed countries, screens list-based programmes and keeps 10-year records. This seed adds only the Americas detail: OpenAI's list omits Cuba and Venezuela but includes Nicaragua, which has an OFAC programme, so OpenAI's list alone is not a sanctions test.",
+  "applicabilityConfidence": "medium",
+  "effectiveDates": [],
+  "obligations": [
+    {
+      "id": "no-reliance-on-cuba-licence",
+      "category": "sector",
+      "summary": "31 CFR 515.578 authorises services incident to the exchange of communications over the internet, with listed exclusions, and does not authorise exports of items. Booking and paying are not communications.",
+      "requirement": "Do not rely on it to serve Cuba. Keep Cuba on __deny__.",
+      "deadline": null,
+      "kind": "document",
+      "suggestedControl": "deny-list",
+      "blocksLive": false,
+      "source": "https://www.law.cornell.edu/cfr/text/31/515.578",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "nicaragua-venezuela-status",
+      "category": "sector",
+      "summary": "OFAC lists Cuba, Venezuela and Nicaragua programmes. OpenAI's list has Nicaragua but not Venezuela. countries.json marks Venezuela deny and Nicaragua partial, wave 14.",
+      "requirement": "Nicaragua stays on waitlist with list screening until counsel checks. Do not treat presence on OpenAI's list as clearance.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "deny-list",
+      "blocksLive": false,
+      "source": "https://ofac.treasury.gov/sanctions-programs-and-country-information",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    }
+  ],
+  "retention": {
+    "minimum": null,
+    "maximum": null,
+    "notes": "See global-sanctions."
+  },
+  "penalties": "See global-sanctions.",
+  "notes": "OFAC's page lists Cuba (updated 2026-10-15), Venezuela (2026-10-16) and Nicaragua (2026-04-16). Which programs are comprehensive is not stated on that page. OpenAI's supported list has no last-updated date."
+}

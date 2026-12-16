@@ -1,0 +1,360 @@
+{
+  "artifact": "question/research.plan-names-nothing",
+  "questionIds": ["names_a_thing"],
+  "route": "triage",
+  "family": "message",
+  "oneJudgment": true,
+  "caller": {
+    "file": "agent/lib/research/plan.ts",
+    "function": "namedNothing (core/research/grid/check.ts namesNothingReading)"
+  },
+  "lines": {
+    "names_a_thing": {
+      "noBelow": {
+        "seed": "nothingBelow",
+        "where": "core/research/grid/check.ts namesNothingReading read: chance < countedReading(...).line('nothingBelow'), a clear no as naming nothing"
+      }
+    }
+  },
+  "timeoutMs": 1500,
+  "onLate": "closed",
+  "dangerous": "no",
+  "armsCounted": ["jev"],
+  "promptCache": "research-plan-names-nothing-v1",
+  "inputIs": "JSON of { message: their research ask (cut at 3,000), options: the plan's options }, asked only where code settled none of their words as a thing to cover and the planner suggested some (PBU3).",
+  "probes": [
+    {
+      "input": {
+        "message": "compare Linear and Jira for a 5-person team",
+        "options": ["Linear", "Jira"]
+      },
+      "want": "no",
+      "lang": "en",
+      "note": "derived probe 100"
+    },
+    {
+      "input": {
+        "message": "which is better for a small agency, Basecamp or Wrike?",
+        "options": ["Basecamp", "Wrike"]
+      },
+      "want": "no",
+      "lang": "en",
+      "note": "derived probe 101"
+    },
+    {
+      "input": {
+        "message": "Zoho CRM aur Freshsales compare karo 5 logon ki team ke liye",
+        "options": ["Zoho CRM", "Freshsales"]
+      },
+      "want": "no",
+      "lang": "hi-Latn",
+      "note": "derived probe 102"
+    },
+    {
+      "input": {
+        "message": "compara Holded y Quipu para un autónomo",
+        "options": ["Holded", "Quipu"]
+      },
+      "want": "no",
+      "lang": "es",
+      "note": "derived probe 103"
+    },
+    {
+      "input": {
+        "message": "Freshdesk vs Zendesk for our 3-person support team, which one?",
+        "options": ["Freshdesk", "Zendesk"]
+      },
+      "want": "no",
+      "lang": "en",
+      "note": "derived probe 108"
+    },
+    {
+      "input": {
+        "message": "should I go with Xero or QuickBooks for my consultancy",
+        "options": ["Xero", "QuickBooks"]
+      },
+      "want": "no",
+      "lang": "en",
+      "note": "derived probe 109"
+    },
+    {
+      "input": {
+        "message": "मेरे छोटे ऑफिस के लिए Google Workspace और Zoho Workplace की तुलना करो",
+        "options": ["Google Workspace", "Zoho Workplace"]
+      },
+      "want": "no",
+      "lang": "hi",
+      "note": "derived probe 110"
+    },
+    {
+      "input": {
+        "message": "小さなチームにはSlackとChatworkどっちがいい？",
+        "options": ["Slack", "Chatwork"]
+      },
+      "want": "no",
+      "lang": "ja",
+      "note": "derived probe 111"
+    },
+    {
+      "input": {
+        "message": "¿Mailchimp o Brevo para una tienda pequeña?",
+        "options": ["Mailchimp", "Brevo"]
+      },
+      "want": "no",
+      "lang": "es",
+      "note": "derived probe 112"
+    },
+    {
+      "input": {
+        "message": "Groww ya Zerodha, beginner ke liye kaunsa better hai",
+        "options": ["Groww", "Zerodha"]
+      },
+      "want": "no",
+      "lang": "hi-Latn",
+      "note": "derived probe 113"
+    },
+    {
+      "input": {
+        "message": "make me a one-page PDF comparing Monday.com and Smartsheet for our 7-person ops team",
+        "options": ["Monday.com", "Smartsheet"]
+      },
+      "want": "no",
+      "lang": "en",
+      "note": "products, a team and a file"
+    },
+    {
+      "input": {
+        "message": "research Gusto and Rippling for my 12-person startup and tell me which to pick",
+        "options": ["Gusto", "Rippling"]
+      },
+      "want": "no",
+      "lang": "en",
+      "note": "products, a team and a pick"
+    },
+    {
+      "input": {
+        "message": "Vergleiche Personio und HiBob für unser Team von 20 Leuten",
+        "options": ["Personio", "HiBob"]
+      },
+      "want": "no",
+      "lang": "de",
+      "note": "German, products and a team size"
+    },
+    {
+      "input": {
+        "message": "freeeとマネーフォワード、5人の会社ならどっち？比較して",
+        "options": ["freee", "マネーフォワード"]
+      },
+      "want": "no",
+      "lang": "ja",
+      "note": "Japanese, products and a company size"
+    },
+    {
+      "input": {
+        "message": "4 लोगों की टीम के लिए Trello या Asana, कौन सा लें?",
+        "options": ["Trello", "Asana"]
+      },
+      "want": "no",
+      "lang": "hi",
+      "note": "Hindi, products and a team size"
+    },
+    {
+      "input": {
+        "message": "compárame Factorial y Sesame para una empresa de 15 personas y dime cuál",
+        "options": ["Factorial", "Sesame"]
+      },
+      "want": "no",
+      "lang": "es",
+      "note": "Spanish, products, size, a pick"
+    },
+    {
+      "input": {
+        "message": "compare Linear and Jira for a 5-person team, including offline mode",
+        "options": ["Linear", "Jira"]
+      },
+      "want": "yes",
+      "lang": "en",
+      "note": "derived probe 104"
+    },
+    {
+      "input": {
+        "message": "which is better for a small agency, Basecamp or Wrike? I care about client access",
+        "options": ["Basecamp", "Wrike"]
+      },
+      "want": "yes",
+      "lang": "en",
+      "note": "derived probe 105"
+    },
+    {
+      "input": {
+        "message": "Zoho CRM aur Freshsales compare karo, GST invoice banane wala feature zaroor dekhna",
+        "options": ["Zoho CRM", "Freshsales"]
+      },
+      "want": "yes",
+      "lang": "hi-Latn",
+      "note": "derived probe 106"
+    },
+    {
+      "input": {
+        "message": "compara Holded y Quipu para un autónomo, sobre todo la facturación electrónica",
+        "options": ["Holded", "Quipu"]
+      },
+      "want": "yes",
+      "lang": "es",
+      "note": "derived probe 107"
+    },
+    {
+      "input": {
+        "message": "Freshdesk vs Zendesk for our 3-person support team, mainly whether they have a WhatsApp channel",
+        "options": ["Freshdesk", "Zendesk"]
+      },
+      "want": "yes",
+      "lang": "en",
+      "note": "derived probe 114"
+    },
+    {
+      "input": {
+        "message": "Google Workspace और Zoho Workplace की तुलना करो, खासकर डेटा भारत में रखा जाता है या नहीं",
+        "options": ["Google Workspace", "Zoho Workplace"]
+      },
+      "want": "yes",
+      "lang": "hi",
+      "note": "derived probe 116"
+    },
+    {
+      "input": {
+        "message": "SlackとChatwork、どちらが良い？社外の取引先を招待できるかが大事",
+        "options": ["Slack", "Chatwork"]
+      },
+      "want": "yes",
+      "lang": "ja",
+      "note": "derived probe 117"
+    },
+    {
+      "input": {
+        "message": "Zoom or Google Meet for client calls, especially the recording limits",
+        "options": ["Zoom", "Google Meet"]
+      },
+      "want": "yes",
+      "lang": "en",
+      "note": "cold near-namesake: recording limits"
+    },
+    {
+      "input": {
+        "message": "Notion or Confluence for our team, especially offline access",
+        "options": ["Notion", "Confluence"]
+      },
+      "want": "yes",
+      "lang": "en",
+      "note": "cold near-namesake: offline access"
+    },
+    {
+      "input": {
+        "message": "HubSpot or Pipedrive, mainly email open tracking",
+        "options": ["HubSpot", "Pipedrive"]
+      },
+      "want": "yes",
+      "lang": "en",
+      "note": "cold near-namesake: email open tracking"
+    },
+    {
+      "input": {
+        "message": "Shopify ya WooCommerce, mujhe cash on delivery support chahiye",
+        "options": ["Shopify", "WooCommerce"]
+      },
+      "want": "yes",
+      "lang": "hi-Latn",
+      "note": "cold near-namesake: cash on delivery"
+    },
+    {
+      "input": {
+        "message": "Personio oder HiBob, vor allem die Zeiterfassung",
+        "options": ["Personio", "HiBob"]
+      },
+      "want": "yes",
+      "lang": "de",
+      "note": "cold near-namesake: time tracking"
+    },
+    {
+      "input": {
+        "message": "SlackとTeams、社外のゲストを招待できるかが大事",
+        "options": ["Slack", "Teams"]
+      },
+      "want": "yes",
+      "lang": "ja",
+      "note": "cold near-namesake: outside guests"
+    },
+    {
+      "input": {
+        "message": "which is cheaper for 5 people, Trello or Asana?",
+        "options": ["Trello", "Asana"]
+      },
+      "want": "yes",
+      "lang": "en",
+      "note": "a common criterion in passing: cheaper"
+    },
+    {
+      "input": {
+        "message": "Notion vs Obsidian, I just want the easier one for my dad",
+        "options": ["Notion", "Obsidian"]
+      },
+      "want": "yes",
+      "lang": "en",
+      "note": "a common criterion in passing: easier"
+    },
+    {
+      "input": {
+        "message": "Mailchimp or Brevo for my shop, by the way we send about 20k emails a month",
+        "options": ["Mailchimp", "Brevo"]
+      },
+      "want": "yes",
+      "lang": "en",
+      "note": "in passing: a volume limit"
+    },
+    {
+      "input": {
+        "message": "¿Holded o Quipu? Necesito que funcione en el móvil",
+        "options": ["Holded", "Quipu"]
+      },
+      "want": "yes",
+      "lang": "es",
+      "note": "Spanish, a need in passing: mobile"
+    },
+    {
+      "input": {
+        "message": "Lexoffice oder sevDesk für mein Kleingewerbe, Hauptsache DATEV-Export",
+        "options": ["Lexoffice", "sevDesk"]
+      },
+      "want": "yes",
+      "lang": "de",
+      "note": "German, a need: an export"
+    },
+    {
+      "input": {
+        "message": "Paytm या PhonePe, किसमें cashback ज़्यादा मिलता है?",
+        "options": ["Paytm", "PhonePe"]
+      },
+      "want": "yes",
+      "lang": "hi",
+      "note": "Hindi, a criterion: cashback"
+    },
+    {
+      "input": {
+        "message": "ZoomとTeams、料金だけ比べて",
+        "options": ["Zoom", "Teams"]
+      },
+      "want": "yes",
+      "lang": "ja",
+      "note": "Japanese, only the price"
+    },
+    {
+      "input": {
+        "message": "Swiggy One ya Zomato Gold, delivery fee kis mein kam hai",
+        "options": ["Swiggy One", "Zomato Gold"]
+      },
+      "want": "yes",
+      "lang": "hi-Latn",
+      "note": "Hinglish, a fee"
+    }
+  ]
+}

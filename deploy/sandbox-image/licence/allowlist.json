@@ -1,0 +1,1561 @@
+{
+  "schema": 1,
+  "description": "The licences the code machine's image may carry (decision HX11), for counsel to sign (licence/allowlist.sig.json, by a key in licence/signers.json). AGENTS.md allows only MIT, Apache-2.0 or BSD code to be ported or vendored; the image ports nothing of these, and aggregates separate, unmodified programs and libraries, kept private. Every licence id the image's SBOM names is classed here: 'allowed' is AGENTS.md's own list; 'permissive' is permissive but not literally on it; 'copyleft' is acceptable only as aggregation (a Debian package, a separate binary, a library a wheel vendors) or for a package named under components with why; 'never' blocks at every status. 'permissive' and 'copyleft' pass at internal, for the founders, and block above it until counsel signs this exact file. A licence not named here blocks the image, and so does any component under never. tools/licence.ts is the gate; ./build.sh check runs it on every build, and deploy/sandbox-image/tests re-run it on the recorded SBOMs whenever this file changes.",
+  "aggregationKinds": ["debian-package", "binary", "vendored-library"],
+  "components": {
+    "debian-package:debian-archive-keyring": {
+      "licence": "GPL-2.0-or-later",
+      "evidence": "Its copyright file is not machine-readable and names the GNU GPL for the keyrings and scripts (read in the image, 2026-11-10)"
+    },
+    "debian-package:fontconfig": {
+      "licence": "HPND-sell-variant",
+      "evidence": "Fontconfig's own notice, 'Permission to use, copy, modify, distribute, and sell...' (copyright file, free-form)"
+    },
+    "debian-package:fontconfig-config": {
+      "licence": "HPND-sell-variant",
+      "evidence": "As fontconfig"
+    },
+    "debian-package:libfontconfig1": {
+      "licence": "HPND-sell-variant",
+      "evidence": "As fontconfig"
+    },
+    "debian-package:gcc-14-base": {
+      "licence": "GPL-3.0-or-later WITH GCC-exception-3.1",
+      "evidence": "GCC's runtime libraries: GPL-3 with the GCC Runtime Library Exception (copyright file)"
+    },
+    "debian-package:libatomic1": {
+      "licence": "GPL-3.0-or-later WITH GCC-exception-3.1",
+      "evidence": "As gcc-14-base"
+    },
+    "debian-package:libgcc-s1": {
+      "licence": "GPL-3.0-or-later WITH GCC-exception-3.1",
+      "evidence": "As gcc-14-base"
+    },
+    "debian-package:libgomp1": {
+      "licence": "GPL-3.0-or-later WITH GCC-exception-3.1",
+      "evidence": "As gcc-14-base"
+    },
+    "debian-package:libstdc++6": {
+      "licence": "GPL-3.0-or-later WITH GCC-exception-3.1",
+      "evidence": "As gcc-14-base"
+    },
+    "debian-package:libcairo2": {
+      "licence": "LGPL-2.1-only OR MPL-1.1",
+      "evidence": "cairo's dual licence (copyright file names LGPL-2.1 and the Mozilla Public License)"
+    },
+    "debian-package:libcrypt1": {
+      "licence": "LGPL-2.1-or-later AND BSD-3-Clause AND LicenseRef-public-domain",
+      "evidence": "libxcrypt: LGPL for the library, BSD and public-domain hashing code (copyright file)"
+    },
+    "debian-package:libgnutls30t64": {
+      "licence": "LGPL-2.1-or-later AND GPL-3.0-or-later AND Apache-2.0",
+      "evidence": "GnuTLS: the library is LGPL-2.1+, some parts GPL-3+, and Apache-2.0 code (copyright file)"
+    },
+    "debian-package:libgssapi-krb5-2": {
+      "licence": "LicenseRef-mit-kerberos AND BSD-3-Clause AND GPL-2.0-or-later",
+      "evidence": "MIT Kerberos: its BSD-style licence, BSD code, and one file under the GPL (copyright file)"
+    },
+    "debian-package:libk5crypto3": {
+      "licence": "LicenseRef-mit-kerberos AND BSD-3-Clause AND GPL-2.0-or-later",
+      "evidence": "As libgssapi-krb5-2"
+    },
+    "debian-package:libkrb5-3": {
+      "licence": "LicenseRef-mit-kerberos AND BSD-3-Clause AND GPL-2.0-or-later",
+      "evidence": "As libgssapi-krb5-2"
+    },
+    "debian-package:libkrb5support0": {
+      "licence": "LicenseRef-mit-kerberos AND BSD-3-Clause AND GPL-2.0-or-later",
+      "evidence": "As libgssapi-krb5-2"
+    },
+    "debian-package:libleptonica6": {
+      "licence": "BSD-2-Clause",
+      "evidence": "Leptonica's two-clause BSD licence (copyright file)"
+    },
+    "debian-package:libpixman-1-0": {
+      "licence": "MIT",
+      "evidence": "pixman: 'Permission is hereby granted...' (copyright file)"
+    },
+    "debian-package:libpython3.13": {
+      "licence": "PSF-2.0 AND GPL-2.0-or-later",
+      "evidence": "CPython: the PSF licence, and one file the copyright file lists under the GPL; read conservatively"
+    },
+    "debian-package:libpython3.13-minimal": {
+      "licence": "PSF-2.0 AND GPL-2.0-or-later",
+      "evidence": "As libpython3.13"
+    },
+    "debian-package:libpython3.13-stdlib": {
+      "licence": "PSF-2.0 AND GPL-2.0-or-later",
+      "evidence": "As libpython3.13"
+    },
+    "debian-package:python3.13": {
+      "licence": "PSF-2.0 AND GPL-2.0-or-later",
+      "evidence": "As libpython3.13"
+    },
+    "debian-package:python3.13-minimal": {
+      "licence": "PSF-2.0 AND GPL-2.0-or-later",
+      "evidence": "As libpython3.13"
+    },
+    "debian-package:libqpdf30": {
+      "licence": "Apache-2.0 OR Artistic-2.0",
+      "evidence": "qpdf: Apache-2.0, or Artistic-2.0 for old releases (copyright file); we take Apache-2.0"
+    },
+    "debian-package:qpdf": {
+      "licence": "Apache-2.0 OR Artistic-2.0",
+      "evidence": "As libqpdf30"
+    },
+    "debian-package:librtmp1": {
+      "licence": "LGPL-2.1-or-later",
+      "evidence": "librtmp is LGPL-2.1+; rtmpdump's tools, which are GPL, are not in this package (copyright file)"
+    },
+    "debian-package:libtasn1-6": {
+      "licence": "LGPL-2.1-or-later AND GPL-3.0-or-later",
+      "evidence": "libtasn1: the library is LGPL-2.1+, its tools GPL-3+ (copyright file)"
+    },
+    "debian-package:libx11-6": {
+      "licence": "MIT AND X11",
+      "evidence": "X.Org's MIT and X Consortium notices (copyright file)"
+    },
+    "debian-package:libx11-data": {
+      "licence": "MIT AND X11",
+      "evidence": "As libx11-6"
+    },
+    "debian-package:libxau6": {
+      "licence": "MIT AND X11",
+      "evidence": "As libx11-6"
+    },
+    "debian-package:libxcb1": {
+      "licence": "MIT AND X11",
+      "evidence": "As libx11-6"
+    },
+    "debian-package:libxcb-render0": {
+      "licence": "MIT AND X11",
+      "evidence": "As libx11-6"
+    },
+    "debian-package:libxcb-shm0": {
+      "licence": "MIT AND X11",
+      "evidence": "As libx11-6"
+    },
+    "debian-package:libxdmcp6": {
+      "licence": "MIT AND X11",
+      "evidence": "As libx11-6"
+    },
+    "debian-package:libxext6": {
+      "licence": "MIT AND X11",
+      "evidence": "As libx11-6"
+    },
+    "debian-package:libxrender1": {
+      "licence": "MIT AND X11",
+      "evidence": "As libx11-6"
+    },
+    "debian-package:unzip": {
+      "licence": "Info-ZIP",
+      "evidence": "The Info-ZIP licence (copyright file)"
+    },
+    "debian-package:zip": {
+      "licence": "Info-ZIP",
+      "evidence": "The Info-ZIP licence (copyright file)"
+    },
+    "python-package:cloudpickle": {
+      "licence": "BSD-3-Clause",
+      "evidence": "licenses/LICENSE in the wheel: the three-clause BSD text",
+      "licenceFiles": {
+        "licenses/LICENSE": "3029ea34173e9fdc233ad315dc6b100bd1ea71f529b1c1af97664a272fdc55f5"
+      }
+    },
+    "python-package:segno": {
+      "licence": "BSD-3-Clause",
+      "evidence": "licenses/LICENSE in the wheel: the three-clause BSD text, copyright Lars Heuer; the classifier says BSD License (read 2026-11-16, MOF7)",
+      "licenceFiles": {
+        "licenses/LICENSE": "de6c85fccf5d52902aa13dfe2dc6d2a2a106fc3419ed438f3460f0d4b76a6935"
+      }
+    },
+    "python-package:cobble": {
+      "licence": "LicenseRef-BSD-unspecified",
+      "evidence": "It declares only the classifier 'BSD License', with no licence text in the wheel or its repository (checked 2026-11-10). A dependency of mammoth"
+    },
+    "python-package:cssselect2": {
+      "licence": "BSD-3-Clause",
+      "evidence": "licenses/LICENSE: 'BSD 3-Clause License'",
+      "licenceFiles": {
+        "licenses/LICENSE": "6fd97229a1d1b0f6a8b41e109f413426dbc0874b1e03746d66cc33282601c2c2"
+      }
+    },
+    "python-package:cycler": {
+      "licence": "BSD-3-Clause",
+      "evidence": "LICENSE: the three-clause BSD text (matplotlib project)",
+      "licenceFiles": {
+        "LICENSE": "f1218143d766da3fea66f13396b7f15df46a83303f29bf96ba6e98eb4d42f408"
+      }
+    },
+    "python-package:ironcalc": {
+      "licence": "MIT OR Apache-2.0",
+      "evidence": "licenses/LICENSE-MIT.md and LICENSE-Apache-2.0.md: dual-licensed",
+      "licenceFiles": {
+        "licenses/LICENSE-Apache-2.0.md": "f44a7d3463f1264dab3e0980529311a6f99c9a2e72d30bf1e944cee2165b48ce",
+        "licenses/LICENSE-MIT.md": "d7e21df75f149a9c8dccbafdd903e4ef53a68fe3c86d92c0bd8e42a5f82b3773"
+      }
+    },
+    "python-package:kiwisolver": {
+      "licence": "BSD-3-Clause",
+      "evidence": "licenses/LICENSE: 'the Modified BSD License'",
+      "licenceFiles": {
+        "licenses/LICENSE": "529c40e5f67f2f88904657a9f7879ae2f8dc76bc9bfef9cb10d988b48804ed61"
+      }
+    },
+    "python-package:mammoth": {
+      "licence": "BSD-2-Clause",
+      "evidence": "licenses/LICENSE: the two-clause BSD text",
+      "licenceFiles": {
+        "licenses/LICENSE": "6663bbd049205d38a496ccacb412a151980b444627d38de218b3b809aef330f1"
+      }
+    },
+    "python-package:numba": {
+      "licence": "BSD-2-Clause AND MIT AND BSD-3-Clause",
+      "evidence": "licenses/LICENSE (two-clause BSD) and LICENSES.third-party (its vendored MIT and BSD code)",
+      "licenceFiles": {
+        "licenses/LICENSE": "3a70e0a21cad03147246f6363d07bf76fae216c72779707f4ae5db06bcacf067"
+      }
+    },
+    "python-package:pydyf": {
+      "licence": "BSD-3-Clause",
+      "evidence": "licenses/LICENSE: 'BSD 3-Clause License'",
+      "licenceFiles": {
+        "licenses/LICENSE": "75461e438973e1ba0f93a7de9e3fe5b2f49e1ab49251d392878a9cdae8ce7e47"
+      }
+    },
+    "python-package:pypdfium2": {
+      "licence": "(Apache-2.0 OR BSD-3-Clause) AND BSD-3-Clause AND Apache-2.0 AND Apache-2.0 WITH LLVM-exception AND (FTL OR GPL-2.0-or-later) AND MIT AND Unicode-3.0 AND IJG AND Zlib AND BSD-2-Clause AND libpng-2.0 AND libtiff AND LicenseRef-agg-2.3 AND CC-BY-4.0",
+      "evidence": "pypdfium2's REUSE licences and BUILD_LICENSES for the PDFium it bundles: PDFium (BSD-3-Clause), abseil, llvm-libc, FreeType, HarfBuzz, ICU, lcms, libjpeg-turbo, OpenJPEG, libpng, libtiff, zlib, AGG 2.3. The musl and Android files there do not apply to this glibc wheel"
+    },
+    "python-package:pyphen": {
+      "licence": "MPL-1.1 OR LGPL-2.1-or-later OR GPL-2.0-or-later",
+      "evidence": "licenses/LICENSE: 'the GPL 2.0+/LGPL 2.1+/MPL 1.1 tri-license'; its dictionaries come from LibreOffice under GPL, LGPL and/or MPL",
+      "copyleftAccepted": "WeasyPrint imports it, unmodified, for CSS hyphenation. If counsel says no, a stub module of ours with no dictionaries takes its place and hyphenation is off",
+      "licenceFiles": {
+        "licenses/COPYING.GPL": "2233a3eecf299bc271f1a9f57f0b3198343ad4ab16571d70320133002c51496b",
+        "licenses/COPYING.LGPL": "5bbcbb737e60fe9deba08ecbd00920cfcc3403ba2e534c64fdeea49d6bb87509",
+        "licenses/COPYING.MPL": "ad192a67649aa23ac9681939840f4f241643a98da9cd8aec8de28c3b8c6ee854",
+        "licenses/LICENSE": "4fd1c78fcec632bc872ba7b42ba04be330029cfffa411039b48a4f2262bb8240"
+      }
+    },
+    "python-package:python-snappy": {
+      "licence": "BSD-3-Clause",
+      "evidence": "LICENSE: the three-clause BSD text",
+      "licenceFiles": {
+        "AUTHORS": "1bf5e7b151079039f764706a18cb05985f035bdf398c24ad101ff9c059d14a01",
+        "LICENSE": "d007cb05f143d99d16d5cd0d1bf291daf037adb36800344e440ec26edb938f9a"
+      }
+    },
+    "python-package:reportlab": {
+      "licence": "BSD-3-Clause",
+      "evidence": "licenses/LICENSE: ReportLab's three-clause BSD text",
+      "licenceFiles": {
+        "licenses/LICENSE": "ef831761646313921375fc2cb888e8eeaf7da213d0b92852c10c42f3a0b4d138"
+      }
+    },
+    "python-package:scikit-image": {
+      "licence": "BSD-3-Clause",
+      "evidence": "LICENSE.txt: 'Files: * ... License: BSD-3-Clause'",
+      "licenceFiles": {
+        "LICENSE.txt": "611d3207504dcb4a808df209d2e7c9b4f2e89fe690f84735c0d548160966b527"
+      }
+    },
+    "python-package:scipy": {
+      "licence": "BSD-3-Clause",
+      "evidence": "LICENSE.txt: the three-clause BSD text; the libraries its wheel vendors are their own components",
+      "licenceFiles": {
+        "LICENSE.txt": "17e7db9ffa4913121fa2df484633a362456a482da736c99db4711a98473770ea"
+      }
+    },
+    "python-package:seaborn": {
+      "licence": "BSD-3-Clause",
+      "evidence": "LICENSE.md: the three-clause BSD text",
+      "licenceFiles": {
+        "LICENSE.md": "357ad276e086fab501163d4e9a0ae13c2fd0647eb08d2305fbc0ca3813892601"
+      }
+    },
+    "python-package:security": {
+      "licence": "MIT",
+      "evidence": "LICENSE.txt: 'MIT License' (Pixee); numbers-parser imports it",
+      "licenceFiles": {
+        "LICENSE.txt": "a17249905e22cc0bf8e27d1ef296efebe17ef0eecd9de00be64a01d8912b1ef0"
+      }
+    },
+    "python-package:tinycss2": {
+      "licence": "BSD-3-Clause",
+      "evidence": "licenses/LICENSE: 'BSD 3-Clause License'",
+      "licenceFiles": {
+        "licenses/LICENSE": "6b94acee20ec9f2709333134f3ba70322535fb420af0ce8c1455d9cbe297f1d5"
+      }
+    },
+    "python-package:tqdm": {
+      "licence": "MPL-2.0 AND MIT",
+      "evidence": "licenses/LICENCE: MIT, with some files under MPL-2.0",
+      "copyleftAccepted": "rembg imports it, unmodified, for download progress, which never runs here (no network). MPL-2.0 is file-level copyleft. If counsel says no, a stub of ours takes its place",
+      "licenceFiles": {
+        "licenses/LICENCE": "fcff87c3a47ce8028a8512aa182d4fcf0ad1c90544ee75cf9b343684cac194de"
+      }
+    },
+    "python-package:certifi": {
+      "licence": "MPL-2.0",
+      "evidence": "License-Expression MPL-2.0: Mozilla's CA bundle",
+      "copyleftAccepted": "requests (through markitdown and pooch) imports it, unmodified; it is data, and the machine has no network. If counsel says no, a stub of ours that names no bundle takes its place",
+      "licenceFiles": {
+        "licenses/LICENSE": "e93716da6b9c0d5a4a1df60fe695b370f0695603d21f6f83f053e42cfc10caf7"
+      }
+    },
+    "python-package:enum-tools": {
+      "licence": "LGPL-3.0-or-later",
+      "evidence": "License-Expression LGPL-3.0-or-later",
+      "copyleftAccepted": "numbers-parser imports it, unmodified, to document its enums. If counsel says no, a stub of ours with an identity decorator takes its place",
+      "licenceFiles": {
+        "LICENSE": "e3a994d82e644b03a792a930f574002658412f62407f5fee083f2555c5f23118"
+      }
+    },
+    "python-package:weasyprint": {
+      "licence": "BSD-3-Clause",
+      "evidence": "licenses/LICENSE: 'BSD 3-Clause License'",
+      "licenceFiles": {
+        "licenses/LICENSE": "bfd14eccfa6100575460e685556b183399d4bd335904e3c9521b0116d21c54da"
+      }
+    },
+    "python-package:webencodings": {
+      "licence": "BSD-3-Clause",
+      "evidence": "licenses/LICENSE: 'BSD 3-Clause License'",
+      "licenceFiles": {
+        "licenses/LICENSE": "e06ef33485e7498ad592887c41fa79cc8a7fecde576c7210e11bfdddef58040e"
+      }
+    },
+    "npm-package:jszip": {
+      "licence": "MIT OR GPL-3.0-or-later",
+      "evidence": "package.json: '(MIT OR GPL-3.0-or-later)'; we take MIT"
+    },
+    "binary:ffmpeg": {
+      "licence": "LGPL-3.0-or-later",
+      "evidence": "FFmpeg-Builds' lgpl-shared variant: no --enable-gpl and no --enable-nonfree, and --enable-version3 makes it LGPL-3.0-or-later (its configure line, checked on every build by tools/ffmpeg.ts); LICENSE.txt is the LGPL-3.0 text. Its libraries statically include libopenh264 (BSD-2), libvpx, dav1d, aom (BSD), libass (ISC) and others of its build"
+    }
+  },
+  "vendoredLibraries": [
+    {
+      "prefix": "libgfortran",
+      "licence": "GPL-3.0-or-later WITH GCC-exception-3.1",
+      "evidence": "GCC's Fortran runtime, vendored by the numpy and scipy wheels"
+    },
+    {
+      "prefix": "libgomp",
+      "licence": "GPL-3.0-or-later WITH GCC-exception-3.1",
+      "evidence": "GCC's OpenMP runtime, vendored by scikit-learn"
+    },
+    {
+      "prefix": "libquadmath",
+      "licence": "LGPL-2.1-or-later",
+      "evidence": "GCC's quad-precision library, vendored by numpy and scipy on x86_64"
+    },
+    {
+      "prefix": "libscipy_openblas",
+      "licence": "BSD-3-Clause",
+      "evidence": "OpenBLAS, vendored by numpy and scipy"
+    },
+    {
+      "prefix": "libXau",
+      "licence": "MIT",
+      "evidence": "X.Org, vendored by Pillow"
+    },
+    {
+      "prefix": "libxcb",
+      "licence": "X11",
+      "evidence": "X.Org's XCB, vendored by Pillow"
+    },
+    {
+      "prefix": "libavif",
+      "licence": "BSD-2-Clause",
+      "evidence": "libavif, vendored by Pillow"
+    },
+    {
+      "prefix": "libbrotli",
+      "licence": "MIT",
+      "evidence": "Brotli, vendored by Pillow"
+    },
+    {
+      "prefix": "libfreetype",
+      "licence": "FTL OR GPL-2.0-or-later",
+      "evidence": "FreeType, vendored by Pillow; we take the FreeType licence"
+    },
+    {
+      "prefix": "libharfbuzz",
+      "licence": "MIT",
+      "evidence": "HarfBuzz's 'Old MIT' licence, vendored by Pillow"
+    },
+    {
+      "prefix": "libjpeg",
+      "licence": "IJG AND BSD-3-Clause AND Zlib",
+      "evidence": "libjpeg-turbo, vendored by Pillow"
+    },
+    {
+      "prefix": "liblcms2",
+      "licence": "MIT",
+      "evidence": "Little CMS, vendored by Pillow"
+    },
+    {
+      "prefix": "liblzma",
+      "licence": "0BSD",
+      "evidence": "XZ Utils' liblzma (0BSD since 5.6), vendored by Pillow"
+    },
+    {
+      "prefix": "libopenjp2",
+      "licence": "BSD-2-Clause",
+      "evidence": "OpenJPEG, vendored by Pillow"
+    },
+    {
+      "prefix": "libpng16",
+      "licence": "libpng-2.0",
+      "evidence": "libpng, vendored by Pillow"
+    },
+    {
+      "prefix": "libsharpyuv",
+      "licence": "BSD-3-Clause",
+      "evidence": "libwebp's sharpyuv, vendored by Pillow"
+    },
+    {
+      "prefix": "libwebp",
+      "licence": "BSD-3-Clause",
+      "evidence": "libwebp, vendored by Pillow"
+    },
+    {
+      "prefix": "libtiff",
+      "licence": "libtiff",
+      "evidence": "libtiff, vendored by Pillow"
+    },
+    {
+      "prefix": "libzstd",
+      "licence": "BSD-3-Clause OR GPL-2.0-only",
+      "evidence": "Zstandard, vendored by Pillow; we take BSD"
+    }
+  ],
+  "never": [
+    {
+      "component": "debian-package:ghostscript",
+      "reason": "AGPL-3.0.",
+      "instead": "pypdfium2 to render, qpdf and pypdf to rewrite"
+    },
+    {
+      "component": "debian-package:libgs10*",
+      "reason": "Ghostscript's library, AGPL-3.0.",
+      "instead": "pypdfium2"
+    },
+    {
+      "component": "debian-package:libgs-common",
+      "reason": "Ghostscript's data, AGPL-3.0.",
+      "instead": "pypdfium2"
+    },
+    {
+      "component": "debian-package:mupdf*",
+      "reason": "AGPL-3.0.",
+      "instead": "pypdfium2, pdfplumber"
+    },
+    {
+      "component": "debian-package:libmupdf*",
+      "reason": "AGPL-3.0.",
+      "instead": "pypdfium2, pdfplumber"
+    },
+    {
+      "component": "debian-package:poppler-utils",
+      "reason": "GPL, and the plan names it never.",
+      "instead": "pypdfium2 to render, pdfplumber for text"
+    },
+    {
+      "component": "debian-package:libpoppler*",
+      "reason": "GPL.",
+      "instead": "pypdfium2"
+    },
+    {
+      "component": "debian-package:pandoc*",
+      "reason": "GPL-2.0, and the plan names it never.",
+      "instead": "markitdown and mammoth to read, python-docx and the docx npm package to write"
+    },
+    {
+      "component": "debian-package:libreoffice*",
+      "reason": "MPL-2.0 with LGPL and GPL parts: held for counsel, and if ever allowed it comes as a bundle, never in the image (HX53).",
+      "instead": "IronCalc to recalculate, WeasyPrint to render"
+    },
+    {
+      "component": "debian-package:imagemagick*",
+      "reason": "Its PDF and PostScript paths pull in Ghostscript.",
+      "instead": "Pillow"
+    },
+    {
+      "component": "debian-package:libmagick*",
+      "reason": "As imagemagick.",
+      "instead": "Pillow"
+    },
+    {
+      "component": "debian-package:graphicsmagick*",
+      "reason": "As imagemagick.",
+      "instead": "Pillow"
+    },
+    {
+      "component": "debian-package:ffmpeg",
+      "reason": "Debian builds it with --enable-gpl, x264 and x265.",
+      "instead": "the FFmpeg-Builds LGPL build at /opt/ffmpeg"
+    },
+    {
+      "component": "debian-package:libavcodec*",
+      "reason": "Debian's FFmpeg libraries are GPL builds.",
+      "instead": "the LGPL build at /opt/ffmpeg"
+    },
+    {
+      "component": "debian-package:libavformat*",
+      "reason": "As libavcodec.",
+      "instead": "the LGPL build at /opt/ffmpeg"
+    },
+    {
+      "component": "debian-package:libavfilter*",
+      "reason": "As libavcodec.",
+      "instead": "the LGPL build at /opt/ffmpeg"
+    },
+    {
+      "component": "debian-package:libpostproc*",
+      "reason": "GPL.",
+      "instead": "the LGPL build at /opt/ffmpeg"
+    },
+    {
+      "component": "debian-package:libx264*",
+      "reason": "GPL-2.0.",
+      "instead": "OpenH264 inside the LGPL FFmpeg"
+    },
+    {
+      "component": "debian-package:libx265*",
+      "reason": "GPL-2.0.",
+      "instead": "libde265 to decode HEVC, no HEVC encoder"
+    },
+    {
+      "component": "debian-package:x264",
+      "reason": "GPL-2.0.",
+      "instead": "OpenH264 inside the LGPL FFmpeg"
+    },
+    {
+      "component": "debian-package:x265",
+      "reason": "GPL-2.0.",
+      "instead": "none needed"
+    },
+    {
+      "component": "debian-package:libheif-plugin-x265",
+      "reason": "Links x265, GPL-2.0.",
+      "instead": "decode only, with libheif-plugin-libde265"
+    },
+    {
+      "component": "debian-package:pdftk*",
+      "reason": "GPL, and the plan names it never.",
+      "instead": "qpdf and pypdf"
+    },
+    {
+      "component": "debian-package:ocrmypdf",
+      "reason": "MPL-2.0 and it drives Ghostscript.",
+      "instead": "Tesseract's own PDF output, with Pillow and qpdf"
+    },
+    {
+      "component": "debian-package:unpaper",
+      "reason": "GPL-2.0.",
+      "instead": "Pillow"
+    },
+    {
+      "component": "debian-package:graphviz",
+      "reason": "EPL-2.0.",
+      "instead": "matplotlib, or Mermaid through a network-off renderer if ever allowed"
+    },
+    {
+      "component": "python-package:pymupdf*",
+      "reason": "AGPL-3.0.",
+      "instead": "pypdfium2, pdfplumber, pypdf"
+    },
+    {
+      "component": "python-package:fitz",
+      "reason": "PyMuPDF under another name, AGPL-3.0.",
+      "instead": "pypdfium2"
+    },
+    {
+      "component": "python-package:ghostscript",
+      "reason": "Binds Ghostscript, AGPL-3.0.",
+      "instead": "pypdfium2"
+    },
+    {
+      "component": "python-package:pdf2image",
+      "reason": "Needs poppler, GPL.",
+      "instead": "pypdfium2"
+    },
+    {
+      "component": "python-package:python-poppler",
+      "reason": "Binds poppler, GPL.",
+      "instead": "pypdfium2"
+    },
+    {
+      "component": "python-package:html2text",
+      "reason": "GPL-3.0.",
+      "instead": "markdownify"
+    },
+    {
+      "component": "python-package:ebooklib",
+      "reason": "AGPL-3.0.",
+      "instead": "unzip the .epub and render its pages with WeasyPrint"
+    },
+    {
+      "component": "python-package:ocrmypdf",
+      "reason": "MPL-2.0 and it drives Ghostscript.",
+      "instead": "Tesseract's own PDF output"
+    },
+    {
+      "component": "python-package:camelot-py",
+      "reason": "Its default path drives Ghostscript.",
+      "instead": "pdfplumber's tables"
+    },
+    {
+      "component": "python-package:pikepdf",
+      "reason": "MPL-2.0, and qpdf's own program does the same.",
+      "instead": "qpdf and pypdf"
+    },
+    {
+      "component": "python-package:pillow-heif",
+      "reason": "Its wheels bundle x265, GPL-2.0.",
+      "instead": "libheif's heif-dec with the libde265 decoder only"
+    },
+    {
+      "component": "python-package:opencv-python*",
+      "reason": "Left out (HX50): its wheel bundles an end-of-life OpenSSL and its own FFmpeg.",
+      "instead": "Pillow, scikit-image and numpy"
+    },
+    {
+      "component": "npm-package:hyperformula",
+      "reason": "GPL-3.0, or proprietary.",
+      "instead": "IronCalc"
+    }
+  ],
+  "licences": {
+    "0BSD": {
+      "class": "permissive",
+      "note": "Zero-clause BSD: no conditions at all"
+    },
+    "AGPL-3.0-only": {
+      "class": "never"
+    },
+    "AGPL-3.0-or-later": {
+      "class": "never"
+    },
+    "Apache-2.0": {
+      "class": "allowed"
+    },
+    "Artistic-1.0-Perl": {
+      "class": "copyleft"
+    },
+    "Artistic-2.0": {
+      "class": "copyleft"
+    },
+    "BSD-2-Clause": {
+      "class": "allowed"
+    },
+    "BSD-3-Clause": {
+      "class": "allowed"
+    },
+    "BSD-4-Clause": {
+      "class": "permissive",
+      "note": "BSD with the advertising clause"
+    },
+    "BSL-1.0": {
+      "class": "permissive",
+      "note": "Boost Software License"
+    },
+    "BUSL-1.1": {
+      "class": "never"
+    },
+    "CC-BY-3.0": {
+      "class": "permissive",
+      "note": "Creative Commons attribution (data and documents)"
+    },
+    "CC-BY-4.0": {
+      "class": "permissive",
+      "note": "Creative Commons attribution (data and documents)"
+    },
+    "CC-BY-NC-4.0": {
+      "class": "never"
+    },
+    "CC-BY-SA-3.0": {
+      "class": "copyleft"
+    },
+    "CC-BY-SA-4.0": {
+      "class": "copyleft"
+    },
+    "CC0-1.0": {
+      "class": "permissive",
+      "note": "public-domain dedication"
+    },
+    "curl": {
+      "class": "permissive",
+      "note": "curl's MIT-style licence"
+    },
+    "FTL": {
+      "class": "permissive",
+      "note": "the FreeType licence (BSD-style with credit)"
+    },
+    "GFDL-1.2-or-later": {
+      "class": "copyleft"
+    },
+    "GFDL-1.3-or-later": {
+      "class": "copyleft"
+    },
+    "GPL-1.0-only": {
+      "class": "copyleft"
+    },
+    "GPL-1.0-or-later": {
+      "class": "copyleft"
+    },
+    "GPL-2.0-only": {
+      "class": "copyleft"
+    },
+    "GPL-2.0-or-later": {
+      "class": "copyleft"
+    },
+    "GPL-3.0-only": {
+      "class": "copyleft"
+    },
+    "GPL-3.0-or-later": {
+      "class": "copyleft",
+      "note": "as a separate program or library only (aggregation), never linked into our code"
+    },
+    "HPND-sell-variant": {
+      "class": "permissive",
+      "note": "Historical permission notice (fontconfig)"
+    },
+    "IJG": {
+      "class": "permissive",
+      "note": "the Independent JPEG Group's licence"
+    },
+    "Info-ZIP": {
+      "class": "permissive",
+      "note": "the Info-ZIP licence (zip, unzip)"
+    },
+    "ISC": {
+      "class": "permissive",
+      "note": "ISC: MIT-equivalent"
+    },
+    "LGPL-2.0-only": {
+      "class": "copyleft"
+    },
+    "LGPL-2.0-or-later": {
+      "class": "copyleft"
+    },
+    "LGPL-2.1-only": {
+      "class": "copyleft"
+    },
+    "LGPL-2.1-or-later": {
+      "class": "copyleft"
+    },
+    "LGPL-3.0-only": {
+      "class": "copyleft"
+    },
+    "LGPL-3.0-or-later": {
+      "class": "copyleft",
+      "note": "FFmpeg's LGPL build (it enables version 3) and LGPL libraries, as separate programs or libraries only"
+    },
+    "Libpng": {
+      "class": "permissive",
+      "note": "libpng's licence"
+    },
+    "libpng-2.0": {
+      "class": "permissive",
+      "note": "libpng's licence"
+    },
+    "libtiff": {
+      "class": "permissive",
+      "note": "libtiff's licence"
+    },
+    "LicenseRef-agg-2.3": {
+      "class": "permissive",
+      "note": "Anti-Grain Geometry 2.3's permissive notice (inside PDFium)"
+    },
+    "LicenseRef-BSD-unspecified": {
+      "class": "permissive",
+      "note": "a BSD licence whose variant the project never states"
+    },
+    "LicenseRef-debian-ad-hoc": {
+      "class": "permissive",
+      "note": "a name a Debian copyright file uses; Debian main holds only free software"
+    },
+    "LicenseRef-debian-AFL-2.0": {
+      "class": "permissive",
+      "note": "a name a Debian copyright file uses; Debian main holds only free software"
+    },
+    "LicenseRef-debian-all-permissive": {
+      "class": "permissive",
+      "note": "a name a Debian copyright file uses; Debian main holds only free software"
+    },
+    "LicenseRef-debian-APSL-2.0": {
+      "class": "copyleft",
+      "note": "a name a Debian copyright file uses; Debian main holds only free software, and this one is copyleft"
+    },
+    "LicenseRef-debian-Artistic-2": {
+      "class": "permissive",
+      "note": "a name a Debian copyright file uses; Debian main holds only free software"
+    },
+    "LicenseRef-debian-Artistic-dist": {
+      "class": "permissive",
+      "note": "a name a Debian copyright file uses; Debian main holds only free software"
+    },
+    "LicenseRef-debian-Autoconf-2.0-Archive-exception": {
+      "class": "permissive",
+      "note": "a name a Debian copyright file uses; Debian main holds only free software"
+    },
+    "LicenseRef-debian-Autoconf-data-exception": {
+      "class": "permissive",
+      "note": "a name a Debian copyright file uses; Debian main holds only free software"
+    },
+    "LicenseRef-debian-autoconf-exception": {
+      "class": "permissive",
+      "note": "a name a Debian copyright file uses; Debian main holds only free software"
+    },
+    "LicenseRef-debian-Autoconf-exception": {
+      "class": "permissive",
+      "note": "a name a Debian copyright file uses; Debian main holds only free software"
+    },
+    "LicenseRef-debian-AutoConf-exception": {
+      "class": "permissive",
+      "note": "a name a Debian copyright file uses; Debian main holds only free software"
+    },
+    "LicenseRef-debian-Autoconf-generic-exception": {
+      "class": "permissive",
+      "note": "a name a Debian copyright file uses; Debian main holds only free software"
+    },
+    "LicenseRef-debian-automake-exception": {
+      "class": "permissive",
+      "note": "a name a Debian copyright file uses; Debian main holds only free software"
+    },
+    "LicenseRef-debian-Beerware": {
+      "class": "permissive",
+      "note": "a name a Debian copyright file uses; Debian main holds only free software"
+    },
+    "LicenseRef-debian-BINARY-LIBRARY-LIKE-PACKAGES-exception": {
+      "class": "permissive",
+      "note": "a name a Debian copyright file uses; Debian main holds only free software"
+    },
+    "LicenseRef-debian-Bison-2.2-exception": {
+      "class": "permissive",
+      "note": "a name a Debian copyright file uses; Debian main holds only free software"
+    },
+    "LicenseRef-debian-Bison-exception": {
+      "class": "permissive",
+      "note": "a name a Debian copyright file uses; Debian main holds only free software"
+    },
+    "LicenseRef-debian-SIL-1.1": {
+      "class": "permissive",
+      "note": "the SIL Open Font License 1.1, as Debian's copyright file names it for Noto Color Emoji (MOF8)"
+    },
+    "LicenseRef-debian-Bitstream-Vera": {
+      "class": "permissive",
+      "note": "a name a Debian copyright file uses; Debian main holds only free software"
+    },
+    "LicenseRef-debian-bitstream-vera": {
+      "class": "permissive",
+      "note": "a name a Debian copyright file uses; Debian main holds only free software"
+    },
+    "LicenseRef-debian-BSD-1-clause-UCB": {
+      "class": "permissive",
+      "note": "a name a Debian copyright file uses; Debian main holds only free software"
+    },
+    "LicenseRef-debian-BSD-124-clause-UCB": {
+      "class": "permissive",
+      "note": "a name a Debian copyright file uses; Debian main holds only free software"
+    },
+    "LicenseRef-debian-BSD-2-Clause-alike": {
+      "class": "permissive",
+      "note": "a name a Debian copyright file uses; Debian main holds only free software"
+    },
+    "LicenseRef-debian-BSD-2-clause-author": {
+      "class": "permissive",
+      "note": "a name a Debian copyright file uses; Debian main holds only free software"
+    },
+    "LicenseRef-debian-BSD-2-clause-holders": {
+      "class": "permissive",
+      "note": "a name a Debian copyright file uses; Debian main holds only free software"
+    },
+    "LicenseRef-debian-BSD-2-Clause-netbsd": {
+      "class": "permissive",
+      "note": "a name a Debian copyright file uses; Debian main holds only free software"
+    },
+    "LicenseRef-debian-BSD-2-clause-NetBSD": {
+      "class": "permissive",
+      "note": "a name a Debian copyright file uses; Debian main holds only free software"
+    },
+    "LicenseRef-debian-BSD-2-Clause-regents": {
+      "class": "permissive",
+      "note": "a name a Debian copyright file uses; Debian main holds only free software"
+    },
+    "LicenseRef-debian-BSD-2-clause-verbatim": {
+      "class": "permissive",
+      "note": "a name a Debian copyright file uses; Debian main holds only free software"
+    },
+    "LicenseRef-debian-BSD-2.2-clause": {
+      "class": "permissive",
+      "note": "a name a Debian copyright file uses; Debian main holds only free software"
+    },
+    "LicenseRef-debian-BSD-3-clause-Aaron-D-Gifford": {
+      "class": "permissive",
+      "note": "a name a Debian copyright file uses; Debian main holds only free software"
+    },
+    "LicenseRef-debian-BSD-3-Clause-Attribution": {
+      "class": "permissive",
+      "note": "a name a Debian copyright file uses; Debian main holds only free software"
+    },
+    "LicenseRef-debian-BSD-3-clause-author": {
+      "class": "permissive",
+      "note": "a name a Debian copyright file uses; Debian main holds only free software"
+    },
+    "LicenseRef-debian-BSD-3-clause-Berkeley": {
+      "class": "permissive",
+      "note": "a name a Debian copyright file uses; Debian main holds only free software"
+    },
+    "LicenseRef-debian-BSD-3-clause-California": {
+      "class": "permissive",
+      "note": "a name a Debian copyright file uses; Debian main holds only free software"
+    },
+    "LicenseRef-debian-BSD-3-clause-Cambridge": {
+      "class": "permissive",
+      "note": "a name a Debian copyright file uses; Debian main holds only free software"
+    },
+    "LicenseRef-debian-BSD-3-clause-Carnegie": {
+      "class": "permissive",
+      "note": "a name a Debian copyright file uses; Debian main holds only free software"
+    },
+    "LicenseRef-debian-BSD-3-clause-contributors": {
+      "class": "permissive",
+      "note": "a name a Debian copyright file uses; Debian main holds only free software"
+    },
+    "LicenseRef-debian-BSD-3-Clause-DB": {
+      "class": "permissive",
+      "note": "a name a Debian copyright file uses; Debian main holds only free software"
+    },
+    "LicenseRef-debian-BSD-3-clause-fjord": {
+      "class": "permissive",
+      "note": "a name a Debian copyright file uses; Debian main holds only free software"
+    },
+    "LicenseRef-debian-BSD-3-clause-GENERIC": {
+      "class": "permissive",
+      "note": "a name a Debian copyright file uses; Debian main holds only free software"
+    },
+    "LicenseRef-debian-BSD-3-clause-Google": {
+      "class": "permissive",
+      "note": "a name a Debian copyright file uses; Debian main holds only free software"
+    },
+    "LicenseRef-debian-BSD-3-clause-holders": {
+      "class": "permissive",
+      "note": "a name a Debian copyright file uses; Debian main holds only free software"
+    },
+    "LicenseRef-debian-BSD-3-clause-intel": {
+      "class": "permissive",
+      "note": "a name a Debian copyright file uses; Debian main holds only free software"
+    },
+    "LicenseRef-debian-BSD-3-clause-Intel": {
+      "class": "permissive",
+      "note": "a name a Debian copyright file uses; Debian main holds only free software"
+    },
+    "LicenseRef-debian-BSD-3-clause-JANET": {
+      "class": "permissive",
+      "note": "a name a Debian copyright file uses; Debian main holds only free software"
+    },
+    "LicenseRef-debian-BSD-3-clause-John-Birrell": {
+      "class": "permissive",
+      "note": "a name a Debian copyright file uses; Debian main holds only free software"
+    },
+    "LicenseRef-debian-BSD-3-clause-Oracle": {
+      "class": "permissive",
+      "note": "a name a Debian copyright file uses; Debian main holds only free software"
+    },
+    "LicenseRef-debian-BSD-3-clause-PADL": {
+      "class": "permissive",
+      "note": "a name a Debian copyright file uses; Debian main holds only free software"
+    },
+    "LicenseRef-debian-BSD-3-clause-Regents": {
+      "class": "permissive",
+      "note": "a name a Debian copyright file uses; Debian main holds only free software"
+    },
+    "LicenseRef-debian-BSD-3-clause-Sun": {
+      "class": "permissive",
+      "note": "a name a Debian copyright file uses; Debian main holds only free software"
+    },
+    "LicenseRef-debian-BSD-3-clause-UCB": {
+      "class": "permissive",
+      "note": "a name a Debian copyright file uses; Debian main holds only free software"
+    },
+    "LicenseRef-debian-BSD-3-Clause-Variant": {
+      "class": "permissive",
+      "note": "a name a Debian copyright file uses; Debian main holds only free software"
+    },
+    "LicenseRef-debian-BSD-3-clause-variant": {
+      "class": "permissive",
+      "note": "a name a Debian copyright file uses; Debian main holds only free software"
+    },
+    "LicenseRef-debian-BSD-3-clause-WIDE": {
+      "class": "permissive",
+      "note": "a name a Debian copyright file uses; Debian main holds only free software"
+    },
+    "LicenseRef-debian-BSD-3-clause-with-weird-numbering": {
+      "class": "permissive",
+      "note": "a name a Debian copyright file uses; Debian main holds only free software"
+    },
+    "LicenseRef-debian-BSD-4-clause-author": {
+      "class": "permissive",
+      "note": "a name a Debian copyright file uses; Debian main holds only free software"
+    },
+    "LicenseRef-debian-BSD-4-clause-California": {
+      "class": "permissive",
+      "note": "a name a Debian copyright file uses; Debian main holds only free software"
+    },
+    "LicenseRef-debian-BSD-4-Clause-CMU": {
+      "class": "permissive",
+      "note": "a name a Debian copyright file uses; Debian main holds only free software"
+    },
+    "LicenseRef-debian-BSD-4-clause-POWERDOG": {
+      "class": "permissive",
+      "note": "a name a Debian copyright file uses; Debian main holds only free software"
+    },
+    "LicenseRef-debian-BSD-4-Clause-UC": {
+      "class": "permissive",
+      "note": "a name a Debian copyright file uses; Debian main holds only free software"
+    },
+    "LicenseRef-debian-BSD-4-clause-UC": {
+      "class": "permissive",
+      "note": "a name a Debian copyright file uses; Debian main holds only free software"
+    },
+    "LicenseRef-debian-BSD-4-clause-UCB": {
+      "class": "permissive",
+      "note": "a name a Debian copyright file uses; Debian main holds only free software"
+    },
+    "LicenseRef-debian-BSD-5-clause-Peter-Wemm": {
+      "class": "permissive",
+      "note": "a name a Debian copyright file uses; Debian main holds only free software"
+    },
+    "LicenseRef-debian-BSD-BY-LC-NE": {
+      "class": "permissive",
+      "note": "a name a Debian copyright file uses; Debian main holds only free software"
+    },
+    "LicenseRef-debian-BSD-like-Spencer": {
+      "class": "permissive",
+      "note": "a name a Debian copyright file uses; Debian main holds only free software"
+    },
+    "LicenseRef-debian-BSD-like-with-advertising-clause": {
+      "class": "permissive",
+      "note": "a name a Debian copyright file uses; Debian main holds only free software"
+    },
+    "LicenseRef-debian-BSD-tcp-wrappers": {
+      "class": "permissive",
+      "note": "a name a Debian copyright file uses; Debian main holds only free software"
+    },
+    "LicenseRef-debian-BSD-variant": {
+      "class": "permissive",
+      "note": "a name a Debian copyright file uses; Debian main holds only free software"
+    },
+    "LicenseRef-debian-BSL-1": {
+      "class": "permissive",
+      "note": "a name a Debian copyright file uses; Debian main holds only free software"
+    },
+    "LicenseRef-debian-BSLA": {
+      "class": "permissive",
+      "note": "a name a Debian copyright file uses; Debian main holds only free software"
+    },
+    "LicenseRef-debian-BZIP": {
+      "class": "permissive",
+      "note": "a name a Debian copyright file uses; Debian main holds only free software"
+    },
+    "LicenseRef-debian-bzip2-1.0.6": {
+      "class": "permissive",
+      "note": "a name a Debian copyright file uses; Debian main holds only free software"
+    },
+    "LicenseRef-debian-Carnegie": {
+      "class": "permissive",
+      "note": "a name a Debian copyright file uses; Debian main holds only free software"
+    },
+    "LicenseRef-debian-Chromium": {
+      "class": "permissive",
+      "note": "a name a Debian copyright file uses; Debian main holds only free software"
+    },
+    "LicenseRef-debian-Chromium-BSD-style": {
+      "class": "permissive",
+      "note": "a name a Debian copyright file uses; Debian main holds only free software"
+    },
+    "LicenseRef-debian-cmph": {
+      "class": "permissive",
+      "note": "a name a Debian copyright file uses; Debian main holds only free software"
+    },
+    "LicenseRef-debian-CORE-MATH": {
+      "class": "permissive",
+      "note": "a name a Debian copyright file uses; Debian main holds only free software"
+    },
+    "LicenseRef-debian-custom-sil-open-font-license": {
+      "class": "permissive",
+      "note": "a name a Debian copyright file uses; Debian main holds only free software"
+    },
+    "LicenseRef-debian-customFSFUL": {
+      "class": "permissive",
+      "note": "a name a Debian copyright file uses; Debian main holds only free software"
+    },
+    "LicenseRef-debian-customFSFULLRWD": {
+      "class": "permissive",
+      "note": "a name a Debian copyright file uses; Debian main holds only free software"
+    },
+    "LicenseRef-debian-DEC": {
+      "class": "permissive",
+      "note": "a name a Debian copyright file uses; Debian main holds only free software"
+    },
+    "LicenseRef-debian-distribution-exception": {
+      "class": "permissive",
+      "note": "a name a Debian copyright file uses; Debian main holds only free software"
+    },
+    "LicenseRef-debian-DONT-CHANGE-THE-GPL": {
+      "class": "copyleft",
+      "note": "a name a Debian copyright file uses; Debian main holds only free software, and this one is copyleft"
+    },
+    "LicenseRef-debian-Example": {
+      "class": "permissive",
+      "note": "a name a Debian copyright file uses; Debian main holds only free software"
+    },
+    "LicenseRef-debian-Expat-ISC": {
+      "class": "permissive",
+      "note": "a name a Debian copyright file uses; Debian main holds only free software"
+    },
+    "LicenseRef-debian-Expat-Jsbn": {
+      "class": "permissive",
+      "note": "a name a Debian copyright file uses; Debian main holds only free software"
+    },
+    "LicenseRef-debian-Expat-UNM": {
+      "class": "permissive",
+      "note": "a name a Debian copyright file uses; Debian main holds only free software"
+    },
+    "LicenseRef-debian-F5": {
+      "class": "permissive",
+      "note": "a name a Debian copyright file uses; Debian main holds only free software"
+    },
+    "LicenseRef-debian-Font-exception": {
+      "class": "permissive",
+      "note": "a name a Debian copyright file uses; Debian main holds only free software"
+    },
+    "LicenseRef-debian-FreeSoftware": {
+      "class": "permissive",
+      "note": "a name a Debian copyright file uses; Debian main holds only free software"
+    },
+    "LicenseRef-debian-FSF-manpages": {
+      "class": "permissive",
+      "note": "a name a Debian copyright file uses; Debian main holds only free software"
+    },
+    "LicenseRef-debian-FSF-unlimited": {
+      "class": "permissive",
+      "note": "a name a Debian copyright file uses; Debian main holds only free software"
+    },
+    "LicenseRef-debian-FSFAP": {
+      "class": "permissive",
+      "note": "a name a Debian copyright file uses; Debian main holds only free software"
+    },
+    "LicenseRef-debian-FSFUL": {
+      "class": "permissive",
+      "note": "a name a Debian copyright file uses; Debian main holds only free software"
+    },
+    "LicenseRef-debian-FSFULLR": {
+      "class": "permissive",
+      "note": "a name a Debian copyright file uses; Debian main holds only free software"
+    },
+    "LicenseRef-debian-GAP": {
+      "class": "permissive",
+      "note": "a name a Debian copyright file uses; Debian main holds only free software"
+    },
+    "LicenseRef-debian-GFDL-1.3-no-invariant": {
+      "class": "copyleft",
+      "note": "a name a Debian copyright file uses; Debian main holds only free software, and this one is copyleft"
+    },
+    "LicenseRef-debian-GFDL-NIV-1.3": {
+      "class": "copyleft",
+      "note": "a name a Debian copyright file uses; Debian main holds only free software, and this one is copyleft"
+    },
+    "LicenseRef-debian-gnulib": {
+      "class": "permissive",
+      "note": "a name a Debian copyright file uses; Debian main holds only free software"
+    },
+    "LicenseRef-debian-GPL-2-with-link-exception": {
+      "class": "copyleft",
+      "note": "a name a Debian copyright file uses; Debian main holds only free software, and this one is copyleft"
+    },
+    "LicenseRef-debian-GPL-3-WITH-BISON-EXCEPTION": {
+      "class": "copyleft",
+      "note": "a name a Debian copyright file uses; Debian main holds only free software, and this one is copyleft"
+    },
+    "LicenseRef-debian-GPL-3.0-or-later-WITH-Autoconf-exception-macro": {
+      "class": "copyleft",
+      "note": "a name a Debian copyright file uses; Debian main holds only free software, and this one is copyleft"
+    },
+    "LicenseRef-debian-GPL3": {
+      "class": "copyleft",
+      "note": "a name a Debian copyright file uses; Debian main holds only free software, and this one is copyleft"
+    },
+    "LicenseRef-debian-Hylafax": {
+      "class": "permissive",
+      "note": "a name a Debian copyright file uses; Debian main holds only free software"
+    },
+    "LicenseRef-debian-IBM": {
+      "class": "permissive",
+      "note": "a name a Debian copyright file uses; Debian main holds only free software"
+    },
+    "LicenseRef-debian-IBM-as-is": {
+      "class": "permissive",
+      "note": "a name a Debian copyright file uses; Debian main holds only free software"
+    },
+    "LicenseRef-debian-Iconv-PD": {
+      "class": "permissive",
+      "note": "a name a Debian copyright file uses; Debian main holds only free software"
+    },
+    "LicenseRef-debian-ICU": {
+      "class": "permissive",
+      "note": "a name a Debian copyright file uses; Debian main holds only free software"
+    },
+    "LicenseRef-debian-Inner-Net": {
+      "class": "permissive",
+      "note": "a name a Debian copyright file uses; Debian main holds only free software"
+    },
+    "LicenseRef-debian-ISC-no-attribution": {
+      "class": "permissive",
+      "note": "a name a Debian copyright file uses; Debian main holds only free software"
+    },
+    "LicenseRef-debian-ISC-no-disclaim": {
+      "class": "permissive",
+      "note": "a name a Debian copyright file uses; Debian main holds only free software"
+    },
+    "LicenseRef-debian-ISC-Original": {
+      "class": "permissive",
+      "note": "a name a Debian copyright file uses; Debian main holds only free software"
+    },
+    "LicenseRef-debian-Janik-permissive": {
+      "class": "permissive",
+      "note": "a name a Debian copyright file uses; Debian main holds only free software"
+    },
+    "LicenseRef-debian-JCG": {
+      "class": "permissive",
+      "note": "a name a Debian copyright file uses; Debian main holds only free software"
+    },
+    "LicenseRef-debian-Kazlib": {
+      "class": "permissive",
+      "note": "a name a Debian copyright file uses; Debian main holds only free software"
+    },
+    "LicenseRef-debian-Kuchling-PD": {
+      "class": "permissive",
+      "note": "a name a Debian copyright file uses; Debian main holds only free software"
+    },
+    "LicenseRef-debian-Latex2e": {
+      "class": "permissive",
+      "note": "a name a Debian copyright file uses; Debian main holds only free software"
+    },
+    "LicenseRef-debian-Less": {
+      "class": "permissive",
+      "note": "a name a Debian copyright file uses; Debian main holds only free software"
+    },
+    "LicenseRef-debian-LGPL-2.1-with-link-exception": {
+      "class": "copyleft",
+      "note": "a name a Debian copyright file uses; Debian main holds only free software, and this one is copyleft"
+    },
+    "LicenseRef-debian-LIBTIFF": {
+      "class": "permissive",
+      "note": "a name a Debian copyright file uses; Debian main holds only free software"
+    },
+    "LicenseRef-debian-LIBTIFF-GLARSON": {
+      "class": "permissive",
+      "note": "a name a Debian copyright file uses; Debian main holds only free software"
+    },
+    "LicenseRef-debian-LIBTIFF-PIXAR": {
+      "class": "permissive",
+      "note": "a name a Debian copyright file uses; Debian main holds only free software"
+    },
+    "LicenseRef-debian-Libtool-exception": {
+      "class": "permissive",
+      "note": "a name a Debian copyright file uses; Debian main holds only free software"
+    },
+    "LicenseRef-debian-LibTool-exception": {
+      "class": "permissive",
+      "note": "a name a Debian copyright file uses; Debian main holds only free software"
+    },
+    "LicenseRef-debian-Libtool-Exception": {
+      "class": "permissive",
+      "note": "a name a Debian copyright file uses; Debian main holds only free software"
+    },
+    "LicenseRef-debian-Linux-syscall-note-exception": {
+      "class": "permissive",
+      "note": "a name a Debian copyright file uses; Debian main holds only free software"
+    },
+    "LicenseRef-debian-LLVM-exception": {
+      "class": "permissive",
+      "note": "a name a Debian copyright file uses; Debian main holds only free software"
+    },
+    "LicenseRef-debian-Mingw-PD": {
+      "class": "permissive",
+      "note": "a name a Debian copyright file uses; Debian main holds only free software"
+    },
+    "LicenseRef-debian-MIT-1": {
+      "class": "permissive",
+      "note": "a name a Debian copyright file uses; Debian main holds only free software"
+    },
+    "LicenseRef-debian-MIT-CMU": {
+      "class": "permissive",
+      "note": "a name a Debian copyright file uses; Debian main holds only free software"
+    },
+    "LicenseRef-debian-MIT-Export": {
+      "class": "permissive",
+      "note": "a name a Debian copyright file uses; Debian main holds only free software"
+    },
+    "LicenseRef-debian-MIT-like": {
+      "class": "permissive",
+      "note": "a name a Debian copyright file uses; Debian main holds only free software"
+    },
+    "LicenseRef-debian-MIT-like-Lord": {
+      "class": "permissive",
+      "note": "a name a Debian copyright file uses; Debian main holds only free software"
+    },
+    "LicenseRef-debian-MIT-Modern-Variant": {
+      "class": "permissive",
+      "note": "a name a Debian copyright file uses; Debian main holds only free software"
+    },
+    "LicenseRef-debian-MIT-old": {
+      "class": "permissive",
+      "note": "a name a Debian copyright file uses; Debian main holds only free software"
+    },
+    "LicenseRef-debian-MIT-Old-Style-with-legal-disclaimer-2": {
+      "class": "permissive",
+      "note": "a name a Debian copyright file uses; Debian main holds only free software"
+    },
+    "LicenseRef-debian-MIT-OpenVision": {
+      "class": "permissive",
+      "note": "a name a Debian copyright file uses; Debian main holds only free software"
+    },
+    "LicenseRef-debian-MIT-SMC": {
+      "class": "permissive",
+      "note": "a name a Debian copyright file uses; Debian main holds only free software"
+    },
+    "LicenseRef-debian-MIT-US-export": {
+      "class": "permissive",
+      "note": "a name a Debian copyright file uses; Debian main holds only free software"
+    },
+    "LicenseRef-debian-MIT-X11": {
+      "class": "permissive",
+      "note": "a name a Debian copyright file uses; Debian main holds only free software"
+    },
+    "LicenseRef-debian-MIT-XC": {
+      "class": "permissive",
+      "note": "a name a Debian copyright file uses; Debian main holds only free software"
+    },
+    "LicenseRef-debian-Monotype": {
+      "class": "permissive",
+      "note": "a name a Debian copyright file uses; Debian main holds only free software"
+    },
+    "LicenseRef-debian-Ms-PL": {
+      "class": "copyleft",
+      "note": "a name a Debian copyright file uses; Debian main holds only free software, and this one is copyleft"
+    },
+    "LicenseRef-debian-NeoSoft-permissive": {
+      "class": "permissive",
+      "note": "a name a Debian copyright file uses; Debian main holds only free software"
+    },
+    "LicenseRef-debian-noderivs": {
+      "class": "permissive",
+      "note": "a name a Debian copyright file uses; Debian main holds only free software"
+    },
+    "LicenseRef-debian-none": {
+      "class": "permissive",
+      "note": "a name a Debian copyright file uses; Debian main holds only free software"
+    },
+    "LicenseRef-debian-NTP": {
+      "class": "permissive",
+      "note": "a name a Debian copyright file uses; Debian main holds only free software"
+    },
+    "LicenseRef-debian-old-glib-tests": {
+      "class": "permissive",
+      "note": "a name a Debian copyright file uses; Debian main holds only free software"
+    },
+    "LicenseRef-debian-OLDAP-2.8": {
+      "class": "permissive",
+      "note": "a name a Debian copyright file uses; Debian main holds only free software"
+    },
+    "LicenseRef-debian-OpenGroup-MIT": {
+      "class": "permissive",
+      "note": "a name a Debian copyright file uses; Debian main holds only free software"
+    },
+    "LicenseRef-debian-OpenLDAP": {
+      "class": "permissive",
+      "note": "a name a Debian copyright file uses; Debian main holds only free software"
+    },
+    "LicenseRef-debian-OpenLDAP-2.8": {
+      "class": "permissive",
+      "note": "a name a Debian copyright file uses; Debian main holds only free software"
+    },
+    "LicenseRef-debian-OpenSSL-SSLeay": {
+      "class": "permissive",
+      "note": "a name a Debian copyright file uses; Debian main holds only free software"
+    },
+    "LicenseRef-debian-other-1": {
+      "class": "permissive",
+      "note": "a name a Debian copyright file uses; Debian main holds only free software"
+    },
+    "LicenseRef-debian-PCRE": {
+      "class": "permissive",
+      "note": "a name a Debian copyright file uses; Debian main holds only free software"
+    },
+    "LicenseRef-debian-pcre": {
+      "class": "permissive",
+      "note": "a name a Debian copyright file uses; Debian main holds only free software"
+    },
+    "LicenseRef-debian-PD-debian": {
+      "class": "permissive",
+      "note": "a name a Debian copyright file uses; Debian main holds only free software"
+    },
+    "LicenseRef-debian-permissive": {
+      "class": "permissive",
+      "note": "a name a Debian copyright file uses; Debian main holds only free software"
+    },
+    "LicenseRef-debian-permissive-nowarranty": {
+      "class": "permissive",
+      "note": "a name a Debian copyright file uses; Debian main holds only free software"
+    },
+    "LicenseRef-debian-Plumb-PD": {
+      "class": "permissive",
+      "note": "a name a Debian copyright file uses; Debian main holds only free software"
+    },
+    "LicenseRef-debian-REGCOMP": {
+      "class": "permissive",
+      "note": "a name a Debian copyright file uses; Debian main holds only free software"
+    },
+    "LicenseRef-debian-RSA-MD": {
+      "class": "permissive",
+      "note": "a name a Debian copyright file uses; Debian main holds only free software"
+    },
+    "LicenseRef-debian-SDBM-PUBLIC-DOMAIN": {
+      "class": "permissive",
+      "note": "a name a Debian copyright file uses; Debian main holds only free software"
+    },
+    "LicenseRef-debian-Sleepycat": {
+      "class": "copyleft",
+      "note": "a name a Debian copyright file uses; Debian main holds only free software, and this one is copyleft"
+    },
+    "LicenseRef-debian-SMAIL-GPL": {
+      "class": "copyleft",
+      "note": "a name a Debian copyright file uses; Debian main holds only free software, and this one is copyleft"
+    },
+    "LicenseRef-debian-Spencer-86": {
+      "class": "permissive",
+      "note": "a name a Debian copyright file uses; Debian main holds only free software"
+    },
+    "LicenseRef-debian-SunPro": {
+      "class": "permissive",
+      "note": "a name a Debian copyright file uses; Debian main holds only free software"
+    },
+    "LicenseRef-debian-TCL": {
+      "class": "permissive",
+      "note": "a name a Debian copyright file uses; Debian main holds only free software"
+    },
+    "LicenseRef-debian-TCL-like": {
+      "class": "permissive",
+      "note": "a name a Debian copyright file uses; Debian main holds only free software"
+    },
+    "LicenseRef-debian-texinfo-exception": {
+      "class": "permissive",
+      "note": "a name a Debian copyright file uses; Debian main holds only free software"
+    },
+    "LicenseRef-debian-Texinfo-exception": {
+      "class": "permissive",
+      "note": "a name a Debian copyright file uses; Debian main holds only free software"
+    },
+    "LicenseRef-debian-TEXT-TABS": {
+      "class": "permissive",
+      "note": "a name a Debian copyright file uses; Debian main holds only free software"
+    },
+    "LicenseRef-debian-UFL-1.0": {
+      "class": "permissive",
+      "note": "a name a Debian copyright file uses; Debian main holds only free software"
+    },
+    "LicenseRef-debian-UMich": {
+      "class": "permissive",
+      "note": "a name a Debian copyright file uses; Debian main holds only free software"
+    },
+    "LicenseRef-debian-Unicode": {
+      "class": "permissive",
+      "note": "a name a Debian copyright file uses; Debian main holds only free software"
+    },
+    "LicenseRef-debian-Univ-Coimbra": {
+      "class": "permissive",
+      "note": "a name a Debian copyright file uses; Debian main holds only free software"
+    },
+    "LicenseRef-debian-verbatim": {
+      "class": "permissive",
+      "note": "a name a Debian copyright file uses; Debian main holds only free software"
+    },
+    "LicenseRef-debian-W3C-Test-Suite": {
+      "class": "permissive",
+      "note": "a name a Debian copyright file uses; Debian main holds only free software"
+    },
+    "LicenseRef-ffmpeg-nonfree": {
+      "class": "never"
+    },
+    "LicenseRef-mit-kerberos": {
+      "class": "permissive",
+      "note": "MIT Kerberos's BSD-style licence"
+    },
+    "LicenseRef-proprietary": {
+      "class": "allowed"
+    },
+    "LicenseRef-public-domain": {
+      "class": "permissive",
+      "note": "public domain"
+    },
+    "LLVM-exception": {
+      "class": "permissive"
+    },
+    "MIT": {
+      "class": "allowed"
+    },
+    "MIT-0": {
+      "class": "permissive",
+      "note": "MIT without the notice condition"
+    },
+    "MIT-CMU": {
+      "class": "permissive",
+      "note": "Pillow's licence (HPND family)"
+    },
+    "MPL-1.1": {
+      "class": "copyleft"
+    },
+    "MPL-2.0": {
+      "class": "copyleft",
+      "note": "file-level copyleft: unmodified use changes nothing for our code"
+    },
+    "OFL-1.1": {
+      "class": "permissive",
+      "note": "SIL Open Font License: the Noto (Noto Color Emoji too), Liberation and Carlito fonts"
+    },
+    "PSF-2.0": {
+      "class": "permissive",
+      "note": "Python Software Foundation licence: CPython, typing-extensions, defusedxml, matplotlib's licence is based on it"
+    },
+    "SSPL-1.0": {
+      "class": "never"
+    },
+    "Unicode-3.0": {
+      "class": "permissive",
+      "note": "Unicode licence, ICU"
+    },
+    "Unicode-DFS-2016": {
+      "class": "permissive",
+      "note": "Unicode data files licence"
+    },
+    "Unlicense": {
+      "class": "permissive",
+      "note": "public-domain dedication"
+    },
+    "X11": {
+      "class": "permissive",
+      "note": "the X Consortium licence: MIT-equivalent"
+    },
+    "Zlib": {
+      "class": "permissive",
+      "note": "zlib licence"
+    }
+  }
+}

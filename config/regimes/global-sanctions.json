@@ -1,0 +1,123 @@
+{
+  "id": "global-sanctions",
+  "name": "OFAC, EU and UN sanctions programmes",
+  "jurisdictions": ["*"],
+  "subnational": ["UA-43", "UA-40", "UA-14", "UA-09"],
+  "type": "sector",
+  "status": "in_force",
+  "appliesWhen": "Applies to every market, because it follows the company and its vendors rather than the user's country. OFAC binds US persons and reaches dealings through US vendors and US dollars. EU rules bind EU persons and business done in the EU. UN measures bind through national law. Our legal entity is unknown, so treat all three as binding until counsel says otherwise.",
+  "applicabilityConfidence": "high",
+  "effectiveDates": [
+    {
+      "what": "Cuba programme widened by EO 14404",
+      "date": "2026-05-01",
+      "source": "https://www.hugheshubbard.com/news-insights/insights/sanctions-in-a-snap-developments-in-sanctions-may-2026"
+    }
+  ],
+  "obligations": [
+    {
+      "id": "deny-embargoed-countries",
+      "category": "sector",
+      "summary": "US persons may not supply services to countries under comprehensive programmes (Cuba, Iran, North Korea).",
+      "requirement": "Market gate returns deny for CU, IR and KP before any model call, with no waitlist capture.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "deny-list",
+      "blocksLive": true,
+      "source": "https://ofac.treasury.gov/sanctions-programs-and-country-information",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel",
+        "supportedBy": "gate.deny_market"
+      }
+    },
+    {
+      "id": "deny-occupied-ukraine",
+      "category": "sector",
+      "summary": "Supplying services to the Crimea region is prohibited, and EO 14065 extends the same treatment to the so-called DNR and LNR regions.",
+      "requirement": "Before UA leaves waitlist, deny area codes and IP regions for Crimea, Donetsk and Luhansk. Number parsing alone cannot do this reliably, so counsel must sign the method.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": "geo-deny-ua-occupied",
+      "blocksLive": true,
+      "source": "https://www.law.cornell.edu/cfr/text/31/589.207",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "screen-list-based",
+      "category": "sector",
+      "summary": "List-based programmes name people and entities, not whole countries, in 35 countries marked partial in countries.json.",
+      "requirement": "Screen paying customers and any payee the agent pays against OFAC SDN, EU and UN lists before money moves, and re-screen on list updates. Payment processors may cover customers, not agent payees.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "sanctions-list-screen",
+      "blocksLive": true,
+      "source": "https://www.sanctionsmap.eu/api/v1/regime",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "track-vendor-list",
+      "category": "sector",
+      "summary": "OpenAI warns that offering access outside its listed countries may get the account blocked or suspended. The page has no date and can change.",
+      "requirement": "Store OpenAI's list as data, re-read it on a schedule, fail closed on a removed country, and alert an operator on any change.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "vendor-country-list-sync",
+      "blocksLive": true,
+      "source": "https://developers.openai.com/api/docs/supported-countries",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "automated",
+        "control": "vendor_list.sync"
+      }
+    },
+    {
+      "id": "keep-records-10-years",
+      "category": "record_keeping",
+      "summary": "Every person in a transaction subject to OFAC rules keeps a full record for at least 10 years.",
+      "requirement": "Keep gate decisions, screening results and refunds for 10 years in the audit ledger with no message content.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "audit-retention-sanctions",
+      "blocksLive": true,
+      "source": "https://www.law.cornell.edu/cfr/text/31/501.601",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    }
+  ],
+  "retention": {
+    "minimum": "10 years for records of transactions subject to OFAC rules",
+    "maximum": null,
+    "notes": "31 CFR 501.601. Hash and decision only, so this does not collide with erasure."
+  },
+  "penalties": "IEEPA civil penalty up to the greater of a statutory amount (USD 250,000 as written, inflation adjusted) or twice the transaction. Criminal penalties also apply. EU penalties vary by member state.",
+  "notes": "Overlaps with us-ofac, which attaches to the US market only, while this one follows the company into every market. Merge them when the entity is known. Which programmes count as comprehensive is a reading, not confirmed: OFAC's page says sanctions can be comprehensive or selective without listing them. Syria's OFAC programme page is gone (404 on 2026-11-04) and a list-based programme replaced it."
+}

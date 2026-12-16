@@ -1,0 +1,54 @@
+{
+  "wire": [
+    {
+      "to": "telegram",
+      "method": "POST",
+      "path": "/bot<token>/sendMessage",
+      "body": {
+        "chat_id": "<chat>",
+        "link_preview_options": {
+          "is_disabled": true
+        },
+        "text": "An AI agent at agent.tern-harbour.example sent you a request: “Hello, I am the scheduling assistant for Marlow Pike at Tern Harbour Freight. Marlow would like to meet for forty five minutes next week to go over the cold-store lease renewal for Pier 7, the revised loading-bay hours, and whether the second forklift can stay on site through January. Tuesday or Th…”. Nothing happens unless you tell me. I can send it your answer, or block that agent."
+      },
+      "files": []
+    }
+  ],
+  "messages": [
+    {
+      "direction": "out",
+      "status": "sent",
+      "idempotencyKey": "proactive:a2a-request:<id-1>",
+      "body": "An AI agent at agent.tern-harbour.example sent you a request: “Hello, I am the scheduling assistant for Marlow Pike at Tern Harbour Freight. Marlow would like to meet for forty five minutes next week to go over the cold-store lease renewal for Pier 7, the revised loading-bay hours, and whether the second forklift can stay on site through January. Tuesday or Th…”. Nothing happens unless you tell me. I can send it your answer, or block that agent.",
+      "cutAt": null,
+      "offer": null,
+      "attempt": null,
+      "providerMessageId": "<msg-1>",
+      "laterProviderMessageIds": null
+    }
+  ],
+  "offers": [],
+  "resultSets": [],
+  "made": [],
+  "reactions": [],
+  "ledger": [
+    {
+      "call": "require",
+      "type": "send.proactive",
+      "effectClass": "irreversible",
+      "reasonCode": "result",
+      "dedupeKey": "send.proactive:a2a-request:<id-1>"
+    }
+  ],
+  "asked": [],
+  "returned": {
+    "outcome": "task",
+    "task": {
+      "taskId": "<id-1>",
+      "contextId": "<id-1>",
+      "state": "submitted",
+      "updatedAt": "2026-12-01T23:00:00.000Z"
+    }
+  },
+  "failures": []
+}

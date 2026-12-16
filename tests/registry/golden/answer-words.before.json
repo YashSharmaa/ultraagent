@@ -1,0 +1,81 @@
+{
+  "recordedOn": "ce0ef94e",
+  "cases": [
+    {
+      "name": "choice saved shop.example",
+      "choice": "saved",
+      "site": "shop.example",
+      "words": "outcome: use_saved_login. They chose their saved login for shop.example: call list_vault, then fill_from_vault with the login for shop.example, and go on. Nothing was handed over."
+    },
+    {
+      "name": "choice saved netflix.com",
+      "choice": "saved",
+      "site": "netflix.com",
+      "words": "outcome: use_saved_login. They chose their saved login for netflix.com: call list_vault, then fill_from_vault with the login for netflix.com, and go on. Nothing was handed over."
+    },
+    {
+      "name": "choice saved the site",
+      "choice": "saved",
+      "site": "the site",
+      "words": "outcome: use_saved_login. They chose their saved login for the site: call list_vault, then fill_from_vault with the login for the site, and go on. Nothing was handed over."
+    },
+    {
+      "name": "choice saved a.b-c.example.co.uk",
+      "choice": "saved",
+      "site": "a.b-c.example.co.uk",
+      "words": "outcome: use_saved_login. They chose their saved login for a.b-c.example.co.uk: call list_vault, then fill_from_vault with the login for a.b-c.example.co.uk, and go on. Nothing was handed over."
+    },
+    {
+      "name": "choice site shop.example",
+      "choice": "site",
+      "site": "shop.example",
+      "words": "outcome: sent_site. They chose to do this on shop.example themselves, and its link went to them. Report that this step is theirs on shop.example, and stop. Nothing was handed over."
+    },
+    {
+      "name": "choice site netflix.com",
+      "choice": "site",
+      "site": "netflix.com",
+      "words": "outcome: sent_site. They chose to do this on netflix.com themselves, and its link went to them. Report that this step is theirs on netflix.com, and stop. Nothing was handed over."
+    },
+    {
+      "name": "choice site the site",
+      "choice": "site",
+      "site": "the site",
+      "words": "outcome: sent_site. They chose to do this on the site themselves, and its link went to them. Report that this step is theirs on the site, and stop. Nothing was handed over."
+    },
+    {
+      "name": "choice site a.b-c.example.co.uk",
+      "choice": "site",
+      "site": "a.b-c.example.co.uk",
+      "words": "outcome: sent_site. They chose to do this on a.b-c.example.co.uk themselves, and its link went to them. Report that this step is theirs on a.b-c.example.co.uk, and stop. Nothing was handed over."
+    },
+    {
+      "name": "choice skip shop.example",
+      "choice": "skip",
+      "site": "shop.example",
+      "words": "outcome: skipped_site. They chose to skip shop.example. Do nothing more on shop.example: go on with another site if the job has one, else report that shop.example could not be used. Nothing was handed over."
+    },
+    {
+      "name": "choice skip netflix.com",
+      "choice": "skip",
+      "site": "netflix.com",
+      "words": "outcome: skipped_site. They chose to skip netflix.com. Do nothing more on netflix.com: go on with another site if the job has one, else report that netflix.com could not be used. Nothing was handed over."
+    },
+    {
+      "name": "choice skip the site",
+      "choice": "skip",
+      "site": "the site",
+      "words": "outcome: skipped_site. They chose to skip the site. Do nothing more on the site: go on with another site if the job has one, else report that the site could not be used. Nothing was handed over."
+    },
+    {
+      "name": "choice skip a.b-c.example.co.uk",
+      "choice": "skip",
+      "site": "a.b-c.example.co.uk",
+      "words": "outcome: skipped_site. They chose to skip a.b-c.example.co.uk. Do nothing more on a.b-c.example.co.uk: go on with another site if the job has one, else report that a.b-c.example.co.uk could not be used. Nothing was handed over."
+    },
+    {
+      "name": "type themselves",
+      "words": "outcome: type_themselves. They chose to type their details themselves. Call hand_to_person now on this page with reason details, and nothing else: nothing of theirs was shared, and none goes in from you."
+    }
+  ]
+}

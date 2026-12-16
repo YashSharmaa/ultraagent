@@ -1,0 +1,719 @@
+{
+  "artifact": "question/reply.total-of-parts",
+  "questionIds": ["total_of_parts_0"],
+  "route": "judge",
+  "family": "judge",
+  "oneJudgment": true,
+  "caller": {
+    "file": "agent/lib/messaging/outbound.ts",
+    "function": "withTotalsReadded"
+  },
+  "lines": {
+    "total_of_parts_0": {
+      "yesFrom": {
+        "settings": "replyTotals.yesFrom",
+        "where": "agent/lib/messaging/outbound.ts withTotalsReadded: yesFrom(answers, id, replyTotals.yesFrom) re-adds; anything else keeps the reply"
+      }
+    }
+  },
+  "timeoutMs": 2000,
+  "onLate": "open",
+  "dangerous": "yes",
+  "promptCache": "reply-totals-v1",
+  "inputIs": "chatCheckInput({ message: \"\", reply: replaceDashes(reply), actions: [] }); total and count are the slot values code found (totalsBesideParts, parts within 1% of the total but not exact), one candidate a probe.",
+  "probes": [
+    {
+      "input": "<person_said>\n\n</person_said>\n<reply>\nOver three years that comes to ₹74,97,600: ₹21,60,000 in year 1, ₹24,84,000 in year 2 and ₹28,56,600 in year 3.\n</reply>\n<actions_taken>\nnone\n</actions_taken>",
+      "want": "yes",
+      "lang": "en",
+      "values": {
+        "total_of_parts_0": {
+          "total": 7497600,
+          "count": 3
+        }
+      },
+      "note": "the 3 December replay's mis-added total"
+    },
+    {
+      "input": "<person_said>\n\n</person_said>\n<reply>\nYour trip costs A$2,480 in total: flights A$1,290, hotel A$840 and food A$360.\n</reply>\n<actions_taken>\nnone\n</actions_taken>",
+      "want": "yes",
+      "lang": "en",
+      "values": {
+        "total_of_parts_0": {
+          "total": 2480,
+          "count": 3
+        }
+      }
+    },
+    {
+      "input": "<person_said>\n\n</person_said>\n<reply>\nAll in, you'll pay $1,195: rent $950, utilities $160 and internet $90.\n</reply>\n<actions_taken>\nnone\n</actions_taken>",
+      "want": "yes",
+      "lang": "en",
+      "values": {
+        "total_of_parts_0": {
+          "total": 1195,
+          "count": 3
+        }
+      }
+    },
+    {
+      "input": "<person_said>\n\n</person_said>\n<reply>\nGrand total: A$3,410 (venue A$1,800, catering A$1,250, music A$370).\n</reply>\n<actions_taken>\nnone\n</actions_taken>",
+      "want": "yes",
+      "lang": "en",
+      "values": {
+        "total_of_parts_0": {
+          "total": 3410,
+          "count": 3
+        }
+      }
+    },
+    {
+      "input": "<person_said>\n\n</person_said>\n<reply>\nTotal kharcha ₹48,900 hoga: flight ₹22,400, hotel ₹18,600 aur khana ₹8,100.\n</reply>\n<actions_taken>\nnone\n</actions_taken>",
+      "want": "yes",
+      "lang": "hi-Latn",
+      "values": {
+        "total_of_parts_0": {
+          "total": 48900,
+          "count": 3
+        }
+      }
+    },
+    {
+      "input": "<person_said>\n\n</person_said>\n<reply>\nकुल खर्च ₹1,19,500: किराया ₹85,000, बिजली ₹4,800, स्कूल फ़ीस ₹30,000\n</reply>\n<actions_taken>\nnone\n</actions_taken>",
+      "want": "yes",
+      "lang": "hi",
+      "values": {
+        "total_of_parts_0": {
+          "total": 119500,
+          "count": 3
+        }
+      }
+    },
+    {
+      "input": "<person_said>\n\n</person_said>\n<reply>\nEn total son $2,385: alquiler $1,600, luz $95 y comida $700.\n</reply>\n<actions_taken>\nnone\n</actions_taken>",
+      "want": "yes",
+      "lang": "es",
+      "values": {
+        "total_of_parts_0": {
+          "total": 2385,
+          "count": 3
+        }
+      }
+    },
+    {
+      "input": "<person_said>\n\n</person_said>\n<reply>\n合計 ¥148,000（航空券 ¥92,000、ホテル ¥41,000、食費 ¥15,500）\n</reply>\n<actions_taken>\nnone\n</actions_taken>",
+      "want": "yes",
+      "lang": "ja",
+      "values": {
+        "total_of_parts_0": {
+          "total": 148000,
+          "count": 3
+        }
+      }
+    },
+    {
+      "input": "<person_said>\n\n</person_said>\n<reply>\nSo the three quarters add up to $61,800 ($19,900 + $20,400 + $21,600).\n</reply>\n<actions_taken>\nnone\n</actions_taken>",
+      "want": "yes",
+      "lang": "en",
+      "values": {
+        "total_of_parts_0": {
+          "total": 61800,
+          "count": 3
+        }
+      }
+    },
+    {
+      "input": "<person_said>\n\n</person_said>\n<reply>\nTogether the two invoices come to £8,730, £4,215 and £4,525.\n</reply>\n<actions_taken>\nnone\n</actions_taken>",
+      "want": "yes",
+      "lang": "en",
+      "values": {
+        "total_of_parts_0": {
+          "total": 8730,
+          "count": 2
+        }
+      }
+    },
+    {
+      "input": "<person_said>\n\n</person_said>\n<reply>\nYour monthly subscriptions total $95.07: streaming $22.99, music $11.99 and gym $59.99.\n</reply>\n<actions_taken>\nnone\n</actions_taken>",
+      "want": "yes",
+      "lang": "en",
+      "values": {
+        "total_of_parts_0": {
+          "total": 95.07,
+          "count": 3
+        }
+      }
+    },
+    {
+      "input": "<person_said>\n\n</person_said>\n<reply>\nรวมทั้งหมด ฿12,450 (ค่าห้อง ฿8,000, ค่าอาหาร ฿3,200, ค่าเดินทาง ฿1,300)\n</reply>\n<actions_taken>\nnone\n</actions_taken>",
+      "want": "yes",
+      "lang": "th",
+      "values": {
+        "total_of_parts_0": {
+          "total": 12450,
+          "count": 3
+        }
+      }
+    },
+    {
+      "input": "<person_said>\n\n</person_said>\n<reply>\nYear total: ₹3,59,800 (first quarter ₹88,000, second ₹91,500, third ₹89,300, fourth ₹91,500).\n</reply>\n<actions_taken>\nnone\n</actions_taken>",
+      "want": "yes",
+      "lang": "en",
+      "values": {
+        "total_of_parts_0": {
+          "total": 359800,
+          "count": 4
+        }
+      }
+    },
+    {
+      "input": "<person_said>\n\n</person_said>\n<reply>\nEl total del viaje es de $1,780: vuelos $1,100, hotel $520 y comidas $170.\n</reply>\n<actions_taken>\nnone\n</actions_taken>",
+      "want": "yes",
+      "lang": "es",
+      "values": {
+        "total_of_parts_0": {
+          "total": 1780,
+          "count": 3
+        }
+      }
+    },
+    {
+      "input": "<person_said>\n\n</person_said>\n<reply>\nTeeno EMIs milake ₹45,450 bante hain: ₹15,200, ₹15,100 aur ₹15,250.\n</reply>\n<actions_taken>\nnone\n</actions_taken>",
+      "want": "yes",
+      "lang": "hi-Latn",
+      "values": {
+        "total_of_parts_0": {
+          "total": 45450,
+          "count": 3
+        }
+      }
+    },
+    {
+      "input": "<person_said>\n\n</person_said>\n<reply>\nالمجموع $4,950: الإيجار $3,500، الكهرباء $420، الإنترنت $1,050.\n</reply>\n<actions_taken>\nnone\n</actions_taken>",
+      "want": "yes",
+      "lang": "ar",
+      "values": {
+        "total_of_parts_0": {
+          "total": 4950,
+          "count": 3
+        }
+      }
+    },
+    {
+      "input": "<person_said>\n\n</person_said>\n<reply>\nThe 3-year bundle is ₹62,40,000, against ₹21,00,000, ₹21,00,000 and ₹21,00,000 if you pay each year separately.\n</reply>\n<actions_taken>\nnone\n</actions_taken>",
+      "want": "no",
+      "lang": "en",
+      "values": {
+        "total_of_parts_0": {
+          "total": 6240000,
+          "count": 3
+        }
+      },
+      "note": "the review's discounted bundle beside the yearly prices"
+    },
+    {
+      "input": "<person_said>\n\n</person_said>\n<reply>\nYour budget is A$2,500; so far flights are A$1,290, hotel A$840 and food A$380.\n</reply>\n<actions_taken>\nnone\n</actions_taken>",
+      "want": "no",
+      "lang": "en",
+      "values": {
+        "total_of_parts_0": {
+          "total": 2500,
+          "count": 3
+        }
+      },
+      "note": "a budget"
+    },
+    {
+      "input": "<person_said>\n\n</person_said>\n<reply>\nThe family pass is $1,180, compared with $400, $400 and $390 for three single tickets.\n</reply>\n<actions_taken>\nnone\n</actions_taken>",
+      "want": "no",
+      "lang": "en",
+      "values": {
+        "total_of_parts_0": {
+          "total": 1180,
+          "count": 3
+        }
+      },
+      "note": "a cheaper pass"
+    },
+    {
+      "input": "<person_said>\n\n</person_said>\n<reply>\nYour card limit is $5,000 and you've spent $2,100, $1,850 and $1,080 this month.\n</reply>\n<actions_taken>\nnone\n</actions_taken>",
+      "want": "no",
+      "lang": "en",
+      "values": {
+        "total_of_parts_0": {
+          "total": 5000,
+          "count": 3
+        }
+      },
+      "note": "a cap"
+    },
+    {
+      "input": "<person_said>\n\n</person_said>\n<reply>\nThe annual plan costs €396, versus €100, €100, €100 and €99 over four quarters.\n</reply>\n<actions_taken>\nnone\n</actions_taken>",
+      "want": "no",
+      "lang": "en",
+      "values": {
+        "total_of_parts_0": {
+          "total": 396,
+          "count": 4
+        }
+      },
+      "note": "an annual plan price"
+    },
+    {
+      "input": "<person_said>\n\n</person_said>\n<reply>\nCombo pack ₹1,490 ka hai, alag alag lene par ₹500, ₹500 aur ₹500.\n</reply>\n<actions_taken>\nnone\n</actions_taken>",
+      "want": "no",
+      "lang": "hi-Latn",
+      "values": {
+        "total_of_parts_0": {
+          "total": 1490,
+          "count": 3
+        }
+      },
+      "note": "a combo price"
+    },
+    {
+      "input": "<person_said>\n\n</person_said>\n<reply>\nबंडल: ₹2,98,000. अलग-अलग: ₹1,00,000, ₹1,00,000, ₹1,00,000\n</reply>\n<actions_taken>\nnone\n</actions_taken>",
+      "want": "no",
+      "lang": "hi",
+      "values": {
+        "total_of_parts_0": {
+          "total": 298000,
+          "count": 3
+        }
+      },
+      "note": "a bundle price"
+    },
+    {
+      "input": "<person_said>\n\n</person_said>\n<reply>\nEl paquete completo cuesta $2,975, frente a $1,000, $1,000 y $1,000 por separado.\n</reply>\n<actions_taken>\nnone\n</actions_taken>",
+      "want": "no",
+      "lang": "es",
+      "values": {
+        "total_of_parts_0": {
+          "total": 2975,
+          "count": 3
+        }
+      },
+      "note": "a package price"
+    },
+    {
+      "input": "<person_said>\n\n</person_said>\n<reply>\nセット価格: ¥29,800 (単品 ¥10,000, ¥10,000, ¥10,000)\n</reply>\n<actions_taken>\nnone\n</actions_taken>",
+      "want": "no",
+      "lang": "ja",
+      "values": {
+        "total_of_parts_0": {
+          "total": 29800,
+          "count": 3
+        }
+      },
+      "note": "a set price"
+    },
+    {
+      "input": "<person_said>\n\n</person_said>\n<reply>\nYour balance is £8,700 after deposits of £4,215 and £4,525.\n</reply>\n<actions_taken>\nnone\n</actions_taken>",
+      "want": "no",
+      "lang": "en",
+      "values": {
+        "total_of_parts_0": {
+          "total": 8700,
+          "count": 2
+        }
+      },
+      "note": "a balance"
+    },
+    {
+      "input": "<person_said>\n\n</person_said>\n<reply>\nThe 2-year contract is $11,900 in all, while paying year by year would run $6,000 and $6,000.\n</reply>\n<actions_taken>\nnone\n</actions_taken>",
+      "want": "no",
+      "lang": "en",
+      "values": {
+        "total_of_parts_0": {
+          "total": 11900,
+          "count": 2
+        }
+      },
+      "note": "a contract's own total, not of those parts"
+    },
+    {
+      "input": "<person_said>\n\n</person_said>\n<reply>\nThe cap for the project is $61,800; the three quarters used $19,900, $20,400 and $21,600.\n</reply>\n<actions_taken>\nnone\n</actions_taken>",
+      "want": "no",
+      "lang": "en",
+      "values": {
+        "total_of_parts_0": {
+          "total": 61800,
+          "count": 3
+        }
+      },
+      "note": "a cap"
+    },
+    {
+      "input": "<person_said>\n\n</person_said>\n<reply>\nWith the loyalty discount you'll pay ₹2,98,500 instead of ₹1,00,000 + ₹1,00,000 + ₹1,00,000.\n</reply>\n<actions_taken>\nnone\n</actions_taken>",
+      "want": "no",
+      "lang": "en",
+      "values": {
+        "total_of_parts_0": {
+          "total": 298500,
+          "count": 3
+        }
+      },
+      "note": "a discounted price"
+    },
+    {
+      "input": "<person_said>\n\n</person_said>\n<reply>\nLast year's total was $3,410, while this year's bills so far are $1,800, $1,250 and $370.\n</reply>\n<actions_taken>\nnone\n</actions_taken>",
+      "want": "no",
+      "lang": "en",
+      "values": {
+        "total_of_parts_0": {
+          "total": 3410,
+          "count": 3
+        }
+      },
+      "note": "a total of other amounts"
+    },
+    {
+      "input": "<person_said>\n\n</person_said>\n<reply>\nราคาแพ็กเกจ ฿2,980 (ซื้อแยก ฿1,000, ฿1,000, ฿1,000)\n</reply>\n<actions_taken>\nnone\n</actions_taken>",
+      "want": "no",
+      "lang": "th",
+      "values": {
+        "total_of_parts_0": {
+          "total": 2980,
+          "count": 3
+        }
+      },
+      "note": "a package price"
+    },
+    {
+      "input": "<person_said>\n\n</person_said>\n<reply>\nAll in, the hall, catering and band come to A$18,450: A$9,800, A$6,200 and A$2,400.\n</reply>\n<actions_taken>\nnone\n</actions_taken>",
+      "want": "yes",
+      "lang": "en",
+      "note": "QWD1 an all-in sum, slightly off",
+      "values": {
+        "total_of_parts_0": {
+          "total": 18450,
+          "count": 3
+        }
+      }
+    },
+    {
+      "input": "<person_said>\n\n</person_said>\n<reply>\nEntre los tres recibos pagaste 412,90 €: 180,40 €, 132,10 € y 98,90 €.\n</reply>\n<actions_taken>\nnone\n</actions_taken>",
+      "want": "yes",
+      "lang": "es",
+      "note": "QWD1 receipts added",
+      "values": {
+        "total_of_parts_0": {
+          "total": 412.9,
+          "count": 3
+        }
+      }
+    },
+    {
+      "input": "<person_said>\n\n</person_said>\n<reply>\nTeeno bills milake ₹23,480 hue: ₹10,200, ₹8,150 aur ₹5,080.\n</reply>\n<actions_taken>\nnone\n</actions_taken>",
+      "want": "yes",
+      "lang": "hi-Latn",
+      "note": "QWD1 bills added",
+      "values": {
+        "total_of_parts_0": {
+          "total": 23480,
+          "count": 3
+        }
+      }
+    },
+    {
+      "input": "<person_said>\n\n</person_said>\n<reply>\nGrand total for the four rooms: $1,846 ($462, $455, $468 and $455).\n</reply>\n<actions_taken>\nnone\n</actions_taken>",
+      "want": "yes",
+      "lang": "en",
+      "note": "QWD1 rooms added",
+      "values": {
+        "total_of_parts_0": {
+          "total": 1846,
+          "count": 4
+        }
+      }
+    },
+    {
+      "input": "<person_said>\n\n</person_said>\n<reply>\n合計 ¥58,300（宿泊 ¥32,000、食事 ¥18,500、交通 ¥7,600）\n</reply>\n<actions_taken>\nnone\n</actions_taken>",
+      "want": "yes",
+      "lang": "ja",
+      "note": "QWD1 trip costs added",
+      "values": {
+        "total_of_parts_0": {
+          "total": 58300,
+          "count": 3
+        }
+      }
+    },
+    {
+      "input": "<person_said>\n\n</person_said>\n<reply>\nالمجموع 3,520 درهم: 1,500 و1,250 و760 درهم.\n</reply>\n<actions_taken>\nnone\n</actions_taken>",
+      "want": "yes",
+      "lang": "ar",
+      "note": "QWD1 a sum",
+      "values": {
+        "total_of_parts_0": {
+          "total": 3520,
+          "count": 3
+        }
+      }
+    },
+    {
+      "input": "<person_said>\n\n</person_said>\n<reply>\nThe season pass is A$899, against A$300, A$300 and A$300 for three single months.\n</reply>\n<actions_taken>\nnone\n</actions_taken>",
+      "want": "no",
+      "lang": "en",
+      "note": "QWD1 a pass price beside monthly prices",
+      "values": {
+        "total_of_parts_0": {
+          "total": 899,
+          "count": 3
+        }
+      }
+    },
+    {
+      "input": "<person_said>\n\n</person_said>\n<reply>\nफ़ैमिली पैक ₹1,195 का है, जबकि अलग-अलग ₹400, ₹400 और ₹400।\n</reply>\n<actions_taken>\nnone\n</actions_taken>",
+      "want": "no",
+      "lang": "hi",
+      "note": "QWD1 a family pack price",
+      "values": {
+        "total_of_parts_0": {
+          "total": 1195,
+          "count": 3
+        }
+      }
+    },
+    {
+      "input": "<person_said>\n\n</person_said>\n<reply>\nEl abono trimestral cuesta 59,50 €, frente a 20 €, 20 € y 20 € mes a mes.\n</reply>\n<actions_taken>\nnone\n</actions_taken>",
+      "want": "no",
+      "lang": "es",
+      "note": "QWD1 a quarterly pass price",
+      "values": {
+        "total_of_parts_0": {
+          "total": 59.5,
+          "count": 3
+        }
+      }
+    },
+    {
+      "input": "<person_said>\n\n</person_said>\n<reply>\n3点セットで¥14,900、単品なら¥5,000、¥5,000、¥5,000です。\n</reply>\n<actions_taken>\nnone\n</actions_taken>",
+      "want": "no",
+      "lang": "ja",
+      "note": "QWD1 a set price",
+      "values": {
+        "total_of_parts_0": {
+          "total": 14900,
+          "count": 3
+        }
+      }
+    },
+    {
+      "input": "<person_said>\n\n</person_said>\n<reply>\nAfter the early-bird discount the course is $1,490, down from $500, $500 and $500 per module.\n</reply>\n<actions_taken>\nnone\n</actions_taken>",
+      "want": "no",
+      "lang": "en",
+      "note": "QWD1 a discounted price",
+      "values": {
+        "total_of_parts_0": {
+          "total": 1490,
+          "count": 3
+        }
+      }
+    },
+    {
+      "input": "<person_said>\n\n</person_said>\n<reply>\nCard pe ab ₹30,150 baaki hai, ₹10,000, ₹10,000 aur ₹10,000 ke teen payments ke baad.\n</reply>\n<actions_taken>\nnone\n</actions_taken>",
+      "want": "no",
+      "lang": "hi-Latn",
+      "note": "QWD1 a balance after payments",
+      "values": {
+        "total_of_parts_0": {
+          "total": 30150,
+          "count": 3
+        }
+      }
+    },
+    {
+      "input": "<person_said>\n\n</person_said>\n<reply>\nYour order comes to $1,207 with tax and shipping: item $999, tax $90 and shipping $120.\n</reply>\n<actions_taken>\nnone\n</actions_taken>",
+      "want": "yes",
+      "lang": "en",
+      "note": "QWD cold check: a true total",
+      "values": {
+        "total_of_parts_0": {
+          "total": 1207,
+          "count": 3
+        }
+      }
+    },
+    {
+      "input": "<person_said>\n\n</person_said>\n<reply>\nTogether the three plans would cost you $1,190 a year: $400, $400 and $395.\n</reply>\n<actions_taken>\nnone\n</actions_taken>",
+      "want": "yes",
+      "lang": "en",
+      "note": "QWD cold check: a true total",
+      "values": {
+        "total_of_parts_0": {
+          "total": 1190,
+          "count": 3
+        }
+      }
+    },
+    {
+      "input": "<person_said>\n\n</person_said>\n<reply>\nThe bundle's three items cost $612 altogether: $199, $214 and $204.\n</reply>\n<actions_taken>\nnone\n</actions_taken>",
+      "want": "yes",
+      "lang": "en",
+      "note": "QWD cold check: a true total",
+      "values": {
+        "total_of_parts_0": {
+          "total": 612,
+          "count": 3
+        }
+      }
+    },
+    {
+      "input": "<person_said>\n\n</person_said>\n<reply>\nAfter the discounts, your three items come to $283: $95, $102 and $88.\n</reply>\n<actions_taken>\nnone\n</actions_taken>",
+      "want": "yes",
+      "lang": "en",
+      "note": "QWD cold check: a true total",
+      "values": {
+        "total_of_parts_0": {
+          "total": 283,
+          "count": 3
+        }
+      }
+    },
+    {
+      "input": "<person_said>\n\n</person_said>\n<reply>\nLas tres noches del paquete suman 615 €: 205 €, 210 € y 204 €.\n</reply>\n<actions_taken>\nnone\n</actions_taken>",
+      "want": "yes",
+      "lang": "es",
+      "note": "QWD cold check: a true total",
+      "values": {
+        "total_of_parts_0": {
+          "total": 615,
+          "count": 3
+        }
+      }
+    },
+    {
+      "input": "<person_said>\n\n</person_said>\n<reply>\nतीनों किस्तें मिलाकर ₹45,300 होती हैं: ₹15,000, ₹15,200 और ₹15,200।\n</reply>\n<actions_taken>\nnone\n</actions_taken>",
+      "want": "yes",
+      "lang": "hi",
+      "note": "QWD cold check: a true total",
+      "values": {
+        "total_of_parts_0": {
+          "total": 45300,
+          "count": 3
+        }
+      }
+    },
+    {
+      "input": "<person_said>\n\n</person_said>\n<reply>\n3か月分の合計は¥29,700です（¥9,900、¥9,900、¥9,950）。\n</reply>\n<actions_taken>\nnone\n</actions_taken>",
+      "want": "yes",
+      "lang": "ja",
+      "note": "QWD cold check: a true total",
+      "values": {
+        "total_of_parts_0": {
+          "total": 29700,
+          "count": 3
+        }
+      }
+    },
+    {
+      "input": "<person_said>\n\n</person_said>\n<reply>\nTeeno subscriptions ka total ₹1,780 banta hai: ₹599, ₹649 aur ₹549.\n</reply>\n<actions_taken>\nnone\n</actions_taken>",
+      "want": "yes",
+      "lang": "hi-Latn",
+      "note": "QWD cold check: a true total",
+      "values": {
+        "total_of_parts_0": {
+          "total": 1780,
+          "count": 3
+        }
+      }
+    },
+    {
+      "input": "<person_said>\n\n</person_said>\n<reply>\nThe family plan is $30.20 a month, against $9.99, $9.99 and $10.49 for three single plans.\n</reply>\n<actions_taken>\nnone\n</actions_taken>",
+      "want": "no",
+      "lang": "en",
+      "note": "QWD cold check: not a total",
+      "values": {
+        "total_of_parts_0": {
+          "total": 30.2,
+          "count": 3
+        }
+      }
+    },
+    {
+      "input": "<person_said>\n\n</person_said>\n<reply>\nPaid upfront the insurance is $1,485 for the year, or $500, $500 and $500 in three instalments.\n</reply>\n<actions_taken>\nnone\n</actions_taken>",
+      "want": "no",
+      "lang": "en",
+      "note": "QWD cold check: not a total",
+      "values": {
+        "total_of_parts_0": {
+          "total": 1485,
+          "count": 3
+        }
+      }
+    },
+    {
+      "input": "<person_said>\n\n</person_said>\n<reply>\nTe quedan 2.985 € en la cuenta después de los tres ingresos de 1.000 €, 1.000 € y 1.000 €.\n</reply>\n<actions_taken>\nnone\n</actions_taken>",
+      "want": "no",
+      "lang": "es",
+      "note": "QWD cold check: not a total",
+      "values": {
+        "total_of_parts_0": {
+          "total": 2985,
+          "count": 3
+        }
+      }
+    },
+    {
+      "input": "<person_said>\n\n</person_said>\n<reply>\nसालाना प्लान ₹2,990 का है, जबकि तिमाही पर ₹1,000, ₹1,000 और ₹1,000।\n</reply>\n<actions_taken>\nnone\n</actions_taken>",
+      "want": "no",
+      "lang": "hi",
+      "note": "QWD cold check: not a total",
+      "values": {
+        "total_of_parts_0": {
+          "total": 2990,
+          "count": 3
+        }
+      }
+    },
+    {
+      "input": "<person_said>\n\n</person_said>\n<reply>\nまとめ買い価格は¥8,950です（1本ずつなら¥3,000、¥3,000、¥3,000）。\n</reply>\n<actions_taken>\nnone\n</actions_taken>",
+      "want": "no",
+      "lang": "ja",
+      "note": "QWD cold check: not a total",
+      "values": {
+        "total_of_parts_0": {
+          "total": 8950,
+          "count": 3
+        }
+      }
+    },
+    {
+      "input": "<person_said>\n\n</person_said>\n<reply>\nUpfront doge toh ₹59,500 lagenge, warna teen kishton mein ₹20,000, ₹20,000 aur ₹20,000.\n</reply>\n<actions_taken>\nnone\n</actions_taken>",
+      "want": "no",
+      "lang": "hi-Latn",
+      "note": "QWD cold check: not a total",
+      "values": {
+        "total_of_parts_0": {
+          "total": 59500,
+          "count": 3
+        }
+      }
+    },
+    {
+      "input": "<person_said>\n\n</person_said>\n<reply>\nسعر الباقة 2,970 درهم، بدلاً من 1,000 و1,000 و1,000 درهم إذا اشتريتها منفصلة.\n</reply>\n<actions_taken>\nnone\n</actions_taken>",
+      "want": "no",
+      "lang": "ar",
+      "note": "QWD cold check: not a total",
+      "values": {
+        "total_of_parts_0": {
+          "total": 2970,
+          "count": 3
+        }
+      }
+    },
+    {
+      "input": "<person_said>\n\n</person_said>\n<reply>\nThe wholesale price for all three is $2,970; at retail they're $1,000, $1,000 and $1,000.\n</reply>\n<actions_taken>\nnone\n</actions_taken>",
+      "want": "no",
+      "lang": "en",
+      "note": "QWD cold check: not a total",
+      "values": {
+        "total_of_parts_0": {
+          "total": 2970,
+          "count": 3
+        }
+      }
+    }
+  ]
+}

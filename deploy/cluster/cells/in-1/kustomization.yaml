@@ -1,0 +1,78 @@
+# The India cell, BLR1 (deploy/cells/in-1.conf). It states where it keeps data, so the control plane
+# judges every market against India and not against the file's US cell (decision DK9): a market whose
+# policy does not allow data at rest in India is refused here (`cell.at_rest_not_allowed`).
+# deploy.sh adds the public names and the code runner's address at release.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - ../../base
+  - ../../logs
+  - ../../node
+labels:
+  - pairs:
+      agent.cell: in-1
+    includeSelectors: false
+    includeTemplates: true
+configMapGenerator:
+  - name: cell-environment
+    namespace: agent
+    behavior: merge
+    literals:
+      - 'CONTROL_PLANE_OVERRIDES={"cell":{"id":"in-1","atRest":"country:IN","metadata":"country:IN"}}'
+patches:
+  - patch: |-
+      apiVersion: v1
+      kind: Service
+      metadata:
+        name: ingress
+        namespace: agent
+        annotations:
+          service.beta.kubernetes.io/do-loadbalancer-name: agent-in-1
+  - patch: |-
+      apiVersion: networking.k8s.io/v1
+      kind: NetworkPolicy
+      metadata:
+        name: code-runner
+        namespace: agent
+      spec:
+        egress:
+          - to:
+              - ipBlock:
+                  cidr: 10.110.0.0/20
+            ports:
+              - protocol: TCP
+                port: 3300
+  - patch: |-
+      apiVersion: batch/v1
+      kind: CronJob
+      metadata:
+        name: postgres-backup
+        namespace: agent
+      spec:
+        jobTemplate:
+          spec:
+            template:
+              spec:
+                containers:
+                  - name: upload
+                    env:
+                      - name: RCLONE_CONFIG_SPACES_ENDPOINT
+                        value: blr1.digitaloceanspaces.com
+                      - name: RCLONE_CONFIG_SEALED_REMOTE
+                        value: spaces:agent-in-1-backups/postgres
+  - patch: |-
+      apiVersion: apps/v1
+      kind: DaemonSet
+      metadata:
+        name: fluent-bit
+        namespace: agent-logs
+      spec:
+        template:
+          spec:
+            containers:
+              - name: fluent-bit
+                env:
+                  - name: LOGS_BUCKET
+                    value: agent-in-1-logs
+                  - name: LOGS_ENDPOINT
+                    value: blr1.digitaloceanspaces.com

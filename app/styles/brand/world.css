@@ -1,0 +1,155 @@
+/*
+ * Soft daylight: the product's visual world (face round, decisions FCW20 to FCW35). One file of
+ * tokens that the landing page (`site/`, which inlines it at build) and the app's own screens
+ * share. The direction lives in DESIGN.md; this file is its values.
+ *
+ * Fonts: Ultra Display is Hubot Sans and Ultra Text is Mona Sans, both by GitHub under the SIL
+ * Open Font License 1.1, subset to Latin and served under a name that is not a reserved one
+ * (licenses/hubot-sans-OFL-1.1.txt, licenses/mona-sans-OFL-1.1.txt).
+ */
+
+@font-face {
+  font-family: "Ultra Display";
+  src: url("/fonts/ultra-display.woff2") format("woff2");
+  font-weight: 500 800;
+  font-stretch: 100% 125%;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Ultra Text";
+  src: url("/fonts/ultra-text.woff2") format("woff2");
+  font-weight: 380 620;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light dark;
+
+  /* Colour. A sunny cream ground, near-black words, white, and one strong colour: orange,
+     which belongs to the plush and its dot and to nothing a person reads. The action is a
+     near-black pill, the way a dark pebble sits on sand. */
+  --ground: oklch(0.962 0.024 85);
+  --ground-sunk: oklch(0.928 0.036 80);
+  --ink: oklch(0.2 0.008 70);
+  --ink-soft: oklch(0.44 0.014 70);
+  --line: oklch(0.2 0.008 70 / 0.12);
+  --action: oklch(0.2 0.008 70);
+  --action-press: oklch(0.33 0.01 70);
+  --on-action: oklch(0.975 0.018 85);
+  --orange: oklch(0.72 0.185 52);
+  --focus: oklch(0.2 0.008 70);
+  --selection: oklch(0.72 0.185 52 / 0.28);
+  /* The light the plush sits in, and the frosted cards that float over it. */
+  --glow: oklch(0.9 0.075 68);
+  --card: oklch(0.995 0.006 85 / 0.62);
+  --card-edge: oklch(1 0 0 / 0.7);
+  --card-shadow: 0 18px 40px -18px oklch(0.45 0.08 60 / 0.35);
+
+  /* Type. Display is the name and a screen's one headline, set in capitals, never a paragraph. */
+  --face-display:
+    "Ultra Display", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --face-text:
+    "Ultra Text", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --display-stretch: 100%;
+  --display-weight: 800;
+  --display-tracking: -0.04em;
+  --display-leading: 0.84;
+  --text-weight: 440;
+  --text-weight-strong: 580;
+  --size-lede: clamp(1.125rem, 0.98rem + 0.55vw, 1.4375rem);
+  --size-body: 1rem;
+  --size-small: 0.875rem;
+  --size-micro: 0.8125rem;
+
+  /* Space: one scale, 4 px based. The gutter is 16 px on a phone and grows with the screen. */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4.5rem;
+  --space-9: 7rem;
+  --gutter: clamp(1rem, 0.4rem + 2.6vw, 3rem);
+  --radius-pill: 999px;
+  --radius-card: 1.375rem;
+  --radius-field: 1rem;
+  --radius-focus: 0.375rem;
+  /* The corner a chat bubble speaks from. */
+  --radius-tail: 0.3rem;
+  --hairline: 1px;
+
+  /* Motion. Soft things have weight: they arrive decelerating (settle), change state quickly
+     (state), and leave faster than they came (exit). Only the plush and its dot use springs;
+     a control never bounces. Durations name a job, not a speed. */
+  --dur-tap: 120ms;
+  --dur-state: 220ms;
+  --dur-move: 420ms;
+  --dur-arrive: 900ms;
+  --stagger: 70ms;
+  --stagger-cap: 350ms;
+  --ease-settle: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-state: cubic-bezier(0.2, 0, 0, 1);
+  --ease-press: cubic-bezier(0.55, 0, 0.8, 0.25);
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+  /* How far a thing travels as it arrives, in its own line heights. Zero under reduced motion. */
+  --travel: 1;
+}
+
+/* The dark theme is the same room at dusk, never the page's main face: charcoal at chroma 0.005,
+   cream words, and a cream pill with near-black words as the action. Orange stays the dot's alone
+   and never carries words (FCF3); the glow is a neutral lift, since any dim orange on charcoal
+   reads brown (FCF4). Pages that are shown light only (the landing page) set color-scheme: light
+   and never read these. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ground: oklch(0.19 0.005 75);
+    --ground-sunk: oklch(0.155 0.004 75);
+    --ink: oklch(0.95 0.02 85);
+    --ink-soft: oklch(0.76 0.02 80);
+    --line: oklch(0.95 0.02 85 / 0.14);
+    --action: oklch(0.95 0.02 85);
+    --action-press: oklch(0.87 0.022 85);
+    --on-action: oklch(0.2 0.008 70);
+    --orange: oklch(0.74 0.175 54);
+    --focus: oklch(0.95 0.02 85);
+    --selection: oklch(0.74 0.175 54 / 0.3);
+    --glow: oklch(0.25 0.005 75);
+    --card: oklch(0.25 0.006 75 / 0.7);
+    --card-edge: oklch(1 0 0 / 0.08);
+    --card-shadow: 0 18px 40px -18px oklch(0 0 0 / 0.6);
+  }
+}
+
+:root[data-theme="dark"],
+.dark {
+  --ground: oklch(0.19 0.005 75);
+  --ground-sunk: oklch(0.155 0.004 75);
+  --ink: oklch(0.95 0.02 85);
+  --ink-soft: oklch(0.76 0.02 80);
+  --line: oklch(0.95 0.02 85 / 0.14);
+  --action: oklch(0.95 0.02 85);
+  --action-press: oklch(0.87 0.022 85);
+  --on-action: oklch(0.2 0.008 70);
+  --orange: oklch(0.74 0.175 54);
+  --focus: oklch(0.95 0.02 85);
+  --selection: oklch(0.74 0.175 54 / 0.3);
+  --glow: oklch(0.25 0.005 75);
+  --card: oklch(0.25 0.006 75 / 0.7);
+  --card-edge: oklch(1 0 0 / 0.08);
+  --card-shadow: 0 18px 40px -18px oklch(0 0 0 / 0.6);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-move: 200ms;
+    --dur-arrive: 280ms;
+    --stagger: 0ms;
+    --stagger-cap: 0ms;
+    --travel: 0;
+  }
+}

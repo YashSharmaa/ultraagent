@@ -1,0 +1,110 @@
+{
+  "wire": [
+    {
+      "to": "telegram",
+      "method": "POST",
+      "path": "/bot<token>/sendMessage",
+      "body": {
+        "chat_id": "<chat>",
+        "link_preview_options": {
+          "is_disabled": true
+        },
+        "text": "The first Sunday ferry leaves Kestrel Quay at 7:40am.\nI couldn't double-check this part a second way: The winter timetable may start on 1 June.\n\nWant the return times too?",
+        "reply_parameters": {
+          "message_id": "<asked>",
+          "allow_sending_without_reply": true
+        }
+      },
+      "files": []
+    }
+  ],
+  "messages": [
+    {
+      "direction": "out",
+      "status": "sent",
+      "idempotencyKey": "proactive:result:<root>",
+      "body": "The first Sunday ferry leaves Kestrel Quay at 7:40am.\nI couldn't double-check this part a second way: The winter timetable may start on 1 June.\nWant the return times too?",
+      "cutAt": null,
+      "offer": null,
+      "attempt": {
+        "at": "2026-12-01T23:00:00.000Z",
+        "cut": {
+          "chars": 170,
+          "depth": false,
+          "bubbles": [
+            [
+              {
+                "to": 144,
+                "from": 0,
+                "kind": "body"
+              },
+              {
+                "to": 170,
+                "from": 143,
+                "kind": "body"
+              }
+            ]
+          ],
+          "carried": false
+        },
+        "lines": [
+          2,
+          1
+        ],
+        "tries": 1,
+        "resends": 0
+      },
+      "providerMessageId": "<msg-1>",
+      "laterProviderMessageIds": null
+    }
+  ],
+  "offers": [],
+  "resultSets": [],
+  "made": [],
+  "reactions": [],
+  "ledger": [
+    {
+      "call": "require",
+      "type": "send.proactive",
+      "effectClass": "irreversible",
+      "reasonCode": "result",
+      "dedupeKey": "send.proactive:result:<root>"
+    }
+  ],
+  "asked": [
+    "complete system/fan-in-compose",
+    "decide question/fan-in.says-unavailable"
+  ],
+  "secondLook": {
+    "v": 1,
+    "asked": [
+      {
+        "words": "when does the first ferry leave Kestrel Quay on Sundays",
+        "framed": "person"
+      }
+    ],
+    "label": "Harbour ferry times",
+    "state": "queued",
+    "points": [
+      {
+        "id": "p1",
+        "kind": "unconfirmed",
+        "said": "The winter timetable may start on 1 June.",
+        "actsBy": "2027-06-01",
+        "sources": []
+      },
+      {
+        "id": "p2",
+        "kind": "depends",
+        "said": "Want the return times too?",
+        "sources": []
+      }
+    ],
+    "request": "when does the first ferry leave Kestrel Quay on Sundays",
+    "queuedAt": "2026-12-01T23:00:00.000Z",
+    "expiresAt": "2026-12-02T23:00:00.000Z",
+    "notBefore": "2026-12-01T23:30:00.000Z",
+    "sourceKind": "research"
+  },
+  "failures": []
+}

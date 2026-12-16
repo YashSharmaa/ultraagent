@@ -1,0 +1,84 @@
+{
+  "wire": [
+    {
+      "to": "telegram",
+      "method": "POST",
+      "path": "/bot<token>/sendMessage",
+      "body": {
+        "chat_id": "<chat>",
+        "link_preview_options": {
+          "is_disabled": true
+        },
+        "text": "The first Sunday ferry leaves Kestrel Quay at 7:40am.\n\nWant the return times too?",
+        "reply_parameters": {
+          "message_id": "<asked>",
+          "allow_sending_without_reply": true
+        }
+      },
+      "files": []
+    }
+  ],
+  "messages": [
+    {
+      "direction": "out",
+      "status": "sent",
+      "idempotencyKey": "proactive:result:<root>",
+      "body": "The first Sunday ferry leaves Kestrel Quay at 7:40am.\nWant the return times too?",
+      "cutAt": null,
+      "offer": null,
+      "attempt": {
+        "at": "2026-12-01T23:00:00.000Z",
+        "cut": {
+          "chars": 80,
+          "depth": false,
+          "bubbles": [
+            [
+              {
+                "to": 54,
+                "from": 0,
+                "kind": "body"
+              },
+              {
+                "to": 80,
+                "from": 53,
+                "kind": "body"
+              }
+            ]
+          ],
+          "carried": false
+        },
+        "lines": [
+          1,
+          1
+        ],
+        "tries": 1,
+        "resends": 0
+      },
+      "providerMessageId": "<msg-1>",
+      "laterProviderMessageIds": null
+    }
+  ],
+  "offers": [],
+  "resultSets": [],
+  "made": [],
+  "reactions": [],
+  "ledger": [
+    {
+      "call": "require",
+      "type": "send.proactive",
+      "effectClass": "irreversible",
+      "reasonCode": "result",
+      "dedupeKey": "send.proactive:result:<root>"
+    }
+  ],
+  "asked": [
+    "complete system/fan-in-compose",
+    "decide question/fan-in.says-unavailable"
+  ],
+  "secondLook": {
+    "notQueued": [
+      "second_look.skipped feature_off"
+    ]
+  },
+  "failures": []
+}

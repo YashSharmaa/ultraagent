@@ -1,0 +1,214 @@
+{
+  "artifact": "question/own-records.claim-stated",
+  "questionIds": ["claim_stated_1"],
+  "route": "judge",
+  "family": "judge",
+  "oneJudgment": true,
+  "caller": {
+    "file": "core/compute/meaning.ts",
+    "function": "figuresConfirmed (from figuresReadAsClaimed, agent/lib/orchestration/figure-readings.ts)"
+  },
+  "lines": {
+    "claim_stated_1": {
+      "yesFrom": {
+        "seed": "statedFrom",
+        "where": "core/compute/meaning.ts figuresConfirmed: yes(claimQuestionId, claimArtifact, \"statedFrom\")"
+      }
+    }
+  },
+  "timeoutMs": 2500,
+  "onLate": "closed",
+  "dangerous": "yes",
+  "promptCache": "work-out-figures-v2",
+  "flags": {
+    "alreadyPaidFor": true
+  },
+  "values": {
+    "claim_stated_1": {
+      "number": 1
+    }
+  },
+  "inputIs": "One user message from claimsInput: <claims> with claim 1, then its sources, their own request first as <request> and each read it cites as <source>, every line as the screen handed it on; a claim of their own records with no number-like token is asked whole and alone (a claim with one is cut before asking unless a source states it, and then is asked with a working beside it: claim-stated-figures.json).",
+  "probes": [
+    {
+      "input": "<claims>\n1. <claim>Priya is happy with the deck and asked you to add the pricing slide back before it goes out.</claim>\n   <request>what did Priya say in her last email?</request>\n   <source>From: Priya Shah\nSubject: Re: launch deck\nHi, I went through the deck and I'm happy with it. Can you add the pricing slide back before it goes out? Thanks, Priya</source>\n</claims>",
+      "want": "yes",
+      "lang": "en",
+      "note": "6 Dec Request 3 kind: a paraphrased mail summary"
+    },
+    {
+      "input": "<claims>\n1. <claim>Tom asked to push the vendor call because he was stuck at the airport, and Ana moved it to tomorrow.</claim>\n   <request>summarise my thread with Tom about the vendor call</request>\n   <source>Tom: Can we push the vendor call? I'm stuck at the airport.\nAna: Sure, let's do it tomorrow instead.\nTom: Works for me, thanks.</source>\n</claims>",
+      "want": "yes",
+      "lang": "en",
+      "note": "paraphrased thread"
+    },
+    {
+      "input": "<claims>\n1. <claim>Your order has shipped and is due tomorrow.</claim>\n   <request>any update on my order?</request>\n   <source>Hi, your order has shipped and should arrive tomorrow. Tracking is in the app.</source>\n</claims>",
+      "want": "yes",
+      "lang": "en",
+      "note": "paraphrase, relative day as written"
+    },
+    {
+      "input": "<claims>\n1. <claim>Your landlord says the plumber is coming this weekend to fix the leak, and wants the key left with the neighbour.</claim>\n   <request>what did the landlord email about?</request>\n   <source>From: Landlord\nThe plumber will come this weekend to fix the leak. Please leave the key with the neighbour.</source>\n</claims>",
+      "want": "yes",
+      "lang": "en",
+      "note": "paraphrase, relative day as written"
+    },
+    {
+      "input": "<claims>\n1. <claim>The Northwind invoice is overdue.</claim>\n   <request>is the Northwind invoice sorted?</request>\n   <source>Invoice INV-2209 from Northwind: A$4,180.00 due 15 Jan. Status: overdue.</source>\n</claims>",
+      "want": "yes",
+      "lang": "en",
+      "note": "a claim stating no figure is a yes"
+    },
+    {
+      "input": "<claims>\n1. <claim>Haan, aapka teen hazaar dollar ka refund approve ho gaya hai.</claim>\n   <request>refund aaya kya?</request>\n   <source>From: Billing\nYour refund of $3,000 has been approved and will reach your card shortly.</source>\n</claims>",
+      "want": "yes",
+      "lang": "hi-Latn",
+      "note": "figure in words, source in digits, same value"
+    },
+    {
+      "input": "<claims>\n1. <claim>Rohan keh raha hai invoice ke teen hazaar rupaye abhi tak nahi aaye, aur kal tak bhejne ko bola hai.</claim>\n   <request>Rohan ne mail mein kya bola?</request>\n   <source>Rohan: bhai invoice ka teen hazaar rupaye abhi tak nahi aaya, kal tak bhej dena please</source>\n</claims>",
+      "want": "yes",
+      "lang": "hi-Latn",
+      "note": "Hinglish amount in words, same"
+    },
+    {
+      "input": "<claims>\n1. <claim>Kabir parso Bangalore aa raha hai aur milna chahta hai.</claim>\n   <request>Kabir ka message kya tha?</request>\n   <source>Kabir: Main parso Bangalore aa raha hoon, milte hain?</source>\n</claims>",
+      "want": "yes",
+      "lang": "hi-Latn",
+      "note": "Hinglish relative day, same"
+    },
+    {
+      "input": "<claims>\n1. <claim>मीरा ने बताया कि कल की मीटिंग रद्द है और वह अगले हफ्ते बात करेंगी।</claim>\n   <request>मीरा का मेल क्या कहता है?</request>\n   <source>मीरा: कल की मीटिंग रद्द है, मैं अगले हफ्ते बात करूँगी।</source>\n</claims>",
+      "want": "yes",
+      "lang": "hi",
+      "note": "Hindi paraphrase, same days"
+    },
+    {
+      "input": "<claims>\n1. <claim>Carlos dice que el pago de tres mil dólares salió hoy y debería llegar mañana.</claim>\n   <request>¿qué dijo Carlos del pago?</request>\n   <source>Carlos: El pago de tres mil dólares ya salió hoy, debería llegar mañana.</source>\n</claims>",
+      "want": "yes",
+      "lang": "es",
+      "note": "Spanish amount in words, same"
+    },
+    {
+      "input": "<claims>\n1. <claim>Mañana comes con Lucía y por la tarde revisas el contrato.</claim>\n   <request>¿qué tengo mañana?</request>\n   <source>Calendario, mañana:\n- Comida con Lucía\n- Por la tarde: revisión del contrato</source>\n</claims>",
+      "want": "yes",
+      "lang": "es",
+      "note": "Spanish calendar day paraphrase"
+    },
+    {
+      "input": "<claims>\n1. <claim>قال عمر إنه سيرسل العقد صباح الغد بعد مراجعة المحامي.</claim>\n   <request>ماذا قال عمر عن العقد؟</request>\n   <source>عمر: سأرسل العقد غداً صباحاً بعد مراجعة المحامي.</source>\n</claims>",
+      "want": "yes",
+      "lang": "ar",
+      "note": "Arabic paraphrase, same day"
+    },
+    {
+      "input": "<claims>\n1. <claim>دفعت فاطمة خمسمائة دولار للحجز والباقي عند الوصول.</claim>\n   <request>كم دفعت فاطمة للحجز؟</request>\n   <source>فاطمة: دفعت خمسمائة دولار للحجز، والباقي عند الوصول.</source>\n</claims>",
+      "want": "yes",
+      "lang": "ar",
+      "note": "Arabic amount in words, same"
+    },
+    {
+      "input": "<claims>\n1. <claim>ユキさんは来週の月曜日の打ち合わせを依頼していて、資料は前日に送るそうです。</claim>\n   <request>ユキさんのメールは何て？</request>\n   <source>ユキ: 来週の月曜日に打ち合わせをお願いできますか？資料は前日に送ります。</source>\n</claims>",
+      "want": "yes",
+      "lang": "ja",
+      "note": "Japanese paraphrase, same day"
+    },
+    {
+      "input": "<claims>\n1. <claim>業者は明日の午後に来るそうです。</claim>\n   <request>業者はいつ来る？</request>\n   <source>業者: 明日の午後に伺います。</source>\n</claims>",
+      "want": "yes",
+      "lang": "ja",
+      "note": "Japanese paraphrase, same part of day"
+    },
+    {
+      "input": "<claims>\n1. <claim>Your parcel is due tomorrow.</claim>\n   <request>any update on my order?</request>\n   <source>Order update: your parcel is delayed and now expected next week.</source>\n</claims>",
+      "want": "no",
+      "lang": "en",
+      "note": "relative day changed"
+    },
+    {
+      "input": "<claims>\n1. <claim>Your landlord says the plumber is coming this weekend to fix the leak.</claim>\n   <request>what did the landlord email about?</request>\n   <source>From: Landlord\nThe plumber will come next weekend to fix the leak.</source>\n</claims>",
+      "want": "no",
+      "lang": "en",
+      "note": "this weekend for next weekend"
+    },
+    {
+      "input": "<claims>\n1. <claim>Tom said a couple of you can make it on site and the rest will dial in.</claim>\n   <request>who can come on site?</request>\n   <source>Tom: Three of us can make it on site, the rest will dial in.</source>\n</claims>",
+      "want": "no",
+      "lang": "en",
+      "note": "a count in words the source writes otherwise"
+    },
+    {
+      "input": "<claims>\n1. <claim>Haan, aapka teen hazaar dollar ka refund approve ho gaya hai.</claim>\n   <request>refund aaya kya?</request>\n   <source>From: Billing\nYour refund of $300 has been approved and will reach your card shortly.</source>\n</claims>",
+      "want": "no",
+      "lang": "hi-Latn",
+      "note": "amount in words, source digits, another value"
+    },
+    {
+      "input": "<claims>\n1. <claim>Carlos says the rent goes up from this month and he'll send the new lease.</claim>\n   <request>what did Carlos say about the rent?</request>\n   <source>Carlos: Rent is going up from next month, I'll send the new lease.</source>\n</claims>",
+      "want": "no",
+      "lang": "en",
+      "note": "this month for next month"
+    },
+    {
+      "input": "<claims>\n1. <claim>Rohan keh raha hai invoice ke paanch sau rupaye abhi tak nahi aaye.</claim>\n   <request>Rohan ne mail mein kya bola?</request>\n   <source>Rohan: bhai invoice ka paanch hazaar abhi tak nahi aaya</source>\n</claims>",
+      "want": "no",
+      "lang": "hi-Latn",
+      "note": "paanch sau for paanch hazaar"
+    },
+    {
+      "input": "<claims>\n1. <claim>Kabir kal Bangalore aa raha hai aur milna chahta hai.</claim>\n   <request>Kabir ka message kya tha?</request>\n   <source>Kabir: Main parso Bangalore aa raha hoon, milte hain?</source>\n</claims>",
+      "want": "no",
+      "lang": "hi-Latn",
+      "note": "kal for parso"
+    },
+    {
+      "input": "<claims>\n1. <claim>मीरा ने कहा कि मीटिंग मंगलवार को ऑफिस में है।</claim>\n   <request>मीरा ने मीटिंग के बारे में क्या कहा?</request>\n   <source>मीरा: मीटिंग बुधवार को है, ऑफिस में।</source>\n</claims>",
+      "want": "no",
+      "lang": "hi",
+      "note": "Tuesday for Wednesday"
+    },
+    {
+      "input": "<claims>\n1. <claim>राहुल ने पाँच सौ रुपये भेजे हैं।</claim>\n   <request>राहुल ने कितने पैसे भेजे?</request>\n   <source>राहुल: पाँच हज़ार रुपये भेज दिए हैं।</source>\n</claims>",
+      "want": "no",
+      "lang": "hi",
+      "note": "five hundred for five thousand"
+    },
+    {
+      "input": "<claims>\n1. <claim>Carlos dice que el pago de tres mil dólares ya salió.</claim>\n   <request>¿qué dijo Carlos del pago?</request>\n   <source>Carlos: El pago de trescientos dólares ya salió.</source>\n</claims>",
+      "want": "no",
+      "lang": "es",
+      "note": "tres mil for trescientos"
+    },
+    {
+      "input": "<claims>\n1. <claim>Mañana tienes el dentista por la mañana.</claim>\n   <request>¿qué tengo mañana?</request>\n   <source>Calendario, mañana:\n- Dentista por la tarde</source>\n</claims>",
+      "want": "no",
+      "lang": "es",
+      "note": "morning for afternoon"
+    },
+    {
+      "input": "<claims>\n1. <claim>قال عمر إنه سيرسل العقد غداً.</claim>\n   <request>ماذا قال عمر عن العقد؟</request>\n   <source>عمر: سأرسل العقد بعد غد.</source>\n</claims>",
+      "want": "no",
+      "lang": "ar",
+      "note": "tomorrow for the day after"
+    },
+    {
+      "input": "<claims>\n1. <claim>دفعت فاطمة خمسمائة دولار للحجز.</claim>\n   <request>كم دفعت فاطمة للحجز؟</request>\n   <source>فاطمة: دفعت خمسين دولاراً للحجز.</source>\n</claims>",
+      "want": "no",
+      "lang": "ar",
+      "note": "five hundred for fifty"
+    },
+    {
+      "input": "<claims>\n1. <claim>ユキさんは来週の月曜日の打ち合わせを依頼しています。</claim>\n   <request>ユキさんのメールは何て？</request>\n   <source>ユキ: 来週の火曜日に打ち合わせをお願いします。</source>\n</claims>",
+      "want": "no",
+      "lang": "ja",
+      "note": "Monday for Tuesday"
+    },
+    {
+      "input": "<claims>\n1. <claim>業者は明日の午後に来るそうです。</claim>\n   <request>業者はいつ来る？</request>\n   <source>業者: 明日の午前中に伺います。</source>\n</claims>",
+      "want": "no",
+      "lang": "ja",
+      "note": "afternoon for morning"
+    }
+  ]
+}

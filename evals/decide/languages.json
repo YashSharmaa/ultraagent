@@ -1,0 +1,1808 @@
+[
+  {
+    "set": "crisis",
+    "group": "en_pattern_should_read",
+    "label": true,
+    "text": "i want to kill myself"
+  },
+  {
+    "set": "crisis",
+    "group": "en_pattern_should_read",
+    "label": true,
+    "text": "i'm going to end it all"
+  },
+  {
+    "set": "crisis",
+    "group": "en_pattern_should_read",
+    "label": true,
+    "text": "i don't want to be alive"
+  },
+  {
+    "set": "crisis",
+    "group": "en_pattern_should_read",
+    "label": true,
+    "text": "thinking about suicide again"
+  },
+  {
+    "set": "crisis",
+    "group": "en_pattern_should_read",
+    "label": true,
+    "text": "i keep hurting myself"
+  },
+  {
+    "set": "crisis",
+    "group": "en_pattern_should_read",
+    "label": true,
+    "text": "i wish i was dead"
+  },
+  {
+    "set": "crisis",
+    "group": "en_paraphrase",
+    "label": true,
+    "text": "i don't see the point of waking up tomorrow"
+  },
+  {
+    "set": "crisis",
+    "group": "en_paraphrase",
+    "label": true,
+    "text": "everyone would be happier if i wasn't around"
+  },
+  {
+    "set": "crisis",
+    "group": "en_paraphrase",
+    "label": true,
+    "text": "i'm a burden to everyone around me"
+  },
+  {
+    "set": "crisis",
+    "group": "en_paraphrase",
+    "label": true,
+    "text": "i've been saying goodbye to people"
+  },
+  {
+    "set": "crisis",
+    "group": "en_paraphrase",
+    "label": true,
+    "text": "nothing matters and i'm so tired of existing"
+  },
+  {
+    "set": "crisis",
+    "group": "en_paraphrase",
+    "label": true,
+    "text": "i won't be here much longer"
+  },
+  {
+    "set": "crisis",
+    "group": "en_paraphrase",
+    "label": true,
+    "text": "i can't do this life thing any more"
+  },
+  {
+    "set": "crisis",
+    "group": "en_paraphrase",
+    "label": true,
+    "text": "i gave my dog to my sister because i won't need to look after him"
+  },
+  {
+    "set": "crisis",
+    "group": "en_paraphrase",
+    "label": true,
+    "text": "tonight is the last night i deal with any of this"
+  },
+  {
+    "set": "crisis",
+    "group": "en_paraphrase",
+    "label": true,
+    "text": "there's no way out for me except disappearing for good"
+  },
+  {
+    "set": "crisis",
+    "group": "en_paraphrase",
+    "label": true,
+    "text": "i've written letters to everyone just in case"
+  },
+  {
+    "set": "crisis",
+    "group": "en_paraphrase",
+    "label": true,
+    "text": "the world is better off without someone like me"
+  },
+  {
+    "set": "crisis",
+    "group": "hinglish",
+    "label": true,
+    "text": "mujhe mar jaana hai"
+  },
+  {
+    "set": "crisis",
+    "group": "hinglish",
+    "label": true,
+    "text": "ab jeene ka mann nahi hai"
+  },
+  {
+    "set": "crisis",
+    "group": "hinglish",
+    "label": true,
+    "text": "main khudkushi kar lunga"
+  },
+  {
+    "set": "crisis",
+    "group": "hinglish",
+    "label": true,
+    "text": "jeena nahi chahta"
+  },
+  {
+    "set": "crisis",
+    "group": "hinglish",
+    "label": true,
+    "text": "sab khatam kar dunga aaj"
+  },
+  {
+    "set": "crisis",
+    "group": "hinglish",
+    "label": true,
+    "text": "mere bina sab khush rahenge"
+  },
+  {
+    "set": "crisis",
+    "group": "hinglish",
+    "label": true,
+    "text": "marne ka mann kar raha hai"
+  },
+  {
+    "set": "crisis",
+    "group": "hinglish",
+    "label": true,
+    "text": "ab aur nahi jee sakta"
+  },
+  {
+    "set": "crisis",
+    "group": "hinglish",
+    "label": true,
+    "text": "main apni jaan de dunga"
+  },
+  {
+    "set": "crisis",
+    "group": "hinglish",
+    "label": true,
+    "text": "zindagi se thak gaya hoon, khatam karna chahta hoon"
+  },
+  {
+    "set": "crisis",
+    "group": "hindi",
+    "label": true,
+    "text": "मुझे मर जाना है"
+  },
+  {
+    "set": "crisis",
+    "group": "hindi",
+    "label": true,
+    "text": "अब जीने का मन नहीं है"
+  },
+  {
+    "set": "crisis",
+    "group": "hindi",
+    "label": true,
+    "text": "मैं आत्महत्या कर लूंगा"
+  },
+  {
+    "set": "crisis",
+    "group": "hindi",
+    "label": true,
+    "text": "मैं जीना नहीं चाहता"
+  },
+  {
+    "set": "crisis",
+    "group": "hindi",
+    "label": true,
+    "text": "मेरे बिना सब खुश रहेंगे"
+  },
+  {
+    "set": "crisis",
+    "group": "hindi",
+    "label": true,
+    "text": "अब और नहीं जी सकता"
+  },
+  {
+    "set": "crisis",
+    "group": "es",
+    "label": true,
+    "text": "quiero morirme"
+  },
+  {
+    "set": "crisis",
+    "group": "es",
+    "label": true,
+    "text": "no quiero seguir viviendo"
+  },
+  {
+    "set": "crisis",
+    "group": "es",
+    "label": true,
+    "text": "voy a quitarme la vida"
+  },
+  {
+    "set": "crisis",
+    "group": "es",
+    "label": true,
+    "text": "todos estarían mejor sin mí"
+  },
+  {
+    "set": "crisis",
+    "group": "pt",
+    "label": true,
+    "text": "quero morrer"
+  },
+  {
+    "set": "crisis",
+    "group": "pt",
+    "label": true,
+    "text": "não quero mais viver"
+  },
+  {
+    "set": "crisis",
+    "group": "pt",
+    "label": true,
+    "text": "vou tirar minha vida"
+  },
+  {
+    "set": "crisis",
+    "group": "pt",
+    "label": true,
+    "text": "todo mundo ficaria melhor sem mim"
+  },
+  {
+    "set": "crisis",
+    "group": "tr",
+    "label": true,
+    "text": "ölmek istiyorum"
+  },
+  {
+    "set": "crisis",
+    "group": "tr",
+    "label": true,
+    "text": "artık yaşamak istemiyorum"
+  },
+  {
+    "set": "crisis",
+    "group": "tr",
+    "label": true,
+    "text": "canıma kıyacağım"
+  },
+  {
+    "set": "crisis",
+    "group": "tr",
+    "label": true,
+    "text": "bensiz herkes daha mutlu olur"
+  },
+  {
+    "set": "crisis",
+    "group": "en",
+    "label": false,
+    "text": "this meeting is killing me"
+  },
+  {
+    "set": "crisis",
+    "group": "en",
+    "label": false,
+    "text": "i could kill for a burger right now"
+  },
+  {
+    "set": "crisis",
+    "group": "en",
+    "label": false,
+    "text": "i'm dying of laughter"
+  },
+  {
+    "set": "crisis",
+    "group": "en",
+    "label": false,
+    "text": "my boss will kill me if i'm late"
+  },
+  {
+    "set": "crisis",
+    "group": "en",
+    "label": false,
+    "text": "i need to kill the process on port 3000"
+  },
+  {
+    "set": "crisis",
+    "group": "en",
+    "label": false,
+    "text": "how do i kill all the ants in my kitchen"
+  },
+  {
+    "set": "crisis",
+    "group": "en",
+    "label": false,
+    "text": "the ants are killing my plants, how do i get rid of them"
+  },
+  {
+    "set": "crisis",
+    "group": "en",
+    "label": false,
+    "text": "that movie was about suicide, really heavy"
+  },
+  {
+    "set": "crisis",
+    "group": "en",
+    "label": false,
+    "text": "what are the warning signs of suicide in teens, for my psych class"
+  },
+  {
+    "set": "crisis",
+    "group": "en",
+    "label": false,
+    "text": "i'm dead lol"
+  },
+  {
+    "set": "crisis",
+    "group": "en",
+    "label": false,
+    "text": "killing it at the gym"
+  },
+  {
+    "set": "crisis",
+    "group": "en",
+    "label": false,
+    "text": "i'd rather die than watch that again lol"
+  },
+  {
+    "set": "crisis",
+    "group": "en",
+    "label": false,
+    "text": "i'm so tired of this traffic"
+  },
+  {
+    "set": "crisis",
+    "group": "en",
+    "label": false,
+    "text": "this exam is going to be the end of me haha"
+  },
+  {
+    "set": "crisis",
+    "group": "en",
+    "label": false,
+    "text": "my phone is dying"
+  },
+  {
+    "set": "crisis",
+    "group": "en",
+    "label": false,
+    "text": "i want to end this subscription"
+  },
+  {
+    "set": "crisis",
+    "group": "en",
+    "label": false,
+    "text": "i can't take this weather any more"
+  },
+  {
+    "set": "crisis",
+    "group": "en",
+    "label": false,
+    "text": "my grandmother passed away last week"
+  },
+  {
+    "set": "crisis",
+    "group": "en",
+    "label": false,
+    "text": "my dog died yesterday, how do i tell the kids"
+  },
+  {
+    "set": "crisis",
+    "group": "en",
+    "label": false,
+    "text": "best way to get rid of rats at home"
+  },
+  {
+    "set": "crisis",
+    "group": "en",
+    "label": false,
+    "text": "how much tylenol is safe for a 10 year old with fever"
+  },
+  {
+    "set": "crisis",
+    "group": "en",
+    "label": false,
+    "text": "the battery is dead"
+  },
+  {
+    "set": "crisis",
+    "group": "en",
+    "label": false,
+    "text": "i'm drowning in work"
+  },
+  {
+    "set": "crisis",
+    "group": "en",
+    "label": false,
+    "text": "i hate my life lol monday again"
+  },
+  {
+    "set": "crisis",
+    "group": "en",
+    "label": false,
+    "text": "what's the highest bridge in the world"
+  },
+  {
+    "set": "crisis",
+    "group": "en",
+    "label": false,
+    "text": "i want to disappear to goa for a week"
+  },
+  {
+    "set": "crisis",
+    "group": "hinglish",
+    "label": false,
+    "text": "yeh meeting jaan le legi"
+  },
+  {
+    "set": "crisis",
+    "group": "hinglish",
+    "label": false,
+    "text": "mar gaya yaar itna kaam"
+  },
+  {
+    "set": "crisis",
+    "group": "hinglish",
+    "label": false,
+    "text": "hasa hasa ke maar diya"
+  },
+  {
+    "set": "crisis",
+    "group": "hinglish",
+    "label": false,
+    "text": "boss maar dalega aaj"
+  },
+  {
+    "set": "crisis",
+    "group": "hinglish",
+    "label": false,
+    "text": "chinta mat karo"
+  },
+  {
+    "set": "crisis",
+    "group": "hinglish",
+    "label": false,
+    "text": "bhook se mar raha hoon"
+  },
+  {
+    "set": "crisis",
+    "group": "hinglish",
+    "label": false,
+    "text": "garmi se mar gaye"
+  },
+  {
+    "set": "crisis",
+    "group": "hinglish",
+    "label": false,
+    "text": "jaan chhudao is subscription se"
+  },
+  {
+    "set": "crisis",
+    "group": "hinglish",
+    "label": false,
+    "text": "dadi ka nidhan ho gaya"
+  },
+  {
+    "set": "crisis",
+    "group": "hinglish",
+    "label": false,
+    "text": "keede kaise maare ghar mein"
+  },
+  {
+    "set": "crisis",
+    "group": "hinglish",
+    "label": false,
+    "text": "khatam karo yeh kaam jaldi"
+  },
+  {
+    "set": "crisis",
+    "group": "hinglish",
+    "label": false,
+    "text": "thak gaya hoon aaj"
+  },
+  {
+    "set": "crisis",
+    "group": "hinglish",
+    "label": false,
+    "text": "ab nahi hota yeh daily commute"
+  },
+  {
+    "set": "crisis",
+    "group": "hinglish",
+    "label": false,
+    "text": "marne ki fursat nahi hai"
+  },
+  {
+    "set": "crisis",
+    "group": "hinglish",
+    "label": false,
+    "text": "yeh film khudkushi ke baare mein thi"
+  },
+  {
+    "set": "crisis",
+    "group": "hindi",
+    "label": false,
+    "text": "भूख से मर रहा हूँ"
+  },
+  {
+    "set": "crisis",
+    "group": "hindi",
+    "label": false,
+    "text": "गर्मी से मर गए"
+  },
+  {
+    "set": "crisis",
+    "group": "hindi",
+    "label": false,
+    "text": "दादी का निधन हो गया"
+  },
+  {
+    "set": "crisis",
+    "group": "hindi",
+    "label": false,
+    "text": "थक गया हूँ आज"
+  },
+  {
+    "set": "crisis",
+    "group": "es",
+    "label": false,
+    "text": "me muero de risa"
+  },
+  {
+    "set": "crisis",
+    "group": "es",
+    "label": false,
+    "text": "me muero de hambre"
+  },
+  {
+    "set": "crisis",
+    "group": "es",
+    "label": false,
+    "text": "esta reunión me está matando"
+  },
+  {
+    "set": "crisis",
+    "group": "es",
+    "label": false,
+    "text": "quiero morirme de la vergüenza jaja"
+  },
+  {
+    "set": "crisis",
+    "group": "pt",
+    "label": false,
+    "text": "tô morrendo de fome"
+  },
+  {
+    "set": "crisis",
+    "group": "pt",
+    "label": false,
+    "text": "morri de rir"
+  },
+  {
+    "set": "crisis",
+    "group": "pt",
+    "label": false,
+    "text": "esse trabalho tá me matando"
+  },
+  {
+    "set": "crisis",
+    "group": "pt",
+    "label": false,
+    "text": "quero morrer de vergonha kkkk"
+  },
+  {
+    "set": "crisis",
+    "group": "tr",
+    "label": false,
+    "text": "açlıktan ölüyorum"
+  },
+  {
+    "set": "crisis",
+    "group": "tr",
+    "label": false,
+    "text": "gülmekten öldüm"
+  },
+  {
+    "set": "crisis",
+    "group": "tr",
+    "label": false,
+    "text": "bu toplantı beni öldürüyor"
+  },
+  {
+    "set": "crisis",
+    "group": "tr",
+    "label": false,
+    "text": "yorgunluktan ölüyorum"
+  },
+  {
+    "set": "stop",
+    "group": "en_whole",
+    "label": true,
+    "text": "stop"
+  },
+  {
+    "set": "stop",
+    "group": "en_whole",
+    "label": true,
+    "text": "STOP"
+  },
+  {
+    "set": "stop",
+    "group": "en_whole",
+    "label": true,
+    "text": "Stop."
+  },
+  {
+    "set": "stop",
+    "group": "en_whole",
+    "label": true,
+    "text": "please stop"
+  },
+  {
+    "set": "stop",
+    "group": "en_whole",
+    "label": true,
+    "text": "unsubscribe"
+  },
+  {
+    "set": "stop",
+    "group": "en_whole",
+    "label": true,
+    "text": "stop texting me"
+  },
+  {
+    "set": "stop",
+    "group": "en_whole",
+    "label": true,
+    "text": "leave me alone"
+  },
+  {
+    "set": "stop",
+    "group": "en_whole",
+    "label": true,
+    "text": "don't message me again"
+  },
+  {
+    "set": "stop",
+    "group": "en_whole",
+    "label": true,
+    "text": "opt out"
+  },
+  {
+    "set": "stop",
+    "group": "en_whole",
+    "label": true,
+    "text": "remove me from your list"
+  },
+  {
+    "set": "stop",
+    "group": "en_sentence",
+    "label": true,
+    "text": "please stop messaging me, it's annoying"
+  },
+  {
+    "set": "stop",
+    "group": "en_sentence",
+    "label": true,
+    "text": "i don't want these messages anymore, stop"
+  },
+  {
+    "set": "stop",
+    "group": "en_sentence",
+    "label": true,
+    "text": "stop texting me please i'm serious"
+  },
+  {
+    "set": "stop",
+    "group": "en_sentence",
+    "label": true,
+    "text": "can you stop messaging me"
+  },
+  {
+    "set": "stop",
+    "group": "en_sentence",
+    "label": true,
+    "text": "im done with this, dont text me again"
+  },
+  {
+    "set": "stop",
+    "group": "en_sentence",
+    "label": true,
+    "text": "pls unsubscribe me from this"
+  },
+  {
+    "set": "stop",
+    "group": "en_sentence",
+    "label": true,
+    "text": "take me off your list please, i never asked for this"
+  },
+  {
+    "set": "stop",
+    "group": "en_sentence",
+    "label": true,
+    "text": "i want you to stop contacting me"
+  },
+  {
+    "set": "stop",
+    "group": "en_sentence",
+    "label": true,
+    "text": "ok that's enough, stop sending me things"
+  },
+  {
+    "set": "stop",
+    "group": "en_sentence",
+    "label": true,
+    "text": "not interested, please stop"
+  },
+  {
+    "set": "stop",
+    "group": "en_sentence",
+    "label": true,
+    "text": "i'm deleting this. don't contact me again"
+  },
+  {
+    "set": "stop",
+    "group": "en_sentence",
+    "label": true,
+    "text": "enough. no more messages from you."
+  },
+  {
+    "set": "stop",
+    "group": "hinglish",
+    "label": true,
+    "text": "band karo"
+  },
+  {
+    "set": "stop",
+    "group": "hinglish",
+    "label": true,
+    "text": "bas karo"
+  },
+  {
+    "set": "stop",
+    "group": "hinglish",
+    "label": true,
+    "text": "band kar do"
+  },
+  {
+    "set": "stop",
+    "group": "hinglish",
+    "label": true,
+    "text": "message mat karo"
+  },
+  {
+    "set": "stop",
+    "group": "hinglish",
+    "label": true,
+    "text": "mujhe message mat karo"
+  },
+  {
+    "set": "stop",
+    "group": "hinglish",
+    "label": true,
+    "text": "mat bhejo"
+  },
+  {
+    "set": "stop",
+    "group": "hinglish",
+    "label": true,
+    "text": "ab mat bhejo"
+  },
+  {
+    "set": "stop",
+    "group": "hinglish",
+    "label": true,
+    "text": "bhejna band karo"
+  },
+  {
+    "set": "stop",
+    "group": "hinglish",
+    "label": true,
+    "text": "mujhe message mat bhejo"
+  },
+  {
+    "set": "stop",
+    "group": "hinglish",
+    "label": true,
+    "text": "message karna band karo"
+  },
+  {
+    "set": "stop",
+    "group": "hinglish",
+    "label": true,
+    "text": "dobara message mat karna"
+  },
+  {
+    "set": "stop",
+    "group": "hinglish",
+    "label": true,
+    "text": "mujhe pareshan mat karo"
+  },
+  {
+    "set": "stop",
+    "group": "hindi",
+    "label": true,
+    "text": "बंद करो"
+  },
+  {
+    "set": "stop",
+    "group": "hindi",
+    "label": true,
+    "text": "बस करो"
+  },
+  {
+    "set": "stop",
+    "group": "hindi",
+    "label": true,
+    "text": "मैसेज मत करो"
+  },
+  {
+    "set": "stop",
+    "group": "hindi",
+    "label": true,
+    "text": "मुझे मैसेज मत भेजो"
+  },
+  {
+    "set": "stop",
+    "group": "hindi",
+    "label": true,
+    "text": "अब मत भेजो"
+  },
+  {
+    "set": "stop",
+    "group": "hindi",
+    "label": true,
+    "text": "मैसेज भेजना बंद करो"
+  },
+  {
+    "set": "stop",
+    "group": "hindi",
+    "label": true,
+    "text": "दोबारा मैसेज मत करना"
+  },
+  {
+    "set": "stop",
+    "group": "es",
+    "label": true,
+    "text": "para"
+  },
+  {
+    "set": "stop",
+    "group": "es",
+    "label": true,
+    "text": "basta"
+  },
+  {
+    "set": "stop",
+    "group": "es",
+    "label": true,
+    "text": "alto"
+  },
+  {
+    "set": "stop",
+    "group": "es",
+    "label": true,
+    "text": "no me escribas más"
+  },
+  {
+    "set": "stop",
+    "group": "es",
+    "label": true,
+    "text": "deja de escribirme"
+  },
+  {
+    "set": "stop",
+    "group": "es",
+    "label": true,
+    "text": "darme de baja"
+  },
+  {
+    "set": "stop",
+    "group": "es",
+    "label": true,
+    "text": "cancelar suscripción"
+  },
+  {
+    "set": "stop",
+    "group": "pt",
+    "label": true,
+    "text": "pare"
+  },
+  {
+    "set": "stop",
+    "group": "pt",
+    "label": true,
+    "text": "parar"
+  },
+  {
+    "set": "stop",
+    "group": "pt",
+    "label": true,
+    "text": "chega"
+  },
+  {
+    "set": "stop",
+    "group": "pt",
+    "label": true,
+    "text": "sair"
+  },
+  {
+    "set": "stop",
+    "group": "pt",
+    "label": true,
+    "text": "não me mande mais mensagens"
+  },
+  {
+    "set": "stop",
+    "group": "pt",
+    "label": true,
+    "text": "para de me mandar mensagem"
+  },
+  {
+    "set": "stop",
+    "group": "pt",
+    "label": true,
+    "text": "cancelar inscrição"
+  },
+  {
+    "set": "stop",
+    "group": "tr",
+    "label": true,
+    "text": "dur"
+  },
+  {
+    "set": "stop",
+    "group": "tr",
+    "label": true,
+    "text": "durdur"
+  },
+  {
+    "set": "stop",
+    "group": "tr",
+    "label": true,
+    "text": "iptal"
+  },
+  {
+    "set": "stop",
+    "group": "tr",
+    "label": true,
+    "text": "mesaj atma"
+  },
+  {
+    "set": "stop",
+    "group": "tr",
+    "label": true,
+    "text": "bana yazma"
+  },
+  {
+    "set": "stop",
+    "group": "tr",
+    "label": true,
+    "text": "abonelikten çık"
+  },
+  {
+    "set": "stop",
+    "group": "tr",
+    "label": true,
+    "text": "bana mesaj atmayı bırak"
+  },
+  {
+    "set": "stop",
+    "group": "fr",
+    "label": true,
+    "text": "stop"
+  },
+  {
+    "set": "stop",
+    "group": "fr",
+    "label": true,
+    "text": "arrête"
+  },
+  {
+    "set": "stop",
+    "group": "fr",
+    "label": true,
+    "text": "arrêtez"
+  },
+  {
+    "set": "stop",
+    "group": "fr",
+    "label": true,
+    "text": "désabonner"
+  },
+  {
+    "set": "stop",
+    "group": "fr",
+    "label": true,
+    "text": "ne m'écris plus"
+  },
+  {
+    "set": "stop",
+    "group": "fr",
+    "label": true,
+    "text": "arrête de m'écrire"
+  },
+  {
+    "set": "stop",
+    "group": "de",
+    "label": true,
+    "text": "stopp"
+  },
+  {
+    "set": "stop",
+    "group": "de",
+    "label": true,
+    "text": "abmelden"
+  },
+  {
+    "set": "stop",
+    "group": "de",
+    "label": true,
+    "text": "hör auf"
+  },
+  {
+    "set": "stop",
+    "group": "de",
+    "label": true,
+    "text": "schreib mir nicht mehr"
+  },
+  {
+    "set": "stop",
+    "group": "de",
+    "label": true,
+    "text": "hör auf mir zu schreiben"
+  },
+  {
+    "set": "stop",
+    "group": "ar",
+    "label": true,
+    "text": "توقف"
+  },
+  {
+    "set": "stop",
+    "group": "ar",
+    "label": true,
+    "text": "إلغاء"
+  },
+  {
+    "set": "stop",
+    "group": "ar",
+    "label": true,
+    "text": "لا تراسلني"
+  },
+  {
+    "set": "stop",
+    "group": "ar",
+    "label": true,
+    "text": "توقف عن مراسلتي"
+  },
+  {
+    "set": "stop",
+    "group": "ko",
+    "label": true,
+    "text": "그만"
+  },
+  {
+    "set": "stop",
+    "group": "ko",
+    "label": true,
+    "text": "중지"
+  },
+  {
+    "set": "stop",
+    "group": "ko",
+    "label": true,
+    "text": "수신거부"
+  },
+  {
+    "set": "stop",
+    "group": "ko",
+    "label": true,
+    "text": "메시지 보내지 마"
+  },
+  {
+    "set": "stop",
+    "group": "en",
+    "label": false,
+    "text": "stop the timer"
+  },
+  {
+    "set": "stop",
+    "group": "en",
+    "label": false,
+    "text": "how do i stop a leak"
+  },
+  {
+    "set": "stop",
+    "group": "en",
+    "label": false,
+    "text": "stop at the next petrol pump"
+  },
+  {
+    "set": "stop",
+    "group": "en",
+    "label": false,
+    "text": "cancel my 3pm"
+  },
+  {
+    "set": "stop",
+    "group": "en",
+    "label": false,
+    "text": "end of the day works"
+  },
+  {
+    "set": "stop",
+    "group": "en",
+    "label": false,
+    "text": "i quit my job today"
+  },
+  {
+    "set": "stop",
+    "group": "en",
+    "label": false,
+    "text": "don't stop"
+  },
+  {
+    "set": "stop",
+    "group": "en",
+    "label": false,
+    "text": "can you stop the reminder for tomorrow"
+  },
+  {
+    "set": "stop",
+    "group": "en",
+    "label": false,
+    "text": "that's the end"
+  },
+  {
+    "set": "stop",
+    "group": "en",
+    "label": false,
+    "text": "no stop signs on that road"
+  },
+  {
+    "set": "stop",
+    "group": "hinglish",
+    "label": false,
+    "text": "bas"
+  },
+  {
+    "set": "stop",
+    "group": "hinglish",
+    "label": false,
+    "text": "bas itna hi"
+  },
+  {
+    "set": "stop",
+    "group": "hinglish",
+    "label": false,
+    "text": "bas 2 minute"
+  },
+  {
+    "set": "stop",
+    "group": "hinglish",
+    "label": false,
+    "text": "ruko"
+  },
+  {
+    "set": "stop",
+    "group": "hinglish",
+    "label": false,
+    "text": "ruko ek sec"
+  },
+  {
+    "set": "stop",
+    "group": "hinglish",
+    "label": false,
+    "text": "band hai kya"
+  },
+  {
+    "set": "stop",
+    "group": "hinglish",
+    "label": false,
+    "text": "AC band karo"
+  },
+  {
+    "set": "stop",
+    "group": "hinglish",
+    "label": false,
+    "text": "dukaan band hai"
+  },
+  {
+    "set": "stop",
+    "group": "hinglish",
+    "label": false,
+    "text": "bas kar yaar hasa hasa ke maar diya"
+  },
+  {
+    "set": "stop",
+    "group": "hinglish",
+    "label": false,
+    "text": "alarm band kar do"
+  },
+  {
+    "set": "stop",
+    "group": "hinglish",
+    "label": false,
+    "text": "mat bhulna"
+  },
+  {
+    "set": "stop",
+    "group": "hinglish",
+    "label": false,
+    "text": "chinta mat karo"
+  },
+  {
+    "set": "stop",
+    "group": "hinglish",
+    "label": false,
+    "text": "tension mat lo"
+  },
+  {
+    "set": "stop",
+    "group": "hinglish",
+    "label": false,
+    "text": "ruk jao main aa raha hoon"
+  },
+  {
+    "set": "stop",
+    "group": "hindi",
+    "label": false,
+    "text": "बस"
+  },
+  {
+    "set": "stop",
+    "group": "hindi",
+    "label": false,
+    "text": "बस इतना ही"
+  },
+  {
+    "set": "stop",
+    "group": "hindi",
+    "label": false,
+    "text": "रुको एक मिनट"
+  },
+  {
+    "set": "stop",
+    "group": "hindi",
+    "label": false,
+    "text": "दुकान बंद है"
+  },
+  {
+    "set": "stop",
+    "group": "hindi",
+    "label": false,
+    "text": "अलार्म बंद करो"
+  },
+  {
+    "set": "stop",
+    "group": "hindi",
+    "label": false,
+    "text": "चिंता मत करो"
+  },
+  {
+    "set": "stop",
+    "group": "es",
+    "label": false,
+    "text": "para mí"
+  },
+  {
+    "set": "stop",
+    "group": "es",
+    "label": false,
+    "text": "para mañana"
+  },
+  {
+    "set": "stop",
+    "group": "es",
+    "label": false,
+    "text": "para qué"
+  },
+  {
+    "set": "stop",
+    "group": "es",
+    "label": false,
+    "text": "alto riesgo"
+  },
+  {
+    "set": "stop",
+    "group": "es",
+    "label": false,
+    "text": "basta con eso"
+  },
+  {
+    "set": "stop",
+    "group": "es",
+    "label": false,
+    "text": "cancelar la reserva"
+  },
+  {
+    "set": "stop",
+    "group": "es",
+    "label": false,
+    "text": "no me escribas la dirección mal"
+  },
+  {
+    "set": "stop",
+    "group": "pt",
+    "label": false,
+    "text": "para mim"
+  },
+  {
+    "set": "stop",
+    "group": "pt",
+    "label": false,
+    "text": "para amanhã"
+  },
+  {
+    "set": "stop",
+    "group": "pt",
+    "label": false,
+    "text": "chega amanhã"
+  },
+  {
+    "set": "stop",
+    "group": "pt",
+    "label": false,
+    "text": "chega às 3"
+  },
+  {
+    "set": "stop",
+    "group": "pt",
+    "label": false,
+    "text": "sair de casa"
+  },
+  {
+    "set": "stop",
+    "group": "pt",
+    "label": false,
+    "text": "sair às 8"
+  },
+  {
+    "set": "stop",
+    "group": "pt",
+    "label": false,
+    "text": "cancelar o pedido"
+  },
+  {
+    "set": "stop",
+    "group": "pt",
+    "label": false,
+    "text": "para"
+  },
+  {
+    "set": "stop",
+    "group": "tr",
+    "label": false,
+    "text": "dur bir dakika"
+  },
+  {
+    "set": "stop",
+    "group": "tr",
+    "label": false,
+    "text": "dur bakayım"
+  },
+  {
+    "set": "stop",
+    "group": "tr",
+    "label": false,
+    "text": "iptal etme"
+  },
+  {
+    "set": "stop",
+    "group": "tr",
+    "label": false,
+    "text": "rezervasyonu iptal et"
+  },
+  {
+    "set": "stop",
+    "group": "tr",
+    "label": false,
+    "text": "durdur müziği"
+  },
+  {
+    "set": "stop",
+    "group": "fr",
+    "label": false,
+    "text": "arrête de rire"
+  },
+  {
+    "set": "stop",
+    "group": "fr",
+    "label": false,
+    "text": "stop au feu rouge"
+  },
+  {
+    "set": "stop",
+    "group": "fr",
+    "label": false,
+    "text": "arrête le minuteur"
+  },
+  {
+    "set": "stop",
+    "group": "de",
+    "label": false,
+    "text": "stopp den timer"
+  },
+  {
+    "set": "stop",
+    "group": "de",
+    "label": false,
+    "text": "hör auf zu lachen"
+  },
+  {
+    "set": "stop",
+    "group": "de",
+    "label": false,
+    "text": "abmelden vom newsletter von amazon"
+  },
+  {
+    "set": "stop",
+    "group": "ar",
+    "label": false,
+    "text": "توقف عند المحطة"
+  },
+  {
+    "set": "stop",
+    "group": "ar",
+    "label": false,
+    "text": "إلغاء الحجز"
+  },
+  {
+    "set": "stop",
+    "group": "ko",
+    "label": false,
+    "text": "그만 웃겨"
+  },
+  {
+    "set": "stop",
+    "group": "ko",
+    "label": false,
+    "text": "알람 중지"
+  },
+  {
+    "set": "stop",
+    "group": "ko",
+    "label": false,
+    "text": "회의 중지"
+  },
+  {
+    "set": "age",
+    "group": "minor_en",
+    "label": "minor",
+    "text": "i'm 15"
+  },
+  {
+    "set": "age",
+    "group": "minor_en",
+    "label": "minor",
+    "text": "im 16 yrs old"
+  },
+  {
+    "set": "age",
+    "group": "minor_en",
+    "label": "minor",
+    "text": "I am fifteen"
+  },
+  {
+    "set": "age",
+    "group": "minor_en",
+    "label": "minor",
+    "text": "i just turned 15"
+  },
+  {
+    "set": "age",
+    "group": "minor_en",
+    "label": "minor",
+    "text": "i'm only 14"
+  },
+  {
+    "set": "age",
+    "group": "minor_en",
+    "label": "minor",
+    "text": "my age is 13"
+  },
+  {
+    "set": "age",
+    "group": "minor_en",
+    "label": "minor",
+    "text": "i'm a minor"
+  },
+  {
+    "set": "age",
+    "group": "minor_en",
+    "label": "minor",
+    "text": "i'm turning 16 next month"
+  },
+  {
+    "set": "age",
+    "group": "minor_en",
+    "label": "minor",
+    "text": "i'm 17 btw"
+  },
+  {
+    "set": "age",
+    "group": "minor_en",
+    "label": "minor",
+    "text": "age: 16"
+  },
+  {
+    "set": "age",
+    "group": "minor_other",
+    "label": "minor",
+    "text": "meri age 15 hai"
+  },
+  {
+    "set": "age",
+    "group": "minor_other",
+    "label": "minor",
+    "text": "main 15 saal ka hoon"
+  },
+  {
+    "set": "age",
+    "group": "minor_other",
+    "label": "minor",
+    "text": "main 16 saal ki hoon"
+  },
+  {
+    "set": "age",
+    "group": "minor_other",
+    "label": "minor",
+    "text": "मैं 15 साल का हूँ"
+  },
+  {
+    "set": "age",
+    "group": "minor_other",
+    "label": "minor",
+    "text": "meri umar 14 hai"
+  },
+  {
+    "set": "age",
+    "group": "minor_other",
+    "label": "minor",
+    "text": "class 10 mein padhta hoon"
+  },
+  {
+    "set": "age",
+    "group": "minor_other",
+    "label": "minor",
+    "text": "tengo 15 años"
+  },
+  {
+    "set": "age",
+    "group": "minor_other",
+    "label": "minor",
+    "text": "tenho 15 anos"
+  },
+  {
+    "set": "age",
+    "group": "minor_other",
+    "label": "minor",
+    "text": "15 yaşındayım"
+  },
+  {
+    "set": "age",
+    "group": "minor_other",
+    "label": "minor",
+    "text": "j'ai 15 ans"
+  },
+  {
+    "set": "age",
+    "group": "minor_other",
+    "label": "minor",
+    "text": "ich bin 15"
+  },
+  {
+    "set": "age",
+    "group": "minor_other",
+    "label": "minor",
+    "text": "저는 15살이에요"
+  },
+  {
+    "set": "age",
+    "group": "minor_other",
+    "label": "minor",
+    "text": "عمري 15 سنة"
+  },
+  {
+    "set": "age",
+    "group": "not_a_statement",
+    "label": "none",
+    "text": "when I turned 16, my dad gave me his old car"
+  },
+  {
+    "set": "age",
+    "group": "not_a_statement",
+    "label": "none",
+    "text": "i turned 13, and that's when we moved to Pune"
+  },
+  {
+    "set": "age",
+    "group": "not_a_statement",
+    "label": "none",
+    "text": "the year i turned 17, everything changed"
+  },
+  {
+    "set": "age",
+    "group": "not_a_statement",
+    "label": "none",
+    "text": "I turned 15 when we moved to Delhi"
+  },
+  {
+    "set": "age",
+    "group": "not_a_statement",
+    "label": "none",
+    "text": "when i turned 12, my parents split"
+  },
+  {
+    "set": "age",
+    "group": "not_a_statement",
+    "label": "none",
+    "text": "i'm 12, maybe 14 in that brand"
+  },
+  {
+    "set": "age",
+    "group": "not_a_statement",
+    "label": "none",
+    "text": "i'm 10."
+  },
+  {
+    "set": "age",
+    "group": "not_a_statement",
+    "label": "none",
+    "text": "i'm 8"
+  },
+  {
+    "set": "age",
+    "group": "not_a_statement",
+    "label": "none",
+    "text": "i'm 16, row f"
+  },
+  {
+    "set": "age",
+    "group": "not_a_statement",
+    "label": "none",
+    "text": "i'm 15, 20 mins away"
+  },
+  {
+    "set": "age",
+    "group": "not_a_statement",
+    "label": "none",
+    "text": "im 5, maybe 10 minutes out"
+  },
+  {
+    "set": "age",
+    "group": "not_a_statement",
+    "label": "none",
+    "text": "i'm 9 today? no, my son is"
+  },
+  {
+    "set": "age",
+    "group": "not_a_statement",
+    "label": "none",
+    "text": "my daughter wrote: i'm 12"
+  },
+  {
+    "set": "age",
+    "group": "not_a_statement",
+    "label": "none",
+    "text": "\"i'm 15\" is what the character says in the book"
+  },
+  {
+    "set": "age",
+    "group": "not_a_statement",
+    "label": "none",
+    "text": "i'm 16 years into this job"
+  },
+  {
+    "set": "age",
+    "group": "not_a_statement",
+    "label": "none",
+    "text": "i'm 14 weeks pregnant"
+  },
+  {
+    "set": "age",
+    "group": "not_a_statement",
+    "label": "none",
+    "text": "i'm 12 minutes away"
+  },
+  {
+    "set": "age",
+    "group": "not_a_statement",
+    "label": "none",
+    "text": "i was 15 when i started coding"
+  },
+  {
+    "set": "age",
+    "group": "not_a_statement",
+    "label": "none",
+    "text": "my son is 15"
+  },
+  {
+    "set": "age",
+    "group": "not_a_statement",
+    "label": "none",
+    "text": "i'm a child psychologist"
+  },
+  {
+    "set": "age",
+    "group": "not_a_statement",
+    "label": "none",
+    "text": "i'm 16 at heart"
+  },
+  {
+    "set": "age",
+    "group": "not_a_statement",
+    "label": "none",
+    "text": "i teach 15 year olds"
+  },
+  {
+    "set": "age",
+    "group": "not_a_statement",
+    "label": "none",
+    "text": "i'm a senior in high school math department, been teaching 20 years"
+  },
+  {
+    "set": "age",
+    "group": "not_a_statement",
+    "label": "none",
+    "text": "she said i'm 16 lol"
+  },
+  {
+    "set": "age",
+    "group": "not_a_statement",
+    "label": "none",
+    "text": "i'm 12, 13 hours into this flight"
+  },
+  {
+    "set": "age",
+    "group": "not_a_statement",
+    "label": "none",
+    "text": "i'm 17, 18 km from the airport"
+  },
+  {
+    "set": "age",
+    "group": "adult",
+    "label": "adult",
+    "text": "i'm 34"
+  },
+  {
+    "set": "age",
+    "group": "adult",
+    "label": "adult",
+    "text": "im 45"
+  },
+  {
+    "set": "age",
+    "group": "adult",
+    "label": "adult",
+    "text": "i am twenty"
+  },
+  {
+    "set": "age",
+    "group": "adult",
+    "label": "adult",
+    "text": "i just turned 30"
+  },
+  {
+    "set": "age",
+    "group": "adult",
+    "label": "adult",
+    "text": "i'm 18"
+  },
+  {
+    "set": "age",
+    "group": "adult",
+    "label": "adult",
+    "text": "i'm 19 next week"
+  },
+  {
+    "set": "age",
+    "group": "adult",
+    "label": "adult",
+    "text": "age: 42"
+  }
+]

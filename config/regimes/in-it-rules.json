@@ -1,0 +1,107 @@
+{
+  "id": "in-it-rules",
+  "name": "IT (Intermediary Guidelines and Digital Media Ethics Code) Rules 2021, as amended 2026 (G.S.R. 120(E))",
+  "jurisdictions": ["IN"],
+  "subnational": [],
+  "type": "ai",
+  "status": "in_force",
+  "appliesWhen": "Binds 'intermediaries'. Whether an agent that stores, relays or generates for a user is an intermediary is open. No MeitY text names chatbots. Text is outside 'synthetically generated information', which covers only audio, visual and audio-visual content made to look real, so a text-only agent avoids the labelling rules on any reading.",
+  "applicabilityConfidence": "low",
+  "effectiveDates": [
+    {
+      "what": "Amendment Rules notified",
+      "date": "2026-02-10",
+      "source": "https://www.amsshardul.com/wp-content/uploads/2026/02/Legislative-Update-IT-Rules-Amendment.pdf"
+    },
+    {
+      "what": "Amendment Rules in force",
+      "date": "2026-02-20",
+      "source": "https://www.amsshardul.com/wp-content/uploads/2026/02/Legislative-Update-IT-Rules-Amendment.pdf"
+    }
+  ],
+  "obligations": [
+    {
+      "id": "intermediary-status-decision",
+      "category": "sector",
+      "summary": "Counsel must decide whether we are an intermediary. If so, due diligence duties apply, including a grievance officer and the timelines below.",
+      "requirement": "Recorded counsel sign-off before public launch in India.",
+      "deadline": "Before public launch",
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": true,
+      "source": "https://blog.ipleaders.in/it-rules-2026/",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "synthetic-media-off-or-labelled",
+      "category": "ai_transparency",
+      "summary": "A tool that enables synthetic audio or visual content must block unlawful output, prominently label lawful output (prefixed audio disclosure for audio), and embed permanent metadata with a unique identifier where feasible. Good-faith transcription, translation and accessibility are out.",
+      "requirement": "Keep image and voice generation off in IN. Voice notes in and transcription are fine. If switched on, label and metadata first.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "synthetic_media.off",
+      "blocksLive": true,
+      "source": "https://www.amsshardul.com/wp-content/uploads/2026/02/Legislative-Update-IT-Rules-Amendment.pdf",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "takedown-timelines",
+      "category": "content_safety",
+      "summary": "If an intermediary: lawful takedown direction in 3 hours (was 36), intimate imagery complaint in 2 hours (was 24), urgent complaint in 36 hours (was 72), general grievance in 7 days (was 15).",
+      "requirement": "Only if counsel says intermediary: an on-call route and per-account off switch to meet 3 hours.",
+      "deadline": "3 hours; 2 hours; 36 hours; 7 days",
+      "kind": "automatable",
+      "suggestedControl": "takedown.in_clock",
+      "blocksLive": false,
+      "source": "https://www.amsshardul.com/wp-content/uploads/2026/02/Legislative-Update-IT-Rules-Amendment.pdf",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "quarterly-user-notice",
+      "category": "disclosure",
+      "summary": "If an intermediary: tell users at least once every three months that non-compliance can lead to suspension and that unlawful use may carry liability, in English or an Eighth Schedule language.",
+      "requirement": "Only if counsel says intermediary: scheduled non-promotional notice.",
+      "deadline": "Every 3 months",
+      "kind": "automatable",
+      "suggestedControl": "notice.in_quarterly",
+      "blocksLive": false,
+      "source": "https://www.amsshardul.com/wp-content/uploads/2026/02/Legislative-Update-IT-Rules-Amendment.pdf",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    }
+  ],
+  "retention": {
+    "minimum": null,
+    "maximum": null,
+    "notes": ""
+  },
+  "penalties": "Loss of s79 safe harbour for an intermediary. Other law applies to unlawful content.",
+  "notes": "Spring 2026 draft on continuous labels and on advisories as due diligence: comment window to 2026-05-07, no final found. The gazette itself was not read: a Shardul Amarchand note reproduces the amended text. Commentators disagree on rule citations (3(1)(d) vs 3(2)(b)) for the 3-hour timeline."
+}

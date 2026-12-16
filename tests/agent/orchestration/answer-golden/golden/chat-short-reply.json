@@ -1,0 +1,55 @@
+{
+  "wire": [
+    {
+      "to": "telegram",
+      "method": "POST",
+      "path": "/bot<token>/sendMessage",
+      "body": {
+        "chat_id": "<chat>",
+        "link_preview_options": {
+          "is_disabled": true
+        },
+        "text": "It closes at 5pm on Saturdays, and opens again at 9am on Sunday.",
+        "reply_parameters": {
+          "message_id": "<asked>",
+          "allow_sending_without_reply": true
+        }
+      },
+      "files": []
+    }
+  ],
+  "messages": [
+    {
+      "direction": "in",
+      "status": "received",
+      "idempotencyKey": null,
+      "body": "what time does the pharmacy on Wren Street close on saturdays",
+      "cutAt": null,
+      "offer": null,
+      "attempt": null,
+      "providerMessageId": "<asked>",
+      "laterProviderMessageIds": null
+    },
+    {
+      "direction": "out",
+      "status": "sent",
+      "idempotencyKey": "<turn>:reply:p",
+      "body": "It closes at 5pm on Saturdays, and opens again at 9am on Sunday.",
+      "cutAt": null,
+      "offer": null,
+      "attempt": null,
+      "providerMessageId": "<msg-1>",
+      "laterProviderMessageIds": null
+    }
+  ],
+  "offers": [],
+  "resultSets": [],
+  "made": [],
+  "reactions": [],
+  "ledger": [],
+  "asked": [],
+  "turn": {
+    "first_bubbles": "1"
+  },
+  "failures": []
+}

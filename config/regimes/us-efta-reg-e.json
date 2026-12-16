@@ -1,0 +1,115 @@
+{
+  "id": "us-efta-reg-e",
+  "name": "Electronic Fund Transfer Act, Regulation E, and Regulation Z unauthorized use",
+  "jurisdictions": ["US"],
+  "subnational": [],
+  "type": "payments",
+  "status": "in_force",
+  "appliesWhen": "These bind the user's bank or card issuer, and bind us directly only if we hold accounts, issue an access device or provide transfer services. They still shape the product: giving an agent a card or debit credential may make its purchases authorized, which removes the user's protection. No ruling or agency rule settles how this applies to AI agents.",
+  "applicabilityConfidence": "medium",
+  "effectiveDates": [],
+  "obligations": [
+    {
+      "id": "no-access-device-without-partner",
+      "category": "sector",
+      "summary": "A person providing transfer services who issues a debit card or other access device, with no agreement with the account holder's bank, is subject to all of Regulation E.",
+      "requirement": "We do not issue cards, tokens or wallets ourselves. Any such rail comes through a partner that carries the duty, such as Link. A test confirms no issuance adapter is enabled without a recorded contract.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "payments-partner-only",
+      "blocksLive": true,
+      "source": "https://www.law.cornell.edu/cfr/text/12/1005.14",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "exact-authority-record",
+      "category": "record_keeping",
+      "summary": "An unauthorized transfer needs a person without actual authority. It excludes someone the consumer furnished the access device to, unless the bank was told that authority ended. Regulation Z asks about actual, implied or apparent authority. So the record of what the user approved decides disputes.",
+      "requirement": "Every payment has an approval row naming price, payee, terms and time. A spend limit outside it is refused, not just warned. Export the row on request as dispute evidence.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "payments.approval-binding",
+      "blocksLive": true,
+      "source": "https://www.law.cornell.edu/cfr/text/12/1005.2",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "tell-users-about-liability",
+      "category": "disclosure",
+      "summary": "If a user saves a debit card with an agent, a bank could argue later purchases were authorized (commentary, no holding). Not telling the user risks a deception claim.",
+      "requirement": "Before a card is saved, a short plain notice says who is responsible if the agent buys the wrong thing, and what the bank may say. Counsel writes the wording.",
+      "deadline": null,
+      "kind": "document",
+      "suggestedControl": "vault-card-notice",
+      "blocksLive": true,
+      "source": "https://www.law.cornell.edu/cfr/text/12/1026.12",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "recurring-debit-written",
+      "category": "consent",
+      "summary": "A preauthorized recurring transfer from a consumer's account needs a signed or similarly authenticated writing, with a copy to the consumer.",
+      "requirement": "The agent does not set up recurring debits itself. It hands off to the merchant or bank page.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "paid-plan-gate",
+      "blocksLive": false,
+      "source": "https://www.law.cornell.edu/cfr/text/12/1005.10",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "unmet"
+      }
+    },
+    {
+      "id": "do-not-hold-funds",
+      "category": "registration",
+      "summary": "Accepting value and sending it on is money transmission, subject to FinCEN registration and state licences unless an exemption fits, such as a payment processor or funds integral to a sale. It turns on facts.",
+      "requirement": "We never hold or forward user money. Take rates are paid by merchants or partners. Counsel reviews any change.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": "payments-partner-only",
+      "blocksLive": true,
+      "source": "https://www.law.cornell.edu/cfr/text/31/1010.100",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    }
+  ],
+  "retention": {
+    "minimum": null,
+    "maximum": null,
+    "notes": "Regulation E record rules bind institutions. Keep our approval rows for the dispute window; period for counsel."
+  },
+  "penalties": "Civil liability under EFTA binds covered institutions. State money transmitter penalties were not checked.",
+  "notes": "Sources on agent liability are commentary only (search extracts from a banking law firm post and trade press). Visa 4.1.23.10, reported in pci-dss, makes the cardholder responsible for the agent, which points the same way. No CFPB issuance on agents was found. The firm post itself refused the connection, so it is not cited as read."
+}

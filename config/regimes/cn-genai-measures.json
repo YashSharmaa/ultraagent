@@ -1,0 +1,99 @@
+{
+  "id": "cn-genai-measures",
+  "name": "Interim Measures for Generative AI Services, with Labelling Measures and Anthropomorphic Interaction Measures",
+  "jurisdictions": ["CN"],
+  "subnational": [],
+  "type": "ai",
+  "status": "in_force",
+  "appliesWhen": "Applies to generative AI services offered to the public in mainland China (Art 2). Art 20: for services from outside China that do not comply, CAC tells bodies to take technical and other measures. A general agent that feels human could also touch the Anthropomorphic Measures, which exclude work assistants not involving sustained emotional interaction.",
+  "applicabilityConfidence": "high",
+  "effectiveDates": [
+    {
+      "what": "Generative AI Measures in force",
+      "date": "2023-08-15",
+      "source": "https://www.cac.gov.cn/2023-07/13/c_1690898327029107.htm"
+    },
+    {
+      "what": "Labelling Measures in force",
+      "date": "2025-09-01",
+      "source": "https://www.cac.gov.cn/2025-03/14/c_1743654684782215.htm"
+    },
+    {
+      "what": "Amended Cybersecurity Law in force, new AI article",
+      "date": "2026-01-01",
+      "source": "https://www.china-briefing.com/news/china-ai-regulation-2026-new-laws-rules/"
+    },
+    {
+      "what": "Anthropomorphic Measures in force",
+      "date": "2026-07-15",
+      "source": "https://www.cac.gov.cn/2026-04/10/c_1777558395078289.htm"
+    }
+  ],
+  "obligations": [
+    {
+      "id": "market-denied",
+      "category": "sector",
+      "summary": "OpenAI excludes China and told developers in June 2024 it would block unsupported-region API traffic from 2024-07-09. Telegram is blocked in China (general knowledge). Offering from abroad risks Art 20 technical measures.",
+      "requirement": "Keep CN in __deny__. iMessage can still reach a +86 phone from a +1 line, so the gate must refuse before any AI call. Do not advertise in Chinese to mainland users.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "gate.deny_market",
+      "blocksLive": true,
+      "source": "https://developers.openai.com/api/docs/supported-countries",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "automated",
+        "control": "gate.deny_market"
+      }
+    },
+    {
+      "id": "if-ever-served-filing",
+      "category": "registration",
+      "summary": "If ever served: Art 17 security assessment and algorithm filing for services with public opinion attributes, licences where law requires (Art 23), explicit and implicit AI labels (Labelling Measures Arts 4, 5).",
+      "requirement": "Separate PRC entity or licensed partner, domestic registered model, domestic data, domestic channels. ICP or value-added licence needed (general knowledge, for counsel).",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "https://www.cac.gov.cn/2023-07/13/c_1690898327029107.htm",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "if-ever-served-anthropomorphic",
+      "category": "ai_transparency",
+      "summary": "If caught by the Anthropomorphic Measures: remind users they are talking to AI (Art 18), a reminder after two hours of continuous use, minors' mode, no virtual partner for minors, safety assessment at launch and at 1M registered or 100,000 monthly active users (Art 22), algorithm filing (Art 26).",
+      "requirement": "Same design rule: assistant, not companion.",
+      "deadline": null,
+      "kind": "document",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "https://www.cac.gov.cn/2026-04/10/c_1777558395078289.htm",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "unmet"
+      }
+    }
+  ],
+  "retention": {
+    "minimum": null,
+    "maximum": null,
+    "notes": ""
+  },
+  "penalties": "Anthropomorphic Measures Art 30: warnings, suspension, fines RMB 10,000 to 100,000, and up to RMB 200,000 where life or health harm occurs. Amended Cybersecurity Law raises serious-violation fines to RMB 10M (China Briefing).",
+  "notes": "All CAC texts read in Chinese. May 2026 AI agents opinions plan an agent registration platform, a plan not a duty (China Briefing, 2026-10-24). AI Safety Governance Framework 3.0 (2026-09-14) is not binding."
+}

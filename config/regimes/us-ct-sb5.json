@@ -1,0 +1,110 @@
+{
+  "id": "us-ct-sb5",
+  "name": "Connecticut Public Act 26-15 (SB 5), sections 4 to 6, AI companions",
+  "jurisdictions": ["US"],
+  "subnational": ["US-CT"],
+  "type": "ai",
+  "status": "in_force",
+  "appliesWhen": "AI with a natural language interface giving adaptive, human-like responses that can sustain a relationship across interactions, used personally within the state. Excludes a chatbot used only for business operations, productivity, research, technical help, customer service, education or financial services and not marketed to consumers as a companion, narrow task tools whose main function is not mental health topics, and non-anthropomorphic health tools. MoFo reads it as broad. A general agent is not 'used only' for those (a reading).",
+  "applicabilityConfidence": "high",
+  "effectiveDates": [
+    {
+      "what": "[corrected] Section 1, written terms for paid AI subscriptions, effective",
+      "date": "2026-10-01",
+      "source": "https://www.cga.ct.gov/2026/ACT/PA/PDF/2026PA-00015-R00SB-00005-PA.PDF"
+    },
+    {
+      "what": "Sections 4 to 6 effective",
+      "date": "2027-01-01",
+      "source": "https://www.cga.ct.gov/2026/ACT/PA/PDF/2026PA-00015-R00SB-00005-PA.PDF"
+    }
+  ],
+  "obligations": [
+    {
+      "id": "notice-daily-and-3-hours",
+      "category": "ai_transparency",
+      "summary": "If a reasonable person could believe it is human: clear notice in static form visible throughout, or at the first interaction in any 24-hour period and at least once each 3 hours of continuous interaction (hourly under 18).",
+      "requirement": "Disclosure engine. Plain-text channels cannot show static notices, so use the timed form.",
+      "deadline": "2027-01-01",
+      "kind": "automatable",
+      "suggestedControl": "disclosure.engine",
+      "blocksLive": true,
+      "source": "https://www.cga.ct.gov/2026/ACT/PA/PDF/2026PA-00015-R00SB-00005-PA.PDF",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": false,
+      "inForceFrom": "2027-01-01",
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "automated",
+        "control": "disclosure.engine"
+      }
+    },
+    {
+      "id": "protocol-and-no-human-claim",
+      "category": "content_safety",
+      "summary": "Evidence-based protocol to detect expressions clearly indicating risk of suicide, self-harm or imminent violence, referring to 988 and then to services on repeat. Reasonable measures against claiming to be human, posted on the website.",
+      "requirement": "Crisis protocol with a repeat-referral step. Post it on /trust.",
+      "deadline": "2027-01-01",
+      "kind": "automatable",
+      "suggestedControl": "crisis-protocol",
+      "blocksLive": true,
+      "source": "https://www.cga.ct.gov/2026/ACT/PA/PDF/2026PA-00015-R00SB-00005-PA.PDF",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": false,
+      "inForceFrom": "2027-01-01",
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "automated",
+        "control": "crisis.protocol"
+      }
+    },
+    {
+      "id": "minors-reason-to-believe",
+      "category": "age",
+      "summary": "Duties attach where the operator knows or has reason to believe a user is under 18: no self-harm encouragement, no romantic or sexual interaction, no manipulative retention, and screen-time tools.",
+      "requirement": "Reason to believe is a lower bar than actual knowledge, so a minor signal must end the session.",
+      "deadline": "2027-01-01",
+      "kind": "automatable",
+      "suggestedControl": "age.gate_18_stop_on_signal",
+      "blocksLive": true,
+      "source": "https://www.cga.ct.gov/2026/ACT/PA/PDF/2026PA-00015-R00SB-00005-PA.PDF",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": false,
+      "inForceFrom": "2027-01-01",
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "automated",
+        "control": "age.stop_on_signal"
+      }
+    },
+    {
+      "id": "ai-subscription-written-terms",
+      "category": "disclosure",
+      "summary": "[corrected] Added. Public Act 26-15 s1, in force since 2026-10-01: a provider doing business in Connecticut may not start or renew a paid AI subscription, or collect a fee, unless it gave written notice of key terms, including usage limits and any discretion to limit or reduce access, and the consumer accepted in writing.",
+      "requirement": "Met while paid plans are off, tested by paid-plan-gate. When they open: the hosted checkout shows limits and discretion, stores the acceptance, and a renewal notice names any new limit. Counsel on whether a chat reply counts as written acceptance.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "paid-plan-gate",
+      "blocksLive": true,
+      "source": "https://www.cga.ct.gov/2026/ACT/PA/PDF/2026PA-00015-R00SB-00005-PA.PDF",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    }
+  ],
+  "retention": {
+    "minimum": null,
+    "maximum": null,
+    "notes": ""
+  },
+  "penalties": "Unfair or deceptive trade practice, enforced solely by the attorney general. No private right.",
+  "notes": "Read directly through an archive copy of the Public Act (the legislature's server refused the connection). The companion sections start 2027-01-01. [corrected] Other SB 5 sections start on other dates: s1 on paid AI subscriptions is in force from 2026-10-01 and is now listed here. Sections on frontier models (s2), employment tools (ss7 to 12) and providers over one million monthly users (s15) were not reviewed in depth and look out of reach at launch size (a reading)."
+}

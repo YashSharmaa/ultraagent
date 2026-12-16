@@ -1,0 +1,15 @@
+# The cell's log shipper, in a namespace of its own: it reads the nodes' log files, which Pod
+# Security allows only at `privileged`, so it stays apart from the stack's `baseline` namespace.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: agent-logs
+resources:
+  - fluent-bit.yaml
+generatorOptions:
+  labels:
+    app.kubernetes.io/part-of: agent
+    deploy-phase: base
+configMapGenerator:
+  - name: fluent-bit
+    files:
+      - fluent-bit.conf

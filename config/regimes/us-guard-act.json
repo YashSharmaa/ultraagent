@@ -1,0 +1,39 @@
+{
+  "id": "us-guard-act",
+  "name": "GUARD Act (S. 3062), proposed federal bar on minors using AI companions",
+  "jurisdictions": ["US"],
+  "subnational": [],
+  "type": "child_safety",
+  "status": "proposed",
+  "appliesWhen": "Would apply federally if enacted. Would bar minors from AI companions. Definition and age method text not read.",
+  "applicabilityConfidence": "low",
+  "effectiveDates": [],
+  "obligations": [
+    {
+      "id": "watch-guard-act",
+      "category": "age",
+      "summary": "Placed on the Senate calendar 2026-05-11 with no floor vote. People-First Chatbot Act and CHAT Act also not enacted.",
+      "requirement": "Track. No build needed beyond the age port.",
+      "deadline": null,
+      "kind": "document",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "https://astraea.law/insights/ai-companion-chatbot-laws-by-state",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "unmet"
+      }
+    }
+  ],
+  "retention": {
+    "minimum": null,
+    "maximum": null,
+    "notes": ""
+  },
+  "penalties": "None. Not law.",
+  "notes": "Federal preemption is being pushed by executive order and a non-binding framework, but no state law was preempted as of mid-2026. Plan on state laws applying."
+}

@@ -1,0 +1,158 @@
+# The cell's data: compose.yaml's `postgres` service, on a block volume in the cell's own region
+# (decision DK6). The same image, flags and limits: terse errors and no failing statement in the
+# log, since a refused row's DETAIL quotes the row (observability plan 3.11, A2), and room for every
+# process's pool under `max_connections`. A StatefulSet, so there is never a second copy writing to
+# the volume, and the volume outlives the pod and the claim (`do-block-storage-retain`). Its backup
+# is `backup.yaml`.
+apiVersion: v1
+kind: Service
+metadata:
+  name: postgres
+  namespace: agent
+  labels:
+    app.kubernetes.io/name: postgres
+    app.kubernetes.io/part-of: agent
+    deploy-phase: base
+spec:
+  clusterIP: None
+  selector:
+    app.kubernetes.io/name: postgres
+  ports:
+    - name: postgres
+      port: 5432
+      targetPort: postgres
+      protocol: TCP
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: postgres
+  namespace: agent
+  labels:
+    app.kubernetes.io/name: postgres
+    app.kubernetes.io/part-of: agent
+    deploy-phase: base
+spec:
+  serviceName: postgres
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: postgres
+  persistentVolumeClaimRetentionPolicy:
+    whenDeleted: Retain
+    whenScaled: Retain
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: postgres
+        app.kubernetes.io/part-of: agent
+    spec:
+      serviceAccountName: app
+      automountServiceAccountToken: false
+      # A Service named `browser` would otherwise hand every pod BROWSER_SERVICE_HOST and _PORT,
+      # which the browser service reads as where to listen. No pod here takes those variables.
+      enableServiceLinks: false
+      terminationGracePeriodSeconds: 60
+      securityContext:
+        runAsNonRoot: true
+        # The image's own `postgres` user.
+        runAsUser: 70
+        runAsGroup: 70
+        fsGroup: 70
+        fsGroupChangePolicy: OnRootMismatch
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: postgres
+          image: postgres:17-alpine
+          # `ulimit -c 0`: a crash writes no core file, as `ulimits: core: 0` does in compose.
+          command: ["/bin/sh", "-c"]
+          args:
+            - >-
+              ulimit -c 0 && exec docker-entrypoint.sh postgres
+              -c max_connections=200
+              -c log_error_verbosity=terse
+              -c log_min_error_statement=panic
+          env:
+            - name: POSTGRES_DB
+              value: agent
+            - name: POSTGRES_USER
+              value: agent
+            - name: POSTGRES_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: agent-env
+                  key: POSTGRES_PASSWORD
+            # A folder inside the volume, so the image's own user owns it whatever owns the mount.
+            - name: PGDATA
+              value: /var/lib/postgresql/data/pgdata
+          ports:
+            - name: postgres
+              containerPort: 5432
+              protocol: TCP
+          # Request: what it held at most under the beta gate's soak on Linux (664 MB, HS15), rounded
+          # up; limit the 16 GB plan's (`pnpm stress:limits --memory 16g --cpus 8`, ST1), which keeps
+          # twice that and gives the scheduler the rest of its share (HX202). CPU's request is
+          # compose's `cpu_shares: 1024` as a weight; its limit is 90% of the node.
+          resources:
+            requests:
+              cpu: "1"
+              memory: 704Mi
+            limits:
+              cpu: 7200m
+              memory: 1408Mi
+          startupProbe:
+            exec:
+              command: ["pg_isready", "-U", "agent", "-d", "agent"]
+            periodSeconds: 5
+            failureThreshold: 60
+          readinessProbe:
+            exec:
+              command: ["pg_isready", "-U", "agent", "-d", "agent"]
+            periodSeconds: 5
+            timeoutSeconds: 5
+            failureThreshold: 3
+          livenessProbe:
+            exec:
+              command: ["pg_isready", "-U", "agent", "-d", "agent"]
+            periodSeconds: 10
+            timeoutSeconds: 5
+            failureThreshold: 12
+          lifecycle:
+            # Postgres reads SIGTERM as "wait for every client to leave"; a fast stop rolls back
+            # what is open and checkpoints, so the next start needs no recovery.
+            preStop:
+              exec:
+                command:
+                  ["/bin/sh", "-c", 'pg_ctl -D "$PGDATA" -m fast -w -t 50 stop']
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: [ALL]
+          volumeMounts:
+            - name: data
+              mountPath: /var/lib/postgresql/data
+            - name: run
+              mountPath: /var/run/postgresql
+            - name: tmp
+              mountPath: /tmp
+      volumes:
+        - name: run
+          emptyDir:
+            sizeLimit: 16Mi
+        - name: tmp
+          emptyDir:
+            sizeLimit: 1Gi
+  volumeClaimTemplates:
+    - metadata:
+        name: data
+        labels:
+          app.kubernetes.io/name: postgres
+          app.kubernetes.io/part-of: agent
+      spec:
+        accessModes: [ReadWriteOnce]
+        storageClassName: do-block-storage-retain
+        resources:
+          requests:
+            storage: 20Gi

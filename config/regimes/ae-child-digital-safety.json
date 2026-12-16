@@ -1,0 +1,114 @@
+{
+  "id": "ae-child-digital-safety",
+  "name": "Federal Decree-Law No. 26 of 2025 on Child Digital Safety",
+  "jurisdictions": ["AE"],
+  "subnational": [],
+  "type": "child_safety",
+  "status": "in_force",
+  "appliesWhen": "Art 3: internet service providers and digital platforms operating in the State or directed at users in the State, whenever children use them or are exposed to their content, including websites, search engines, smart applications, messaging applications and forums. Child means under 18. A digital platform is defined as a means that enables interaction among users and provides digital services or content. A one-to-one agent may sit outside the first half of that, but the listed types are broad. Plan on being in scope (a reading). Being 18+ reduces but does not remove this, because the trigger is that children use or are exposed to the service.",
+  "applicabilityConfidence": "medium",
+  "effectiveDates": [
+    {
+      "what": "In force",
+      "date": "2026-01-01",
+      "source": "https://uaelegislation.gov.ae/en/legislations/3912/download"
+    },
+    {
+      "what": "Compliance window ends unless the Cabinet extends it (Art 18)",
+      "date": "2027-01-01",
+      "source": "https://uaelegislation.gov.ae/en/legislations/3912/download"
+    },
+    {
+      "what": "Cabinet Resolution 106/2026: 12 months for named social platforms to comply, reported to about this date",
+      "date": "2027-06-30",
+      "source": "https://gulfnews.com/living-in-uae/safety-security/uae-social-media-ban-for-under-15s-how-will-platforms-verify-users-ages-1.500582717"
+    }
+  ],
+  "obligations": [
+    {
+      "id": "art7-under-13",
+      "category": "age",
+      "summary": "No collecting or processing of data of under-13s unless explicit, verifiable parental consent and other conditions are met, and no commercial use or targeted ads.",
+      "requirement": "18+ with a stop-and-delete rule on any signal of a child.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "age.gate_18_stop_on_signal",
+      "blocksLive": true,
+      "source": "https://uaelegislation.gov.ae/en/legislations/3912/download",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel",
+        "supportedBy": "age.stop_on_signal"
+      }
+    },
+    {
+      "id": "art8-age-verification",
+      "category": "age",
+      "summary": "Adopt effective and reasonable age verification matched to the platform's risk class. The class system was not found published, so self-declaration may not be enough.",
+      "requirement": "Age port live in the UAE at launch with a method better than a tick. Counsel confirms. Re-read when classes are published.",
+      "deadline": "2027-01-01",
+      "kind": "automatable",
+      "suggestedControl": "age.assurance_port",
+      "blocksLive": true,
+      "source": "https://uaelegislation.gov.ae/en/legislations/3912/download",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": "2027-01-01",
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel",
+        "supportedBy": "age.self_declare"
+      }
+    },
+    {
+      "id": "art10-platform-duties",
+      "category": "content_safety",
+      "summary": "Filtering, reporting tools, immediate reporting of child sexual abuse material to authorities, removal on order, and periodic statistics, scaled by class.",
+      "requirement": "Output guard. Report route. Runbook for immediate reporting. Tag counts ready for statistics.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "report.illegal_content_intake",
+      "blocksLive": true,
+      "source": "https://uaelegislation.gov.ae/en/legislations/3912/download",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "art9-no-gambling",
+      "category": "content_safety",
+      "summary": "Children may not access online commercial gaming, including through ads or promotion.",
+      "requirement": "Agent refuses to find or place bets in the UAE for anyone.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "output.guard_prohibited_content",
+      "blocksLive": false,
+      "source": "https://uaelegislation.gov.ae/en/legislations/3912/download",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "unmet"
+      }
+    }
+  ],
+  "retention": {
+    "minimum": null,
+    "maximum": null,
+    "notes": ""
+  },
+  "penalties": "Art 16: the Cabinet will set penalties. Blocking, suspension and fines are reported as possible. Not yet issued, as far as was found.",
+  "notes": "Chatbots are not named. Reed Smith notes AI as a tool for detecting harmful content, which is not the same as covering chatbots. TDRA and a Child Digital Safety Council have roles. [corrected] Resolution 106/2026 bars under-15 social accounts. Gulf News (2026-06-22) names TikTok, Instagram, Snapchat, Facebook and X, and reports Art 4 as requiring accurate, data-minimal, auditable checks that can connect to national systems. The rejection of self-declared age still rests on one vendor blog, [unverified]. Arabic text unread. No Cabinet extension found. Law read from an Internet Archive copy of the official PDF."
+}

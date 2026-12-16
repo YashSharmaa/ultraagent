@@ -1,0 +1,243 @@
+{
+  "id": "in-dpdp",
+  "name": "Digital Personal Data Protection Act 2023 and Rules 2025",
+  "jurisdictions": ["IN"],
+  "subnational": [],
+  "type": "privacy",
+  "status": "future",
+  "appliesWhen": "Reaches processing outside India connected with offering goods or services to people in India (s3(b)), so a US company is covered with no Indian entity. Rules 1, 2 and 17 to 21 run from 2025-11-13. Consent Manager registration starts 2026-11-13. Every duty below starts 2027-05-13.",
+  "applicabilityConfidence": "high",
+  "effectiveDates": [
+    {
+      "what": "Rules 1, 2, 17 to 21 and Board set-up",
+      "date": "2025-11-13",
+      "source": "https://www.meity.gov.in/static/uploads/2025/11/53450e6e5dc0bfa85ebd78686cadad39.pdf"
+    },
+    {
+      "what": "Rule 4, s6(9) and s27(1)(d): Consent Manager registration",
+      "date": "2026-11-13",
+      "source": "https://www.meity.gov.in/static/uploads/2025/11/53450e6e5dc0bfa85ebd78686cadad39.pdf"
+    },
+    {
+      "what": "Rules 3, 5 to 16, 22, 23, and ss3 to 17 and 28 to 44: all main duties and penalties",
+      "date": "2027-05-13",
+      "source": "https://www.taxmann.com/post/blog/govt-notifies-commencement-dates-for-dpdp-act/"
+    }
+  ],
+  "obligations": [
+    {
+      "id": "itemised-notice-and-languages",
+      "category": "disclosure",
+      "summary": "Standalone plain notice itemising data and specific purposes, with links to withdraw, exercise rights and complain to the Board. Option of English or any Eighth Schedule language (r3, s5(3)).",
+      "requirement": "First-run notice message plus web page with a language switch. English and Hindi for the beta. All 22 languages before 2027-05-13.",
+      "deadline": "From 2027-05-13",
+      "kind": "automatable",
+      "suggestedControl": "notice.first_run",
+      "blocksLive": true,
+      "source": "https://www.meity.gov.in/static/uploads/2025/11/53450e6e5dc0bfa85ebd78686cadad39.pdf",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": "2027-05-13",
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel",
+        "supportedBy": "notice.usage_counts"
+      }
+    },
+    {
+      "id": "consent-and-withdrawal",
+      "category": "consent",
+      "summary": "Consent must be free, specific and limited to necessary data, and withdrawal as easy as giving it (s6, r3).",
+      "requirement": "Tap to consent, separate scopes for mailbox, memory and browser, and 'stop' or 'delete me' works in chat.",
+      "deadline": "From 2027-05-13",
+      "kind": "automatable",
+      "suggestedControl": "consent.ledger",
+      "blocksLive": true,
+      "source": "https://www.meity.gov.in/static/uploads/2025/11/53450e6e5dc0bfa85ebd78686cadad39.pdf",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": false,
+      "inForceFrom": "2027-05-13",
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "unmet",
+        "supportedBy": "consent.ledger",
+        "note": "Consent is recorded, with its withdrawal, in chat. The scopes are AI processing, messaging first and health, and not the separate ones this names."
+      }
+    },
+    {
+      "id": "under-18-verifiable-parental-consent",
+      "category": "age",
+      "summary": "A child is under 18. Verifiable parental consent before any processing, no tracking, behavioural monitoring or targeted ads (s2(f), s9, r10). An age check is a permitted purpose (Fourth Schedule, Part B item 6).",
+      "requirement": "18+ only, stop and delete on a minor signal. Counsel on whether self-declaration is enough due diligence.",
+      "deadline": "From 2027-05-13",
+      "kind": "automatable",
+      "suggestedControl": "gate.age18",
+      "blocksLive": true,
+      "source": "https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": "2027-05-13",
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel",
+        "supportedBy": "age.stop_on_signal"
+      }
+    },
+    {
+      "id": "security-safeguards",
+      "category": "security",
+      "summary": "Encryption or masking, access control, access logs with monitoring, backups, processor contract terms, and organisational measures (r6(1)).",
+      "requirement": "Map to existing controls with evidence on /ops.",
+      "deadline": "From 2027-05-13",
+      "kind": "document",
+      "suggestedControl": "security.in_r6_map",
+      "blocksLive": true,
+      "source": "https://www.meity.gov.in/static/uploads/2025/11/53450e6e5dc0bfa85ebd78686cadad39.pdf",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": "2027-05-13",
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "one-year-retention-floor",
+      "category": "retention",
+      "summary": "Keep logs and personal data for one year for breach detection (r6(1)(e)). Keep personal data, associated traffic data and processing logs for a minimum of one year from each processing, including at processors, for Seventh Schedule purposes, then erase (r8(3)). The illustration keeps order data even after account deletion, and says a cloud processor must also retain.",
+      "requirement": "India retention class: one-year hold set apart from memory and analytics, restricted to legal access. Erasure in chat becomes 'removed from use now, deleted after the hold', and the receipt says so. No zero-retention or instant-deletion claim in India. Counsel on whether this reaches LLM and relay vendors and whether message bodies are in scope.",
+      "deadline": "1 year from each processing, from 2027-05-13",
+      "kind": "legal_action",
+      "suggestedControl": "retention.in_floor_1y",
+      "blocksLive": true,
+      "source": "https://www.meity.gov.in/static/uploads/2025/11/53450e6e5dc0bfa85ebd78686cadad39.pdf",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": "2027-05-13",
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel",
+        "supportedBy": "retention.schedule"
+      }
+    },
+    {
+      "id": "breach-board-and-users",
+      "category": "breach",
+      "summary": "On becoming aware of any breach: tell each affected person without delay, tell the Board without delay, and give the Board full details within 72 hours (r7). No materiality threshold.",
+      "requirement": "Incident clock for DPDP. Template per channel. Run alongside in-cert-in's 6 hours.",
+      "deadline": "Without delay; details within 72 hours",
+      "kind": "automatable",
+      "suggestedControl": "incident.clock.in_dpdp",
+      "blocksLive": true,
+      "source": "https://www.meity.gov.in/static/uploads/2025/11/53450e6e5dc0bfa85ebd78686cadad39.pdf",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": "2027-05-13",
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      },
+      "clocks": [
+        {
+          "to": "Data Protection Board of India",
+          "amount": null,
+          "unit": null,
+          "words": "Without delay",
+          "from": "discovery"
+        },
+        {
+          "to": "Each affected person",
+          "amount": null,
+          "unit": null,
+          "words": "Without delay",
+          "from": "discovery"
+        },
+        {
+          "to": "Data Protection Board of India, full details",
+          "amount": 72,
+          "unit": "hours",
+          "words": "Full details within 72 hours",
+          "from": "discovery"
+        }
+      ]
+    },
+    {
+      "id": "contact-grievance-nomination",
+      "category": "rights",
+      "summary": "Publish a contact (r9), run a grievance system with a 90-day maximum (r14(3)), and allow nomination (s14).",
+      "requirement": "Trust page and in-chat route. Rights timer at 90 days for grievances.",
+      "deadline": "90 days",
+      "kind": "automatable",
+      "suggestedControl": "rights.request_timer",
+      "blocksLive": true,
+      "source": "https://www.meity.gov.in/static/uploads/2025/11/53450e6e5dc0bfa85ebd78686cadad39.pdf",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": false,
+      "inForceFrom": "2027-05-13",
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "unmet",
+        "supportedBy": "rights.request_timer",
+        "note": "The timer runs, and there is no separate route for a grievance."
+      },
+      "requestClock": {
+        "amount": 90,
+        "unit": "calendar_days",
+        "words": "A reasonable period not exceeding 90 days, for a grievance."
+      }
+    },
+    {
+      "id": "processor-contracts",
+      "category": "cross_border",
+      "summary": "Use processors only under a valid contract (s8(2)), and stay responsible for them (s8(1)). Transfers are allowed unless the government restricts a named country (s16). No notified list was found.",
+      "requirement": "DPA with each vendor. Watch for any s16 list and r15 conditions.",
+      "deadline": "From 2027-05-13",
+      "kind": "document",
+      "suggestedControl": "vendor.dpa_on_file",
+      "blocksLive": true,
+      "source": "https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": "2027-05-13",
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "erasure-and-third-schedule",
+      "category": "retention",
+      "summary": "Erase when consent is withdrawn or purpose ends, and cause processors to erase, subject to law (s8(7)). The three-year auto-erasure with 48-hour warning in r8(1) and (2) applies only to e-commerce entities with 2 crore or more registered users and similar large classes.",
+      "requirement": "Deletion with a receipt. Note the Third Schedule size test on the watch list.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "rights.erase_receipt",
+      "blocksLive": true,
+      "source": "https://www.meity.gov.in/static/uploads/2025/11/53450e6e5dc0bfa85ebd78686cadad39.pdf",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": false,
+      "inForceFrom": "2027-05-13",
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "automated",
+        "control": "rights.erase_receipt"
+      }
+    }
+  ],
+  "retention": {
+    "minimum": "1 year",
+    "maximum": "[corrected] 1 year by default. r8(3) continues 'after which the Data Fiduciary shall cause such personal data and logs to be erased', unless another law requires more (a reading)",
+    "notes": "r6(1)(e) and r8(3). Longer if another law requires. CERT-In adds a rolling 180-day ICT log duty that already applies. Seventh Schedule purposes are State use and MeitY's SDF assessment, so this reads as a preservation duty, not a licence for product use (a reading)."
+  },
+  "penalties": "Up to ₹250 crore for security failure, ₹200 crore for breach notice failure and for children's duties, ₹150 crore for SDF duties, ₹50 crore otherwise. About US$26M, $21M, $16M, $5M at ₹94.83 (computed here).",
+  "notes": "Gazette dated 2025-11-13 read directly. Vendor sites conflict on 2026-11-13: one says all fiduciaries must be interoperable with consent managers by then. Rule 4 governs only applicants, so no duty on us is read here (a reading). No instrument shortening the 18 months found, and the search budget ran out before a re-check today. [unverified] Gazette Extraordinary No. 760 is headed Thursday 13 November 2025, while its e-Gazette ID reads CG-DL-E-14112025. Rule 1 counts from publication, so each date carries a one-day doubt. Build to the earlier date."
+}

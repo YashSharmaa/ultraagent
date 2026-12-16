@@ -1,0 +1,3820 @@
+{
+  "id": "waitlist-notice",
+  "name": "Our own lock: the waitlist's one notice",
+  "jurisdictions": ["*"],
+  "subnational": [],
+  "type": "sector",
+  "status": "in_force",
+  "appliesWhen": "Not a law. Our own lock on `pnpm ctl waitlist notify` (C3A2, F13, R3): nothing on a market's list is told it has opened until counsel's sign-off for that market is in force. No market lists this regime, and nothing in it blocks a market's standing.",
+  "applicabilityConfidence": "high",
+  "effectiveDates": [],
+  "obligations": [
+    {
+      "id": "number-ownership-ad",
+      "category": "marketing",
+      "summary": "Before anyone on the ad waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-ae",
+      "category": "marketing",
+      "summary": "Before anyone on the ae waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-af",
+      "category": "marketing",
+      "summary": "Before anyone on the af waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-ag",
+      "category": "marketing",
+      "summary": "Before anyone on the ag waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-ai",
+      "category": "marketing",
+      "summary": "Before anyone on the ai waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-al",
+      "category": "marketing",
+      "summary": "Before anyone on the al waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-am",
+      "category": "marketing",
+      "summary": "Before anyone on the am waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-ao",
+      "category": "marketing",
+      "summary": "Before anyone on the ao waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-aq",
+      "category": "marketing",
+      "summary": "Before anyone on the aq waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-ar",
+      "category": "marketing",
+      "summary": "Before anyone on the ar waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-as",
+      "category": "marketing",
+      "summary": "Before anyone on the as waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-au",
+      "category": "marketing",
+      "summary": "Before anyone on the au waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-aw",
+      "category": "marketing",
+      "summary": "Before anyone on the aw waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-az",
+      "category": "marketing",
+      "summary": "Before anyone on the az waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-ba",
+      "category": "marketing",
+      "summary": "Before anyone on the ba waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-bb",
+      "category": "marketing",
+      "summary": "Before anyone on the bb waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-bd",
+      "category": "marketing",
+      "summary": "Before anyone on the bd waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-bf",
+      "category": "marketing",
+      "summary": "Before anyone on the bf waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-bh",
+      "category": "marketing",
+      "summary": "Before anyone on the bh waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-bi",
+      "category": "marketing",
+      "summary": "Before anyone on the bi waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-bj",
+      "category": "marketing",
+      "summary": "Before anyone on the bj waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-bm",
+      "category": "marketing",
+      "summary": "Before anyone on the bm waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-bn",
+      "category": "marketing",
+      "summary": "Before anyone on the bn waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-bo",
+      "category": "marketing",
+      "summary": "Before anyone on the bo waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-bq",
+      "category": "marketing",
+      "summary": "Before anyone on the bq waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-br",
+      "category": "marketing",
+      "summary": "Before anyone on the br waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-bs",
+      "category": "marketing",
+      "summary": "Before anyone on the bs waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-bt",
+      "category": "marketing",
+      "summary": "Before anyone on the bt waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-bv",
+      "category": "marketing",
+      "summary": "Before anyone on the bv waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-bw",
+      "category": "marketing",
+      "summary": "Before anyone on the bw waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-bz",
+      "category": "marketing",
+      "summary": "Before anyone on the bz waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-ca",
+      "category": "marketing",
+      "summary": "Before anyone on the ca waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-ca-qc",
+      "category": "marketing",
+      "summary": "Before anyone on the ca-qc waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-cc",
+      "category": "marketing",
+      "summary": "Before anyone on the cc waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-cd",
+      "category": "marketing",
+      "summary": "Before anyone on the cd waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-cf",
+      "category": "marketing",
+      "summary": "Before anyone on the cf waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-cg",
+      "category": "marketing",
+      "summary": "Before anyone on the cg waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-ci",
+      "category": "marketing",
+      "summary": "Before anyone on the ci waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-ck",
+      "category": "marketing",
+      "summary": "Before anyone on the ck waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-cl",
+      "category": "marketing",
+      "summary": "Before anyone on the cl waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-cm",
+      "category": "marketing",
+      "summary": "Before anyone on the cm waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-co",
+      "category": "marketing",
+      "summary": "Before anyone on the co waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-cr",
+      "category": "marketing",
+      "summary": "Before anyone on the cr waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-cv",
+      "category": "marketing",
+      "summary": "Before anyone on the cv waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-cw",
+      "category": "marketing",
+      "summary": "Before anyone on the cw waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-cx",
+      "category": "marketing",
+      "summary": "Before anyone on the cx waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-dev",
+      "category": "marketing",
+      "summary": "Before anyone on the dev waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-dj",
+      "category": "marketing",
+      "summary": "Before anyone on the dj waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-dm",
+      "category": "marketing",
+      "summary": "Before anyone on the dm waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-do",
+      "category": "marketing",
+      "summary": "Before anyone on the do waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-dz",
+      "category": "marketing",
+      "summary": "Before anyone on the dz waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-ec",
+      "category": "marketing",
+      "summary": "Before anyone on the ec waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-eg",
+      "category": "marketing",
+      "summary": "Before anyone on the eg waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-eh",
+      "category": "marketing",
+      "summary": "Before anyone on the eh waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-er",
+      "category": "marketing",
+      "summary": "Before anyone on the er waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-et",
+      "category": "marketing",
+      "summary": "Before anyone on the et waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-fj",
+      "category": "marketing",
+      "summary": "Before anyone on the fj waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-fk",
+      "category": "marketing",
+      "summary": "Before anyone on the fk waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-fm",
+      "category": "marketing",
+      "summary": "Before anyone on the fm waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-fo",
+      "category": "marketing",
+      "summary": "Before anyone on the fo waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-ga",
+      "category": "marketing",
+      "summary": "Before anyone on the ga waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-gd",
+      "category": "marketing",
+      "summary": "Before anyone on the gd waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-ge",
+      "category": "marketing",
+      "summary": "Before anyone on the ge waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-gh",
+      "category": "marketing",
+      "summary": "Before anyone on the gh waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-gi",
+      "category": "marketing",
+      "summary": "Before anyone on the gi waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-gl",
+      "category": "marketing",
+      "summary": "Before anyone on the gl waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-gm",
+      "category": "marketing",
+      "summary": "Before anyone on the gm waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-gn",
+      "category": "marketing",
+      "summary": "Before anyone on the gn waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-gq",
+      "category": "marketing",
+      "summary": "Before anyone on the gq waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-gs",
+      "category": "marketing",
+      "summary": "Before anyone on the gs waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-gt",
+      "category": "marketing",
+      "summary": "Before anyone on the gt waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-gu",
+      "category": "marketing",
+      "summary": "Before anyone on the gu waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-gw",
+      "category": "marketing",
+      "summary": "Before anyone on the gw waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-gy",
+      "category": "marketing",
+      "summary": "Before anyone on the gy waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-hm",
+      "category": "marketing",
+      "summary": "Before anyone on the hm waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-hn",
+      "category": "marketing",
+      "summary": "Before anyone on the hn waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-ht",
+      "category": "marketing",
+      "summary": "Before anyone on the ht waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-id",
+      "category": "marketing",
+      "summary": "Before anyone on the id waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-il",
+      "category": "marketing",
+      "summary": "Before anyone on the il waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-in",
+      "category": "marketing",
+      "summary": "Before anyone on the in waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-io",
+      "category": "marketing",
+      "summary": "Before anyone on the io waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-iq",
+      "category": "marketing",
+      "summary": "Before anyone on the iq waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-jm",
+      "category": "marketing",
+      "summary": "Before anyone on the jm waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-jo",
+      "category": "marketing",
+      "summary": "Before anyone on the jo waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-jp",
+      "category": "marketing",
+      "summary": "Before anyone on the jp waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-ke",
+      "category": "marketing",
+      "summary": "Before anyone on the ke waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-kg",
+      "category": "marketing",
+      "summary": "Before anyone on the kg waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-kh",
+      "category": "marketing",
+      "summary": "Before anyone on the kh waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-ki",
+      "category": "marketing",
+      "summary": "Before anyone on the ki waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-km",
+      "category": "marketing",
+      "summary": "Before anyone on the km waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-kn",
+      "category": "marketing",
+      "summary": "Before anyone on the kn waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-kr",
+      "category": "marketing",
+      "summary": "Before anyone on the kr waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-kw",
+      "category": "marketing",
+      "summary": "Before anyone on the kw waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-ky",
+      "category": "marketing",
+      "summary": "Before anyone on the ky waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-kz",
+      "category": "marketing",
+      "summary": "Before anyone on the kz waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-la",
+      "category": "marketing",
+      "summary": "Before anyone on the la waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-lb",
+      "category": "marketing",
+      "summary": "Before anyone on the lb waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-lc",
+      "category": "marketing",
+      "summary": "Before anyone on the lc waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-lk",
+      "category": "marketing",
+      "summary": "Before anyone on the lk waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-lr",
+      "category": "marketing",
+      "summary": "Before anyone on the lr waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-ls",
+      "category": "marketing",
+      "summary": "Before anyone on the ls waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-ly",
+      "category": "marketing",
+      "summary": "Before anyone on the ly waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-ma",
+      "category": "marketing",
+      "summary": "Before anyone on the ma waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-mc",
+      "category": "marketing",
+      "summary": "Before anyone on the mc waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-md",
+      "category": "marketing",
+      "summary": "Before anyone on the md waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-me",
+      "category": "marketing",
+      "summary": "Before anyone on the me waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-mg",
+      "category": "marketing",
+      "summary": "Before anyone on the mg waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-mh",
+      "category": "marketing",
+      "summary": "Before anyone on the mh waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-mk",
+      "category": "marketing",
+      "summary": "Before anyone on the mk waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-ml",
+      "category": "marketing",
+      "summary": "Before anyone on the ml waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-mm",
+      "category": "marketing",
+      "summary": "Before anyone on the mm waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-mn",
+      "category": "marketing",
+      "summary": "Before anyone on the mn waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-mp",
+      "category": "marketing",
+      "summary": "Before anyone on the mp waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-mr",
+      "category": "marketing",
+      "summary": "Before anyone on the mr waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-ms",
+      "category": "marketing",
+      "summary": "Before anyone on the ms waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-mu",
+      "category": "marketing",
+      "summary": "Before anyone on the mu waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-mv",
+      "category": "marketing",
+      "summary": "Before anyone on the mv waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-mw",
+      "category": "marketing",
+      "summary": "Before anyone on the mw waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-mx",
+      "category": "marketing",
+      "summary": "Before anyone on the mx waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-my",
+      "category": "marketing",
+      "summary": "Before anyone on the my waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-mz",
+      "category": "marketing",
+      "summary": "Before anyone on the mz waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-na",
+      "category": "marketing",
+      "summary": "Before anyone on the na waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-nc",
+      "category": "marketing",
+      "summary": "Before anyone on the nc waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-ne",
+      "category": "marketing",
+      "summary": "Before anyone on the ne waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-nf",
+      "category": "marketing",
+      "summary": "Before anyone on the nf waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-ng",
+      "category": "marketing",
+      "summary": "Before anyone on the ng waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-ni",
+      "category": "marketing",
+      "summary": "Before anyone on the ni waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-np",
+      "category": "marketing",
+      "summary": "Before anyone on the np waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-nr",
+      "category": "marketing",
+      "summary": "Before anyone on the nr waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-nu",
+      "category": "marketing",
+      "summary": "Before anyone on the nu waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-nz",
+      "category": "marketing",
+      "summary": "Before anyone on the nz waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-om",
+      "category": "marketing",
+      "summary": "Before anyone on the om waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-pa",
+      "category": "marketing",
+      "summary": "Before anyone on the pa waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-pe",
+      "category": "marketing",
+      "summary": "Before anyone on the pe waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-pf",
+      "category": "marketing",
+      "summary": "Before anyone on the pf waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-pg",
+      "category": "marketing",
+      "summary": "Before anyone on the pg waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-ph",
+      "category": "marketing",
+      "summary": "Before anyone on the ph waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-pk",
+      "category": "marketing",
+      "summary": "Before anyone on the pk waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-pm",
+      "category": "marketing",
+      "summary": "Before anyone on the pm waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-pn",
+      "category": "marketing",
+      "summary": "Before anyone on the pn waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-pr",
+      "category": "marketing",
+      "summary": "Before anyone on the pr waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-ps",
+      "category": "marketing",
+      "summary": "Before anyone on the ps waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-pw",
+      "category": "marketing",
+      "summary": "Before anyone on the pw waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-py",
+      "category": "marketing",
+      "summary": "Before anyone on the py waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-qa",
+      "category": "marketing",
+      "summary": "Before anyone on the qa waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-rs",
+      "category": "marketing",
+      "summary": "Before anyone on the rs waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-rw",
+      "category": "marketing",
+      "summary": "Before anyone on the rw waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-sa",
+      "category": "marketing",
+      "summary": "Before anyone on the sa waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-sb",
+      "category": "marketing",
+      "summary": "Before anyone on the sb waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-sc",
+      "category": "marketing",
+      "summary": "Before anyone on the sc waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-sd",
+      "category": "marketing",
+      "summary": "Before anyone on the sd waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-sg",
+      "category": "marketing",
+      "summary": "Before anyone on the sg waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-sh",
+      "category": "marketing",
+      "summary": "Before anyone on the sh waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-sl",
+      "category": "marketing",
+      "summary": "Before anyone on the sl waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-sm",
+      "category": "marketing",
+      "summary": "Before anyone on the sm waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-sn",
+      "category": "marketing",
+      "summary": "Before anyone on the sn waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-so",
+      "category": "marketing",
+      "summary": "Before anyone on the so waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-sr",
+      "category": "marketing",
+      "summary": "Before anyone on the sr waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-ss",
+      "category": "marketing",
+      "summary": "Before anyone on the ss waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-st",
+      "category": "marketing",
+      "summary": "Before anyone on the st waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-sv",
+      "category": "marketing",
+      "summary": "Before anyone on the sv waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-sx",
+      "category": "marketing",
+      "summary": "Before anyone on the sx waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-sz",
+      "category": "marketing",
+      "summary": "Before anyone on the sz waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-tc",
+      "category": "marketing",
+      "summary": "Before anyone on the tc waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-td",
+      "category": "marketing",
+      "summary": "Before anyone on the td waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-tf",
+      "category": "marketing",
+      "summary": "Before anyone on the tf waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-tg",
+      "category": "marketing",
+      "summary": "Before anyone on the tg waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-th",
+      "category": "marketing",
+      "summary": "Before anyone on the th waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-tj",
+      "category": "marketing",
+      "summary": "Before anyone on the tj waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-tk",
+      "category": "marketing",
+      "summary": "Before anyone on the tk waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-tl",
+      "category": "marketing",
+      "summary": "Before anyone on the tl waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-tm",
+      "category": "marketing",
+      "summary": "Before anyone on the tm waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-tn",
+      "category": "marketing",
+      "summary": "Before anyone on the tn waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-to",
+      "category": "marketing",
+      "summary": "Before anyone on the to waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-tr",
+      "category": "marketing",
+      "summary": "Before anyone on the tr waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-tt",
+      "category": "marketing",
+      "summary": "Before anyone on the tt waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-tv",
+      "category": "marketing",
+      "summary": "Before anyone on the tv waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-tw",
+      "category": "marketing",
+      "summary": "Before anyone on the tw waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-tz",
+      "category": "marketing",
+      "summary": "Before anyone on the tz waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-ua",
+      "category": "marketing",
+      "summary": "Before anyone on the ua waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-ug",
+      "category": "marketing",
+      "summary": "Before anyone on the ug waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-um",
+      "category": "marketing",
+      "summary": "Before anyone on the um waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-us",
+      "category": "marketing",
+      "summary": "Before anyone on the us waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-us-ca",
+      "category": "marketing",
+      "summary": "Before anyone on the us-ca waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-us-co",
+      "category": "marketing",
+      "summary": "Before anyone on the us-co waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-us-ny",
+      "category": "marketing",
+      "summary": "Before anyone on the us-ny waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-uy",
+      "category": "marketing",
+      "summary": "Before anyone on the uy waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-uz",
+      "category": "marketing",
+      "summary": "Before anyone on the uz waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-va",
+      "category": "marketing",
+      "summary": "Before anyone on the va waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-vc",
+      "category": "marketing",
+      "summary": "Before anyone on the vc waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-vg",
+      "category": "marketing",
+      "summary": "Before anyone on the vg waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-vi",
+      "category": "marketing",
+      "summary": "Before anyone on the vi waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-vn",
+      "category": "marketing",
+      "summary": "Before anyone on the vn waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-vu",
+      "category": "marketing",
+      "summary": "Before anyone on the vu waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-wf",
+      "category": "marketing",
+      "summary": "Before anyone on the wf waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-ws",
+      "category": "marketing",
+      "summary": "Before anyone on the ws waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-ye",
+      "category": "marketing",
+      "summary": "Before anyone on the ye waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-za",
+      "category": "marketing",
+      "summary": "Before anyone on the za waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-zm",
+      "category": "marketing",
+      "summary": "Before anyone on the zm waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "number-ownership-zw",
+      "category": "marketing",
+      "summary": "Before anyone on the zw waitlist is told it has opened, counsel settles that a number on the list is its owner's, or that telling it is lawful when it is not (decision O9).",
+      "requirement": "Record counsel's sign-off for this market with `pnpm ctl signoff`. Until one is in force, `pnpm ctl waitlist notify` sends nothing there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "decision O9",
+      "retrieved": "2026-11-19",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-05-19",
+      "met": {
+        "how": "counsel"
+      }
+    }
+  ],
+  "retention": {
+    "minimum": null,
+    "maximum": null,
+    "notes": ""
+  },
+  "penalties": "",
+  "notes": "One obligation per market that can keep a list today (every market but those denied or held). A market with none is refused by the command, so a market added later is closed until its obligation is added here."
+}

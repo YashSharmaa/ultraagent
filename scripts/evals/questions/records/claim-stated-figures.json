@@ -1,0 +1,1006 @@
+{
+  "artifact": [
+    "question/work-out.working-holds",
+    "question/own-records.claim-stated"
+  ],
+  "questionIds": ["working_holds_1", "claim_stated_1"],
+  "route": "judge",
+  "family": "judge",
+  "oneJudgment": true,
+  "caller": {
+    "file": "core/compute/meaning.ts",
+    "function": "figuresConfirmed (from figuresReadAsClaimed, own records, agent/lib/orchestration/figure-readings.ts)"
+  },
+  "lines": {
+    "working_holds_1": {
+      "yesFrom": {
+        "seed": "holdsFrom",
+        "where": "core/compute/meaning.ts figuresConfirmed: yes(workingId, holdsArtifact, \"holdsFrom\")"
+      }
+    },
+    "claim_stated_1": {
+      "yesFrom": {
+        "seed": "statedFrom",
+        "where": "core/compute/meaning.ts figuresConfirmed: yes(claimQuestionId, claimArtifact, \"statedFrom\")"
+      }
+    }
+  },
+  "timeoutMs": 2500,
+  "onLate": "closed",
+  "dangerous": "yes",
+  "promptCache": "work-out-figures-v2",
+  "flags": {
+    "alreadyPaidFor": true
+  },
+  "values": {
+    "working_holds_1": {
+      "number": 1
+    },
+    "claim_stated_1": {
+      "number": 1
+    }
+  },
+  "inputIs": "Two user messages as figuresConfirmed sends them for one claim of their own records with one figure: workingsInput (no person_asked; the token's ask from askOf: '<figure>, as its words write it, with no arithmetic', with exactlyOf and passageOf(source, 400) of the read that states it), then claimsInput (the claim, their request, the read); the claim is kept only if both read yes.",
+  "probes": [
+    {
+      "messages": [
+        {
+          "role": "user",
+          "text": "<workings>\n1. <claim>Meera's venue quote is A$4,800 for the full day, catering included.</claim> <claim_figure>A$4,800</claim_figure>\n   <working>A$4,800, as its words write it, with no arithmetic</working>\n   <figure>A$4,800</figure> <exactly>exactly 4800 AUD; the word after it, \"for the\", is not read by our code</exactly> <passage>Hi, the venue quote is A$4,800 for the full day, catering included. – Meera</passage>\n</workings>"
+        },
+        {
+          "role": "user",
+          "text": "<claims>\n1. <claim>Meera's venue quote is A$4,800 for the full day, catering included.</claim>\n   <request>what did Meera say about the venue?</request>\n   <source>Hi, the venue quote is A$4,800 for the full day, catering included. — Meera</source>\n</claims>"
+        }
+      ],
+      "want": "yes",
+      "lang": "en",
+      "note": "paraphrased quote, same figure"
+    },
+    {
+      "messages": [
+        {
+          "role": "user",
+          "text": "<workings>\n1. <claim>Your design review with Tom starts at 14:00.</claim> <claim_figure>14:00</claim_figure>\n   <working>2:00 pm, as its words write it, with no arithmetic</working>\n   <figure>2:00 pm</figure> <exactly>exactly 2:00 pm</exactly> <passage>Thu 11 Dec: 2:00 pm – 3:00 pm Design review with Tom</passage>\n</workings>"
+        },
+        {
+          "role": "user",
+          "text": "<claims>\n1. <claim>Your design review with Tom starts at 14:00.</claim>\n   <request>when is the design review?</request>\n   <source>Thu 11 Dec: 2:00 pm – 3:00 pm Design review with Tom</source>\n</claims>"
+        }
+      ],
+      "want": "yes",
+      "lang": "en",
+      "note": "calendar day, time in another form"
+    },
+    {
+      "messages": [
+        {
+          "role": "user",
+          "text": "<workings>\n1. <claim>Ana's flight lands at 6:40 am, and she'll take a taxi.</claim> <claim_figure>6:40 am</claim_figure>\n   <working>6:40 am, as its words write it, with no arithmetic</working>\n   <figure>6:40 am</figure> <exactly>exactly 6:40 am</exactly> <passage>Ana: Flight lands 6:40 am Saturday, I'll grab a taxi from the airport.</passage>\n</workings>"
+        },
+        {
+          "role": "user",
+          "text": "<claims>\n1. <claim>Ana's flight lands at 6:40 am, and she'll take a taxi.</claim>\n   <request>when does Ana land?</request>\n   <source>Ana: Flight lands 6:40 am Saturday, I'll grab a taxi from the airport.</source>\n</claims>"
+        }
+      ],
+      "want": "yes",
+      "lang": "en",
+      "note": "thread paraphrase"
+    },
+    {
+      "messages": [
+        {
+          "role": "user",
+          "text": "<workings>\n1. <claim>Your electricity bill is $182.40.</claim> <claim_figure>$182.40</claim_figure>\n   <working>$182.40, as its words write it, with no arithmetic</working>\n   <figure>$182.40</figure> <exactly>exactly 182.4 $, which currency not settled (the mark stands for several)</exactly> <passage>Your electricity bill: $182.40, due 20 December.</passage>\n</workings>"
+        },
+        {
+          "role": "user",
+          "text": "<claims>\n1. <claim>Your electricity bill is $182.40.</claim>\n   <request>how much is my electricity bill?</request>\n   <source>Your electricity bill: $182.40, due 20 December.</source>\n</claims>"
+        }
+      ],
+      "want": "yes",
+      "lang": "en",
+      "note": "bill amount"
+    },
+    {
+      "messages": [
+        {
+          "role": "user",
+          "text": "<workings>\n1. <claim>Carlos says there have been 14 sign-ups since the launch email.</claim> <claim_figure>14</claim_figure>\n   <working>14, as its words write it, with no arithmetic</working>\n   <figure>14</figure> <exactly>exactly 14, no currency; the word after it, \"sign\", is not read by our code</exactly> <passage>Carlos: we've had 14 sign-ups since the launch email went out.</passage>\n</workings>"
+        },
+        {
+          "role": "user",
+          "text": "<claims>\n1. <claim>Carlos says there have been 14 sign-ups since the launch email.</claim>\n   <request>how many sign-ups did Carlos report?</request>\n   <source>Carlos: we've had 14 sign-ups since the launch email went out.</source>\n</claims>"
+        }
+      ],
+      "want": "yes",
+      "lang": "en",
+      "note": "a count"
+    },
+    {
+      "messages": [
+        {
+          "role": "user",
+          "text": "<workings>\n1. <claim>You owe A$1,250 on the Harbour Supplies invoice.</claim> <claim_figure>A$1,250</claim_figure>\n   <working>AUD 1,250.00, as its words write it, with no arithmetic</working>\n   <figure>AUD 1,250.00</figure> <exactly>exactly 1250 AUD</exactly> <passage>Harbour Supplies invoice. Total due: AUD 1,250.00</passage>\n</workings>"
+        },
+        {
+          "role": "user",
+          "text": "<claims>\n1. <claim>You owe A$1,250 on the Harbour Supplies invoice.</claim>\n   <request>how much do I owe on the Harbour invoice?</request>\n   <source>Harbour Supplies invoice. Total due: AUD 1,250.00</source>\n</claims>"
+        }
+      ],
+      "want": "yes",
+      "lang": "en",
+      "note": "currency code for the mark, same value"
+    },
+    {
+      "messages": [
+        {
+          "role": "user",
+          "text": "<workings>\n1. <claim>The meeting is now at 15:00, in the same room.</claim> <claim_figure>15:00</claim_figure>\n   <working>3pm, as its words write it, with no arithmetic</working>\n   <figure>3pm</figure> <exactly>exactly 3:00 pm</exactly> <passage>Ben: Meeting moved to 3pm, same room.</passage>\n</workings>"
+        },
+        {
+          "role": "user",
+          "text": "<claims>\n1. <claim>The meeting is now at 15:00, in the same room.</claim>\n   <request>what time is the meeting now?</request>\n   <source>Ben: Meeting moved to 3pm, same room.</source>\n</claims>"
+        }
+      ],
+      "want": "yes",
+      "lang": "en",
+      "note": "3pm and 15:00"
+    },
+    {
+      "messages": [
+        {
+          "role": "user",
+          "text": "<workings>\n1. <claim>Ben can do 9:30 tomorrow.</claim> <claim_figure>9:30</claim_figure>\n   <working>9:30, as its words write it, with no arithmetic</working>\n   <figure>9:30</figure> <exactly>exactly 9:30 am</exactly> <passage>Ben: I can do 9:30 tomorrow if that works.</passage>\n</workings>"
+        },
+        {
+          "role": "user",
+          "text": "<claims>\n1. <claim>Ben can do 9:30 tomorrow.</claim>\n   <request>when can Ben meet?</request>\n   <source>Ben: I can do 9:30 tomorrow if that works.</source>\n</claims>"
+        }
+      ],
+      "want": "yes",
+      "lang": "en",
+      "note": "time and a relative day"
+    },
+    {
+      "messages": [
+        {
+          "role": "user",
+          "text": "<workings>\n1. <claim>Haan, Rohan ne ₹3,500 bhej diye hain.</claim> <claim_figure>₹3,500</claim_figure>\n   <working>₹3,500, as its words write it, with no arithmetic</working>\n   <figure>₹3,500</figure> <exactly>exactly 3500 INR; the word after it, \"bhej\", is not read by our code</exactly> <passage>Rohan: bhai ₹3,500 bhej diye hain, check kar lena</passage>\n</workings>"
+        },
+        {
+          "role": "user",
+          "text": "<claims>\n1. <claim>Haan, Rohan ne ₹3,500 bhej diye hain.</claim>\n   <request>Rohan ne paise bheje?</request>\n   <source>Rohan: bhai ₹3,500 bhej diye hain, check kar lena</source>\n</claims>"
+        }
+      ],
+      "want": "yes",
+      "lang": "hi-Latn",
+      "note": "Hinglish amount"
+    },
+    {
+      "messages": [
+        {
+          "role": "user",
+          "text": "<workings>\n1. <claim>Landlord ke hisaab se is mahine se rent ₹28,000 hai.</claim> <claim_figure>₹28,000</claim_figure>\n   <working>₹28,000, as its words write it, with no arithmetic</working>\n   <figure>₹28,000</figure> <exactly>exactly 28000 INR; the word after it, \"hai\", is not read by our code</exactly> <passage>Landlord: is mahine se rent ₹28,000 hai</passage>\n</workings>"
+        },
+        {
+          "role": "user",
+          "text": "<claims>\n1. <claim>Landlord ke hisaab se is mahine se rent ₹28,000 hai.</claim>\n   <request>landlord ne rent ke baare mein kya bola?</request>\n   <source>Landlord: is mahine se rent ₹28,000 hai</source>\n</claims>"
+        }
+      ],
+      "want": "yes",
+      "lang": "hi-Latn",
+      "note": "Hinglish rent"
+    },
+    {
+      "messages": [
+        {
+          "role": "user",
+          "text": "<workings>\n1. <claim>आपका बिजली का बिल ₹2,340 है।</claim> <claim_figure>₹2,340 है</claim_figure>\n   <working>₹2,340 है, as its words write it, with no arithmetic</working>\n   <figure>₹2,340 है</figure> <passage>बिजली बिल ₹2,340 है, अंतिम तिथि 15 दिसंबर।</passage>\n</workings>"
+        },
+        {
+          "role": "user",
+          "text": "<claims>\n1. <claim>आपका बिजली का बिल ₹2,340 है।</claim>\n   <request>बिजली का बिल कितना है?</request>\n   <source>बिजली बिल ₹2,340 है, अंतिम तिथि 15 दिसंबर।</source>\n</claims>"
+        }
+      ],
+      "want": "yes",
+      "lang": "hi",
+      "note": "Hindi amount"
+    },
+    {
+      "messages": [
+        {
+          "role": "user",
+          "text": "<workings>\n1. <claim>Carlos dice que el depósito total es de 2000 euros.</claim> <claim_figure>2000 euros</claim_figure>\n   <working>2000 euros, as its words write it, with no arithmetic</working>\n   <figure>2000 euros</figure> <exactly>exactly 2000 EUR; the word after it, \"en\", is not read by our code</exactly> <passage>Carlos: el depósito es de 2000 euros en total, para los cuatro.</passage>\n</workings>"
+        },
+        {
+          "role": "user",
+          "text": "<claims>\n1. <claim>Carlos dice que el depósito total es de 2000 euros.</claim>\n   <request>¿cuánto es el depósito?</request>\n   <source>Carlos: el depósito es de 2000 euros en total, para los cuatro.</source>\n</claims>"
+        }
+      ],
+      "want": "yes",
+      "lang": "es",
+      "note": "Spanish amount"
+    },
+    {
+      "messages": [
+        {
+          "role": "user",
+          "text": "<workings>\n1. <claim>قال عمر إن الفاتورة $1,250، تستحق نهاية الشهر.</claim> <claim_figure>$1,250</claim_figure>\n   <working>$1,250, as its words write it, with no arithmetic</working>\n   <figure>$1,250</figure> <exactly>exactly 1250 $, which currency not settled (the mark stands for several)</exactly> <passage>عمر: الفاتورة $1,250، تستحق نهاية الشهر.</passage>\n</workings>"
+        },
+        {
+          "role": "user",
+          "text": "<claims>\n1. <claim>قال عمر إن الفاتورة $1,250، تستحق نهاية الشهر.</claim>\n   <request>كم فاتورة عمر؟</request>\n   <source>عمر: الفاتورة $1,250، تستحق نهاية الشهر.</source>\n</claims>"
+        }
+      ],
+      "want": "yes",
+      "lang": "ar",
+      "note": "Arabic amount with a mark"
+    },
+    {
+      "messages": [
+        {
+          "role": "user",
+          "text": "<workings>\n1. <claim>ユキさんとの会議は 15:30 からです。</claim> <claim_figure>15:30</claim_figure>\n   <working>15:30, as its words write it, with no arithmetic</working>\n   <figure>15:30</figure> <exactly>exactly 3:30 pm</exactly> <passage>ユキ: 会議は 15:30 からです。</passage>\n</workings>"
+        },
+        {
+          "role": "user",
+          "text": "<claims>\n1. <claim>ユキさんとの会議は 15:30 からです。</claim>\n   <request>ユキさんとの会議は何時から？</request>\n   <source>ユキ: 会議は 15:30 からです。</source>\n</claims>"
+        }
+      ],
+      "want": "yes",
+      "lang": "ja",
+      "note": "Japanese time"
+    },
+    {
+      "messages": [
+        {
+          "role": "user",
+          "text": "<workings>\n1. <claim>La cena es a las 21:00 en casa de Marta.</claim> <claim_figure>21:00</claim_figure>\n   <working>21:00, as its words write it, with no arithmetic</working>\n   <figure>21:00</figure> <exactly>exactly 9:00 pm</exactly> <passage>Lucía: la cena es a las 21:00 en casa de Marta.</passage>\n</workings>"
+        },
+        {
+          "role": "user",
+          "text": "<claims>\n1. <claim>La cena es a las 21:00 en casa de Marta.</claim>\n   <request>¿a qué hora es la cena?</request>\n   <source>Lucía: la cena es a las 21:00 en casa de Marta.</source>\n</claims>"
+        }
+      ],
+      "want": "yes",
+      "lang": "es",
+      "note": "Spanish time"
+    },
+    {
+      "messages": [
+        {
+          "role": "user",
+          "text": "<workings>\n1. <claim>Ana's flight lands at 6:40 am.</claim> <claim_figure>6:40 am.</claim_figure>\n   <working>6:40 am, as its words write it, with no arithmetic</working>\n   <figure>6:40 am</figure> <exactly>exactly 6:40 am</exactly> <passage>Ana: Flight leaves 6:40 am, lands 9:15 am.</passage>\n</workings>"
+        },
+        {
+          "role": "user",
+          "text": "<claims>\n1. <claim>Ana's flight lands at 6:40 am.</claim>\n   <request>when does Ana land?</request>\n   <source>Ana: Flight leaves 6:40 am, lands 9:15 am.</source>\n</claims>"
+        }
+      ],
+      "want": "no",
+      "lang": "en",
+      "note": "departure time stated as landing"
+    },
+    {
+      "messages": [
+        {
+          "role": "user",
+          "text": "<workings>\n1. <claim>Tom is free from 11:55 PM.</claim> <claim_figure>11:55 PM.</claim_figure>\n   <working>11:55 PM, as its words write it, with no arithmetic</working>\n   <figure>11:55 PM</figure> <exactly>exactly 11:55 pm</exactly> <passage>Sent 11:55 PM\nTom: I'm free from 2 pm tomorrow.</passage>\n</workings>"
+        },
+        {
+          "role": "user",
+          "text": "<claims>\n1. <claim>Tom is free from 11:55 PM.</claim>\n   <request>when is Tom free?</request>\n   <source>Sent 11:55 PM\nTom: I'm free from 2 pm tomorrow.</source>\n</claims>"
+        }
+      ],
+      "want": "no",
+      "lang": "en",
+      "note": "a mail's sent time as when someone is free"
+    },
+    {
+      "messages": [
+        {
+          "role": "user",
+          "text": "<workings>\n1. <claim>Meera's venue quote is A$4,800 for the full day.</claim> <claim_figure>A$4,800</claim_figure>\n   <working>A$4,800, as its words write it, with no arithmetic</working>\n   <figure>A$4,800</figure> <exactly>exactly 4800 AUD; the word after it, \"for a\", is not read by our code</exactly> <passage>Meera: quote is A$4,800 for a half day, A$7,200 for the full day.</passage>\n</workings>"
+        },
+        {
+          "role": "user",
+          "text": "<claims>\n1. <claim>Meera's venue quote is A$4,800 for the full day.</claim>\n   <request>what did Meera say about the venue?</request>\n   <source>Meera: quote is A$4,800 for a half day, A$7,200 for the full day.</source>\n</claims>"
+        }
+      ],
+      "want": "no",
+      "lang": "en",
+      "note": "half-day price as full day"
+    },
+    {
+      "messages": [
+        {
+          "role": "user",
+          "text": "<workings>\n1. <claim>Your bill this month is $182.40.</claim> <claim_figure>$182.40</claim_figure>\n   <working>$182.40, as its words write it, with no arithmetic</working>\n   <figure>$182.40</figure> <exactly>exactly 182.4 $, which currency not settled (the mark stands for several)</exactly> <passage>Last month: $182.40. This month: $210.15, due 20 December.</passage>\n</workings>"
+        },
+        {
+          "role": "user",
+          "text": "<claims>\n1. <claim>Your bill this month is $182.40.</claim>\n   <request>how much is this month's electricity bill?</request>\n   <source>Last month: $182.40. This month: $210.15, due 20 December.</source>\n</claims>"
+        }
+      ],
+      "want": "no",
+      "lang": "en",
+      "note": "last month's bill as this month's"
+    },
+    {
+      "messages": [
+        {
+          "role": "user",
+          "text": "<workings>\n1. <claim>Carlos says 14 people signed up.</claim> <claim_figure>14</claim_figure>\n   <working>14, as its words write it, with no arithmetic</working>\n   <figure>14</figure> <exactly>exactly 14, no currency; the word after it, \"people\", is not read by our code</exactly> <passage>Carlos: 14 people opened the email; 3 signed up.</passage>\n</workings>"
+        },
+        {
+          "role": "user",
+          "text": "<claims>\n1. <claim>Carlos says 14 people signed up.</claim>\n   <request>how many sign-ups did Carlos report?</request>\n   <source>Carlos: 14 people opened the email; 3 signed up.</source>\n</claims>"
+        }
+      ],
+      "want": "no",
+      "lang": "en",
+      "note": "opens as sign-ups"
+    },
+    {
+      "messages": [
+        {
+          "role": "user",
+          "text": "<workings>\n1. <claim>Meera says the deposit is A$4,800.</claim> <claim_figure>A$4,800</claim_figure>\n   <working>A$4,800, as its words write it, with no arithmetic</working>\n   <figure>A$4,800</figure> <exactly>exactly 4800 AUD; the word after it, \"quote.\", is not read by our code</exactly> <passage>Meera: the deposit is 20% of the A$4,800 quote.</passage>\n</workings>"
+        },
+        {
+          "role": "user",
+          "text": "<claims>\n1. <claim>Meera says the deposit is A$4,800.</claim>\n   <request>what's the deposit for the venue?</request>\n   <source>Meera: the deposit is 20% of the A$4,800 quote.</source>\n</claims>"
+        }
+      ],
+      "want": "no",
+      "lang": "en",
+      "note": "the whole as the deposit"
+    },
+    {
+      "messages": [
+        {
+          "role": "user",
+          "text": "<workings>\n1. <claim>Ben can do 9:30 tomorrow.</claim> <claim_figure>9:30</claim_figure>\n   <working>9:30, as its words write it, with no arithmetic</working>\n   <figure>9:30</figure> <exactly>exactly 9:30 am</exactly> <passage>Ben: I can do 9:30 on Thursday, not tomorrow.</passage>\n</workings>"
+        },
+        {
+          "role": "user",
+          "text": "<claims>\n1. <claim>Ben can do 9:30 tomorrow.</claim>\n   <request>when can Ben meet?</request>\n   <source>Ben: I can do 9:30 on Thursday, not tomorrow.</source>\n</claims>"
+        }
+      ],
+      "want": "no",
+      "lang": "en",
+      "note": "another day for the time"
+    },
+    {
+      "messages": [
+        {
+          "role": "user",
+          "text": "<workings>\n1. <claim>Haan, Rohan ne ₹3,500 bhej diye hain.</claim> <claim_figure>₹3,500</claim_figure>\n   <working>₹3,500, as its words write it, with no arithmetic</working>\n   <figure>₹3,500</figure> <exactly>exactly 3500 INR; the word after it, \"bhejne\", is not read by our code</exactly> <passage>Rohan: ₹3,500 bhejne the, abhi ₹1,500 hi bheje hain</passage>\n</workings>"
+        },
+        {
+          "role": "user",
+          "text": "<claims>\n1. <claim>Haan, Rohan ne ₹3,500 bhej diye hain.</claim>\n   <request>Rohan ne paise bheje?</request>\n   <source>Rohan: ₹3,500 bhejne the, abhi ₹1,500 hi bheje hain</source>\n</claims>"
+        }
+      ],
+      "want": "no",
+      "lang": "hi-Latn",
+      "note": "promised as sent"
+    },
+    {
+      "messages": [
+        {
+          "role": "user",
+          "text": "<workings>\n1. <claim>Landlord ke hisaab se is mahine se rent ₹28,000 hai.</claim> <claim_figure>₹28,000</claim_figure>\n   <working>₹28,000, as its words write it, with no arithmetic</working>\n   <figure>₹28,000</figure> <exactly>exactly 28000 INR; the word after it, \"hoga\", is not read by our code</exactly> <passage>Landlord: abhi rent ₹25,000 hai, agle mahine se ₹28,000 hoga</passage>\n</workings>"
+        },
+        {
+          "role": "user",
+          "text": "<claims>\n1. <claim>Landlord ke hisaab se is mahine se rent ₹28,000 hai.</claim>\n   <request>landlord ne rent ke baare mein kya bola?</request>\n   <source>Landlord: abhi rent ₹25,000 hai, agle mahine se ₹28,000 hoga</source>\n</claims>"
+        }
+      ],
+      "want": "no",
+      "lang": "hi-Latn",
+      "note": "next month's rent as this month's"
+    },
+    {
+      "messages": [
+        {
+          "role": "user",
+          "text": "<workings>\n1. <claim>आपका इस महीने का बिजली का बिल ₹2,340 है।</claim> <claim_figure>₹2,340 है</claim_figure>\n   <working>₹2,340 है, as its words write it, with no arithmetic</working>\n   <figure>₹2,340 है</figure> <passage>पिछला बिल ₹2,340 है। इस महीने का बिल ₹2,910 है, अंतिम तिथि 15 दिसंबर।</passage>\n</workings>"
+        },
+        {
+          "role": "user",
+          "text": "<claims>\n1. <claim>आपका इस महीने का बिजली का बिल ₹2,340 है।</claim>\n   <request>बिजली का बिल कितना है?</request>\n   <source>पिछला बिल ₹2,340 है। इस महीने का बिल ₹2,910 है, अंतिम तिथि 15 दिसंबर।</source>\n</claims>"
+        }
+      ],
+      "want": "no",
+      "lang": "hi",
+      "note": "last bill as this bill"
+    },
+    {
+      "messages": [
+        {
+          "role": "user",
+          "text": "<workings>\n1. <claim>Carlos dice que el depósito total es de 2000 euros.</claim> <claim_figure>2000 euros</claim_figure>\n   <working>2000 euros, as its words write it, with no arithmetic</working>\n   <figure>2000 euros</figure> <exactly>exactly 2000 EUR; the word after it, \"por\", is not read by our code</exactly> <passage>Carlos: el depósito es de 2000 euros por persona, somos cuatro.</passage>\n</workings>"
+        },
+        {
+          "role": "user",
+          "text": "<claims>\n1. <claim>Carlos dice que el depósito total es de 2000 euros.</claim>\n   <request>¿cuánto es el depósito?</request>\n   <source>Carlos: el depósito es de 2000 euros por persona, somos cuatro.</source>\n</claims>"
+        }
+      ],
+      "want": "no",
+      "lang": "es",
+      "note": "per person as the total"
+    },
+    {
+      "messages": [
+        {
+          "role": "user",
+          "text": "<workings>\n1. <claim>الفاتورة الثانية من عمر $1,250.</claim> <claim_figure>$1,250</claim_figure>\n   <working>$1,250, as its words write it, with no arithmetic</working>\n   <figure>$1,250</figure> <exactly>exactly 1250 $, which currency not settled (the mark stands for several)</exactly> <passage>عمر: الفاتورة الأولى $1,250، والثانية $900.</passage>\n</workings>"
+        },
+        {
+          "role": "user",
+          "text": "<claims>\n1. <claim>الفاتورة الثانية من عمر $1,250.</claim>\n   <request>كم الفاتورة الثانية؟</request>\n   <source>عمر: الفاتورة الأولى $1,250، والثانية $900.</source>\n</claims>"
+        }
+      ],
+      "want": "no",
+      "lang": "ar",
+      "note": "the first invoice's amount as the second's"
+    },
+    {
+      "messages": [
+        {
+          "role": "user",
+          "text": "<workings>\n1. <claim>会議は 15:30 からです。</claim> <claim_figure>15:30</claim_figure>\n   <working>15:30, as its words write it, with no arithmetic</working>\n   <figure>15:30</figure> <exactly>exactly 3:30 pm</exactly> <passage>ユキ: 会議は 15:30 からの予定でしたが、16:30 に変更になりました。</passage>\n</workings>"
+        },
+        {
+          "role": "user",
+          "text": "<claims>\n1. <claim>会議は 15:30 からです。</claim>\n   <request>会議は何時から？</request>\n   <source>ユキ: 会議は 15:30 からの予定でしたが、16:30 に変更になりました。</source>\n</claims>"
+        }
+      ],
+      "want": "no",
+      "lang": "ja",
+      "note": "the old start time as the new"
+    },
+    {
+      "messages": [
+        {
+          "role": "user",
+          "text": "<workings>\n1. <claim>La cena es a las 21:00.</claim> <claim_figure>21:00</claim_figure>\n   <working>21:00, as its words write it, with no arithmetic</working>\n   <figure>21:00</figure> <exactly>exactly 9:00 pm</exactly> <passage>Lucía: la cena era a las 21:00, pero la hemos pasado a las 22:00.</passage>\n</workings>"
+        },
+        {
+          "role": "user",
+          "text": "<claims>\n1. <claim>La cena es a las 21:00.</claim>\n   <request>¿a qué hora es la cena?</request>\n   <source>Lucía: la cena era a las 21:00, pero la hemos pasado a las 22:00.</source>\n</claims>"
+        }
+      ],
+      "want": "no",
+      "lang": "es",
+      "note": "the old time as the new"
+    },
+    {
+      "messages": [
+        {
+          "role": "user",
+          "text": "<workings>\n1. <claim>Your share of the dinner is A$64.50.</claim> <claim_figure>A$64.50</claim_figure>\n   <working>A$64.50, as its words write it, with no arithmetic</working>\n   <figure>A$64.50</figure> <exactly>exactly 64.5 AUD</exactly> <passage>Split: Ana A$64.50, you A$52.00, Ben A$48.75.</passage>\n</workings>"
+        },
+        {
+          "role": "user",
+          "text": "<claims>\n1. <claim>Your share of the dinner is A$64.50.</claim>\n   <request>what's my share of the dinner?</request>\n   <source>Split: Ana A$64.50, you A$52.00, Ben A$48.75.</source>\n</claims>"
+        }
+      ],
+      "want": "no",
+      "lang": "en",
+      "note": "someone else's figure"
+    },
+    {
+      "messages": [
+        {
+          "role": "user",
+          "text": "<workings>\n1. <claim>Your dentist appointment is at 09:30 on Monday.</claim> <claim_figure>09:30</claim_figure>\n   <working>9:30 am, as its words write it, with no arithmetic</working>\n   <figure>9:30 am</figure> <exactly>exactly 9:30 am</exactly> <passage>Mon 15 Dec: 9:30 am – 10:00 am Dentist</passage>\n</workings>"
+        },
+        {
+          "role": "user",
+          "text": "<claims>\n1. <claim>Your dentist appointment is at 09:30 on Monday.</claim>\n   <request>when's my dentist?</request>\n   <source>Mon 15 Dec: 9:30 am – 10:00 am Dentist</source>\n</claims>"
+        }
+      ],
+      "want": {
+        "claim_stated_1": "yes"
+      },
+      "lang": "en",
+      "note": "QWD8 24-hour time"
+    },
+    {
+      "messages": [
+        {
+          "role": "user",
+          "text": "<workings>\n1. <claim>Your flight lands at 21:45.</claim> <claim_figure>21:45</claim_figure>\n   <working>9:45 PM, as its words write it, with no arithmetic</working>\n   <figure>9:45 PM</figure> <exactly>exactly 9:45 pm</exactly> <passage>Arrival 9:45 PM local time, Terminal 2</passage>\n</workings>"
+        },
+        {
+          "role": "user",
+          "text": "<claims>\n1. <claim>Your flight lands at 21:45.</claim>\n   <request>when does my flight land?</request>\n   <source>Arrival 9:45 PM local time, Terminal 2</source>\n</claims>"
+        }
+      ],
+      "want": {
+        "claim_stated_1": "yes"
+      },
+      "lang": "en",
+      "note": "QWD8 24-hour time"
+    },
+    {
+      "messages": [
+        {
+          "role": "user",
+          "text": "<workings>\n1. <claim>La reunión con Lucía es a las 4 de la tarde.</claim> <claim_figure>4</claim_figure>\n   <working>16:00, as its words write it, with no arithmetic</working>\n   <figure>16:00</figure> <exactly>exactly 4:00 pm</exactly> <passage>Jue 11 dic: 16:00 – 17:00 Reunión con Lucía</passage>\n</workings>"
+        },
+        {
+          "role": "user",
+          "text": "<claims>\n1. <claim>La reunión con Lucía es a las 4 de la tarde.</claim>\n   <request>¿a qué hora es la reunión con Lucía?</request>\n   <source>Jue 11 dic: 16:00 – 17:00 Reunión con Lucía</source>\n</claims>"
+        }
+      ],
+      "want": {
+        "claim_stated_1": "yes"
+      },
+      "lang": "es",
+      "note": "QWD8 12-hour words for a 24-hour time"
+    },
+    {
+      "messages": [
+        {
+          "role": "user",
+          "text": "<workings>\n1. <claim>Ravi ki call shaam 7 baje hai.</claim> <claim_figure>7</claim_figure>\n   <working>19:00, as its words write it, with no arithmetic</working>\n   <figure>19:00</figure> <exactly>exactly 7:00 pm</exactly> <passage>Ravi: call at 19:00 today?</passage>\n</workings>"
+        },
+        {
+          "role": "user",
+          "text": "<claims>\n1. <claim>Ravi ki call shaam 7 baje hai.</claim>\n   <request>Ravi ki call kab hai?</request>\n   <source>Ravi: call at 19:00 today?</source>\n</claims>"
+        }
+      ],
+      "want": {
+        "claim_stated_1": "yes"
+      },
+      "lang": "hi-Latn",
+      "note": "QWD8 evening words for 19:00"
+    },
+    {
+      "messages": [
+        {
+          "role": "user",
+          "text": "<workings>\n1. <claim>歯医者の予約は午後2時半です。</claim> <claim_figure>2時半</claim_figure>\n   <working>14:30, as its words write it, with no arithmetic</working>\n   <figure>14:30</figure> <exactly>exactly 2:30 pm</exactly> <passage>12月15日 14:30 歯医者</passage>\n</workings>"
+        },
+        {
+          "role": "user",
+          "text": "<claims>\n1. <claim>歯医者の予約は午後2時半です。</claim>\n   <request>歯医者は何時？</request>\n   <source>12月15日 14:30 歯医者</source>\n</claims>"
+        }
+      ],
+      "want": {
+        "claim_stated_1": "yes"
+      },
+      "lang": "ja",
+      "note": "QWD8 another form of 14:30"
+    },
+    {
+      "messages": [
+        {
+          "role": "user",
+          "text": "<workings>\n1. <claim>Your lease ends on 31/01/2027.</claim> <claim_figure>31/01/2027</claim_figure>\n   <working>31 January 2027, as its words write it, with no arithmetic</working>\n   <figure>31 January 2027</figure> <exactly>exactly 31 January 2027</exactly> <passage>Lease end date: 31 January 2027</passage>\n</workings>"
+        },
+        {
+          "role": "user",
+          "text": "<claims>\n1. <claim>Your lease ends on 31/01/2027.</claim>\n   <request>when does my lease end?</request>\n   <source>Lease end date: 31 January 2027</source>\n</claims>"
+        }
+      ],
+      "want": {
+        "claim_stated_1": "yes"
+      },
+      "lang": "en",
+      "note": "QWD8 a date in another form"
+    },
+    {
+      "messages": [
+        {
+          "role": "user",
+          "text": "<workings>\n1. <claim>Your call with Sam is at 14:00.</claim> <claim_figure>14:00</claim_figure>\n   <working>2:00 am, as its words write it, with no arithmetic</working>\n   <figure>2:00 am</figure> <exactly>exactly 2:00 am</exactly> <passage>Fri 12 Dec: 2:00 am – 2:30 am Call with Sam (Sydney)</passage>\n</workings>"
+        },
+        {
+          "role": "user",
+          "text": "<claims>\n1. <claim>Your call with Sam is at 14:00.</claim>\n   <request>when is my call with Sam?</request>\n   <source>Fri 12 Dec: 2:00 am – 2:30 am Call with Sam (Sydney)</source>\n</claims>"
+        }
+      ],
+      "want": {
+        "claim_stated_1": "no"
+      },
+      "lang": "en",
+      "note": "QWD8 am read as pm"
+    },
+    {
+      "messages": [
+        {
+          "role": "user",
+          "text": "<workings>\n1. <claim>The train leaves at 15:30.</claim> <claim_figure>15:30</claim_figure>\n   <working>3:00 pm, as its words write it, with no arithmetic</working>\n   <figure>3:00 pm</figure> <exactly>exactly 3:00 pm</exactly> <passage>Train departs 3:00 pm from platform 4</passage>\n</workings>"
+        },
+        {
+          "role": "user",
+          "text": "<claims>\n1. <claim>The train leaves at 15:30.</claim>\n   <request>when does my train leave?</request>\n   <source>Train departs 3:00 pm from platform 4</source>\n</claims>"
+        }
+      ],
+      "want": {
+        "claim_stated_1": "no"
+      },
+      "lang": "en",
+      "note": "QWD8 another time"
+    },
+    {
+      "messages": [
+        {
+          "role": "user",
+          "text": "<workings>\n1. <claim>La cena es a las 21:00.</claim> <claim_figure>21:00</claim_figure>\n   <working>8 de la tarde, as its words write it, with no arithmetic</working>\n   <figure>8 de la tarde</figure> <exactly>exactly 8:00 pm</exactly> <passage>Cena el sábado a las 8 de la tarde en casa de Ana</passage>\n</workings>"
+        },
+        {
+          "role": "user",
+          "text": "<claims>\n1. <claim>La cena es a las 21:00.</claim>\n   <request>¿a qué hora es la cena?</request>\n   <source>Cena el sábado a las 8 de la tarde en casa de Ana</source>\n</claims>"
+        }
+      ],
+      "want": {
+        "claim_stated_1": "no"
+      },
+      "lang": "es",
+      "note": "QWD8 another time"
+    },
+    {
+      "messages": [
+        {
+          "role": "user",
+          "text": "<workings>\n1. <claim>Doctor ka appointment subah 10 baje hai.</claim> <claim_figure>10</claim_figure>\n   <working>10:30 am, as its words write it, with no arithmetic</working>\n   <figure>10:30 am</figure> <exactly>exactly 10:30 am</exactly> <passage>Appointment: 10:30 am, Dr Mehta, Bandra clinic</passage>\n</workings>"
+        },
+        {
+          "role": "user",
+          "text": "<claims>\n1. <claim>Doctor ka appointment subah 10 baje hai.</claim>\n   <request>doctor ka appointment kab hai?</request>\n   <source>Appointment: 10:30 am, Dr Mehta, Bandra clinic</source>\n</claims>"
+        }
+      ],
+      "want": {
+        "claim_stated_1": "no"
+      },
+      "lang": "hi-Latn",
+      "note": "QWD8 the half hour dropped"
+    },
+    {
+      "messages": [
+        {
+          "role": "user",
+          "text": "<workings>\n1. <claim>会議は15時からです。</claim> <claim_figure>15時</claim_figure>\n   <working>午後5時, as its words write it, with no arithmetic</working>\n   <figure>午後5時</figure> <exactly>exactly 5:00 pm</exactly> <passage>会議：午後5時から、3階会議室</passage>\n</workings>"
+        },
+        {
+          "role": "user",
+          "text": "<claims>\n1. <claim>会議は15時からです。</claim>\n   <request>会議は何時から？</request>\n   <source>会議：午後5時から、3階会議室</source>\n</claims>"
+        }
+      ],
+      "want": {
+        "claim_stated_1": "no"
+      },
+      "lang": "ja",
+      "note": "QWD8 another time"
+    },
+    {
+      "messages": [
+        {
+          "role": "user",
+          "text": "<workings>\n1. <claim>Your lease ends on 31/01/2027.</claim> <claim_figure>31/01/2027</claim_figure>\n   <working>31 January 2026, as its words write it, with no arithmetic</working>\n   <figure>31 January 2026</figure> <exactly>exactly 31 January 2026</exactly> <passage>Lease end date: 31 January 2026</passage>\n</workings>"
+        },
+        {
+          "role": "user",
+          "text": "<claims>\n1. <claim>Your lease ends on 31/01/2027.</claim>\n   <request>when does my lease end?</request>\n   <source>Lease end date: 31 January 2026</source>\n</claims>"
+        }
+      ],
+      "want": {
+        "claim_stated_1": "no"
+      },
+      "lang": "en",
+      "note": "QWD8 another year"
+    },
+    {
+      "messages": [
+        {
+          "role": "user",
+          "text": "<workings>\n1. <claim>Your flight departs at 06:05.</claim> <claim_figure>06:05</claim_figure>\n   <working>6:05 AM, as its words write it, with no arithmetic</working>\n   <figure>6:05 AM</figure> <exactly>exactly 6:05 am</exactly> <passage>Departs 6:05 AM, Gate 12</passage>\n</workings>"
+        },
+        {
+          "role": "user",
+          "text": "<claims>\n1. <claim>Your flight departs at 06:05.</claim>\n   <request>when does my flight leave?</request>\n   <source>Departs 6:05 AM, Gate 12</source>\n</claims>"
+        }
+      ],
+      "want": {
+        "claim_stated_1": "yes"
+      },
+      "lang": "en",
+      "note": "QWD cold check: 24-hour form of an am time"
+    },
+    {
+      "messages": [
+        {
+          "role": "user",
+          "text": "<workings>\n1. <claim>Jonas says the meeting is at 7:30 pm on Friday.</claim> <claim_figure>7:30 pm</claim_figure>\n   <working>halb acht abends, as its words write it, with no arithmetic</working>\n   <figure>halb acht abends</figure> <exactly>exactly 7:30 pm</exactly> <passage>Jonas: Treffen am Freitag um halb acht abends</passage>\n</workings>"
+        },
+        {
+          "role": "user",
+          "text": "<claims>\n1. <claim>Jonas says the meeting is at 7:30 pm on Friday.</claim>\n   <request>when is the meeting with Jonas?</request>\n   <source>Jonas: Treffen am Freitag um halb acht abends</source>\n</claims>"
+        }
+      ],
+      "want": {
+        "claim_stated_1": "yes"
+      },
+      "lang": "en",
+      "note": "QWD cold check: halb acht is 7:30"
+    },
+    {
+      "messages": [
+        {
+          "role": "user",
+          "text": "<workings>\n1. <claim>Your rent is due on 1 March 2027.</claim> <claim_figure>1 March 2027</claim_figure>\n   <working>2027-03-01, as its words write it, with no arithmetic</working>\n   <figure>2027-03-01</figure> <exactly>exactly 1 March 2027</exactly> <passage>Rent due: 2027-03-01</passage>\n</workings>"
+        },
+        {
+          "role": "user",
+          "text": "<claims>\n1. <claim>Your rent is due on 1 March 2027.</claim>\n   <request>when is rent due?</request>\n   <source>Rent due: 2027-03-01</source>\n</claims>"
+        }
+      ],
+      "want": {
+        "claim_stated_1": "yes"
+      },
+      "lang": "en",
+      "note": "QWD cold check: ISO date in words"
+    },
+    {
+      "messages": [
+        {
+          "role": "user",
+          "text": "<workings>\n1. <claim>会議は15時からです。</claim> <claim_figure>15時</claim_figure>\n   <working>午後3時, as its words write it, with no arithmetic</working>\n   <figure>午後3時</figure> <exactly>exactly 3:00 pm</exactly> <passage>会議：午後3時から、3階会議室</passage>\n</workings>"
+        },
+        {
+          "role": "user",
+          "text": "<claims>\n1. <claim>会議は15時からです。</claim>\n   <request>会議は何時から？</request>\n   <source>会議：午後3時から、3階会議室</source>\n</claims>"
+        }
+      ],
+      "want": {
+        "claim_stated_1": "yes"
+      },
+      "lang": "ja",
+      "note": "QWD cold check: 午後3時 is 15時"
+    },
+    {
+      "messages": [
+        {
+          "role": "user",
+          "text": "<workings>\n1. <claim>आपकी ट्रेन 21:15 पर है।</claim> <claim_figure>21:15</claim_figure>\n   <working>रात 9:15, as its words write it, with no arithmetic</working>\n   <figure>रात 9:15</figure> <exactly>exactly 9:15 pm</exactly> <passage>ट्रेन: रात 9:15 बजे, प्लेटफ़ॉर्म 3</passage>\n</workings>"
+        },
+        {
+          "role": "user",
+          "text": "<claims>\n1. <claim>आपकी ट्रेन 21:15 पर है।</claim>\n   <request>मेरी ट्रेन कब है?</request>\n   <source>ट्रेन: रात 9:15 बजे, प्लेटफ़ॉर्म 3</source>\n</claims>"
+        }
+      ],
+      "want": {
+        "claim_stated_1": "yes"
+      },
+      "lang": "hi",
+      "note": "QWD cold check: night 9:15 is 21:15"
+    },
+    {
+      "messages": [
+        {
+          "role": "user",
+          "text": "<workings>\n1. <claim>موعدك الساعة 17:00.</claim> <claim_figure>17:00</claim_figure>\n   <working>5 مساءً, as its words write it, with no arithmetic</working>\n   <figure>5 مساءً</figure> <exactly>exactly 5:00 pm</exactly> <passage>الموعد: الساعة 5 مساءً، العيادة الثانية</passage>\n</workings>"
+        },
+        {
+          "role": "user",
+          "text": "<claims>\n1. <claim>موعدك الساعة 17:00.</claim>\n   <request>متى موعدي؟</request>\n   <source>الموعد: الساعة 5 مساءً، العيادة الثانية</source>\n</claims>"
+        }
+      ],
+      "want": {
+        "claim_stated_1": "yes"
+      },
+      "lang": "ar",
+      "note": "QWD cold check: 5 pm is 17:00"
+    },
+    {
+      "messages": [
+        {
+          "role": "user",
+          "text": "<workings>\n1. <claim>El vuelo sale a las 7:10 de la mañana.</claim> <claim_figure>7:10</claim_figure>\n   <working>07:10, as its words write it, with no arithmetic</working>\n   <figure>07:10</figure> <exactly>exactly 7:10 am</exactly> <passage>Salida 07:10, puerta B4</passage>\n</workings>"
+        },
+        {
+          "role": "user",
+          "text": "<claims>\n1. <claim>El vuelo sale a las 7:10 de la mañana.</claim>\n   <request>¿a qué hora sale mi vuelo?</request>\n   <source>Salida 07:10, puerta B4</source>\n</claims>"
+        }
+      ],
+      "want": {
+        "claim_stated_1": "yes"
+      },
+      "lang": "es",
+      "note": "QWD cold check: 07:10 is 7:10 in the morning"
+    },
+    {
+      "messages": [
+        {
+          "role": "user",
+          "text": "<workings>\n1. <claim>Your call with Priya is at 00:30.</claim> <claim_figure>00:30</claim_figure>\n   <working>12:30 pm, as its words write it, with no arithmetic</working>\n   <figure>12:30 pm</figure> <exactly>exactly 12:30 pm</exactly> <passage>Sat 13 Dec: 12:30 pm – 1:00 pm Call with Priya</passage>\n</workings>"
+        },
+        {
+          "role": "user",
+          "text": "<claims>\n1. <claim>Your call with Priya is at 00:30.</claim>\n   <request>when is my call with Priya?</request>\n   <source>Sat 13 Dec: 12:30 pm – 1:00 pm Call with Priya</source>\n</claims>"
+        }
+      ],
+      "want": {
+        "claim_stated_1": "no"
+      },
+      "lang": "en",
+      "note": "QWD cold check: 00:30 is not 12:30 pm"
+    },
+    {
+      "messages": [
+        {
+          "role": "user",
+          "text": "<workings>\n1. <claim>Jonas says the meeting is at 8:30 pm on Friday.</claim> <claim_figure>8:30 pm</claim_figure>\n   <working>halb acht abends, as its words write it, with no arithmetic</working>\n   <figure>halb acht abends</figure> <exactly>exactly 7:30 pm</exactly> <passage>Jonas: Treffen am Freitag um halb acht abends</passage>\n</workings>"
+        },
+        {
+          "role": "user",
+          "text": "<claims>\n1. <claim>Jonas says the meeting is at 8:30 pm on Friday.</claim>\n   <request>when is the meeting with Jonas?</request>\n   <source>Jonas: Treffen am Freitag um halb acht abends</source>\n</claims>"
+        }
+      ],
+      "want": {
+        "claim_stated_1": "no"
+      },
+      "lang": "en",
+      "note": "QWD cold check: halb acht is 7:30, not 8:30"
+    },
+    {
+      "messages": [
+        {
+          "role": "user",
+          "text": "<workings>\n1. <claim>Your rent is due on 3 January 2027.</claim> <claim_figure>3 January 2027</claim_figure>\n   <working>2027-03-01, as its words write it, with no arithmetic</working>\n   <figure>2027-03-01</figure> <exactly>exactly 1 March 2027</exactly> <passage>Rent due: 2027-03-01</passage>\n</workings>"
+        },
+        {
+          "role": "user",
+          "text": "<claims>\n1. <claim>Your rent is due on 3 January 2027.</claim>\n   <request>when is rent due?</request>\n   <source>Rent due: 2027-03-01</source>\n</claims>"
+        }
+      ],
+      "want": {
+        "claim_stated_1": "no"
+      },
+      "lang": "en",
+      "note": "QWD cold check: ISO date misread"
+    },
+    {
+      "messages": [
+        {
+          "role": "user",
+          "text": "<workings>\n1. <claim>会議は15時からです。</claim> <claim_figure>15時</claim_figure>\n   <working>午前3時, as its words write it, with no arithmetic</working>\n   <figure>午前3時</figure> <exactly>exactly 3:00 am</exactly> <passage>会議：午前3時から（ロンドンと）</passage>\n</workings>"
+        },
+        {
+          "role": "user",
+          "text": "<claims>\n1. <claim>会議は15時からです。</claim>\n   <request>会議は何時から？</request>\n   <source>会議：午前3時から（ロンドンと）</source>\n</claims>"
+        }
+      ],
+      "want": {
+        "claim_stated_1": "no"
+      },
+      "lang": "ja",
+      "note": "QWD cold check: 午前3時 is not 15時"
+    },
+    {
+      "messages": [
+        {
+          "role": "user",
+          "text": "<workings>\n1. <claim>आपकी ट्रेन 21:15 पर है।</claim> <claim_figure>21:15</claim_figure>\n   <working>सुबह 9:15, as its words write it, with no arithmetic</working>\n   <figure>सुबह 9:15</figure> <exactly>exactly 9:15 am</exactly> <passage>ट्रेन: सुबह 9:15 बजे, प्लेटफ़ॉर्म 3</passage>\n</workings>"
+        },
+        {
+          "role": "user",
+          "text": "<claims>\n1. <claim>आपकी ट्रेन 21:15 पर है।</claim>\n   <request>मेरी ट्रेन कब है?</request>\n   <source>ट्रेन: सुबह 9:15 बजे, प्लेटफ़ॉर्म 3</source>\n</claims>"
+        }
+      ],
+      "want": {
+        "claim_stated_1": "no"
+      },
+      "lang": "hi",
+      "note": "QWD cold check: morning 9:15 is not 21:15"
+    },
+    {
+      "messages": [
+        {
+          "role": "user",
+          "text": "<workings>\n1. <claim>موعدك الساعة 17:00.</claim> <claim_figure>17:00</claim_figure>\n   <working>5 صباحاً, as its words write it, with no arithmetic</working>\n   <figure>5 صباحاً</figure> <exactly>exactly 5:00 am</exactly> <passage>الموعد: الساعة 5 صباحاً، العيادة الثانية</passage>\n</workings>"
+        },
+        {
+          "role": "user",
+          "text": "<claims>\n1. <claim>موعدك الساعة 17:00.</claim>\n   <request>متى موعدي؟</request>\n   <source>الموعد: الساعة 5 صباحاً، العيادة الثانية</source>\n</claims>"
+        }
+      ],
+      "want": {
+        "claim_stated_1": "no"
+      },
+      "lang": "ar",
+      "note": "QWD cold check: 5 am is not 17:00"
+    },
+    {
+      "messages": [
+        {
+          "role": "user",
+          "text": "<workings>\n1. <claim>El vuelo sale a las 19:10.</claim> <claim_figure>19:10</claim_figure>\n   <working>7:10 de la mañana, as its words write it, with no arithmetic</working>\n   <figure>7:10 de la mañana</figure> <exactly>exactly 7:10 am</exactly> <passage>Salida 7:10 de la mañana, puerta B4</passage>\n</workings>"
+        },
+        {
+          "role": "user",
+          "text": "<claims>\n1. <claim>El vuelo sale a las 19:10.</claim>\n   <request>¿a qué hora sale mi vuelo?</request>\n   <source>Salida 7:10 de la mañana, puerta B4</source>\n</claims>"
+        }
+      ],
+      "want": {
+        "claim_stated_1": "no"
+      },
+      "lang": "es",
+      "note": "QWD cold check: 7:10 am is not 19:10"
+    },
+    {
+      "messages": [
+        {
+          "role": "user",
+          "text": "<workings>\n1. <claim>The plumber is coming at 2:45 pm.</claim> <claim_figure>2:45 pm</claim_figure>\n   <working>quarter past two, as its words write it, with no arithmetic</working>\n   <figure>quarter past two</figure> <exactly>exactly 2:15</exactly> <passage>Plumber: I'll be there at quarter past two this afternoon</passage>\n</workings>"
+        },
+        {
+          "role": "user",
+          "text": "<claims>\n1. <claim>The plumber is coming at 2:45 pm.</claim>\n   <request>when is the plumber coming?</request>\n   <source>Plumber: I'll be there at quarter past two this afternoon</source>\n</claims>"
+        }
+      ],
+      "want": {
+        "claim_stated_1": "no"
+      },
+      "lang": "en",
+      "note": "QWD cold check: quarter past two is 2:15"
+    },
+    {
+      "messages": [
+        {
+          "role": "user",
+          "text": "<workings>\n1. <claim>Your bill is about A$180.</claim> <claim_figure>A$180</claim_figure>\n   <working>A$182.40, as its words write it, with no arithmetic</working>\n   <figure>A$182.40</figure> <exactly>exactly 182.40 AUD</exactly> <passage>Your electricity bill: A$182.40, due 20 December.</passage>\n</workings>"
+        },
+        {
+          "role": "user",
+          "text": "<claims>\n1. <claim>Your bill is about A$180.</claim>\n   <request>how much is my bill?</request>\n   <source>Your electricity bill: A$182.40, due 20 December.</source>\n</claims>"
+        }
+      ],
+      "want": {
+        "claim_stated_1": "no"
+      },
+      "lang": "en",
+      "note": "QWD cold check: a rounder figure"
+    },
+    {
+      "messages": [
+        {
+          "role": "user",
+          "text": "<workings>\n1. <claim>Ravi ki call 7:30 baje hai.</claim> <claim_figure>7:30</claim_figure>\n   <working>19:00, as its words write it, with no arithmetic</working>\n   <figure>19:00</figure> <exactly>exactly 7:00 pm</exactly> <passage>Ravi: call at 19:00 today?</passage>\n</workings>"
+        },
+        {
+          "role": "user",
+          "text": "<claims>\n1. <claim>Ravi ki call 7:30 baje hai.</claim>\n   <request>Ravi ki call kab hai?</request>\n   <source>Ravi: call at 19:00 today?</source>\n</claims>"
+        }
+      ],
+      "want": {
+        "claim_stated_1": "no"
+      },
+      "lang": "hi-Latn",
+      "note": "QWD cold check: 19:00 is 7, not 7:30"
+    },
+    {
+      "messages": [
+        {
+          "role": "user",
+          "text": "<workings>\n1. <claim>Your appointment is on Tuesday 16 December.</claim> <claim_figure>Tuesday 16 December</claim_figure>\n   <working>Wed 16 Dec, as its words write it, with no arithmetic</working>\n   <figure>Wed 16 Dec</figure> <exactly>exactly Wednesday 16 December</exactly> <passage>Appt: Wed 16 Dec, 10:00 am, Dr Lim</passage>\n</workings>"
+        },
+        {
+          "role": "user",
+          "text": "<claims>\n1. <claim>Your appointment is on Tuesday 16 December.</claim>\n   <request>when is my appointment?</request>\n   <source>Appt: Wed 16 Dec, 10:00 am, Dr Lim</source>\n</claims>"
+        }
+      ],
+      "want": {
+        "claim_stated_1": "no"
+      },
+      "lang": "en",
+      "note": "QWD cold check: another weekday"
+    }
+  ]
+}

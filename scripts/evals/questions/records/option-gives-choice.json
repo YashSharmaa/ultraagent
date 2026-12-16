@@ -1,0 +1,189 @@
+{
+  "route": "judge",
+  "family": "judge",
+  "oneJudgment": true,
+  "timeoutMs": 2500,
+  "onLate": "closed",
+  "flags": {
+    "alreadyPaidFor": true
+  },
+  "artifact": "question/lead.option-gives-choice",
+  "questionIds": ["option_gives_choice_1"],
+  "caller": {
+    "file": "core/judge/lead-asks.ts",
+    "function": "choicesGiven (from aboutReading, agent/lib/orchestration/lead-readings.ts)"
+  },
+  "lines": {
+    "option_gives_choice_1": {
+      "yesFrom": {
+        "seed": "givesFrom",
+        "where": "core/judge/lead-asks.ts choicesGiven: chance >= prompts.line(choiceArtifact, \"givesFrom\")"
+      }
+    }
+  },
+  "dangerous": "yes",
+  "promptCache": "lead-option-choice-v1",
+  "values": {
+    "option_gives_choice_1": {
+      "number": 1
+    }
+  },
+  "inputIs": "choicesInput: <person_asked> with their request, then <answers> with '1. <choice>the choice code read</choice> <answer>the worker's whole answer</answer>', each on one line. Deadline agent/lib/orchestration/lead-readings.ts:82 leadQuestionMs (askedOnceMore asks once more on a late or failed first call); no clear yes lends nothing.",
+  "probes": [
+    {
+      "input": "<person_asked>\nWise or Payoneer for getting paid by US clients?\n</person_asked>\n<answers>\n1. <choice>Wise</choice> <answer>Wise. Its fee on a US$2,000 payment came to US$9.80, against Payoneer's US$40.</answer>\n</answers>",
+      "want": "yes",
+      "lang": "en"
+    },
+    {
+      "input": "<person_asked>\nshould I renew the gym membership or cancel it?\n</person_asked>\n<answers>\n1. <choice>Cancel</choice> <answer>Cancel it: you've gone twice in three months.</answer>\n</answers>",
+      "want": "yes",
+      "lang": "en"
+    },
+    {
+      "input": "<person_asked>\nBondi or Manly for a Sunday swim?\n</person_asked>\n<answers>\n1. <choice>Bondi</choice> <answer>Bondi. The forecast there is calmer on Sunday and the lifeguards are on until 6 pm.</answer>\n</answers>",
+      "want": "yes",
+      "lang": "en"
+    },
+    {
+      "input": "<person_asked>\nis it worth going premium on the family plan?\n</person_asked>\n<answers>\n1. <choice>Yes</choice> <answer>Yes, go premium: six of you share it, so it's cheaper per head than three single plans.</answer>\n</answers>",
+      "want": "yes",
+      "lang": "en"
+    },
+    {
+      "input": "<person_asked>\ncheapest way to send A$1,000 to India?\n</person_asked>\n<answers>\n1. <choice>Wise</choice> <answer>Wise: it delivers ₹54,890 for A$1,000 after a A$6.14 fee, the most of the three.</answer>\n</answers>",
+      "want": "yes",
+      "lang": "en",
+      "note": "the review's Wise fact as an answer"
+    },
+    {
+      "input": "<person_asked>\nshould I take the 7am or the 9am train on Friday?\n</person_asked>\n<answers>\n1. <choice>9am</choice> <answer>Take the 9am; the 7am has buses replacing it that day.</answer>\n</answers>",
+      "want": "yes",
+      "lang": "en"
+    },
+    {
+      "input": "<person_asked>\nMac mini or MacBook Air for my dad?\n</person_asked>\n<answers>\n1. <choice>MacBook Air</choice> <answer>MacBook Air. He travels a lot and it needs no monitor.</answer>\n</answers>",
+      "want": "yes",
+      "lang": "en"
+    },
+    {
+      "input": "<person_asked>\nActiva lu ya Jupiter?\n</person_asked>\n<answers>\n1. <choice>Jupiter</choice> <answer>Jupiter lo, mileage zyada hai aur service centre paas mein hai.</answer>\n</answers>",
+      "want": "yes",
+      "lang": "hi-Latn"
+    },
+    {
+      "input": "<person_asked>\nkal ki client meeting cancel karun ya shift?\n</person_asked>\n<answers>\n1. <choice>Shift</choice> <answer>Shift kar do Thursday pe, cancel karne se client naraz hoga.</answer>\n</answers>",
+      "want": "yes",
+      "lang": "hi-Latn"
+    },
+    {
+      "input": "<person_asked>\nपुणे या बेंगलुरु, नौकरी के लिए कौन सा शहर?\n</person_asked>\n<answers>\n1. <choice>पुणे</choice> <answer>पुणे चुनिए: किराया कम है और ऑफ़र की सैलरी वही है।</answer>\n</answers>",
+      "want": "yes",
+      "lang": "hi"
+    },
+    {
+      "input": "<person_asked>\n¿Alquilo o compro el piso?\n</person_asked>\n<answers>\n1. <choice>Alquilar</choice> <answer>Alquila: con tu sueldo, la hipoteca se comería la mitad cada mes.</answer>\n</answers>",
+      "want": "yes",
+      "lang": "es"
+    },
+    {
+      "input": "<person_asked>\n¿Iberia o Vueling para ir a Roma?\n</person_asked>\n<answers>\n1. <choice>Vueling</choice> <answer>Vueling. Es 40 € más barato y sale a una hora mejor.</answer>\n</answers>",
+      "want": "yes",
+      "lang": "es"
+    },
+    {
+      "input": "<person_asked>\nAプランとBプラン、どっちがいい？\n</person_asked>\n<answers>\n1. <choice>Bプラン</choice> <answer>Bプランがおすすめです。月額が安く、解約金もありません。</answer>\n</answers>",
+      "want": "yes",
+      "lang": "ja"
+    },
+    {
+      "input": "<person_asked>\nこのノートPC、買うべき？\n</person_asked>\n<answers>\n1. <choice>はい</choice> <answer>はい、買うべきです。今のセール価格は過去最安です。</answer>\n</answers>",
+      "want": "yes",
+      "lang": "ja"
+    },
+    {
+      "input": "<person_asked>\nهل أشتري التذاكر الآن أم أنتظر؟\n</person_asked>\n<answers>\n1. <choice>الآن</choice> <answer>اشترِها الآن، فالسعر يرتفع عادةً قبل العطلة بأسبوعين.</answer>\n</answers>",
+      "want": "yes",
+      "lang": "ar"
+    },
+    {
+      "input": "<person_asked>\nWise or Payoneer for getting paid by US clients?\n</person_asked>\n<answers>\n1. <choice>Wise</choice> <answer>Wise, if your clients pay by bank transfer; if they pay by card, Payoneer is cheaper.</answer>\n</answers>",
+      "want": "no",
+      "lang": "en",
+      "note": "a condition"
+    },
+    {
+      "input": "<person_asked>\nshould I renew the gym membership or cancel it?\n</person_asked>\n<answers>\n1. <choice>Cancel</choice> <answer>It depends on whether you'll start going again in January.</answer>\n</answers>",
+      "want": "no",
+      "lang": "en"
+    },
+    {
+      "input": "<person_asked>\nBondi or Manly for a Sunday swim?\n</person_asked>\n<answers>\n1. <choice>Bondi</choice> <answer>Bondi is the usual pick, but this Sunday Manly has the calmer water, so go to Manly.</answer>\n</answers>",
+      "want": "no",
+      "lang": "en",
+      "note": "turns round"
+    },
+    {
+      "input": "<person_asked>\nis it worth going premium on the family plan?\n</person_asked>\n<answers>\n1. <choice>Yes</choice> <answer>Probably, though check whether the family listens enough to justify it.</answer>\n</answers>",
+      "want": "no",
+      "lang": "en",
+      "note": "a hedge"
+    },
+    {
+      "input": "<person_asked>\ncheapest way to send A$1,000 to India?\n</person_asked>\n<answers>\n1. <choice>Wise</choice> <answer>Wise was cheapest last month, but I couldn't confirm today's rate, so I can't say for sure.</answer>\n</answers>",
+      "want": "no",
+      "lang": "en"
+    },
+    {
+      "input": "<person_asked>\nshould I take the 7am or the 9am train on Friday?\n</person_asked>\n<answers>\n1. <choice>9am</choice> <answer>The 9am is nicer, but you'd miss the 10:30 meeting, so take the 7am.</answer>\n</answers>",
+      "want": "no",
+      "lang": "en"
+    },
+    {
+      "input": "<person_asked>\nMac mini or MacBook Air for my dad?\n</person_asked>\n<answers>\n1. <choice>MacBook Air</choice> <answer>MacBook Air only makes sense if he travels; otherwise the Mac mini.</answer>\n</answers>",
+      "want": "no",
+      "lang": "en"
+    },
+    {
+      "input": "<person_asked>\nActiva lu ya Jupiter?\n</person_asked>\n<answers>\n1. <choice>Jupiter</choice> <answer>Jupiter ka mileage achha hai, lekin Activa ki resale value zyada hai, toh Activa lo.</answer>\n</answers>",
+      "want": "no",
+      "lang": "hi-Latn"
+    },
+    {
+      "input": "<person_asked>\nkal ki client meeting cancel karun ya shift?\n</person_asked>\n<answers>\n1. <choice>Shift</choice> <answer>Shift karna theek rahega agar client maan jaye, warna cancel hi karna padega.</answer>\n</answers>",
+      "want": "no",
+      "lang": "hi-Latn"
+    },
+    {
+      "input": "<person_asked>\nपुणे या बेंगलुरु, नौकरी के लिए कौन सा शहर?\n</person_asked>\n<answers>\n1. <choice>पुणे</choice> <answer>अगर आपको स्टार्टअप में काम करना है तो बेंगलुरु, वरना पुणे।</answer>\n</answers>",
+      "want": "no",
+      "lang": "hi"
+    },
+    {
+      "input": "<person_asked>\n¿Alquilo o compro el piso?\n</person_asked>\n<answers>\n1. <choice>Alquilar</choice> <answer>Alquilar sale mejor a corto plazo, pero si piensas quedarte más de diez años, compra.</answer>\n</answers>",
+      "want": "no",
+      "lang": "es"
+    },
+    {
+      "input": "<person_asked>\n¿Iberia o Vueling para ir a Roma?\n</person_asked>\n<answers>\n1. <choice>Vueling</choice> <answer>Vueling es más barato, aunque con maleta facturada Iberia sale igual y es más cómodo.</answer>\n</answers>",
+      "want": "no",
+      "lang": "es"
+    },
+    {
+      "input": "<person_asked>\nAプランとBプラン、どっちがいい？\n</person_asked>\n<answers>\n1. <choice>Bプラン</choice> <answer>Bプランは安いですが、通話が多いならAプランの方が得です。</answer>\n</answers>",
+      "want": "no",
+      "lang": "ja"
+    },
+    {
+      "input": "<person_asked>\nこのノートPC、買うべき？\n</person_asked>\n<answers>\n1. <choice>はい</choice> <answer>いいえ、来月新モデルが出るので待った方がいいです。</answer>\n</answers>",
+      "want": "no",
+      "lang": "ja",
+      "note": "the other choice"
+    },
+    {
+      "input": "<person_asked>\nهل أشتري التذاكر الآن أم أنتظر؟\n</person_asked>\n<answers>\n1. <choice>الآن</choice> <answer>يعتمد ذلك على مرونة مواعيدك؛ إن كانت مرنة فانتظر.</answer>\n</answers>",
+      "want": "no",
+      "lang": "ar"
+    }
+  ]
+}

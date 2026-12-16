@@ -1,0 +1,388 @@
+# Nothing in the namespace talks to anything until a rule below says so, in either direction
+# (decision DK5). DOKS runs Cilium, which enforces these. Each grant is a label a pod carries, so a
+# pod's manifest says what it may reach:
+#   uses-database: "true"   reaches Postgres on 5432, and Postgres takes only these
+#   egress-public: https    reaches public addresses on 443
+#   egress-public: web      reaches public addresses on 80 and 443 (pages, which can be plain http)
+#   egress-runner: "true"   reaches the cell's code runner droplet on 3300, inside the cell's VPC
+#   egress-store: "true"    reaches the cell's object store on 443 (backups)
+# "Public" leaves out every private, shared and link-local range: the VPC, the pods, the services
+# and the droplet metadata service are never reached that way. DOKS also denies every pod the
+# metadata service on its own since 1.36.3-do.1 (DOKS changelog, 2026-08-11).
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: default-deny
+  namespace: agent
+  labels:
+    app.kubernetes.io/part-of: agent
+    deploy-phase: base
+spec:
+  podSelector: {}
+  policyTypes: [Ingress, Egress]
+---
+# Every pod resolves names through the cluster's DNS, and nothing else on port 53.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: dns
+  namespace: agent
+  labels:
+    app.kubernetes.io/part-of: agent
+    deploy-phase: base
+spec:
+  podSelector: {}
+  policyTypes: [Egress]
+  egress:
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: kube-system
+          podSelector:
+            matchLabels:
+              k8s-app: kube-dns
+      ports:
+        - protocol: UDP
+          port: 53
+        - protocol: TCP
+          port: 53
+---
+# The way in: the load balancer passes ports 80 and 443 through to Caddy, which holds TLS. Caddy
+# reaches the web app and the agent's replicas, and Let's Encrypt for its certificate.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: ingress
+  namespace: agent
+  labels:
+    app.kubernetes.io/part-of: agent
+    deploy-phase: base
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: ingress
+  policyTypes: [Ingress, Egress]
+  ingress:
+    - from:
+        - ipBlock:
+            cidr: 0.0.0.0/0
+      ports:
+        - protocol: TCP
+          port: 80
+        - protocol: TCP
+          port: 443
+  egress:
+    - to:
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/name: web
+      ports:
+        - protocol: TCP
+          port: 3000
+    - to:
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/name: agent
+      ports:
+        - protocol: TCP
+          port: 3100
+---
+# The web app: pages through the ingress, and the agent behind it (EVE_NEXT_PRODUCTION_ORIGIN).
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: web
+  namespace: agent
+  labels:
+    app.kubernetes.io/part-of: agent
+    deploy-phase: base
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: web
+  policyTypes: [Ingress, Egress]
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/name: ingress
+      ports:
+        - protocol: TCP
+          port: 3000
+  egress:
+    - to:
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/name: agent
+      ports:
+        - protocol: TCP
+          port: 3100
+---
+# The agent's replicas take webhooks and pages through the ingress, the web app's rewrites, and each
+# other's `/internal/*` calls, the scheduler's included.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: agent
+  namespace: agent
+  labels:
+    app.kubernetes.io/part-of: agent
+    deploy-phase: base
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: agent
+  policyTypes: [Ingress]
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/name: ingress
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/name: web
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/name: agent
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/name: scheduler
+      ports:
+        - protocol: TCP
+          port: 3100
+---
+# The scheduler: the ingress sends it nothing, and only the agent's servers call it.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: scheduler
+  namespace: agent
+  labels:
+    app.kubernetes.io/part-of: agent
+    deploy-phase: base
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: scheduler
+  policyTypes: [Ingress]
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/name: agent
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/name: scheduler
+      ports:
+        - protocol: TCP
+          port: 3100
+---
+# What the agent's servers and the scheduler reach inside: one another, and the browser service.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: servers-out
+  namespace: agent
+  labels:
+    app.kubernetes.io/part-of: agent
+    deploy-phase: base
+spec:
+  podSelector:
+    matchExpressions:
+      - key: app.kubernetes.io/name
+        operator: In
+        values: [agent, scheduler]
+  policyTypes: [Egress]
+  egress:
+    - to:
+        - podSelector:
+            matchExpressions:
+              - key: app.kubernetes.io/name
+                operator: In
+                values: [agent, scheduler]
+      ports:
+        - protocol: TCP
+          port: 3100
+    - to:
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/name: browser
+      ports:
+        - protocol: TCP
+          port: 3200
+---
+# The browser service: only the agent's servers drive it (BROWSER_POD_SECRET besides), and it reaches
+# public pages and nothing inside the cell.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: browser
+  namespace: agent
+  labels:
+    app.kubernetes.io/part-of: agent
+    deploy-phase: base
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: browser
+  policyTypes: [Ingress]
+  ingress:
+    - from:
+        - podSelector:
+            matchExpressions:
+              - key: app.kubernetes.io/name
+                operator: In
+                values: [agent, scheduler]
+      ports:
+        - protocol: TCP
+          port: 3200
+---
+# Postgres takes connections from the pods that carry the grant, and reaches nothing.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: postgres
+  namespace: agent
+  labels:
+    app.kubernetes.io/part-of: agent
+    deploy-phase: base
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: postgres
+  policyTypes: [Ingress]
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels:
+              uses-database: "true"
+      ports:
+        - protocol: TCP
+          port: 5432
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: database-clients
+  namespace: agent
+  labels:
+    app.kubernetes.io/part-of: agent
+    deploy-phase: base
+spec:
+  podSelector:
+    matchLabels:
+      uses-database: "true"
+  policyTypes: [Egress]
+  egress:
+    - to:
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/name: postgres
+      ports:
+        - protocol: TCP
+          port: 5432
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: public-https
+  namespace: agent
+  labels:
+    app.kubernetes.io/part-of: agent
+    deploy-phase: base
+spec:
+  podSelector:
+    matchExpressions:
+      - key: egress-public
+        operator: In
+        values: [https, web]
+  policyTypes: [Egress]
+  egress:
+    - to:
+        - ipBlock:
+            cidr: 0.0.0.0/0
+            except:
+              - 10.0.0.0/8
+              - 172.16.0.0/12
+              - 192.168.0.0/16
+              - 100.64.0.0/10
+              - 169.254.0.0/16
+      ports:
+        - protocol: TCP
+          port: 443
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: public-http
+  namespace: agent
+  labels:
+    app.kubernetes.io/part-of: agent
+    deploy-phase: base
+spec:
+  podSelector:
+    matchLabels:
+      egress-public: web
+  policyTypes: [Egress]
+  egress:
+    - to:
+        - ipBlock:
+            cidr: 0.0.0.0/0
+            except:
+              - 10.0.0.0/8
+              - 172.16.0.0/12
+              - 192.168.0.0/16
+              - 100.64.0.0/10
+              - 169.254.0.0/16
+      ports:
+        - protocol: TCP
+          port: 80
+---
+# The code runner is a droplet beside the cluster, in the cell's VPC (decision DK3). Each cell's
+# overlay puts its own VPC range here; this placeholder (TEST-NET-1) reaches nothing.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: code-runner
+  namespace: agent
+  labels:
+    app.kubernetes.io/part-of: agent
+    deploy-phase: base
+spec:
+  podSelector:
+    matchLabels:
+      egress-runner: "true"
+  policyTypes: [Egress]
+  egress:
+    - to:
+        - ipBlock:
+            cidr: 192.0.2.0/24
+      ports:
+        - protocol: TCP
+          port: 3300
+---
+# The backup job writes to the cell's own bucket. Spaces can answer a name from inside DigitalOcean's
+# network with a private address, so this one grant leaves private ranges open on 443 and shuts only
+# the link-local range, the metadata service's.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: object-store
+  namespace: agent
+  labels:
+    app.kubernetes.io/part-of: agent
+    deploy-phase: base
+spec:
+  podSelector:
+    matchLabels:
+      egress-store: "true"
+  policyTypes: [Egress]
+  egress:
+    - to:
+        - ipBlock:
+            cidr: 0.0.0.0/0
+            except:
+              - 169.254.0.0/16
+      ports:
+        - protocol: TCP
+          port: 443

@@ -1,0 +1,59 @@
+{
+  "id": "us-card-network-rules",
+  "name": "US additions to card network rules (see pci-dss)",
+  "jurisdictions": ["US"],
+  "subnational": [],
+  "type": "payments",
+  "status": "in_force",
+  "appliesWhen": "Card scheme rules and PCI DSS for agents are in the pci-dss seed and not repeated here. This seed holds only what that one lacks: a US state statute with teeth on security codes, and the rule that a server typing a stored card is the last resort.",
+  "applicabilityConfidence": "medium",
+  "effectiveDates": [],
+  "obligations": [
+    {
+      "id": "mn-security-code-retention",
+      "category": "security",
+      "summary": "Minnesota bars retaining card security code data after authorization, for anyone doing business there that accepts a card and for service providers that store or transmit card data for others. A breached business in violation reimburses issuers' costs. Whether a consumer vault fits 'accepts' or 'service provider' is for counsel.",
+      "requirement": "Same control as pci-dss no-sad-storage: no CVC at rest, ever.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "card.no-sad",
+      "blocksLive": true,
+      "source": "https://www.revisor.mn.gov/statutes/cite/325E.64",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "server-typed-card-last-resort",
+      "category": "sector",
+      "summary": "Mastercard's public rules are silent on agents, with agent activity in product programs, while merchant-initiated charges rest on a prior authenticated customer transaction. A card typed from a server carries none of that and may look like fraud to a merchant (a reading).",
+      "requirement": "Prefer wallets and tokens through a partner. Stored cards stay off per the audit report's recommendation.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": "card.stored-cards-off",
+      "blocksLive": false,
+      "source": "https://fbtgibbons.com/the-payment-infrastructure-layer-how-network-rules-already-govern-agentic-commerce/",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel",
+        "supportedBy": "card.stored_cards_off"
+      }
+    }
+  ],
+  "retention": {
+    "minimum": null,
+    "maximum": "Security code: not after authorization",
+    "notes": "See pci-dss."
+  },
+  "penalties": "Minnesota: reimbursement of issuer costs after a breach. Network fines by contract, see pci-dss.",
+  "notes": "Reduced to avoid repeating pci-dss. Dispute rules for agent transactions: none confirmed beyond Visa 4.1.23 as reported in pci-dss."
+}

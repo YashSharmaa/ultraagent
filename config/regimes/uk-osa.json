@@ -1,0 +1,165 @@
+{
+  "id": "uk-osa",
+  "name": "Online Safety Act 2023, as amended by the Crime and Policing Act 2026",
+  "jurisdictions": ["GB"],
+  "subnational": [],
+  "type": "child_safety",
+  "status": "in_force",
+  "appliesWhen": "A search service is one that is or includes a search engine, meaning a service or functionality that lets a person search more than one website or database (ss3, 229). Ofcom says a chatbot is out of scope only if it allows interaction only with the bot, does not search multiple sites or databases and cannot generate pornography. Our agent searches many sites, so it does not meet that carve-out (a reading). A UK link exists with a significant number of UK users, UK as a target market, or capability of use in the UK plus a material risk of significant harm (s4(5), (6)). That last limb means holding the UK does not remove the exposure entirely.",
+  "applicabilityConfidence": "medium",
+  "effectiveDates": [
+    {
+      "what": "Ofcom scope statement on chatbots",
+      "date": "2026-02-03",
+      "source": "https://www.ofcom.org.uk/online-safety/illegal-and-harmful-content/investigation-into-x-and-scope-of-the-online-safety-act"
+    },
+    {
+      "what": "s216A inserted: power to extend duties to AI services by regulations. No regulations found.",
+      "date": "2026-04-29",
+      "source": "https://www.legislation.gov.uk/ukpga/2023/50/section/216A"
+    }
+  ],
+  "obligations": [
+    {
+      "id": "search-illegal-content-risk-assessment",
+      "category": "content_safety",
+      "summary": "Regulated search services must carry out and keep an illegal content risk assessment (s26; section number from general knowledge, not re-read).",
+      "requirement": "Written assessment before any UK launch, covering search-derived output. Review on material change.",
+      "deadline": "Before launch",
+      "kind": "document",
+      "suggestedControl": null,
+      "blocksLive": true,
+      "source": "https://www.ofcom.org.uk/online-safety/illegal-and-harmful-content/investigation-into-x-and-scope-of-the-online-safety-act",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "search-safety-duties",
+      "category": "content_safety",
+      "summary": "Search services must take proportionate steps to minimise users encountering illegal search content, and CSAM and terrorism content in particular (general knowledge, not re-read).",
+      "requirement": "Filter search-derived results before they reach the user. Blocklists for CSAM URLs from a recognised source. Tests and evidence.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "search.safety_filter",
+      "blocksLive": true,
+      "source": "https://www.ofcom.org.uk/online-safety/illegal-and-harmful-content/investigation-into-x-and-scope-of-the-online-safety-act",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "children-access-assessment",
+      "category": "age",
+      "summary": "Part 3 services must assess whether children can access them. Saying 18+ is not enough unless age assurance actually keeps them out (general knowledge, not re-read). If likely accessed, children's safety duties apply.",
+      "requirement": "Do the assessment. Use the age port with a method Ofcom would accept, or accept the children's duties.",
+      "deadline": "Before launch",
+      "kind": "legal_action",
+      "suggestedControl": "age.assurance_port",
+      "blocksLive": true,
+      "source": "https://www.ofcom.org.uk/online-safety/illegal-and-harmful-content/investigation-into-x-and-scope-of-the-online-safety-act",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel",
+        "supportedBy": "age.self_declare"
+      }
+    },
+    {
+      "id": "reporting-and-complaints",
+      "category": "content_safety",
+      "summary": "Content reporting and complaints procedures are required for regulated services (general knowledge, not re-read).",
+      "requirement": "Report route in chat and on the trust page. Timer and outcome logged.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "report.illegal_content_intake",
+      "blocksLive": true,
+      "source": "https://www.ofcom.org.uk/online-safety/illegal-and-harmful-content/investigation-into-x-and-scope-of-the-online-safety-act",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "no-pornography-part5",
+      "category": "content_safety",
+      "summary": "A service that generates pornographic content falls under Part 5, with highly effective age assurance. Ofcom says so for chatbots.",
+      "requirement": "Output guard blocks pornographic content in every market, with evals and evidence, so Part 5 is never engaged.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "output.guard_prohibited_content",
+      "blocksLive": true,
+      "source": "https://www.ofcom.org.uk/online-safety/illegal-and-harmful-content/investigation-into-x-and-scope-of-the-online-safety-act",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "unmet"
+      }
+    },
+    {
+      "id": "s216a-watch",
+      "category": "sector",
+      "summary": "The Secretary of State can extend illegal-content duties and more to any 'AI service', meaning a service capable of generating AI content, including from abroad on equivalent UK-link rules. This is a power, not a duty yet.",
+      "requirement": "Set a review date. Assume one-to-one duties arrive. Keep logs of refusals by tag, no content, so a risk assessment can be supported.",
+      "deadline": null,
+      "kind": "document",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "https://www.legislation.gov.uk/ukpga/2023/50/section/216A",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "no-companion-marketing",
+      "category": "age",
+      "summary": "Government plans reported in June 2026 would bar under-18s from romantic or sexual role-play chatbots and require mainstream chatbots to verify 18+ before explicit features, with wider measures to come. This is a plan, and no text was found.",
+      "requirement": "Market as an assistant. No romantic or sexual persona. Re-read on publication.",
+      "deadline": null,
+      "kind": "document",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "https://www.thebureauinvestigates.com/stories/2026-06-19/uks-world-first-romantic-chatbot-ban-for-under-18s-leaves-large-loopholes",
+      "retrieved": "2026-11-04",
+      "confidence": "low",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    }
+  ],
+  "retention": {
+    "minimum": null,
+    "maximum": null,
+    "notes": ""
+  },
+  "penalties": "Up to GBP 18M or 10% of qualifying worldwide revenue (general knowledge, not re-read). Recent fines include GBP 1.4M and GBP 950,000 against non-mainstream services (Linklaters, 2026-07). Crime and Policing Act 2026: making or supplying CSA image generators and nudification tools is a crime that applies to companies, and intimate-image takedown within 48 hours applies to regulated services.",
+  "notes": "This corrects the earlier reports' wording, which treated Online Safety Act coverage as a future event. For a one-to-one bot that does not search, that is right. For us, which searches, it is likely a present duty once the UK opens. Ofcom's position statements are guidance, and no court has ruled. Ofcom's explainer of 2026-03-30 was read only through a search extract. Sections 3, 4, 229 and 216A were read through Internet Archive snapshots of October 2026."
+}

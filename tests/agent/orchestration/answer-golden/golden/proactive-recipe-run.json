@@ -1,0 +1,120 @@
+{
+  "wire": [
+    {
+      "to": "telegram",
+      "method": "POST",
+      "path": "/bot<token>/sendMessage",
+      "body": {
+        "chat_id": "<chat>",
+        "link_preview_options": {
+          "is_disabled": true
+        },
+        "text": "Payout check: total paid out $18,420.50, payouts 212"
+      },
+      "files": []
+    },
+    {
+      "to": "telegram",
+      "method": "POST",
+      "path": "/bot<token>/sendDocument",
+      "body": {
+        "chat_id": "<chat>",
+        "caption": "Payouts by driver\r\n\r\nWant files like this in your Google Drive instead? Say yes and I'll send you a link to allow it."
+      },
+      "files": [
+        {
+          "field": "document",
+          "name": "payouts.csv",
+          "type": "text/csv",
+          "bytes": 31,
+          "sha256": "8d90cc707e64efd7b47cf9404714752d51256c83b42429344695146ea1e0719a"
+        }
+      ]
+    },
+    {
+      "to": "telegram",
+      "method": "POST",
+      "path": "/bot<token>/sendDocument",
+      "body": {
+        "chat_id": "<chat>",
+        "caption": "Late payouts"
+      },
+      "files": [
+        {
+          "field": "document",
+          "name": "late.csv",
+          "type": "text/csv",
+          "bytes": 31,
+          "sha256": "c4d2793ee9dbeeb278c5bccc04d1d9411efb114f4b0b790a1bdef6f4fc59964d"
+        }
+      ]
+    }
+  ],
+  "messages": [
+    {
+      "direction": "out",
+      "status": "sent",
+      "idempotencyKey": "proactive:manual:turn-<key>:call-1",
+      "body": "Payout check: total paid out $18,420.50, payouts 212",
+      "cutAt": null,
+      "offer": null,
+      "attempt": null,
+      "providerMessageId": "<msg-1>",
+      "laterProviderMessageIds": null
+    }
+  ],
+  "offers": [
+    {
+      "source": "help",
+      "action": "tool",
+      "label": "Google Drive",
+      "line": "Want files like this in your Google Drive instead? Say yes and I'll send you a link to allow it.",
+      "tool": "google-connect",
+      "slots": {
+        "abilities": "files.write"
+      },
+      "picks": [],
+      "pick": null,
+      "messageKey": "manual:turn-<key>:call-1:file:<id-1>",
+      "state": "open",
+      "expiresAt": "2026-12-02T11:00:00.000Z"
+    }
+  ],
+  "resultSets": [],
+  "made": [
+    {
+      "id": "<id-1>",
+      "kind": "document",
+      "name": "payouts.csv",
+      "title": "Payouts by driver",
+      "mediaType": "text/csv",
+      "link": null
+    },
+    {
+      "id": "<id-2>",
+      "kind": "document",
+      "name": "late.csv",
+      "title": "Late payouts",
+      "mediaType": "text/csv",
+      "link": null
+    }
+  ],
+  "reactions": [],
+  "ledger": [
+    {
+      "call": "require",
+      "type": "send.proactive",
+      "effectClass": "irreversible",
+      "reasonCode": "result",
+      "dedupeKey": "send.proactive:manual:turn-<key>:call-1"
+    }
+  ],
+  "asked": [],
+  "returned": {
+    "reached": {
+      "outcome": "sent"
+    },
+    "sentFiles": 2
+  },
+  "failures": []
+}

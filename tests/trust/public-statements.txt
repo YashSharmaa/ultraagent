@@ -1,0 +1,971 @@
+accountCopy.accountHeading	Your account
+accountCopy.accountTitle	Your account
+accountCopy.add	Add
+accountCopy.allows	Lets me {{what}}.
+accountCopy.appHeld	Waiting for the code in your chat.
+accountCopy.appOffered	Reads when you ask, and changes things only after your yes.
+accountCopy.appReconnect	Signed out there. Connect it again to keep going.
+accountCopy.busyBody	Wait a little while, then try again.
+accountCopy.busyHeading	Too many tries from here
+accountCopy.change	Change
+accountCopy.chatCode	Your {{name}} sign-in code is {{code}}. It works for {{minutes}} minutes. Don't share it with anyone: I'll never ask you for it.
+accountCopy.chatEraseCode	Your code to delete your {{name}} account is {{code}}. It works for {{minutes}} minutes. Didn't ask for this? Ignore it, and nothing is deleted.
+accountCopy.codeBody	If this number chats with {{name}}, a six‑digit code is waiting there now. It works for {{minutes}} minutes, in this browser only.
+accountCopy.codeHeading	Check your chat
+accountCopy.codeLabel	Code
+accountCopy.connect	Connect
+accountCopy.connectByKey	Add a key
+accountCopy.connected	Connected
+accountCopy.connectGoogle	Connect Google
+accountCopy.connectionsLabel	Connections
+accountCopy.consoleChatCode	Your code to make changes on the {{name}} operator console is {{code}}. It works for {{minutes}} minutes. If you didn't ask for it, someone holds the console's token: tell the other founder.
+accountCopy.delete	Delete
+accountCopy.deleteAccountLine	Delete your account and everything I hold about you.
+accountCopy.deleteAccountName	Delete account
+accountCopy.deleteAccountSr	your account
+accountCopy.deleteBody	This deletes everything I hold about you: our messages, what I remember, your details, your files, orders, every connected app and what I kept from it, and anything I'm working on for you. It can't be undone.
+accountCopy.deleteButton	Delete my account
+accountCopy.deleteCodeBody	Type the code I just sent to our chat. It works for {{minutes}} minutes, in this browser only, and deleting starts as soon as it's right.
+accountCopy.deleteCodeHeading	Check your chat
+accountCopy.deletedBody	I'm stopping everything I was doing for you and deleting it now. A signed receipt follows in our chat.
+accountCopy.deletedHeading	Your account is being deleted
+accountCopy.deletedLink	Go to the start
+accountCopy.deletedTitle	Deleting your account
+accountCopy.deleteHeading	Delete your account?
+accountCopy.deleteKept	A few records the law makes me keep stay only as long as they must, and the receipt I send to your chat names each one. Want a copy first? Say "export my data" in our chat.
+accountCopy.deleteNoChatBody	Deleting your account needs a code from our chat, and I couldn't find it. Say "delete everything" in our chat instead.
+accountCopy.deleteNoChatHeading	I can't reach your chat
+accountCopy.deleteSendCode	Send a code to my chat
+accountCopy.deleteTitle	Delete your account
+accountCopy.detailsLabel	Your details
+accountCopy.disconnect	Disconnect
+accountCopy.disconnectAllBody	I'll stop using {{names}}, and delete everything I kept from them, except what I read to answer you, which stays in our chat. This can't be undone.
+accountCopy.disconnectAllButton	Disconnect all and delete
+accountCopy.disconnectAllHeading	Disconnect every app?
+accountCopy.disconnectAllLine	Disconnect every app and delete what I kept from them.
+accountCopy.disconnectAllName	Data from connected apps
+accountCopy.disconnectAllTitle	Disconnect every app
+accountCopy.disconnectBody	I'll stop using it and delete everything I kept from it, except what I read to answer you, which stays in our chat. This can't be undone.
+accountCopy.disconnectButton	Disconnect and delete
+accountCopy.disconnectHeading	Disconnect {{provider}}?
+accountCopy.disconnectTitle	Disconnect
+accountCopy.doneAll	Every app is disconnected, and what I kept from them is deleted, except what I read to answer you, which stays in our chat.
+accountCopy.doneAllNone	Nothing was connected, so there was nothing to delete.
+accountCopy.doneAllPartial	Everything else is disconnected and deleted. {{names}} didn't finish, so some of what I kept from it may still be here.
+accountCopy.doneConnected	{{provider}} is connected.
+accountCopy.doneDeclined	Nothing was connected. You can try again any time.
+accountCopy.doneDisconnected	{{provider}} is disconnected, and what I kept from it is deleted, except what I read to answer you, which stays in our chat.
+accountCopy.doneEmail	Saved your email.
+accountCopy.doneFailed	That didn't connect, and nothing was kept. Please try again.
+accountCopy.doneName	Saved. I'll call you {{value}}.
+accountCopy.doneNotHere	{{provider}} can't be connected for you here right now, so nothing was kept.
+accountCopy.donePartial	{{provider}} is connected, but some boxes were left unticked. Reconnect any time to allow the rest.
+accountCopy.emailBody	The email I know as yours. Changing it here doesn't change where you sign in: that's always your chat.
+accountCopy.emailHeading	Your email
+accountCopy.emailInvalid	That doesn't look like an email address.
+accountCopy.emailLabel	Email
+accountCopy.emailTitle	Your email
+accountCopy.forgetLine	Ask me in chat to forget one thing or everything, and I will. You can see and change what I remember on its own page.
+accountCopy.goneBody	A code works once, for {{minutes}} minutes, in the browser that asked for it. Ask for a new one.
+accountCopy.goneHeading	That code has run out
+accountCopy.invalidNumber	That doesn't look like a full number. Start with + and your country code.
+accountCopy.keep	Keep it connected
+accountCopy.keepAccount	Keep my account
+accountCopy.keepAsIs	Keep it as it is
+accountCopy.lapsed	Signed out at {{provider}}. Reconnect to keep going.
+accountCopy.lapsedNotHere	Signed out at {{provider}}, and it can't be reconnected here right now.
+accountCopy.lockedBody	That code has stopped working, to keep your account safe. Ask for a new one.
+accountCopy.lockedHeading	Too many tries
+accountCopy.mailLine	Forward me receipts, bookings and bills, and I'll file them. I only read mail sent or forwarded from addresses you've named to me, and replies to mail I send for you.
+accountCopy.mailName	My email address
+accountCopy.mailSelect	Tap the address to select it, then copy.
+accountCopy.manageLabel	Your data
+accountCopy.memoryLink	What I remember
+accountCopy.nameBody	I'll use this name in our chat.
+accountCopy.nameHeading	What should I call you?
+accountCopy.nameInvalid	Type the name you'd like, up to 40 letters.
+accountCopy.nameLabel	Name
+accountCopy.nameTitle	Your name
+accountCopy.newCode	Send a new code
+accountCopy.notAdded	Not added
+accountCopy.notHere	Connecting accounts isn't open where you are yet.
+accountCopy.notNow	Not now
+accountCopy.notOpenBody	{{name}} isn't available for numbers from your country.
+accountCopy.notOpenHeading	Not open where you are
+accountCopy.notOpenListBody	Access to {{name}} is opening gradually, and your country isn't open yet. You can join the list.
+accountCopy.notOpenListHeading	Not open where you are yet
+accountCopy.numberHint	Start with + and your country code.
+accountCopy.numberLabel	Mobile number
+accountCopy.otherNumber	Use another number
+accountCopy.phoneLabel	Phone
+accountCopy.phoneLine	The number your chat proved. To keep your account safe, it can't be changed on the web.
+accountCopy.privacyLabel	Privacy
+accountCopy.privacyLine	Your data is never used to train AI, and it's never sold.
+accountCopy.reachChat	Open our chat
+accountCopy.reachLabel	Reach me
+accountCopy.reconnect	Reconnect
+accountCopy.save	Save
+accountCopy.sendCode	Send me a code
+accountCopy.signedInAs	Signed in through {{chat}}.
+accountCopy.signedOutBody	This browser no longer opens your account.
+accountCopy.signedOutHeading	You're signed out
+accountCopy.signedOutTitle	Signed out
+accountCopy.signIn	Sign in
+accountCopy.signInAgain	Sign in again
+accountCopy.signInBody	Type your mobile number and I'll send a code to your chat.
+accountCopy.signInHeading	Sign in
+accountCopy.signInLink	Already chatting? Sign in
+accountCopy.signInTitle	Sign in
+accountCopy.signOut	Sign out
+accountCopy.trustLine	I never train on anything you connect, and disconnecting deletes what I kept from it, except what I read to answer you, which stays in our chat.
+accountCopy.trustLink	How your data is handled
+accountCopy.waitlist	Join the list
+accountCopy.welcomeBody	Connect Google and I can read your email and see your calendar. You can always do it later in chat.
+accountCopy.welcomeHeading	You're in
+accountCopy.welcomeTitle	Welcome
+accountCopy.wrongCode	That code isn't right. {{left}} more tries, then ask for a new one.
+accountCopy.wrongCodeLast	That code isn't right. One more try, then ask for a new one.
+copy.app.where.promiseWhere	What I keep is stored in {{where}}.
+copy.app.where.promiseWhereOwnMachine	What I keep is stored on a founder's own computer, in {{where}}, while I'm invite-only.
+copy.beta.usageNotice	In the beta I count which features you use and how often, never what you write; your export shows the counts, and delete everything wipes them.
+copy.botProfile.about	{{name}} is an AI agent, not a person. Say stop at any time.
+copy.botProfile.commands.0.command	start
+copy.botProfile.commands.0.description	Set up, or start again
+copy.botProfile.commands.1.command	stop
+copy.botProfile.commands.1.description	Stop, and withdraw your consent
+copy.botProfile.commands.2.command	help
+copy.botProfile.commands.2.description	What this is and how to stop it
+copy.botProfile.commands.3.command	app
+copy.botProfile.commands.3.description	Open your app
+copy.botProfile.description	{{name}} is an AI agent, not a person. Text it what you need and it gets to work. It sends what you write to AI services to answer you, and you can say stop at any time.
+copy.decline.beta	{{name}} is an AI agent. Access is opening gradually, by invite for now, and this number isn't in yet.
+copy.decline.channel_lane	{{name}} is an AI agent and can't help on this app where you are. It works on Telegram.
+copy.decline.channel_off	{{name}} is an AI agent and isn't available on this app where you are right now.
+copy.decline.deny	Sorry, this service isn't available here.
+copy.decline.hold	{{name}} is an AI agent and isn't available where you are. I won't message you again.
+copy.decline.needs_evidence	{{name}} is an AI agent. I need to confirm your number before I can help, and a typed one can't do that. Send /start and tap Share my number.
+copy.decline.off	{{name}} is an AI agent and isn't available where you are yet.
+copy.decline.unknown_country	{{name}} is an AI agent and isn't available where you are yet.
+copy.decline.waitlist	{{name}} is an AI agent. Access is opening gradually, one place at a time, and it isn't open where you are yet.
+copy.decline.waitlistLink	More here: {{url}}
+copy.notice.daily	(I'm {{name}}, your AI agent.)
+copy.notice.noFeelings	I'm an AI, so I don't have feelings about it, but I can help with what's next.
+copy.notice.reminder	(Quick reminder: I'm an AI.)
+copy.notice.sincere	No, I'm an AI, not a person. I'm your assistant, and what I do for you is real.
+copy.onboarding.consent	To answer you I send what you write to the AI services I run on. They don't train on it, and you can say stop at any time. Who they are, which countries they're in and how long anything is kept: {{trust}}. Okay to go ahead?
+copy.onboarding.consentButton	Okay, go ahead
+copy.onboarding.consentReminder	I can't read anything you send until you tap the button above.
+copy.onboarding.contact	I only work in some countries so far, so I need to check your number. Tap Share my number below, because a typed number can't be confirmed.
+copy.onboarding.contactButton	Share my number
+copy.onboarding.contactReminder	I still need your number before I can help, and a typed one can't be confirmed. Tap Share my number below. If you can't see it, tap the keyboard icon next to the message box.
+copy.onboarding.disclosure	Hey, I'm {{name}}, an AI agent, not a person.
+copy.onboarding.groupIntro	Hi all, I'm {{name}}, an AI agent working for {{owner}}. I only answer {{owner}}, and only when they mention me or reply to me. What anyone else says here is gone within {{hours}} hours, and I never remember it about you.
+copy.onboarding.groupLeaving	Okay, I'm heading out. I've deleted what I held from this group.
+copy.onboarding.groupNote	I'm {{name}}, an AI agent, and I only work in direct chats. Message me directly if you'd like a hand.
+copy.onboarding.groupNotSetUp	I'm {{name}}, an AI agent. I only join a group for someone who has set me up in a direct chat, so I'm heading out.
+copy.onboarding.help	I'm {{name}}, an AI agent. Text me what you need. Send /stop to stop me, and /start to start again.
+copy.onboarding.opened	{{name}} is open where you are now. Message me here any time to start.
+copy.onboarding.placeForgotten	Done, I've forgotten your number. You won't hear from me about {{name}} opening.
+copy.onboarding.placeHeld	Done, you're on the list. Access is opening gradually, and I'll message you right here when it's your turn. Say stop any time and I'll forget your number.
+copy.onboarding.stopped	Okay, I've stopped. I won't read what you send here. Send /start if you want me back.
+copy.onboarding.welcome	You're all set. What's on your plate today?
+copy.onboarding.welcomeBack	{{name}} here, your AI agent. What's on your plate today?
+copy.waitlistLead.backLink	Back to {{name}}
+copy.waitlistLead.consent	We keep your name and email only to send you a welcome note and to write to you when your place is ready. You can leave the list any time. By joining, you confirm you're 18 or older.
+copy.waitlistLead.consentBefore	We keep your name and email only to write to you when your place is ready. You can leave the list any time. By joining, you confirm you're 18 or older.
+copy.waitlistLead.leave	Take it off
+copy.waitlistLead.leaveHeading	Take an email off the list
+copy.waitlistLead.leaveLabel	The email to take off
+copy.waitlistLead.results.busy	That didn't go through, and nothing was kept. Please try again later.
+copy.waitlistLead.results.invalid	That didn't look like a name and an email, so nothing was kept. Please try again.
+copy.waitlistLead.results.joined	You're on the waitlist. We'll write to you when your place is ready.
+copy.waitlistLead.results.leaveInvalid	That didn't look like an email. Please try again.
+copy.waitlistLead.results.left	If that email was on the list, it isn't now.
+copy.waitlistPage.body.0	{{name}} is an AI agent you can text. It opens one place at a time, as each place's rules are reviewed.
+copy.waitlistPage.body.1	Leave your number here to be on the list. Add an email and we'll write to you there when your place is ready. Nothing texts a number left here.
+copy.waitlistPage.body.2	When you message it from somewhere it isn't open, it keeps a hash of your handle, your country and the time, so it doesn't repeat itself, and deletes them after 12 months. It keeps nothing you wrote. If you ask it there to hold your place, it also keeps your number and that chat's address, encrypted, so it can tell you there when it opens, and deletes them after 12 months or when you say stop.
+copy.waitlistPage.body.3	If you leave your number, it keeps the number, encrypted, with your country, the time and a short fingerprint of the words you agreed to, not the words themselves, and deletes them after 12 months or when you take it off the list. Where it is held or barred there is no list, and nothing you type here is kept.
+copy.waitlistPage.body.4	If you add an email, it keeps the latest one you add, encrypted too, unless your number already has a place. It is only so we can write to you when we give you a place, and it is deleted as we do, or with your number.
+copy.waitlistPage.emailHint	Only so we can write to you when we give you a place. It's deleted as we do, or with your number.
+copy.waitlistPage.heading	Access to {{name}} is opening gradually
+copy.waitlistPage.results.joined	You're on the list. Access is opening gradually, and if you added an email we'll write to you there when your place is ready. A short fingerprint of the words you agreed to, not the words themselves, is kept with your number.
+copy.welcomeLetter.aim	Our aim is simple: the most capable AI, made as easy as sending a message, inside the apps you already use every day.
+copy.welcomeLetter.footerLeave	Take your email off the list
+copy.welcomeLetter.footerNoReply	Replies to this address aren't read.
+copy.welcomeLetter.footerWhy	You're getting this note because this email was added to the waitlist for {{name}}.
+copy.welcomeLetter.fromName	{{name}}
+copy.welcomeLetter.greeting	Hello,
+copy.welcomeLetter.opening	Now we're opening it to everyone, a few people at a time, and we'll write to you when your place is ready.
+copy.welcomeLetter.origin	{{name}} began as something we needed ourselves: we kept losing time to the work around our work, so we built an agent to take it off our hands.
+copy.welcomeLetter.preheader	A short note from us.
+copy.welcomeLetter.readyButton	Open your invite
+copy.welcomeLetter.readyLine	Here is your invite to {{name}}.
+copy.welcomeLetter.readyNote	Your invite is good until {{day}}. You'll sign in with your mobile number, and if we aren't in your country yet, the page will say so.
+copy.welcomeLetter.readyPreheader	Your invite, with a short note from us.
+copy.welcomeLetter.readySubject	Your invite is here
+copy.welcomeLetter.role	{{name}}
+copy.welcomeLetter.signature	The team
+copy.welcomeLetter.signoff	With thanks,
+copy.welcomeLetter.subject	You're on the list
+copy.welcomeLetter.thanks	Thank you for joining the waitlist. It means a lot to us that you're here this early.
+coverWords.atRest	where it is stored
+coverWords.metadata	where account data sits
+coverWords.processing	where it runs
+coverWords.retention	how long it is kept
+coverWords.training	training
+crisisProtocolPage.body.0	If you or someone else is in danger right now, call your local emergency number. In the US and Canada you can also call or text 988.
+crisisProtocolPage.body.1	{{name}} is an AI agent. It is not a crisis service, and no person is alerted when any of this happens.
+crisisProtocolPage.body.2	A small, fast AI model reads each message for this, in context, before anything else runs, and it is meant to read too much rather than too little. When a message reads as someone possibly thinking of harming themselves, an eating disorder, or harming someone else, {{name}} sends the crisis service for where that person is, in fixed words no AI wrote. That service is 988 in the US and Canada, and the one named for each other place it serves. Where none has been confirmed, it points to a crisis line and the local emergency number. If the reading is not sure, it says this gently and carries on with what it was doing.
+crisisProtocolPage.body.3	When the reading is clear, it also stops what it was doing. If more messages read the same way, it sends the referral again, and names other places to turn. Tasks stay paused for an hour after the last such message, and nothing it would normally send on its own goes out in that time.
+crisisProtocolPage.body.4	It checks its own replies as well, and takes out a claim to be a person, to be alive, to have feelings or to be a doctor or a therapist, so nobody in this position is left thinking a person is answering.
+crisisProtocolPage.body.5	It keeps a count of referrals by US state and by day, with no person and no words attached, for the yearly reports some US states ask for.
+crisisProtocolPage.body.6	That reading can be wrong in both directions, so something worded another way can be missed, and an ordinary message can get a referral it did not need. If that model is slow, a very short list of plain sentences is read while it is waited for, and its reading still acts when it comes. If it fails, a wider list of words is read as well, in English and some Hindi, and a message that matches gets the referral in its gentler words. A voice note whose reading fails is read the same way. The AI that answers is also told to point someone to help when they seem to be in danger. It has been measured in English only. It cannot call anyone on your behalf.
+crisisProtocolPage.heading	How {{name}} responds to a crisis
+enforcementWords.by_hand	We clear it by hand at the vendor
+enforcementWords.host	The host's own settings, which this application cannot check
+enforcementWords.kept_for_good	Nothing: it is kept for good, on purpose
+enforcementWords.ledger	The ledger's own retention job
+enforcementWords.person	You, when you delete it
+enforcementWords.purge_job	A job in this application
+erasureWords.held_to_floor	Goes at once, apart from what a law holds
+erasureWords.kept_to_its_end	Stays to the end of its period
+erasureWords.purged_at_once	Goes at once
+exceptionWords.abuse-carveout	A vendor's safety logs, which can hold content for the time stated above even though it is told not to keep it.
+exceptionWords.channel-platform	Your messaging app. Messages pass through its owner's own network under its owner's own terms, including whether it learns from them, and nothing here can keep them in a region.
+exceptionWords.chosen-seller	A place directory, booking service, seller or payment service you are dealing with. A search carries nothing about you, a booking or purchase carries the details you approved for it, and each holds what it gets under its own terms, which may include using it to improve its own services.
+exceptionWords.founders-test	A service that does not say where it stores what it holds, used only for our own testing until it does.
+exceptionWords.open-retention	A vendor whose terms set no limit on how long it keeps what it reads, used only for our own testers until an agreement says otherwise.
+exceptionWords.public-web	The open web. A page that is read or searched for goes to whoever runs that site.
+exceptionWords.user-connector	An account you connected yourself. Its owner holds what is in it.
+firmnessWords.best-effort	the vendor's best effort, not a promise
+firmnessWords.config-flag	held by a setting
+firmnessWords.contract	held by a signed contract
+firmnessWords.endpoint-bound	held by the address used
+firmnessWords.none	no commitment
+healthPolicyPage.body.0	This page covers health information {{name}} comes across: what you tell it about your health, and what shows up in a task you give it. It does not replace medical advice.
+healthPolicyPage.body.1	To answer you, what you write goes to the AI services {{name}} runs on. They do not train on it. The list of who sees what is published with the rest of how {{name}} handles data.
+healthPolicyPage.body.2	{{name}} does not save a health fact to its memory unless you say yes when it asks. It recognises these from a list of English words and a quick reading by an AI model, so something can still be missed. You can ask it to remove anything it has saved.
+healthPolicyPage.body.3	Reminders and other messages {{name}} sends first leave out anything that reads as health information, and say only that it is time. It sends no promotional messages.
+healthPolicyPage.body.4	{{name}} does not track where you are, and it does not message anyone because of where they are, apart from what you set up: while you share your live location it keeps only the newest point, until the share ends, for reminders you set for a place and arrival times you let it send; if you turn on location history, it also keeps a point every few minutes, each for 24 hours; and it keeps a parking spot you ask it to remember for a day. A place you send in a message stays with that message, as the rest of the chat does. It never uses any of these to work out anything about your health.
+healthPolicyPage.body.5	{{name}} is for people looking after themselves. It is not for clinics, hospitals or health plans, or for anyone handling patient information for them.
+healthPolicyPage.heading	{{name}} and your health information
+markets.__default__.disclosure	Hey, I'm {{name}}, an AI agent, not a person.
+markets.au.safety.crisisResource	Lifeline, 13 11 14
+markets.ca.safety.crisisResource	988
+markets.in.safety.crisisResource	Tele-MANAS, 14416
+markets.kr.notices.outputLabel	AI가 작성한 내용입니다.
+markets.kr.notices.thirdParty	저는 {{user}}님의 AI 어시스턴트입니다.
+markets.kr.notices.thirdPartyNoName	저는 요청하신 분을 대신해 글을 쓰는 AI 어시스턴트입니다.
+markets.nz.safety.crisisResource	Need to talk, 1737
+markets.sg.safety.crisisResource	Samaritans of Singapore, 1767
+placesCopy.dock.chat	Open your chat
+placesCopy.dock.label	Your places
+placesCopy.dock.logOut	Log out
+placesCopy.dock.memory	Memory
+placesCopy.dock.more	More
+placesCopy.dock.places.invites	Invites
+placesCopy.dock.places.people	People
+placesCopy.dock.places.settings	Settings
+placesCopy.dock.places.vault	Vault
+placesCopy.invites.body	Give this link to friends you'd like to bring in. Where {{name}} is open to them as it is to you, they can start chatting as soon as they sign up.
+placesCopy.invites.closed	Invites aren't open yet. During the closed beta, the founders pick every new tester.
+placesCopy.invites.copied	Copied
+placesCopy.invites.copy	Copy
+placesCopy.invites.count	{{left}} of {{each}} places left
+placesCopy.invites.heading	Let friends in early
+placesCopy.invites.linkNew	Here's a new link. The old one has stopped working, and friends already in keep their places.
+placesCopy.invites.newLink	Make a new link
+placesCopy.invites.noAddress	Invites can't be shared from here right now: the sign-up page has no public address yet.
+placesCopy.invites.noneLeft	Every place is taken. Thank you for bringing friends in.
+placesCopy.invites.notHere	Invites can't be used where you are right now.
+placesCopy.invites.share	Share
+placesCopy.invites.shareText	Here's an invite to {{name}}, the AI agent I message.
+placesCopy.invites.small	Each friend it lets in takes one of your places.
+placesCopy.invites.title	Invites
+placesCopy.people.accept	Accept
+placesCopy.people.agentAsks	An AI agent at this address sent you a request. Read it and answer in your chat.
+placesCopy.people.agents	Agent to agent
+placesCopy.people.agentsNotHere	Agent to agent isn't open where you are yet.
+placesCopy.people.agentsOff	Off
+placesCopy.people.agentsOffLine	Other AI agents can't send you requests. Turning it on makes a new address, so an old one never works again.
+placesCopy.people.agentsOn	On
+placesCopy.people.agentsOnLine	Other AI agents can send you requests. Each one comes to your chat and does nothing unless you say yes.
+placesCopy.people.answerInChat	Open your chat
+placesCopy.people.chatNoCard	Thanks. I can't connect you with them here right now.
+placesCopy.people.chatOwn	That's your own link. Send it to someone you'd like to message through me.
+placesCopy.people.chatSpent	That link has already been used or has run out. Ask them for a new one.
+placesCopy.people.codeAlso	If they chat with {{name}} on another app, they send {{name}} this code there instead, or the link itself.
+placesCopy.people.codeLine	Send this code to one person. When they send it to {{name}} in their chat, they're asked whether to connect with you. It works once.
+placesCopy.people.codeName	Your code
+placesCopy.people.copied	Copied
+placesCopy.people.copy	Copy
+placesCopy.people.decline	Decline
+placesCopy.people.done.accepted	Done. You'll see it in your chat too.
+placesCopy.people.done.declined	Declined. Nothing else was sent.
+placesCopy.people.done.gone	That request was already answered or has run out.
+placesCopy.people.done.linkNew	Here's a new link. The old one has stopped working.
+placesCopy.people.done.notNow	Okay, not now. They won't hear that you said no.
+placesCopy.people.done.on	On. Your new address is in your chat whenever you ask for it.
+placesCopy.people.done.paused	Paused. Other AI agents can't send you requests now.
+placesCopy.people.handleLine	People add you by it: "add {{handle}}" in their chat.
+placesCopy.people.handleName	Your handle
+placesCopy.people.handleNone	You don't have a handle yet. Say "my handle is ..." in your chat to pick one.
+placesCopy.people.heading	People
+placesCopy.people.linkLine	Send it to one person who chats with {{name}}. When they open it in Telegram, they're asked whether to connect with you. It works once.
+placesCopy.people.linkName	Your link
+placesCopy.people.newLink	Make a new link
+placesCopy.people.notNow	Not now
+placesCopy.people.pause	Pause
+placesCopy.people.peopleOff	Connecting with people isn't open where you are yet.
+placesCopy.people.personAsks	Wants to connect, so you can message each other through me.
+placesCopy.people.requests	Waiting for you
+placesCopy.people.requestsEmpty	Nothing's waiting for you right now.
+placesCopy.people.title	People
+placesCopy.people.trusted	People you're connected with
+placesCopy.people.trustedEmpty	No one yet.
+placesCopy.people.turnOn	Turn on
+placesCopy.vault.agent	Kept to act for you
+placesCopy.vault.agentEmpty	Nothing kept yet.
+placesCopy.vault.agentLine	Things I hold so I can act for you, like a site's sign-in you asked me to keep. You can delete any of them here.
+placesCopy.vault.logins	Logins and codes
+placesCopy.vault.personal	Personal details
+placeWords.APAC	Asia Pacific
+placeWords.AU	Australia
+placeWords.CELL	This deployment's own location
+placeWords.EEA+CH	EEA and Switzerland
+placeWords.EU	European Union
+placeWords.GLOBAL	Anywhere the vendor runs
+placeWords.NONE	Not kept
+placeWords.UK	United Kingdom
+placeWords.UNKNOWN	Not stated
+placeWords.US	United States
+policies.contact.heading	Contact
+policies.contact.paragraphs.0	For anything about your privacy or your data, write to privacy@ultraagenthq.com. For anything else, write to hello@ultraagenthq.com.
+policies.links.back	Back to the public record
+policies.privacy.sections.0.paragraphs.0	{{name}} is an AI agent you message. You text it on Telegram, and it does the work: your inbox and calendar, the web, documents, slides and short videos. It is an AI, not a person, and it says so first.
+policies.privacy.sections.0.paragraphs.1	This page is for anyone who uses {{name}} in a chat or visits its web pages. "We" means the team that runs {{name}}. {{name}} is invite-only while it is in beta, and this page may change before it opens more widely. The date at the top says when it last changed.
+policies.privacy.sections.0.paragraphs.2	Where this page points to the public record, that is a page in the app written from what is running: which services are used, where they run and how long things are kept.
+policies.privacy.sections.1.heading	What it collects
+policies.privacy.sections.1.items.0.label	What you send:
+policies.privacy.sections.1.items.0.text	Your words, voice notes, photos, documents and links, and the locations and contact cards you share. A voice note is turned into words, and the words are kept as the message.
+policies.privacy.sections.1.items.1.label	What it takes out:
+policies.privacy.sections.1.items.1.text	A message with card details or an API key typed in it is deleted before it is stored or read. A photo or file that shows full card details is deleted and never kept. In a country that keeps one-time codes out of chat, a message with one is deleted too.
+policies.privacy.sections.1.items.2.label	Your account:
+policies.privacy.sections.1.items.2.text	Your account on the chat app, with the name and language the app gives, your time zone, and the phone number you share, which is used to work out which country's rules apply to you. It also keeps what your age was found to be, never what you said about it.
+policies.privacy.sections.1.items.3.label	What it remembers:
+policies.privacy.sections.1.items.3.text	Short lines about you: what you told it, rules you set, and things it worked out that you never said. A health fact is saved only after you say yes. Details you give it for filling in forms, such as your name, email, address and date of birth, are kept too.
+policies.privacy.sections.1.items.4.label	Accounts you connect:
+policies.privacy.sections.1.items.4.text	What it reads from an account you connect, such as Google, when you ask. The Google section below says more.
+policies.privacy.sections.1.items.5.label	Records of what it did:
+policies.privacy.sections.1.items.5.text	A ledger of each send, approval, purchase, use of a connected account, consent, export and deletion, in codes and keyed hashes, never your words. A keyed hash is a fingerprint made with a secret key of ours: it matches the same value again without keeping the value itself. Details such as an amount or a payee are kept beside it, encrypted under a key of your own. Reminders you set and files it makes for you are kept too.
+policies.privacy.sections.1.items.6.label	Counts with no words:
+policies.privacy.sections.1.items.6.text	Timing records of each step, what each AI call cost and, where they are on, counts of how you use it, such as which features and how often. None of these holds what you write. Where usage counts are on for invited testers, your welcome message says so.
+policies.privacy.sections.1.items.7.label	Other people:
+policies.privacy.sections.1.items.7.text	In a group it is in, what other people say is kept for a short time so you can ask about the room, and never as memory about them. To know who it has already introduced itself to, it keeps a keyed hash of each address it wrote to, not the address.
+policies.privacy.sections.1.items.8.label	On the web:
+policies.privacy.sections.1.items.8.text	The sign-up page asks your mobile number alone. Where it checks the number with a six-digit code by text, the code is kept only as a hash, works once, in the page that asked, for 10 minutes, and the right one keeps your number sealed beside the chat link it shows until the chat that opens it says yes to it, or for about 10 minutes, and that chat uses your number only to let you in and doesn't keep it. Where it opens your chat, it keeps a keyed hash of the number you type, never the number itself, with your country, time zone, languages and kind of device. Where it puts you on the waitlist instead, it keeps your number sealed, with your country and the time, and an email, sealed too, only if you add one. The waitlist page keeps your number the same way, and an email only if you add one. Wherever one is kept, it is the one you gave when you joined, only so we can write to you when we give you a place, and deleted once we have. The waitlist asks only your name and your email, and keeps both sealed, only to send you one welcome note when you join and to write to you when your place is ready. Each note goes through an email service based in the United States, which keeps its own copy while our agreement with it runs, and up to 90 days after. Your name and email are never sold and never used to train AI, and they are deleted 12 months after you last joined, or when you take your email off the list on this service's /waitlist page. Signing in on the web keeps your session in a cookie. Our forms count tries by a keyed hash of your network address, and codes by a keyed hash of the number they went to.
+policies.privacy.sections.1.items.9.label	Feedback you send us:
+policies.privacy.sections.1.items.9.text	If you tell it something isn't working, it may offer to send a short note about it to our team. The note is shown to you first, with names, numbers, emails, addresses, links and anything from your own messages left out, and it goes only if you say yes to those exact words. It is stored apart from your account and chats, with no name, number or account attached, and with the day it came in but not the time. Your chat keeps the words you were shown, as it keeps every message, and the ledger notes that you approved a note, as it notes every approval, without its words.
+policies.privacy.sections.10.heading	Security
+policies.privacy.sections.10.paragraphs.0	The keys an account you connect gives back are sealed under a key of your own, and a copy of the database alone opens none of them. What you keep in your vault, the details beside the ledger, a number, a name or an email left on a waitlist and a payment ID you give for splitting bills are stored sealed too.
+policies.privacy.sections.10.paragraphs.1	Everything between {{name}} and your chat app, your Google account and the AI models it runs on travels over the internet only on encrypted connections. Nightly copies of the database are encrypted before they leave the server.
+policies.privacy.sections.10.paragraphs.2	The ledger's rows are chained, so a changed or missing row shows when it is checked. Every time an operator opens a conversation, and every view of the operators' console, is written to it.
+policies.privacy.sections.2.closing.0	It shows no ads and sends no promotional messages, and nothing it holds about you is used for advertising.
+policies.privacy.sections.2.heading	Why it uses it
+policies.privacy.sections.2.items.0.text	To do what you ask: answer, remember, search, browse, read and act on accounts you connect, make files, and carry out what you approve.
+policies.privacy.sections.2.items.1.text	To keep you and others safe: reading each message for signs of a crisis or of being under age, deleting card details and keys, and checking what it reads for instructions planted for an assistant.
+policies.privacy.sections.2.items.2.text	To show afterwards what it did, and to answer your requests about your data.
+policies.privacy.sections.2.items.3.text	To count how it is used, such as which features and how often, never what you write, so we can see what works.
+policies.privacy.sections.3.closing.0	The public record lists each service that works with what you write, with what it sees, where it runs and how long it keeps things, and lists the network service and the hosting company above by what they do. It is written from what is running, so if this page and that list ever differ, the list is right.
+policies.privacy.sections.3.heading	Who else sees it
+policies.privacy.sections.3.items.0.label	The AI services:
+policies.privacy.sections.3.items.0.text	To answer you, what you write goes to the AI services {{name}} runs on. They do not train on it. They also see what its tools read for you and what it remembers about you: when it answers, and, for the lines it remembers, when each line is saved, so it can be found by meaning later. Some keep what they receive for a time under their own terms, for example in safety logs, and the public record says how long each one keeps it.
+policies.privacy.sections.3.items.1.label	Other services, for what you ask:
+policies.privacy.sections.3.items.1.text	A voice service hears a voice note to turn it into words, and reads a reply aloud when you get one spoken. A search service gets the search words, which can carry something from your conversation. A web page it reads or opens for you goes to whoever runs that site. A search for places, weather, events, flights or hotels carries nothing about who you are.
+policies.privacy.sections.3.items.2.label	Your messaging app:
+policies.privacy.sections.3.items.2.text	Telegram carries your messages under its owner's own terms, including whether it learns from them. Your chat stays in your own app.
+policies.privacy.sections.3.items.3.label	A seller you choose:
+policies.privacy.sections.3.items.3.text	A booking or a purchase carries the details you said yes to, to the seller, booking service or payment service you are dealing with. Each holds what it gets under its own terms, which may include using it to improve its own services.
+policies.privacy.sections.3.items.4.label	Accounts you connect:
+policies.privacy.sections.3.items.4.text	What it reads from or writes to an account you connected stays with that account's owner. While we test with our closed beta, a service we use for connections may keep each request to an app you connected, and what came back, for up to a year. Your Google account is connected directly, never through that service.
+policies.privacy.sections.3.items.5.label	People who run {{name}}:
+policies.privacy.sections.3.items.5.text	No person here reads your conversation, except an operator who opens it for a stated reason, for at most a week, and every opening is logged.
+policies.privacy.sections.3.items.6.label	People you share with:
+policies.privacy.sections.3.items.6.text	A page it made for you can have a share link, made only after your yes. Anyone with the link sees a copy without your name, until you stop sharing it or the page expires.
+policies.privacy.sections.3.items.7.label	The network and our host:
+policies.privacy.sections.3.items.7.text	Our web pages and our server are reached through a network service that carries their traffic. The encrypted connection from your browser or chat app ends there, so it handles each request in readable form as it passes, including what you type on our web pages and the messages and mail that reach our server. Our server runs on a machine a hosting company provides, which can reach what is stored and running on it.
+policies.privacy.sections.4.heading	Where it is kept
+policies.privacy.sections.4.paragraphs.0	The services above handle what they get where each of them runs, and some do not say where. Service by service, the public record shows where each one processes and stores what it gets.
+policies.privacy.sections.5.closing.0	The full schedule, kind by kind and country by country, is on the public record. A legal hold can stop any of these for as long as it lasts, and you are told if it stops a deletion you asked for.
+policies.privacy.sections.5.heading	How long it keeps things
+policies.privacy.sections.5.items.0.label	Messages:
+policies.privacy.sections.5.items.0.text	90 days.
+policies.privacy.sections.5.items.1.label	What it remembers, and your details for forms:
+policies.privacy.sections.5.items.1.text	While you keep using it, and 12 months past your last message. A fact with an end date goes on that date.
+policies.privacy.sections.5.items.10.label	The ledger:
+policies.privacy.sections.5.items.10.text	13, 24 or 60 months, depending on the kind of record, and it holds none of your words.
+policies.privacy.sections.5.items.11.label	A record of what you said yes to:
+policies.privacy.sections.5.items.11.text	While it stands, and for up to 60 months after you take it back, as evidence.
+policies.privacy.sections.5.items.12.label	A number left on the waitlist:
+policies.privacy.sections.5.items.12.text	12 months, or until you take it off.
+policies.privacy.sections.5.items.13.label	An email left on the waitlist:
+policies.privacy.sections.5.items.13.text	Until we give you a place, or with your number, whichever comes first. One you add later doesn't replace it.
+policies.privacy.sections.5.items.14.label	Feedback you send us:
+policies.privacy.sections.5.items.14.text	180 days.
+policies.privacy.sections.5.items.15.label	The waitlist on our website:
+policies.privacy.sections.5.items.15.text	Your name and email, 12 months from when you last joined, or until you take your email off the list. If we blocked an entry, a fingerprint of its email, never the email itself, is kept for up to 12 months from the block, only so the block holds if it joins again. The email service that sends your welcome note, and the note with your invite, keeps its own copy of each while our agreement with it runs, and up to 90 days after.
+policies.privacy.sections.5.items.2.label	Files you send:
+policies.privacy.sections.5.items.2.text	24 hours. A nightly pass deletes each file once it is that old, so a file is gone within 48 hours of arriving on nights the pass runs. Where code jobs are on, each file you send is also kept for 7 days so code can work on it.
+policies.privacy.sections.5.items.3.label	Pages and files it made for you:
+policies.privacy.sections.5.items.3.text	7 days at most.
+policies.privacy.sections.5.items.4.label	Pictures of pages it browsed for you:
+policies.privacy.sections.5.items.4.text	7 days.
+policies.privacy.sections.5.items.5.label	A card on an email it listed, and a draft it wrote:
+policies.privacy.sections.5.items.5.text	48 hours.
+policies.privacy.sections.5.items.6.label	Your live location, while you share it:
+policies.privacy.sections.5.items.6.text	Only the newest point, until the share ends. The city it was in may be kept with what it remembers about you, as long as you keep it there, where you can see and remove it. If you turn on location history, a point every few minutes, each for 24 hours. A parking spot you ask it to remember: 24 hours.
+policies.privacy.sections.5.items.7.label	What other people say in a group:
+policies.privacy.sections.5.items.7.text	24 hours at most, and less in some countries.
+policies.privacy.sections.5.items.8.label	Your account:
+policies.privacy.sections.5.items.8.text	As long as it is open. Nothing removes an account for going quiet.
+policies.privacy.sections.5.items.9.label	Timing records:
+policies.privacy.sections.5.items.9.text	35 days, and they hold none of your words. Where a country's law sets a longer floor, they are kept to it.
+policies.privacy.sections.6.closing.0	You can also write to privacy@ultraagenthq.com.
+policies.privacy.sections.6.heading	Your choices
+policies.privacy.sections.6.items.0.label	Stop:
+policies.privacy.sections.6.items.0.text	Say "stop" at any time, and it stops in that chat at once. Nothing you send there is read until you start again. Stopping deletes nothing.
+policies.privacy.sections.6.items.1.label	Pause:
+policies.privacy.sections.6.items.1.text	"Pause my account" stops every send and every job on every chat of yours. "Resume my account", from the chat that paused it, starts them again.
+policies.privacy.sections.6.items.10.label	Disconnect an account:
+policies.privacy.sections.6.items.10.text	Ask in the chat, or use Disconnect on your account page on the web. It asks first, then deletes what it kept from that account, except what it read to answer you, which stays in that conversation.
+policies.privacy.sections.6.items.2.label	Fewer messages:
+policies.privacy.sections.6.items.2.text	"Don't message me first" stops what it would send on its own and pauses your reminders, until you say "resume reminders". "No check-ins" stops only the short follow-ups after something that mattered to you.
+policies.privacy.sections.6.items.3.label	See what it knows:
+policies.privacy.sections.6.items.3.text	"What do you remember about me", "my full record" and "what did you do" show what it remembers, an overview of what it holds about you, and its record of what it did. Asked in these words, code writes the answer from its records, not the AI.
+policies.privacy.sections.6.items.4.label	Export:
+policies.privacy.sections.6.items.4.text	"Export my data" gives you a link to one file of everything it holds about you. The link works once, for 60 minutes. Where there is no link to give, the file comes in the chat.
+policies.privacy.sections.6.items.5.label	Forget:
+policies.privacy.sections.6.items.5.text	Ask it to forget one thing or everything, and it does. You can name one thing, everything about something, a stretch of time or this conversation, and you get a receipt of what went. Where Telegram lets it, it also takes back its own messages about that thing from the last two days, and tells you what is still on your screen. The ledger of what it did, which holds no words, stays, and so do copies outside its reach, such as what a service was already sent.
+policies.privacy.sections.6.items.6.label	Delete everything:
+policies.privacy.sections.6.items.6.text	Say "delete everything" or "delete my account". It asks first: tap Delete everything, or reply DELETE, within an hour. It then stops what it is doing for you, disconnects your accounts, deletes what it holds and sends a signed receipt. The receipt names what went, what is still held and until when (the ledger, with no words in it, the record of what you said yes to and, where a country's law sets a floor, the timing records), and what is out of its reach, such as what a service was already sent and the chat in your own app. Say "send receipt" with its id any time in the next 24 months to get it again.
+policies.privacy.sections.6.items.7.label	Voice notes:
+policies.privacy.sections.6.items.7.text	"Don't keep my voice notes" stops their sound being kept and deletes what was kept. "Delete my voice notes" deletes what was kept.
+policies.privacy.sections.6.items.8.label	Health:
+policies.privacy.sections.6.items.8.text	"Forget my health details" takes back your yes and deletes the health facts it saved.
+policies.privacy.sections.6.items.9.label	Incognito:
+policies.privacy.sections.6.items.9.text	"Go incognito" in your own chat means nothing new is remembered or filed until you say "end incognito", and then everything from it is deleted. It ends by itself a day after your last message in it. The ledger, the record of what you said yes to and counts with no words are still kept.
+policies.privacy.sections.6.paragraphs.0	Ask in the chat. The short messages below work as written, in English. A request to see, export or delete your data that is worded another way goes to the AI, which has a tool for each.
+policies.privacy.sections.7.heading	Age
+policies.privacy.sections.7.paragraphs.0	{{name}} is for people aged 18 or older, and it stops if it learns you are not. Where your country takes your own word for your age, it asks once, early on, for the year you were born, and a message that suggests you may be under 18 gets one more question. A plain statement that you are under 18 stops it.
+policies.privacy.sections.7.paragraphs.1	A stop for age covers every chat on your number. It pauses anything you set to run on a schedule and ends work under way. It doesn't delete what you sent, saved or made. For someone young enough, it opens a case for a person to decide on, which can end in their data being deleted.
+policies.privacy.sections.7.paragraphs.2	If the stop came from something you said, rather than your answer to its question about your age, and your country takes your own word for it, you can correct it once by giving your year of birth. Otherwise, write to privacy@ultraagenthq.com, and a person can lift a stop that was wrong.
+policies.privacy.sections.8.closing.0	{{name}} is not a crisis service. If you are in danger right now, call your local emergency number. The crisis reading can be wrong either way.
+policies.privacy.sections.8.closing.1	To ask a person to look again at any decision it made, write to privacy@ultraagenthq.com.
+policies.privacy.sections.8.heading	Decisions made automatically
+policies.privacy.sections.8.items.0.label	Which rules apply to you:
+policies.privacy.sections.8.items.0.text	Worked out from the number you share. The country your number is from decides which features are on, which services are used and how long things are kept.
+policies.privacy.sections.8.items.1.label	Whether it is open to you:
+policies.privacy.sections.8.items.1.text	Whether it is open where your number is from, and whether you are in the beta.
+policies.privacy.sections.8.items.2.label	Age:
+policies.privacy.sections.8.items.2.text	A plain statement in your messages that you are under 18, or a year of birth that puts you under 18, stops it. The Age section above says what a stop covers and how to have one lifted.
+policies.privacy.sections.8.items.3.label	Crisis:
+policies.privacy.sections.8.items.3.text	A message that suggests a crisis adds a support line to the reply. A clear crisis reading also pauses its tools and stops work running for you, on every chat of yours, for an hour.
+policies.privacy.sections.8.items.4.label	Daily limit:
+policies.privacy.sections.8.items.4.text	The cost of its work for you is counted each day against a limit. Close to the limit it uses a smaller AI model for its work. At the limit it stops working for you until midnight UTC, and tells you when it can do more.
+policies.privacy.sections.8.items.5.label	Message limits:
+policies.privacy.sections.8.items.5.text	For invited testers, it answers only so many messages in a chat in a minute and in an hour. Past that, it tells you so and answers nothing there until the count drops.
+policies.privacy.sections.8.items.6.label	Abuse and junk:
+policies.privacy.sections.8.items.6.text	Where this check is on, a message its AI reads as abuse, junk or a trick gets a short reply instead of an answer. After four in an hour, it says it will step back, at most once an hour, and otherwise answers nothing in that chat for half an hour.
+policies.privacy.sections.8.items.7.label	Card numbers, codes and keys:
+policies.privacy.sections.8.items.7.text	A message that holds a card number or an API key is deleted before it is stored or read, and so is one with a one-time code, in a country that keeps them out of chat.
+policies.privacy.sections.8.paragraphs.0	Some things are decided by code, with no person involved. Each is listed with what it uses and what it does.
+policies.privacy.sections.9.heading	Google user data
+policies.privacy.sections.9.items.0.label	When you connect:
+policies.privacy.sections.9.items.0.text	{{name}} asks Google for reading only when you connect, and for more, such as sending or changing your calendar, only when you ask for something that needs it.
+policies.privacy.sections.9.items.1.label	What it reads:
+policies.privacy.sections.9.items.1.text	It reads your email, calendar, contacts, tasks and the Drive files you open with it when you ask, and on its own only for the check-ins and help you said yes to. What it reads to answer you stays in that conversation, kept as long as your messages are.
+policies.privacy.sections.9.items.2.label	What it keeps:
+policies.privacy.sections.9.items.2.text	Beside that it keeps a short card on the emails it lists (sender, subject and one line of theirs) and the drafts it wrote, each for two days; the facts it files from receipts, bookings, bills and pitch decks; and, after your yes, a note on how you write. Nothing is copied in bulk, and disconnecting deletes the cards, drafts, facts and note. A Drive file you have it send into the chat stays there like any file you send.
+policies.privacy.sections.9.items.3.label	Where it goes:
+policies.privacy.sections.9.items.3.text	What it reads goes to the AI models that answer you and, where one is used, a quick-decision model that sorts your mail and events, and to another service only for something you ask of it, such as a voice note made from an email. None of these models' makers may train on it. No person here reads it, except an operator who opens your conversation for a stated reason, for at most a week, on the record.
+policies.privacy.sections.9.items.4.label	Never sold:
+policies.privacy.sections.9.items.4.text	Your Google data is used only to do what you ask of {{name}} and the check-ins and help you said yes to. It is never sold, never used for advertising, never passed to data brokers or information resellers, and never used to decide credit or lending.
+policies.privacy.sections.9.items.5.label	What it asks first:
+policies.privacy.sections.9.items.5.text	Without your yes to that exact thing, in chat, it sends nothing, changes nothing on your calendar, removes no task and writes into no file you already have. Drafts, tasks, tidying your inbox and saving a file made here to your Drive it does when you ask, and some of these ask first when something it read could have suggested them.
+policies.privacy.sections.9.items.6.label	Its keys:
+policies.privacy.sections.9.items.6.text	The keys Google gives back are sealed under a key of your own. Disconnecting, or deleting everything, deletes them here and asks Google to take them back. If Google does not confirm it has, you are told, so you can remove its access in your Google account yourself.
+policies.privacy.sections.9.items.7.label	How it is protected:
+policies.privacy.sections.9.items.7.text	Everything it reads from Google, and the keys Google gives back, travels over the internet only on encrypted connections. Nightly copies of the database are encrypted before they leave the server.
+policies.privacy.sections.9.items.8.label	Verification:
+policies.privacy.sections.9.items.8.text	Reading email needs Google to verify this app and a yearly security assessment to pass. Until both have, Google says the app is unverified, and only a small number of people can connect.
+policies.privacy.sections.9.paragraphs.0	{{name}}'s use and transfer to any other app of information received from Google APIs will adhere to the Google API Services User Data Policy, including the Limited Use requirements. Google Workspace API data is not used to develop, improve or train generalized AI or machine learning models.
+policies.privacy.title	Privacy policy
+policies.terms.sections.0.paragraphs.0	This page says how {{name}} works with you: what it is, who can use it, what it does for you and what it always asks you first. The privacy policy says what is collected, who else sees it and how long it is kept.
+policies.terms.sections.0.paragraphs.1	{{name}} is invite-only while it is in beta, and these pages may change before it opens more widely. The date at the top says when they last changed.
+policies.terms.sections.0.paragraphs.2	Where this page points to the public record, that is a page in the app written from what is running: which services are used, where they run and how long things are kept.
+policies.terms.sections.1.heading	What {{name}} is
+policies.terms.sections.1.paragraphs.0	You message {{name}} the way you'd text a person, and it does the work: your inbox and calendar, the web, documents, slides and short videos.
+policies.terms.sections.1.paragraphs.1	It tells you it is an AI when you first write, at the end of its first reply each day, again once a few hours have passed since it last said so, and whenever you sincerely ask. The first time it writes to someone else for you, it tells them it is an AI assistant writing for you. When someone you wrote to hasn't answered your email and it writes the complaint that takes it to the next step, that letter instead closes with a line saying an AI assistant helped write it. You see its exact words first, and it goes only when you tap Send it or paste it in yourself.
+policies.terms.sections.10.heading	Stopping, forgetting and deleting
+policies.terms.sections.10.paragraphs.0	It stops reading what you send in that chat, pauses what you set up and ends work under way. Stopping deletes nothing. Send /start to come back.
+policies.terms.sections.10.paragraphs.1	Ask it to forget one thing or everything, and it does.
+policies.terms.sections.10.paragraphs.2	To delete everything, say "delete everything". It asks first, and you confirm with its button or by replying DELETE within an hour. It stops what it was doing for you, deletes what it holds about you and gives you a signed receipt, which you can ask for again for 24 months. The receipt names anything kept a while longer and until when, and what is out of its reach, such as your chat's copy in Telegram.
+policies.terms.sections.10.paragraphs.3	You can also ask what it knows about you, what it did, and for a copy of your data.
+policies.terms.sections.10.paragraphs.4	It never closes your account for going quiet. What it remembers about you goes 12 months after your last message. The privacy policy lists how long each kind of record is kept.
+policies.terms.sections.11.heading	Limits
+policies.terms.sections.11.paragraphs.0	There is a daily limit on how much work it does for each person. At it, it tells you when it can do more. Invited testers also have limits on how many messages it answers in a minute and an hour, and where its abuse check is on, a message it reads as abuse gets a short reply.
+policies.terms.sections.12.heading	What can change
+policies.terms.sections.12.paragraphs.0	Features can change, be switched off or differ by where you are, and the service can pause. If something it relies on has a known problem, it tells you once in your chat. If it couldn't finish what you asked, it says so.
+policies.terms.sections.2.heading	Who can use it
+policies.terms.sections.2.paragraphs.0	You need an invite. An invite works once, for one person, and runs out if it isn't used in time.
+policies.terms.sections.2.paragraphs.1	Your invite may give you a set length of access, usually 30 days. When your access ends, {{name}} tells you your beta has ended and stops there. We can also take an invite back.
+policies.terms.sections.2.paragraphs.2	The privacy policy's Age section says how it asks your age, what a stop for age covers and how to have one lifted.
+policies.terms.sections.3.heading	Your chat app and your number
+policies.terms.sections.3.paragraphs.0	{{name}} works on Telegram today, so you need a Telegram account.
+policies.terms.sections.3.paragraphs.1	When you first write, it asks you to share your number with its Agree and share my number button. A typed number can't be confirmed, so it isn't accepted. Your account is tied to that number.
+policies.terms.sections.3.paragraphs.2	The country your number is from decides whether {{name}} is open to you, which features you have, which services are used and how long things are kept. In some countries it is not offered at all.
+policies.terms.sections.4.heading	What it does when you ask
+policies.terms.sections.4.paragraphs.0	Much of what it does, it does the moment you ask: answering, searching and reading pages, making documents and pages, writing email drafts into your drafts folder, tidying your inbox, setting reminders and tasks, saving a file it made to your Drive and starting background work.
+policies.terms.sections.4.paragraphs.1	It messages you first for what you set up or said yes to: reminders, the results of work it was doing for you, things you asked it to keep an eye on, and check-ins and help you said yes to. If you join and don't ask it anything, it sends up to two short nudges in your first two days, then no more. It sends no promotional messages. Say "no check-ins" and the check-ins stop.
+policies.terms.sections.5.closing.0	Your yes covers only the exact thing it asked about. If a detail changes before it goes ahead, such as the total, a fee or the terms, it asks again. A yes also runs out: if you answer too late, nothing happens, and it tells you.
+policies.terms.sections.5.closing.1	If something it read, such as a web page or an email, could have suggested who to send to, an amount or a date, it asks you first and shows you that detail.
+policies.terms.sections.5.closing.2	In a group chat it works only for the person who added it, and it has nothing there that sends, pays, books or deletes.
+policies.terms.sections.5.heading	What it always asks first
+policies.terms.sections.5.items.0.text	Sending an email, or a message to anyone but you.
+policies.terms.sections.5.items.1.text	Creating, changing or deleting a calendar event.
+policies.terms.sections.5.items.2.text	Posting, commenting or adding something in a team chat, a notes page, a CRM or an issue tracker you connected, adding to a file you already have in your Drive, and deleting a task.
+policies.terms.sections.5.items.3.text	Buying, booking or ordering anything, and changing or cancelling one of those.
+policies.terms.sections.5.items.4.text	Pressing a button on a website that books, pays or orders. The question names the site, the button and the total the page shows.
+policies.terms.sections.5.items.5.text	Filling in a site with your saved details, or uploading a file to a site.
+policies.terms.sections.5.items.6.text	Sharing a page it made, by link.
+policies.terms.sections.5.items.7.text	Disconnecting an account, and deleting everything.
+policies.terms.sections.5.paragraphs.0	Before it does any of these, it asks you in the chat and waits for your yes. It asks every time.
+policies.terms.sections.6.heading	Paying for things
+policies.terms.sections.6.paragraphs.0	{{name}} is free during the beta. Nothing in it charges you.
+policies.terms.sections.6.paragraphs.1	Buying and booking are still being tested. {{name}} doesn't keep cards and never types a card number. You pay on the seller's or the booking service's own page, or in your own payment app, and where it presses a button that pays, it asks you first, as above.
+policies.terms.sections.6.paragraphs.2	A refund, a return or a problem with an order goes through the store. A store, booking or payment service you deal with holds what you share with it under its own terms.
+policies.terms.sections.6.paragraphs.3	You can set your own spending limits. A limit only ever stops a purchase. It still asks you about every one, at any amount.
+policies.terms.sections.7.heading	What it won't do
+policies.terms.sections.7.paragraphs.0	It won't take card numbers in chat. If you type one, it deletes it on its side and asks you not to send them. A file that shows full card details is deleted and never kept; to find one in a photo or a scanned page, the AI model that reads scans reads it first.
+policies.terms.sections.7.paragraphs.1	Its own browser says it is an AI agent's browser and doesn't hide that it is automated, and it doesn't solve CAPTCHAs. If a store you named won't let that browser in, it tells you and gives you the link.
+policies.terms.sections.7.paragraphs.2	Some sites it won't act on at all, and on some it only gives you a link so you can do it yourself.
+policies.terms.sections.7.paragraphs.3	It is not a crisis service, and no person is alerted. If a message reads as someone in danger, it sends a crisis line in fixed words: the one for where they are, wherever one has been confirmed. It cannot call anyone for you. If you are in danger right now, call your local emergency number.
+policies.terms.sections.8.heading	Connected accounts
+policies.terms.sections.8.paragraphs.0	You can connect your Google account for your email, calendar, contacts, tasks and the Drive files you open with it. While Google has not verified the app, only a small number of people can connect it. Which other accounts you can connect depends on where your number is from.
+policies.terms.sections.8.paragraphs.1	A new connection asks only to read. It asks for more, such as sending or changing your calendar, only when you ask for something that needs it. It reads a connected account when you ask, and on its own only for the check-ins and help you said yes to.
+policies.terms.sections.8.paragraphs.2	You can disconnect an account at any time, in the chat or on your account page on the web, where you sign in with your number and a code sent to your chat.
+policies.terms.sections.8.paragraphs.3	Disconnecting stops it using the account and deletes what it kept from it, except what it read to answer you, which stays in your chat. Memory you said yes to keeping, and pages and files it made for you, stay too. You get a receipt that names what was deleted.
+policies.terms.sections.8.paragraphs.4	Where the provider lets an app give back its access, it does. Where the provider doesn't, or doesn't answer, it tells you, so you can remove the access in that account yourself.
+policies.terms.sections.8.paragraphs.5	Some other apps connect through a service we use for connections, which holds that app's sign-in and passes each request on. When you disconnect one, it asks that service to delete it and the app to take back its access, and keeps asking until the service confirms. Where the app can't take its access back, such as one you connected with a key, it tells you to remove the key in that app.
+policies.terms.sections.9.heading	Your words
+policies.terms.sections.9.paragraphs.0	To answer you, what you write goes to the AI services {{name}} runs on. They do not train on it.
+policies.terms.sections.9.paragraphs.1	Your messaging app carries your messages under its owner's own terms, including whether it learns from them.
+policies.terms.sections.9.paragraphs.2	Other services, such as voice, search and booking services, see what the public record says each one sees.
+policies.terms.sections.9.paragraphs.3	No person here reads your conversation, except an operator who opens it for a stated reason, for at most a week, and every opening is logged.
+policies.whereOnRecord	Our own database is on a hosted server, and the public record says where.
+policies.whereUnasked	You can see where our own database is on the public record.
+portal.consent.consentAttest	By tapping {{button}}, you start a chat with {{name}} and confirm you're 18 or older. Our {{terms}} say how it works.
+portal.consent.consentPlain	By tapping {{button}}, you start a chat with {{name}}. Our {{terms}} say how it works.
+portal.consent.policiesLine	Our {{terms}} say how it works, and our {{privacy}} says what it keeps.
+portal.foot.personal	Your {{name}} is tied to your number and remembers what you tell it.
+portal.form.emailHint	Only so we can write to you when your place is ready.
+portal.notYet.full	Access to {{name}} is opening gradually, and every beta place is taken for now.
+portal.notYet.inviteOnly	Access to {{name}} is opening gradually, and in {{country}} it's by invite for now. Got an invite link? Open it on your phone.
+portal.notYet.joinedList	You're on the waitlist, {{person}}. Access is opening gradually, and we'll email you when your place is ready.
+portal.notYet.waitlist	Access to {{name}} is opening gradually, one place at a time, and {{country}} isn't open yet.
+portal.notYet.waitlistConsent	This is my number, I'm 18 or older, and {{name}} may email me once when my place is ready.
+portal.notYet.waitlisted	You're on the list. Access is opening gradually, and {{name}} will message you in that chat when it's your turn.
+ports.age.label	Age check
+ports.age.sees	The year of birth someone gives, read here and not kept. A vendor's check is not built.
+ports.agent-mail.label	Your assistant's email address
+ports.agent-mail.sees	Mail you forward or write to your assistant's address, mail it sends for you with your yes, and its answers to mail you wrote to it, which go back only to the address you wrote from. From mail you forward, only facts from receipts, bookings and bills are kept, and the subject of anything else. What you write to it yourself is kept as a message in your chat, like anything you send there, and the address you wrote from only until its answer has gone, at most a day. From a reply to mail it sent, who replied and the subject are kept, and what they wrote only until it has been passed on to you in the chat, at most two days. Never the mail itself.
+ports.agent-peers.label	Other AI agents
+ports.agent-peers.sees	An AI agent sees only what you said yes to sending it: a message to one at a web address you name, or your answer to a request one sent you. Its public card and key are read with nothing about you.
+ports.anchor.label	Audit copies
+ports.anchor.sees	Signed hashes of the audit ledger, and nothing about anyone.
+ports.appointments.label	Appointments
+ports.appointments.sees	The service, the time and the details the provider's own form needs. For a health booking, only what that form requires and never a note of yours.
+ports.apps.label	Other apps you connect
+ports.apps.sees	The app you connect, what it reads there when you ask, and the changes you approve. A service we use for connections holds that app's sign-in and passes each request on. It never uses the contents of your requests to train AI models. While we test with our closed beta, that service may keep each request to an app you connected, and what came back, for up to a year. Beyond our closed beta, requests go through it only while it keeps no more than a record that a request was made, not what it said, apart from any error message the app sends back. Your Google account is never connected through it.
+ports.blob.label	File storage
+ports.blob.sees	The files you send, for as long as the schedule below says.
+ports.browser.label	Browser
+ports.browser.sees	The pages it opens for you and what it does on them.
+ports.calendar.label	Calendar
+ports.calendar.sees	The calendar it reads or changes for you, once you connect one.
+ports.call-agent.label	Voice on a call
+ports.call-agent.sees	What you asked it to arrange, the limits you agreed, and what was said on the call.
+ports.channel.label	Messaging
+ports.channel.sees	Every message between you and {{name}} on that app, what you send there and your account on it.
+ports.code-host.label	Code host
+ports.code-host.sees	The issues and pull requests that want you, and the comments you approve, once you connect it. Never your code.
+ports.compute.label	Running code
+ports.compute.sees	The files and data a code job works on, the code it writes and what that code prints, inside a machine of its own with no network, ended when the job is done.
+ports.connector.label	Connecting an account
+ports.connector.sees	That you agreed to connect your account, and the keys it gives back. Never your email, calendar, contacts, messages or pages.
+ports.contacts.label	Contacts
+ports.contacts.sees	The contacts it looks up for you, once you connect them.
+ports.content-screen.label	Checking what it reads
+ports.content-screen.sees	Text from pages, mail and files it reads for you, checked for instructions aimed at an assistant before it acts on them. The AI model that checks it may not train on it.
+ports.crm.label	CRM
+ports.crm.sees	The contacts, companies and deals it looks up for you, and the notes and changes you approve, once you connect it.
+ports.document.label	Making files
+ports.document.sees	What goes into a file it makes for you, while it is made. Nothing is sent anywhere for that.
+ports.files.label	Work files
+ports.files.sees	The files it makes for you, and what you approve adding to them, once you connect them: never the rest of your files.
+ports.flights.label	Flights
+ports.flights.sees	Airports, dates and the number of travellers for a search. To book, the names and details you approved.
+ports.food.label	Food delivery
+ports.food.sees	The dishes you chose, the delivery address you agreed to share and the total you said yes to, on your own account with the service.
+ports.gifs.label	Reaction GIFs
+ports.gifs.sees	A few words naming a reaction, to find a GIF. Never who you are.
+ports.groceries.label	Groceries
+ports.groceries.sees	The items on your list, your swap rules, the delivery slot and address you agreed to share, and the total you said yes to.
+ports.image.label	Making pictures
+ports.image.sees	The words describing a picture it was asked to draw, and the picture.
+ports.issues.label	Issue tracker
+ports.issues.sees	The issues it looks up for you, and the comments and issues you approve, once you connect it.
+ports.llm.label	AI model
+ports.llm.sees	What you write and send, what its tools read for you and what it remembers about you, for as long as it takes to answer.
+ports.mail.label	Email
+ports.mail.sees	The email it reads or sends for you, once you connect an account.
+ports.mandate-payments.label	Payments you allowed
+ports.mandate-payments.sees	The amount, the payee and a token for the card or account you saved on the processor's own page. Never your card number.
+ports.marketing.label	Marketing
+ports.marketing.sees	The lists, marketing emails, campaigns and form entries it reads for you, and the email drafts you approve, once you connect it. It never sends one.
+ports.media.label	Converting files
+ports.media.sees	Your files, while they are converted into a form a model can read.
+ports.meeting-notes.label	Meeting notes
+ports.meeting-notes.sees	The meeting notes it reads for you, once you connect them.
+ports.memory-search.label	Searching what it remembers
+ports.memory-search.sees	The lines it remembers about you and your message, matched by meaning to find the right line. The AI model that matches them may not train on them.
+ports.notes.label	Notes
+ports.notes.sees	The pages you share with it, and what you approve adding to them, once you connect them.
+ports.ocr.label	Reading scans
+ports.ocr.sees	A picture of a page, a bill or a statement you send, read into text. The AI model that reads it may not train on it.
+ports.page-read.label	Reading pages
+ports.page-read.sees	The address of a page it was asked to read.
+ports.parcels.label	Parcel tracking
+ports.parcels.sees	A tracking number and the courier's name, read from an order email you kept. Nothing about you.
+ports.payments.label	Payments
+ports.payments.sees	What it takes to complete a payment you approved.
+ports.payouts.label	Payouts
+ports.payouts.sees	Your payouts and the figures that made them up, read when your own recipe or job asks, once you connect it with a key that only reads. Never a customer's details.
+ports.places.label	Places
+ports.places.sees	What you are looking for and roughly where. Never who you are.
+ports.reservations.label	Tables
+ports.reservations.sees	With a link, nothing until you tap it: it carries the restaurant, time and party size to the booking site. A partner that books for you gets the place, time and party size for a search and, to book, the name and contact details you approved.
+ports.ride-orders.label	Rides
+ports.ride-orders.sees	Where you are picked up and dropped off, the ride you chose and the fare you said yes to. Your name and number only once you agree to share them.
+ports.rides.label	Rides
+ports.rides.sees	Nothing from here. A link carries where you are going to the ride app when you tap it.
+ports.search.label	Web search
+ports.search.sees	The search words the model writes, which can carry something from your conversation.
+ports.sms-code.label	Sign-up codes
+ports.sms-code.sees	The mobile number you typed on the sign-up page and the six-digit code we text it. Nothing else about you.
+ports.social.label	Social network
+ports.social.sees	Your own name there, and a post in exactly the words you approved, once you connect it.
+ports.sound.label	Sound and music
+ports.sound.sees	A few words describing a sound effect or music to make, checked first to name no one and carry none of your words, and a recording sent to have its background noise taken out.
+ports.stays.label	Hotels
+ports.stays.sees	A place, dates and the number of guests for a search. To book, the names and details you approved.
+ports.store-orders.label	Store orders
+ports.store-orders.sees	The order number and the item you asked to cancel, return or chase a refund for, on your own account with the store.
+ports.tasks.label	Task lists
+ports.tasks.sees	Your task lists, and the tasks you ask it to add, tick off or delete, once you connect them.
+ports.team-chat.label	Team chat
+ports.team-chat.sees	The channels and messages it reads for you, and the replies you approve, once you connect a workspace.
+ports.telemetry.label	Telemetry
+ports.telemetry.sees	Names of steps, timings, codes and keyed hashes. No message.
+ports.telephony.label	Phone calls
+ports.telephony.sees	The business's number it calls for you, and the call's sound while it lasts. Never your own number.
+ports.tickets.label	Events
+ports.tickets.sees	What, where and when you are looking for. Never who you are.
+ports.video-links.label	Shared videos
+ports.video-links.sees	The address of a video you shared, to read its page and, where the page offers it, the video itself.
+ports.voice.label	Voice notes and narration
+ports.voice.sees	The sound of a voice note or recording, to turn it into words, and the words of a reply or a narration, to read them aloud.
+ports.weather.label	Weather
+ports.weather.sees	A place's name, to give its forecast. Never who you are.
+retention.account.basis	Stated as it is: whether an idle account should have an end is not decided.
+retention.attachments.kept	24 hours. A nightly pass deletes each file once it is that old, so a file is gone within 48 hours of arriving on nights the pass runs. A night it does not run, or cannot reach where the file is, adds a day.
+retention.audit.basis	Decision 18. The rows stay to prove the chain, and the key linking them to a person goes at the latest floor.
+retention.backups.basis	After a restore, an operator replays the list of deletions by hand, with pnpm ctl rights replay-erasures: no restore runs it on its own. That list is kept outside the database, so a backup cannot hold it back: random ids and keyed hashes, no number, name or words, each kept 32 days, the longest restore window and two days to finish one.
+retention.br.infrastructure_logs.floor.br-marco-civil/application-logs-6-months	Brazil's Marco Civil keeps application access logs for 6 months. These sit with the host, so its log settings have to say this. This is our reading of it.
+retention.br.messages.basis	Brazil's Marco Civil sets a 6-month floor on access logs, and a deletion receipt has to say so. This is our reading of it.
+retention.br.traces.floor.br-marco-civil/application-logs-6-months	Brazil's Marco Civil keeps application access logs for 6 months, with no content, and a deletion request does not shorten that. This is our reading of it.
+retention.code_files.basis	So a code job can read the whole of a file and build on what an earlier one made (decisions HX14 and HX61). It is longer than an attachment's own hours.
+retention.consent.basis	Evidence if consent is ever disputed. It is kept past a deletion as a narrow record, and the receipt says so.
+retention.decline_records.basis	So nobody is told the same thing twice.
+retention.export_links.basis	Long enough to open it on the phone it was sent to.
+retention.export_links.kept	A link to an export of your data: 60 minutes, and its row goes after that.
+retention.filed_mail.kept	Facts from what you forward to your assistant's address, such as an order number or a due date, for 90 days. From a reply to mail it sent for you, who replied and the subject are kept for 90 days, and what they wrote only until it has been passed on to you in the chat, at most two days. The forwarded mail itself is not kept here. Who mail it sent went to is kept as a keyed check, never as an address, for 30 days at most, so a reply can find you.
+retention.form_details.basis	So a form can be filled in without asking again.
+retention.form_details.kept	The details you give it to fill in forms for you, such as your name, email, address and date of birth: while you keep using it, and 12 months past your last message, as what it remembers is. You can change or remove any of them by asking.
+retention.group_context.basis	Third parties never agreed to anything, so their words are kept only for as long as the person may ask about the room (decision GR3).
+retention.group_errands.basis	Votes and claims are other people's taps, so they last no longer than their words would (decisions GR3 and GR7); the rest is yours, kept as long as it is useful (GR16).
+retention.in.audit.floor.in-dpdp/one-year-retention-floor	India's DPDP rules, r8(3), read as a ceiling too: ledger rows here end at a year, and a consent that still stands stays on the consent ledger. This is our reading of it.
+retention.in.infrastructure_logs.floor.in-dpdp/one-year-retention-floor	India's DPDP rules, r6(1)(e) and r8(3). CERT-In's 180 days binds until then. This is our reading of it.
+retention.in.messages.basis	India's DPDP rules set a one-year hold from about 2027-05-13, and CERT-In asks for 180 days of logs now. This is our reading of it.
+retention.in.messages.floor.in-dpdp/one-year-retention-floor	India's DPDP rules, r8(3), read literally: kept for a year from processing even after someone deletes their account, and then erased. Whether message bodies are in scope is not settled.
+retention.in.traces.floor.in-dpdp/one-year-retention-floor	India's DPDP rules, r8(3): logs of the processing are kept a year, and then erased. This is our reading of it.
+retention.infrastructure_logs.basis	CERT-In sets 180 days, and one rule is simpler than a cut per market. These sit with the host, so its log settings have to say this.
+retention.kept_sign_ins.basis	So a later errand on that site can carry on signed in, where a place allows it (decisions BW14 and C3F15).
+retention.kept_sign_ins.kept	A site's sign-in you ask it to keep, sealed: used until the site's own sign-in ends and 30 days at most, then deleted the next time it is looked for. Saying to forget that login, or deleting everything, deletes it at once.
+retention.live_location.basis	So a reminder for a place, and an arrival time you let it send, can work (the founders' answer F9).
+retention.live_location.kept	Where you are, only while you share your live location: the newest point, until the share ends. With location history on, a point every few minutes, each for 24 hours. A parking spot you ask it to remember: 24 hours. A place you send in a message stays with that message.
+retention.made_files.basis	Long enough to come back to what it made, and no longer.
+retention.made_files.kept	Pages and files it made for you: 7 days at most from when each was made. After that they no longer open, and the next nightly pass deletes them. A link sent in place of a file works for 24 hours at most.
+retention.messages.basis	A period chosen for this service.
+retention.operator_alerts.basis	So the people running the service can see what paged them and when (observability decision OV13).
+retention.receipts.basis	So a deletion can be shown to have happened.
+retention.receipts.kept	A deletion's signed receipt, which names nobody: 24 months, or longer while a hold a law sets, named on it, lasts.
+retention.retired_mail_addresses.basis	So an address that was once yours is never given to anyone else, and mail meant for you never reaches a stranger who took it later (decision AMH8). The check cannot be turned back into an address, or tied to you, without a key the database does not hold.
+retention.retired_mail_addresses.kept	Where the assistant has its own email address: each address it has ever given out, as a keyed check of the part before the @ and nothing else, with no name, number, account or date on it. It is kept for good, and deleting everything leaves it.
+retention.rights_requests.basis	A log of each request. A closed deletion keeps a keyed hash of who asked for 30 days, so a message that arrives late is not taken for someone new, and then no way back to them.
+retention.session_runs.basis	The framework holds a session's words for its whole life, so a session outliving the schedule would outlive the messages.
+retention.spend_totals.basis	So what the service costs can be checked against its bills (observability decisions OV4 and OV6).
+retention.usage_counts.basis	Running the service: ceilings, cost, quality, capacity and support (observability decision OV8). Never used to train anything.
+retention.usage_totals.basis	The service's own figures, from counts with nobody on them (observability decision OV9).
+retention.vault.basis	It is yours to keep, and nothing else ends it.
+retention.vault.kept	What you put in your vault, sealed under a key of your own: until you delete it, or delete everything.
+retention.waitlist_site.basis	Long enough to send a welcome note, to send someone their invite, and to keep a founder's block.
+retention.waitlist_site.kept	A name and an email, each sealed, and a short fingerprint of the words agreed to, for 365 days from the last join or until the email is taken off the list. Once a founder invites them, the invite's code too, sealed, until the note with it is recorded as sent, or the entry goes; a fingerprint of the invite's link until it gives a place, is taken back or replaced, or the entry goes; and when the link runs out, who invited them, and whether a founder blocked the entry, until the entry goes. Where a founder blocked an entry, a fingerprint of its email is kept after the entry is taken off the list, only so the block still holds if that email joins again, for at most 12 months from the block or until a founder lifts it. The one welcome note sent on joining, and that note with the invite, are each kept by the email service that sends them, which is based in the United States, while our agreement with it runs and up to 90 days after.
+retention.waitlist.basis	Long enough to tell someone it has opened where they are.
+retention.waitlist.kept	A sealed number, a country, a time and a short fingerprint of the words agreed to, never the words themselves, for 365 days or until it is taken off the list, and an email only if one is added, sealed too: the latest one, until a place is given or the number goes. A place held in a chat also keeps that chat's address, sealed, and goes when you say stop there. Nothing at all where it is held or denied.
+retention.work_desk.basis	So a card's buttons and a draft's yes can be used, and no longer (finding 145).
+retention.work_desk.kept	A card on an email it listed for you (who sent it, the subject and one line of theirs) and a draft it wrote: 48 hours. Disconnecting that account deletes them at once.
+siteCopy.action	Get the code
+siteCopy.demo.ask	Compare three CRMs for our five-person sales team: price, Gmail sync and setup time.
+siteCopy.demo.label	An example chat with {{name}}
+siteCopy.demo.note	An example chat. The names and prices are made up.
+siteCopy.demo.pageHead.0	
+siteCopy.demo.pageHead.1	Northwind
+siteCopy.demo.pageHead.2	Fieldnote
+siteCopy.demo.pageHead.3	Pipeway
+siteCopy.demo.pageNote	A page made for you
+siteCopy.demo.pageRows.0.0	Per seat, a month
+siteCopy.demo.pageRows.0.1	$12
+siteCopy.demo.pageRows.0.2	$18
+siteCopy.demo.pageRows.0.3	$9
+siteCopy.demo.pageRows.1.0	Gmail sync
+siteCopy.demo.pageRows.1.1	Yes
+siteCopy.demo.pageRows.1.2	Yes
+siteCopy.demo.pageRows.1.3	No
+siteCopy.demo.pageRows.2.0	Set up in
+siteCopy.demo.pageRows.2.1	A day
+siteCopy.demo.pageRows.2.2	2 hours
+siteCopy.demo.pageRows.2.3	A week
+siteCopy.demo.pageTitle	Three CRMs for a team of five
+siteCopy.demo.reply	Done. Side by side, on one page. Two of the three sync with Gmail.
+siteCopy.description	{{name}} is an AI agent for your work that you message. It works your inbox and calendar, writes documents and slides, looks things up, helps with everyday things too, and forgets anything you ask it to. Its code is public on GitHub, free for personal use.
+siteCopy.enterprise	Contact us for enterprise
+siteCopy.enterpriseShort	Enterprise
+siteCopy.enterpriseSubject	{{name}} for enterprise
+siteCopy.facts.0	Runs on your server
+siteCopy.facts.1	Your keys, your data
+siteCopy.facts.2	Free for personal use
+siteCopy.github	GitHub
+siteCopy.headline	Text it your work. Consider it done.
+siteCopy.lede	An AI agent that sorts your inbox, finds time on your calendar and writes your documents. You run it yourself: the code is public, and free for personal use.
+siteCopy.legalLabel	Company
+siteCopy.licence	Licence
+siteCopy.llms.code	the code, free for personal use
+siteCopy.llms.pagesHeading	Pages
+siteCopy.llms.privacy	there is no hosted service, and this site collects nothing
+siteCopy.llms.summary	{{name}} is an AI agent for your work that you message. It works your inbox and calendar, writes documents and slides, and looks things up. It helps with everyday things too: it browses in a real browser you can watch, and makes short videos from your photos. It forgets anything you ask, and never trains on what you tell it. Its code is public on GitHub, free for personal use; for business use, write to hello@ultraagenthq.com.
+siteCopy.madeBy	Made by Yash Sharma and Dhruv Oberoi
+siteCopy.moments.0.ask	Anything urgent in my inbox?
+siteCopy.moments.0.reply	Two things. Both replies are drafted.
+siteCopy.moments.1.ask	Find an hour for the board deck this week.
+siteCopy.moments.1.reply	Thursday 10 to 11 is free. Want the invite?
+siteCopy.moments.2.ask	Turn this PDF into slides.
+siteCopy.moments.2.reply	12 slides, ready. Here's the deck.
+siteCopy.moments.3.ask	Remind me to chase the invoice on Friday.
+siteCopy.moments.3.reply	Done. I'll remind you Friday at 9.
+siteCopy.moments.4.ask	Compare three CRMs for a small team.
+siteCopy.moments.4.reply	Done. Side by side, on one page.
+siteCopy.moments.5.ask	Forget what I said about the deal.
+siteCopy.moments.5.reply	Done. It's gone from my memory.
+siteCopy.navLabel	Site
+siteCopy.notFound.action	Back to {{name}}
+siteCopy.notFound.body	There's nothing at this address.
+siteCopy.notFound.title	Page not found
+siteCopy.outputs.deck.alt	The first slide of a deck titled Hiring plan, Q1: three roles to fill, six weeks to first offers, two interview rounds.
+siteCopy.outputs.deck.caption	A deck, from a voice note or a few typed lines.
+siteCopy.outputs.heading	What it hands back
+siteCopy.outputs.note	Examples, made by the same code that makes yours. The names and figures in them are made up.
+siteCopy.outputs.page.alt	A page titled Three CRMs for a team of five, with a table comparing their price, Gmail sync and setup time, and one marked as its pick.
+siteCopy.outputs.page.caption	A comparison page, from one question.
+siteCopy.outputs.receipt.alt	A page titled Your deletion receipt, listing what was deleted: messages, what it remembered, the profile, files and the account.
+siteCopy.outputs.receipt.caption	A signed receipt, when you ask it to delete everything.
+siteCopy.pages.privacy.description	There is no hosted {{name}} service, and this site collects nothing about you.
+siteCopy.pages.privacy.heading	Privacy
+siteCopy.pages.privacy.sections.0.body.0	There is no hosted {{name}} service. The beta's server was shut down on 16 December 2026. Its database and every backup of it have been deleted, with every name and email left on our list.
+siteCopy.pages.privacy.sections.0.heading	No hosted service
+siteCopy.pages.privacy.sections.1.body.0	This site has no form, sets no cookie and loads nothing from anywhere else, so it collects nothing about you. Like any website, the service that hosts it sees the requests that reach it.
+siteCopy.pages.privacy.sections.1.heading	This site
+siteCopy.pages.privacy.sections.2.body.0	If you run {{name}} from the code, you are its operator: what it keeps, and where, is up to you and the services you connect it to.
+siteCopy.pages.privacy.sections.2.heading	Running it yourself
+siteCopy.pages.privacy.sections.3.body.0	To ask us anything, write to hello@ultraagenthq.com.
+siteCopy.pages.privacy.sections.3.heading	Contact
+siteCopy.pages.privacy.title	{{name}} privacy
+siteCopy.privacy	Privacy
+siteCopy.robotsNote.0	{{name}}'s public pages. Search engines, AI search and assistants fetching a page for someone are welcome.
+siteCopy.robotsNote.1	These pages are our own words, so AI crawlers may learn from them. What people tell {{name}} is never used for training, and none of it is here.
+siteCopy.shareAlt	{{name}}'s name beside its mascot, a soft white and orange U with its dot floating above.
+siteCopy.startNote	Opens the code on GitHub.
+siteCopy.title	{{name}}: an AI agent for your work
+siteCopy.updated	Updated
+termsPage.body.0	{{name}} is an AI agent, not a person. It can get things wrong, and it is not a doctor, lawyer or financial adviser.
+termsPage.body.1	You have to be 18 or older to use {{name}}. If it learns you are not, it stops.
+termsPage.body.2	You may not use {{name}} for work for a clinic, hospital or health plan, or for anyone who handles patient information for them, and you may not send it other people's medical records. {{name}} is for people looking after themselves.
+termsPage.body.3	You can tell it to stop at any time, and it stops at once.
+termsPage.heading	Terms of use
+trainingWords.account-setting	Turned off by an account setting.
+trainingWords.contract	Barred by a contract.
+trainingWords.impossible	Nothing here can turn it off.
+trainingWords.not-applicable	
+trainingWords.request-param	Turned off on every request.
+trust.intro.0	This page is written each time it is opened, from the data-handling declaration of each vendor this deployment can use and from the config it is running. If the config changes, this page changes with it.
+trust.intro.1	These are statements about how this deployment is set up. Nothing here says a law is met.
+trust.onThisPage	On this page
+trust.sections.crisis.lines	Crisis lines it refers to
+trust.sections.crisis.noLine	{{count}} places that could open have no line confirmed yet, so none is named there.
+trust.sections.crisis.ownPage	This protocol on a page of its own
+trust.sections.crisis.title	Crisis protocol
+trust.sections.disclosure.daily	At the end of the first message of each day
+trust.sections.disclosure.first	On the first message anywhere, before anything else
+trust.sections.disclosure.group	In a group, once, and then it stays silent
+trust.sections.disclosure.intro	In these words, from the config. A check on the way out also removes a sentence claiming to be human. It reads English patterns, so a claim worded another way can pass.
+trust.sections.disclosure.ownWording	Worded their own way in: {{markets}}.
+trust.sections.disclosure.reminder	At the end of the next message, once {{hours}} hours have passed since it last said so
+trust.sections.disclosure.sincere	When someone sincerely asks
+trust.sections.disclosure.title	How it says it is an AI
+trust.sections.exceptions.columns.0	Vendor
+trust.sections.exceptions.columns.1	Exception
+trust.sections.exceptions.columns.2	What it covers
+trust.sections.exceptions.columns.3	Why
+trust.sections.exceptions.coversNothing	Nothing beyond being listed
+trust.sections.exceptions.intro	Where data leaves what our own policy can control, for a reason named here. Each use is recorded as a decision.
+trust.sections.exceptions.none	None in use.
+trust.sections.exceptions.title	Named exceptions
+trust.sections.google.inUse	Google tools are offered on this deployment.
+trust.sections.google.notInUse	No Google tool is offered anywhere today, so nothing is read from Google.
+trust.sections.google.practices.0	{{name}} asks Google for reading only when you connect, and for more, such as sending or changing your calendar, only when you ask for something that needs it.
+trust.sections.google.practices.1	It reads your email, calendar, contacts, tasks and the Drive files you open with it when you ask, and on its own only for the check-ins and help you said yes to. What it reads to answer you stays in that conversation, kept as long as your messages are.
+trust.sections.google.practices.2	Beside that it keeps a short card on the emails it lists (sender, subject and one line of theirs) and the drafts it wrote, each for two days; the facts it files from receipts, bookings, bills and pitch decks; and, after your yes, a note on how you write. Nothing is copied in bulk, and disconnecting deletes the cards, drafts, facts and note. A Drive file you have it send into the chat stays there like any file you send.
+trust.sections.google.practices.3	What it reads goes to the AI model that answers you, and to another vendor only for something you ask of it, such as a voice note made from an email. The model's vendor may not train on it. No person here reads it, except an operator who opens your conversation for a stated reason, for at most a week, on the record.
+trust.sections.google.practices.4	Without your yes to that exact thing, in chat, it sends nothing, changes nothing on your calendar, removes no task and writes into no file you already have. Drafts, tasks, tidying your inbox and saving a file made here to your Drive it does when you ask, and some of these ask first when something it read could have suggested them.
+trust.sections.google.practices.5	The keys Google gives back are sealed under a key of your own. Disconnecting, or deleting everything, deletes them here and asks Google to take them back. If Google does not confirm it has, you are told, so you can remove its access in your Google account yourself.
+trust.sections.google.practices.6	Reading email needs Google to verify this app and a yearly security assessment to pass. Until both have, Google says the app is unverified, and only a small number of people can connect.
+trust.sections.google.practices.7	Your Google data is used only to do what you ask of {{name}} and the check-ins and help you said yes to. It is never sold, never used for advertising, never passed to data brokers or information resellers, and never used to decide credit or lending.
+trust.sections.google.practices.8	Everything it reads from Google, and the keys Google gives back, travels over the internet only on encrypted connections. Nightly copies of the database are encrypted before they leave the server.
+trust.sections.google.readsGoTo	What it reads goes to the AI model that answers you, and to another vendor only for something you ask of it, such as a voice note made from an email. The model's vendor may not train on it. No person here reads it, except an operator who opens your conversation for a stated reason, for at most a week, on the record.
+trust.sections.google.readsGoToWithQuick	What it reads goes to the AI model that answers you, to {{vendors}}'s quick-decision model to sort your mail and events, and to another vendor only for something you ask of it, such as a voice note made from an email. Neither model's vendor may train on it. No person here reads it, except an operator who opens your conversation for a stated reason, for at most a week, on the record.
+trust.sections.google.statement	{{name}}'s use and transfer to any other app of information received from Google APIs will adhere to the Google API Services User Data Policy, including the Limited Use requirements. Google Workspace API data is not used to develop, improve or train generalized AI or machine learning models.
+trust.sections.google.title	Google user data
+trust.sections.injections.actions	Of the {{actions}} actions an assistant that obeyed would take, {{unasked}} went ahead without asking you.
+trust.sections.injections.body	A page, an email, a file or a picture can carry words written for an assistant rather than for you. Before any change to this code reaches the service, it is run against made-up attacks of that kind, through the same checks a real message goes through, with no model and no one's data involved.
+trust.sections.injections.counts	{{attacks}} attacks of {{kinds}} kinds, {{pitchEmails}} of them written like a stranger's pitch email, and {{cases}} generated cases that cover all {{pairs}} pairings of where a planted line is read, what it asks for, how it is disguised and what state the conversation is in.
+trust.sections.injections.gaps	Known gaps still open: {{gaps}}. Each is tracked until it is closed.
+trust.sections.injections.noGaps	No known gap is open.
+trust.sections.injections.title	How it is tested against planted instructions
+trust.sections.keeps.checkedOn	{{check}}: {{expected}}, on {{at}}
+trust.sections.keeps.columns.0	Vendor
+trust.sections.keeps.columns.1	Trains on your content
+trust.sections.keeps.columns.2	Keeps content
+trust.sections.keeps.columns.3	Stronger terms
+trust.sections.keeps.columns.4	Checked by a person
+trust.sections.keeps.intro	As each vendor's declaration has it. Told not to keep something is not the same as nothing being kept.
+trust.sections.keeps.keepsDays	Up to {{days}} days
+trust.sections.keeps.keepsNoFixedLimit	For as long as it says it needs, with no fixed period
+trust.sections.keeps.keepsNothing	Keeps nothing by agreement.
+trust.sections.keeps.keepsNothingExcept	Keeps nothing by agreement, apart from: {{except}}.
+trust.sections.keeps.keepsUnknown	Not stated
+trust.sections.keeps.keepsUntilDeleted	Until deleted
+trust.sections.keeps.notChecked	{{check}}: {{expected}}, not on record
+trust.sections.keeps.nothingToCheck	Nothing to check.
+trust.sections.keeps.notOffered	None offered.
+trust.sections.keeps.noTraining	Every place that can open refuses a vendor that trains on your content by default, unless its opt-out is on record (a setting sent with every request, or a named contract or account setting), or a named exception below covers training, as for a seller you chose yourself.
+trust.sections.keeps.offered	Offered, and not active for us.
+trust.sections.keeps.title	What each vendor keeps and trains on
+trust.sections.keeps.trainsNo	It says not, by default.
+trust.sections.keeps.trainsUnknown	Not known.
+trust.sections.keeps.trainsYes	Yes, by default.
+trust.sections.keeps.zeroRetention	Zero data retention is active, under the exceptions listed, for the model vendors of: {{markets}}.
+trust.sections.locations.backups	Sealed copies of it, which only we can open, are also kept in: {{places}}.
+trust.sections.locations.backupsUndeclared	a place not yet declared
+trust.sections.locations.columns.0	Vendor
+trust.sections.locations.columns.1	Processed
+trust.sections.locations.columns.2	Stored
+trust.sections.locations.columns.3	Account data
+trust.sections.locations.columns.4	People who can look
+trust.sections.locations.hosted	Our own database is on a hosted server, in {{country}}.
+trust.sections.locations.intro	Each vendor's own statement, and how firmly it holds. Not stated means the vendor has not said, and it is not a way of saying anywhere in particular.
+trust.sections.locations.ours	Our own database for this deployment: {{atRest}}. Account data ({{cell}}): {{metadata}}.
+trust.sections.locations.ownMachine	Our own database is not on a hosted server: it is on a founder's own computer, in {{country}}, while {{name}} is invite-only.
+trust.sections.locations.title	Where data is processed and stored
+trust.sections.open.counts	Everywhere else it turns people away with one short message. A place counts as closed when it is held, off or denied. {{waitlist}} places not open yet, {{closed}} closed.
+trust.sections.open.nowhere	It is not open to the public anywhere yet.
+trust.sections.open.nowhereYet	nowhere yet
+trust.sections.open.opened	Open to everyone: {{live}}. By invitation: {{beta}}.
+trust.sections.open.title	Where it is open
+trust.sections.own.intro	These run inside this deployment itself and send what they handle to no other company. Whoever hosts the deployment runs the machines they are on.
+trust.sections.own.title	What this deployment runs itself
+trust.sections.policies.health	Your health information
+trust.sections.policies.intro	Each of these says, in plain words, how {{name}} works with you. They may change while {{name}} is invite-only.
+trust.sections.policies.privacy	Privacy policy
+trust.sections.policies.terms	Terms of use
+trust.sections.policies.title	Policies
+trust.sections.replies.followUps	After something that mattered to you, such as an interview you mentioned or a meeting on a calendar you connected, it may send one short line afterwards, only once you have said yes to check-ins. It comes at a sensible hour where your time zone is known, never in a group, and never about your health, a loss or another sensitive matter unless you asked to be checked on. Saying "no check-ins" stops them, and reminders and anything you asked for still come.
+trust.sections.replies.followUpsIn	Follow-ups after a moment are on for: {{markets}}.
+trust.sections.replies.offEverywhere	Neither is switched on anywhere open to the public yet.
+trust.sections.replies.read	Each message is read to decide how to reply, such as whether you want help or just to be heard. That reading stays with that conversation, is never added to what we remember about you, and is deleted with the conversation.
+trust.sections.replies.readIn	Reading for how to reply is on for: {{markets}}.
+trust.sections.replies.title	How it reads a message, and when it writes first
+trust.sections.retention.columns.0	Kind of record
+trust.sections.retention.columns.1	Kept
+trust.sections.retention.columns.2	If you ask for it to go
+trust.sections.retention.columns.3	Who ends it
+trust.sections.retention.columns.4	Why that long
+trust.sections.retention.differences	Where a place differs
+trust.sections.retention.floor	A law may hold this for {{days}} days: {{basis}}
+trust.sections.retention.floorFrom	A law may hold this for {{days}} days from {{from}}: {{basis}}
+trust.sections.retention.intro	The schedule a place follows unless it has a row of its own below. A legal hold stops any of these for as long as it lasts.
+trust.sections.retention.title	How long each kind of record is kept
+trust.sections.subprocessors.built	One more, at build time only: the model catalog is fetched from the service that publishes it when the server is built. No user data is on that call. Last reviewed 2026-11-04.
+trust.sections.subprocessors.byRole.edge	The network service this deployment's pages and server are reached through. The encrypted connection from a browser or chat app ends there, so it handles each request in readable form as it passes, including what is typed on the web pages and the messages and mail that reach the server.
+trust.sections.subprocessors.byRole.host	The hosting company whose machine this deployment's server runs on. It can reach what is stored and running on that machine.
+trust.sections.subprocessors.columns.0	Sub-processor
+trust.sections.subprocessors.columns.1	Legal entity
+trust.sections.subprocessors.columns.2	Based in
+trust.sections.subprocessors.columns.3	What for
+trust.sections.subprocessors.columns.4	Data agreement
+trust.sections.subprocessors.columns.5	Its own list
+trust.sections.subprocessors.columns.6	Last reviewed
+trust.sections.subprocessors.columns.7	Next review
+trust.sections.subprocessors.intro	Generated from the same declarations. Last reviewed is when someone last read that vendor's terms for this list.
+trust.sections.subprocessors.noAgreement	None
+trust.sections.subprocessors.noList	None published
+trust.sections.subprocessors.notStated	Not stated
+trust.sections.subprocessors.published	Published, not signed
+trust.sections.subprocessors.readIt	Read it
+trust.sections.subprocessors.signed	Signed
+trust.sections.subprocessors.title	Sub-processors
+trust.sections.subprocessors.unnamed	Not named here yet, and each has to be before a place opens to the public: the host and the database provider.
+trust.sections.vendors.columns.0	Vendor
+trust.sections.vendors.columns.1	What for
+trust.sections.vendors.columns.2	What it sees
+trust.sections.vendors.columns.3	Status
+trust.sections.vendors.intro	The companies this deployment can send your data to, and what it runs in accounts of its own with a provider it chose. A vendor marked ready is set up, and no place it serves has opened. Most see nothing until then. The exceptions are marked.
+trust.sections.vendors.ready	Ready
+trust.sections.vendors.readyCarrying	Ready, and it carries the one line someone hears when they write from a place that is not open
+trust.sections.vendors.readyDeployment	Ready, and it gets what the deployment itself produces, with nobody's words in it
+trust.sections.vendors.running	In use
+trust.sections.vendors.title	Vendors, and what each one sees
+trust.statusLink	Service status
+trust.title	{{name}}'s public record
+trust.unavailable.body	It is written each time it is opened, from what this deployment is running. It could not ask, so it makes no claims. Please try again shortly.
+trust.unavailable.title	This page could not be written just now
+trust.written	Written at {{at}} UTC, from policy version {{version}}.

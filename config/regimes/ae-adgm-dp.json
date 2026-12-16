@@ -1,0 +1,39 @@
+{
+  "id": "ae-adgm-dp",
+  "name": "ADGM Data Protection Regulations 2021",
+  "jurisdictions": ["AE"],
+  "subnational": ["AE-ADGM"],
+  "type": "privacy",
+  "status": "in_force",
+  "appliesWhen": "Applies to ADGM-established entities and processing in the ADGM context (general knowledge). Not reached by serving users from abroad (a reading).",
+  "applicabilityConfidence": "low",
+  "effectiveDates": [],
+  "obligations": [
+    {
+      "id": "establishment-trigger",
+      "category": "registration",
+      "summary": "Setting up in ADGM brings its regulations into play.",
+      "requirement": "Check with counsel before incorporating there.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "https://www.adgm.com/operating-in-adgm/office-of-data-protection/legislation-and-guidance",
+      "retrieved": "2026-11-04",
+      "confidence": "low",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    }
+  ],
+  "retention": {
+    "minimum": null,
+    "maximum": null,
+    "notes": ""
+  },
+  "penalties": "Not verified.",
+  "notes": "The ADGM page returned 403 and no text was read. This seed is a placeholder that keeps the trigger visible."
+}

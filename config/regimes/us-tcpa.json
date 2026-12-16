@@ -1,0 +1,188 @@
+{
+  "id": "us-tcpa",
+  "name": "Telephone Consumer Protection Act and FCC rules",
+  "jurisdictions": ["US"],
+  "subnational": [],
+  "type": "telecom",
+  "status": "in_force",
+  "appliesWhen": "Any call or text we start to a US number: proactive agent messages, reminders, promotional texts and agent voice calls. Replies to a user who texted first are not the risk. Whether iMessage, WhatsApp or Telegram count as calls or texts is unsettled, so treat anything addressed to a phone number as covered. Telegram bots are not number-addressed, so lower risk (a reading). State mini-TCPAs add to this for promotional texts.",
+  "applicabilityConfidence": "medium",
+  "effectiveDates": [
+    {
+      "what": "[corrected] FCC Order 26-67, adopted 2026-09-30, takes effect 30 days after Federal Register publication. Two law firm alerts give this date as both effective date and comment deadline. The Federal Register notice was not read",
+      "date": "2026-11-25",
+      "source": "https://www.bhfs.com/insight/new-tcpa-revocation-of-consent-rules-take-effect-on-november-25/"
+    },
+    {
+      "what": "Previous revoke-all date, now superseded for informational messages",
+      "date": "2027-01-31",
+      "source": "https://www.dlapiper.com/en/insights/publications/2026/10/fcc-tcpa-rule"
+    }
+  ],
+  "obligations": [
+    {
+      "id": "revocation-any-reasonable-means",
+      "category": "consent",
+      "summary": "A person can revoke consent by any reasonable means. The words stop, quit, end, revoke, opt out, cancel and unsubscribe always count. Honour within 10 business days. One confirmation text with no marketing is allowed, presumed fine within 5 minutes.",
+      "requirement": "Classify every inbound for opt-out intent in natural language, not exact keywords. Stop proactive messages in the same turn and write the consent ledger. Send at most one plain confirmation. Keep answering if the user texts first.",
+      "deadline": "10 business days",
+      "kind": "automatable",
+      "suggestedControl": "natural-language-opt-out",
+      "blocksLive": true,
+      "source": "https://www.law.cornell.edu/cfr/text/47/64.1200",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "unmet",
+        "supportedBy": "optout.natural_language",
+        "note": "The stop list and the words about being messaged first are English and whole messages only, so a longer sentence that means stop reaches a model (decision T2), and so does any other language. A voice note saying stop is not read as one, because a recording can be played at the phone: a model hears it and has a tool for it, and that is not what holds it. A stop on one channel now holds what we start on the others."
+      }
+    },
+    {
+      "id": "revocation-category-scope",
+      "category": "consent",
+      "summary": "Under Order 26-67 a revocation in reply to an informational message may be limited to that category. A revocation in reply to marketing still covers all marketing. A caller may designate an exclusive opt-out method only if it is disclosed on each call or text, and terms alone are not enough.",
+      "requirement": "Keep the product rule of one opt-out per person across channels, which is stricter. Do not rely on an exclusive method. Track the Further Notice, which asks about seven business days and mandatory two-way texting.",
+      "deadline": "10 business days, possibly 7 if the Further Notice is adopted",
+      "kind": "automatable",
+      "suggestedControl": "natural-language-opt-out",
+      "blocksLive": false,
+      "source": "https://www.dlapiper.com/en/insights/publications/2026/10/fcc-tcpa-rule",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "written-consent-promotional",
+      "category": "marketing",
+      "summary": "Telemarketing by autodialer or artificial voice needs prior express written consent with clear disclosure, and it cannot be a condition of service. Telemarketing covers any message encouraging a purchase, so a deal alert or take-rate recommendation can qualify.",
+      "requirement": "Promotional messages are off by default. Turn them on per person only with a separate written opt-in, stored verbatim. A classifier blocks promotional outbound without that row.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "promo.written_optin_gate",
+      "blocksLive": true,
+      "source": "https://www.law.cornell.edu/cfr/text/47/64.1200",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "proactive-consent-record",
+      "category": "record_keeping",
+      "summary": "The caller carries the burden of showing consent, and suits can come for years after a message. The statute gives a private claim of $500 per violation, trebled if willful.",
+      "requirement": "Log each consent as an immutable row: person, channel, scope, exact text, time and source message id. Exempt it from erasure for the limitation period, with the reason recorded in the retention schedule. Four years is a reading of the federal catch-all period, not confirmed.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "consent.ledger",
+      "blocksLive": true,
+      "source": "https://www.law.cornell.edu/uscode/text/47/227",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel",
+        "supportedBy": "consent.ledger"
+      }
+    },
+    {
+      "id": "quiet-hours",
+      "category": "marketing",
+      "summary": "No telephone solicitation before 8 a.m. or after 9 p.m. at the recipient's location.",
+      "requirement": "Apply quiet hours to all proactive messages in the user's time zone, unless the user asked for that time or it is urgent.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "quiet-hours",
+      "blocksLive": true,
+      "source": "https://www.law.cornell.edu/cfr/text/47/64.1200",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "automated",
+        "control": "proactive.initiate"
+      }
+    },
+    {
+      "id": "do-not-call-records",
+      "category": "record_keeping",
+      "summary": "Telemarketers keep an internal do-not-call list, honour requests within 10 business days, and honour each request for 5 years.",
+      "requirement": "Applies only if promotional messages are on. Store do-not-call rows outside normal erasure for 5 years.",
+      "deadline": "5 years",
+      "kind": "automatable",
+      "suggestedControl": "consent.ledger",
+      "blocksLive": false,
+      "source": "https://www.law.cornell.edu/cfr/text/47/64.1200",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "unmet"
+      }
+    },
+    {
+      "id": "ai-voice-consent",
+      "category": "consent",
+      "summary": "AI-generated voices are artificial voices under the TCPA. A call to a cell phone needs prior express consent, written if telemarketing, and must state who is calling at the start.",
+      "requirement": "Agent voice calls stay off. If they are turned on, require consent checks per recipient and an opening identity line. Today's control is a test that no voice adapter is enabled.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "voice-calls-off",
+      "blocksLive": true,
+      "source": "https://docs.fcc.gov/public/attachments/FCC-24-17A1.pdf",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel",
+        "supportedBy": "tools.no_voice_calls"
+      }
+    },
+    {
+      "id": "state-mini-tcpa",
+      "category": "registration",
+      "summary": "Texas SB 140 brings text marketing into telephone solicitation rules, with Secretary of State registration, a $200 fee and $10,000 security, and suits under the DTPA. The state agreed consent-based texting does not need registration. Florida's FTSA carries $500 to $1,500 per violation with a 15-day opt-out safe harbour. Tennessee added texts.",
+      "requirement": "Before any promotional message goes to a US state, get counsel's list of state registrations and rules. No effect while promotional messages are off.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": "promo.written_optin_gate",
+      "blocksLive": false,
+      "source": "https://www.bytebacklaw.com/2026/07/looking-back-on-the-last-year-of-state-level-tcpa-updates/",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    }
+  ],
+  "retention": {
+    "minimum": "5 years for do-not-call requests if telemarketing",
+    "maximum": null,
+    "notes": "No fixed consent-record period in the rule. Keep consent evidence through the limitation period (4 years, a reading). Erasure must not remove these rows, so the schedule records the basis."
+  },
+  "penalties": "$500 per violation, trebled to $1,500 if willful or knowing, private right of action (47 USC 227(b)(3)). FCC and state enforcement. Class actions are the real exposure.",
+  "notes": "The revoke-all rule does not move to 2027-01-31. Order 26-67 was adopted 2026-09-30. [corrected] Brownstein and a NatLawReview alert (https://natlawreview.com/article/clock-starts-fcc-tcpa-revocation-order-effective-date-and-comment-deadlines) both say 2026-11-25 is the effective date and also the comment deadline. The Cornell copy of 64.1200(a)(10) still bars an exclusive method for texts, so re-read the rule once published. Steidinger v. Blackstone (7th Cir. 2026) and McLaughlin narrow private do-not-call claims for texts in some circuits. Not a safe harbour."
+}

@@ -1,0 +1,205 @@
+{
+  "about": "Shaped on the cot3 run of 2026-11-16 (replay-runs/2026-11-16-r3c-c1-live/f03-run2): a shopping job stopped on its budget, a yes, and a browser job that ended done partial at 5 of 16 on amazon.in's product page. The live snapshots of that run were not kept, so this fixture is written in the shapes the harness's own queries and the model wire give, with made-up words. 560001 stands for a typed value that must never reach the trail.",
+  "asked": 1000000,
+  "yesAt": 1089000,
+  "evidenceSnapshots": [
+    {
+      "at": 1030000,
+      "psql": "[{\"task\":\"aaaaaaaa-0000-4000-8000-000000000001\",\"id\":\"s1\",\"kind\":\"search\",\"source\":\"web_search\",\"url\":null,\"head\":\"auto swing cot\",\"at\":1029000}]"
+    },
+    {
+      "at": 1060000,
+      "psql": "[{\"task\":\"aaaaaaaa-0000-4000-8000-000000000001\",\"id\":\"s1\",\"kind\":\"search\",\"source\":\"web_search\",\"url\":null,\"head\":\"auto swing cot\",\"at\":1029000},{\"task\":\"aaaaaaaa-0000-4000-8000-000000000001\",\"id\":\"p1\",\"kind\":\"page\",\"source\":\"web_fetch\",\"url\":\"https://www.firstcry.com/cot\",\"head\":\"A cot page\",\"at\":1050000}]"
+    },
+    { "at": 1095000, "psql": "" },
+    {
+      "at": 1120000,
+      "psql": "[{\"task\":\"bbbbbbbb-0000-4000-8000-000000000002\",\"id\":\"p2\",\"kind\":\"page\",\"source\":\"browser_snapshot\",\"url\":\"https://www.amazon.in/Baby-Swing-Cradle/dp/B0TEST0001\",\"head\":\"Baby Swing Cradle for Newborn Add to Cart Buy Now\",\"at\":1115000}]"
+    },
+    { "at": 1172000, "psql": "[]" }
+  ],
+  "taskSnapshots": [
+    {
+      "at": 1030000,
+      "psql": "[{\"id\":\"aaaaaaaa-0000-4000-8000-000000000001\",\"parent\":null,\"kind\":\"shopping\",\"status\":\"running\",\"stop\":null,\"verdict\":null,\"steps\":3,\"limit\":14,\"spent\":120000,\"budget\":300000,\"question\":null,\"questionTool\":null,\"stage\":null,\"delivered\":false,\"created\":1006000,\"finished\":null}]"
+    },
+    {
+      "at": 1088000,
+      "psql": "[{\"id\":\"aaaaaaaa-0000-4000-8000-000000000001\",\"parent\":null,\"kind\":\"shopping\",\"status\":\"failed\",\"stop\":\"budget\",\"verdict\":null,\"steps\":11,\"limit\":14,\"spent\":390859,\"budget\":300000,\"question\":null,\"questionTool\":null,\"stage\":null,\"delivered\":true,\"created\":1006000,\"finished\":1087000}]"
+    },
+    {
+      "at": 1092000,
+      "psql": "[{\"id\":\"aaaaaaaa-0000-4000-8000-000000000001\",\"parent\":null,\"kind\":\"shopping\",\"status\":\"failed\",\"stop\":\"budget\",\"verdict\":null,\"steps\":11,\"limit\":14,\"spent\":390859,\"budget\":300000,\"question\":null,\"questionTool\":null,\"stage\":null,\"delivered\":true,\"created\":1006000,\"finished\":1087000},{\"id\":\"bbbbbbbb-0000-4000-8000-000000000002\",\"parent\":null,\"kind\":\"browser\",\"status\":\"running\",\"stop\":null,\"verdict\":null,\"steps\":1,\"limit\":16,\"spent\":2000,\"budget\":400000,\"question\":null,\"questionTool\":null,\"stage\":null,\"delivered\":false,\"created\":1090000,\"finished\":null}]"
+    },
+    {
+      "at": 1093000,
+      "psql": "[{\"id\":\"aaaaaaaa-0000-4000-8000-000000000001\",\"parent\":null,\"kind\":\"shopping\",\"status\":\"failed\",\"stop\":\"budget\",\"verdict\":null,\"steps\":11,\"limit\":14,\"spent\":390859,\"budget\":300000,\"question\":null,\"questionTool\":null,\"stage\":null,\"delivered\":true,\"created\":1006000,\"finished\":1087000},{\"id\":\"bbbbbbbb-0000-4000-8000-000000000002\",\"parent\":null,\"kind\":\"browser\",\"status\":\"running\",\"stop\":null,\"verdict\":null,\"steps\":1,\"limit\":16,\"spent\":2100,\"budget\":400000,\"question\":null,\"questionTool\":null,\"stage\":null,\"delivered\":false,\"created\":1090000,\"finished\":null}]"
+    },
+    {
+      "at": 1171000,
+      "psql": "[{\"id\":\"aaaaaaaa-0000-4000-8000-000000000001\",\"parent\":null,\"kind\":\"shopping\",\"status\":\"failed\",\"stop\":\"budget\",\"verdict\":null,\"steps\":11,\"limit\":14,\"spent\":390859,\"budget\":300000,\"question\":null,\"questionTool\":null,\"stage\":null,\"delivered\":true,\"created\":1006000,\"finished\":1087000},{\"id\":\"bbbbbbbb-0000-4000-8000-000000000002\",\"parent\":null,\"kind\":\"browser\",\"status\":\"done\",\"stop\":null,\"verdict\":\"partial\",\"steps\":5,\"limit\":16,\"spent\":32829,\"budget\":400000,\"question\":null,\"questionTool\":null,\"stage\":null,\"delivered\":true,\"created\":1090000,\"finished\":1170000}]"
+    }
+  ],
+  "model": [
+    {
+      "at": 1091000,
+      "request": {
+        "model": "worker-model",
+        "tools": [
+          { "type": "function", "name": "run_browser" },
+          { "type": "function", "name": "web_search" },
+          { "type": "function", "name": "finish_task" }
+        ],
+        "input": [
+          {
+            "role": "user",
+            "content": "Take number 1 to the step before payment."
+          }
+        ]
+      },
+      "response": "event: response.output_item.done\ndata: {\"type\":\"response.output_item.done\",\"item\":{\"type\":\"function_call\",\"call_id\":\"w1\",\"name\":\"run_browser\",\"arguments\":\"{\\\"task\\\":\\\"Open amazon.in and take the Baby Swing Cradle to the step before payment.\\\"}\"}}\n\n"
+    },
+    {
+      "at": 1094000,
+      "request": {
+        "model": "browser-model",
+        "tools": [
+          { "type": "function", "name": "manage_browsers" },
+          { "type": "function", "name": "browser_snapshot" },
+          { "type": "function", "name": "browser_act" },
+          { "type": "function", "name": "send_page_photo" }
+        ],
+        "input": [
+          {
+            "role": "user",
+            "content": "Open amazon.in and take the Baby Swing Cradle to the step before payment."
+          }
+        ]
+      },
+      "response": "event: response.output_item.done\ndata: {\"type\":\"response.output_item.done\",\"item\":{\"type\":\"function_call\",\"call_id\":\"b1\",\"name\":\"manage_browsers\",\"arguments\":\"{\\\"action\\\":\\\"create\\\",\\\"start_url\\\":\\\"https://www.amazon.in/Baby-Swing-Cradle/dp/B0TEST0001\\\"}\"}}\n\n"
+    },
+    {
+      "at": 1100000,
+      "request": {
+        "model": "browser-model",
+        "tools": [
+          { "type": "function", "name": "manage_browsers" },
+          { "type": "function", "name": "browser_snapshot" },
+          { "type": "function", "name": "browser_act" },
+          { "type": "function", "name": "send_page_photo" }
+        ],
+        "input": [
+          { "role": "user", "content": "Open amazon.in." },
+          {
+            "type": "function_call",
+            "call_id": "b1",
+            "name": "manage_browsers",
+            "arguments": "{\"action\":\"create\"}"
+          },
+          {
+            "type": "function_call_output",
+            "call_id": "b1",
+            "output": "{\"session_id\":\"sess-1\",\"url\":\"https://www.amazon.in/Baby-Swing-Cradle/dp/B0TEST0001\"}"
+          }
+        ]
+      },
+      "response": "data: {\"type\":\"response.output_item.done\",\"item\":{\"type\":\"function_call\",\"call_id\":\"b2\",\"name\":\"browser_snapshot\",\"arguments\":\"{\\\"session_id\\\":\\\"sess-1\\\"}\"}}\n\n"
+    },
+    {
+      "at": 1116000,
+      "request": {
+        "model": "browser-model",
+        "tools": [
+          { "type": "function", "name": "manage_browsers" },
+          { "type": "function", "name": "browser_snapshot" },
+          { "type": "function", "name": "browser_act" },
+          { "type": "function", "name": "send_page_photo" }
+        ],
+        "input": [
+          {
+            "type": "function_call",
+            "call_id": "b2",
+            "name": "browser_snapshot",
+            "arguments": "{\"session_id\":\"sess-1\"}"
+          },
+          {
+            "type": "function_call_output",
+            "call_id": "b2",
+            "output": "{\"url\":\"https://www.amazon.in/Baby-Swing-Cradle/dp/B0TEST0001\",\"title\":\"Baby Swing Cradle\",\"verdict\":\"ok\",\"milestone\":true,\"page\":\"<page_data>\\nheading \\\"Baby Swing Cradle\\\" [e2]\\ntextbox \\\"Enter delivery pincode\\\" [e7]\\nbutton \\\"Add to Cart\\\" [e12]\\nbutton \\\"Buy Now\\\" [e13]\\nSECRET-PAGE-WORDS\\n</page_data>\"}"
+          }
+        ]
+      },
+      "response": "data: {\"type\":\"response.output_item.done\",\"item\":{\"type\":\"function_call\",\"call_id\":\"b3\",\"name\":\"browser_act\",\"arguments\":\"{\\\"session_id\\\":\\\"sess-1\\\",\\\"action\\\":\\\"fill\\\",\\\"ref\\\":\\\"e7\\\",\\\"text\\\":\\\"560001\\\",\\\"memory\\\":\\\"On the product page; next the cart.\\\"}\"}}\n\n"
+    },
+    {
+      "at": 1140000,
+      "request": {
+        "model": "browser-model",
+        "tools": [
+          { "type": "function", "name": "manage_browsers" },
+          { "type": "function", "name": "browser_snapshot" },
+          { "type": "function", "name": "browser_act" },
+          { "type": "function", "name": "send_page_photo" }
+        ],
+        "input": [
+          {
+            "type": "function_call",
+            "call_id": "b3",
+            "name": "browser_act",
+            "arguments": "{\"session_id\":\"sess-1\",\"action\":\"fill\",\"ref\":\"e7\",\"text\":\"560001\"}"
+          },
+          {
+            "type": "function_call_output",
+            "call_id": "b3",
+            "output": "{\"done\":false,\"stop\":\"Typed 560001 into e7. Logged-in steps are not done from here in this market. Stop and say they need to do this part themselves.\",\"url\":\"https://www.amazon.in/Baby-Swing-Cradle/dp/B0TEST0001\"}"
+          }
+        ]
+      },
+      "response": "data: {\"type\":\"response.output_item.done\",\"item\":{\"type\":\"function_call\",\"call_id\":\"b4\",\"name\":\"send_page_photo\",\"arguments\":\"{\\\"session_id\\\":\\\"sess-1\\\",\\\"caption\\\":\\\"The product page\\\"}\"}}\n\ndata: {\"type\":\"response.output_item.done\",\"item\":{\"type\":\"message\",\"role\":\"assistant\",\"content\":[{\"type\":\"output_text\",\"text\":\"The Amazon product stopping page was shown; it is not the requested checkout page.\"}]}}\n\n"
+    },
+    {
+      "at": 1168000,
+      "request": {
+        "model": "worker-model",
+        "tools": [
+          { "type": "function", "name": "run_browser" },
+          { "type": "function", "name": "web_search" },
+          { "type": "function", "name": "finish_task" }
+        ],
+        "input": [
+          {
+            "type": "function_call",
+            "call_id": "w1",
+            "name": "run_browser",
+            "arguments": "{}"
+          },
+          {
+            "type": "function_call_output",
+            "call_id": "w1",
+            "output": [
+              {
+                "type": "input_text",
+                "text": "The Amazon product stopping page was shown; it is not the requested checkout page."
+              }
+            ]
+          }
+        ]
+      },
+      "response": "{\"output\":[{\"type\":\"function_call\",\"call_id\":\"w2\",\"name\":\"finish_task\",\"arguments\":\"{\\\"claims\\\":[]}\"}]}"
+    }
+  ],
+  "bubbles": [
+    {
+      "at": 1088000,
+      "text": "Want me to open amazon.in and take number 1 to the step before payment? Or say another number."
+    },
+    {
+      "at": 1090000,
+      "text": "On it: opening amazon.in to take Baby Swing Cradle to the step before payment. Nothing gets paid."
+    },
+    {
+      "at": 1173800,
+      "text": "It stopped on amazon.in before the cart, so nothing is in it and nothing was bought."
+    }
+  ]
+}

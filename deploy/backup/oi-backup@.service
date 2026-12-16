@@ -1,0 +1,20 @@
+# /etc/systemd/system/oi-backup@.service: a cell droplet's nightly backup, `%i` being the cell
+# (oi-backup@in-1). deploy/backup/backup.sh says what it does. Started by its timer.
+[Unit]
+Description=Postgres backup of cell %i, sealed, to the cell's own bucket
+Requires=docker.service
+After=docker.service network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=/opt/agent
+ExecStart=/opt/agent/deploy/backup/backup.sh %i
+UMask=0077
+PrivateTmp=true
+# The scratch folder lives here, not in the private /tmp: `docker run -v` is resolved by dockerd on
+# the host, which cannot see this unit's /tmp, so a dump written there was never uploaded (cold audit 7).
+StateDirectory=oi-backup
+Environment=TMPDIR=/var/lib/oi-backup
+NoNewPrivileges=true
+TimeoutStartSec=1h

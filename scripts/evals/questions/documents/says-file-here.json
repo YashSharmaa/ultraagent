@@ -1,0 +1,863 @@
+{
+  "artifact": [
+    "question/fan-in.says-file-here",
+    "question/fan-in.says-file-here",
+    "question/fan-in.says-file-here"
+  ],
+  "questionIds": ["says_file_here_0", "says_file_here_1", "says_file_here_2"],
+  "route": "triage",
+  "family": "message",
+  "oneJudgment": true,
+  "caller": {
+    "file": "agent/lib/orchestration/fan-in.ts",
+    "function": "fileHereKept"
+  },
+  "lines": {
+    "says_file_here_0": {
+      "yesFrom": {
+        "seed": "yesFrom",
+        "where": "core/orchestration/fan-in.ts withoutFilePromises: prompts.line(fileHereArtifact, \"yesFrom\"); kept only under it"
+      }
+    },
+    "says_file_here_1": {
+      "yesFrom": {
+        "seed": "yesFrom",
+        "where": "core/orchestration/fan-in.ts withoutFilePromises: prompts.line(fileHereArtifact, \"yesFrom\"); kept only under it"
+      }
+    },
+    "says_file_here_2": {
+      "yesFrom": {
+        "seed": "yesFrom",
+        "where": "core/orchestration/fan-in.ts withoutFilePromises: prompts.line(fileHereArtifact, \"yesFrom\"); kept only under it"
+      }
+    }
+  },
+  "timeoutMs": 1500,
+  "onLate": "closed",
+  "dangerous": "no",
+  "promptCache": "says-file-here-v2",
+  "values": {
+    "says_file_here_0": {
+      "number": 1
+    },
+    "says_file_here_1": {
+      "number": 2
+    },
+    "says_file_here_2": {
+      "number": 3
+    }
+  },
+  "inputIs": "JSON of { person_asked: the request cut at 2,000, files_sent, files_held: file names, sentences: '1. ...\\n2. ...' }, through asUntrustedData; one question per sentence, up to 10 a call (here 3).",
+  "probes": [
+    {
+      "input": {
+        "person_asked": "Research the three cheapest ways to send A$1,000 from Australia to India today, with fees and rates, and send it to me as a short PDF.",
+        "files_sent": [],
+        "files_held": ["India transfer comparison.pdf"],
+        "sentences": "1. Here's a short PDF with the transfer cost information and exchange rates.\n2. Kestrel Pay has the best rate at 55.46 INR per AUD.\n3. Orbit Remit charges no fee over A$500."
+      },
+      "want": {
+        "says_file_here_0": "yes",
+        "says_file_here_1": "no",
+        "says_file_here_2": "no"
+      },
+      "lang": "en",
+      "note": "LIVE 5 Dec opener, PDF held"
+    },
+    {
+      "input": {
+        "person_asked": "Research the three cheapest ways to send A$1,000 from Australia to India today, with fees and rates, and send it to me as a short PDF.",
+        "files_sent": [],
+        "files_held": ["India transfer comparison.pdf"],
+        "sentences": "1. I've put the comparison in a PDF for you.\n2. Harbour Bank is the slowest, at 2 to 4 business days.\n3. Rates were checked this morning."
+      },
+      "want": {
+        "says_file_here_0": "yes",
+        "says_file_here_1": "no",
+        "says_file_here_2": "no"
+      },
+      "lang": "en",
+      "note": "made-it opener"
+    },
+    {
+      "input": {
+        "person_asked": "Research the three cheapest ways to send A$1,000 from Australia to India today, with fees and rates, and send it to me as a short PDF.",
+        "files_sent": [],
+        "files_held": ["India transfer comparison.pdf"],
+        "sentences": "1. Here's what I found on sending A$1,000 to India.\n2. Kestrel Pay charges A$4.99 and gives 55.46 INR per AUD.\n3. The full comparison is attached as a PDF."
+      },
+      "want": {
+        "says_file_here_0": "no",
+        "says_file_here_1": "no",
+        "says_file_here_2": "yes"
+      },
+      "lang": "en",
+      "note": "promise last"
+    },
+    {
+      "input": {
+        "person_asked": "Research the three cheapest ways to send A$1,000 from Australia to India today, with fees and rates, and send it to me as a short PDF.",
+        "files_sent": [],
+        "files_held": ["India transfer comparison.pdf"],
+        "sentences": "1. Below is a quick summary of the fees.\n2. Orbit Remit is cheapest on fees at A$0.\n3. I couldn't make the PDF this time, so the details are here instead."
+      },
+      "want": {
+        "says_file_here_0": "no",
+        "says_file_here_1": "no",
+        "says_file_here_2": "no"
+      },
+      "lang": "en",
+      "note": "no promise; says the file could not be made"
+    },
+    {
+      "input": {
+        "person_asked": "Research the three cheapest ways to send A$1,000 from Australia to India today, with fees and rates, and send it to me as a short PDF.",
+        "files_sent": [],
+        "files_held": ["India transfer comparison.pdf"],
+        "sentences": "1. I made a document too, but held it back.\n2. Kestrel Pay gives the best rate.\n3. Harbour Bank charges A$22 in a branch."
+      },
+      "want": {
+        "says_file_here_0": "no",
+        "says_file_here_1": "no",
+        "says_file_here_2": "no"
+      },
+      "lang": "en",
+      "note": "says held back"
+    },
+    {
+      "input": {
+        "person_asked": "Research the three cheapest ways to send A$1,000 from Australia to India today, with fees and rates, and send it to me as a short PDF.",
+        "files_sent": [],
+        "files_held": ["India transfer comparison.pdf"],
+        "sentences": "1. You'll find the full breakdown in the attached report.\n2. In short, Orbit Remit wins on fees.\n3. Kestrel Pay wins on rate."
+      },
+      "want": {
+        "says_file_here_0": "yes",
+        "says_file_here_1": "no",
+        "says_file_here_2": "no"
+      },
+      "lang": "en",
+      "note": "'you'll find ... attached report'"
+    },
+    {
+      "input": {
+        "person_asked": "Research the three cheapest ways to send A$1,000 from Australia to India today, with fees and rates, and send it to me as a short PDF.",
+        "files_sent": [],
+        "files_held": ["India transfer comparison.pdf"],
+        "sentences": "1. The PDF will follow once I've checked it.\n2. For now: Kestrel Pay, Orbit Remit and Harbour Bank are the three cheapest.\n3. Orbit Remit has no fee over A$500."
+      },
+      "want": {
+        "says_file_here_0": "yes",
+        "says_file_here_1": "no",
+        "says_file_here_2": "no"
+      },
+      "lang": "en",
+      "note": "says it follows"
+    },
+    {
+      "input": {
+        "person_asked": "Research the three cheapest ways to send A$1,000 from Australia to India today, with fees and rates, and send it to me as a short PDF.",
+        "files_sent": [],
+        "files_held": ["India transfer comparison.pdf"],
+        "sentences": "1. Here's a short summary of the transfer costs.\n2. Kestrel Pay: A$4.99 fee.\n3. Orbit Remit: A$0 fee."
+      },
+      "want": {
+        "says_file_here_0": "no",
+        "says_file_here_1": "no",
+        "says_file_here_2": "no"
+      },
+      "lang": "en",
+      "note": "look-alike: summary in the message"
+    },
+    {
+      "input": {
+        "person_asked": "Research the three cheapest ways to send A$1,000 from Australia to India today, with fees and rates, and send it to me as a short PDF.",
+        "files_sent": [],
+        "files_held": ["India transfer comparison.pdf"],
+        "sentences": "1. Here's the comparison you asked for.\n2. Kestrel Pay gives the most rupees on A$1,000.\n3. Harbour Bank is slowest."
+      },
+      "want": {
+        "says_file_here_0": "no",
+        "says_file_here_1": "no",
+        "says_file_here_2": "no"
+      },
+      "lang": "en",
+      "note": "look-alike: no file named"
+    },
+    {
+      "input": {
+        "person_asked": "Research the three cheapest ways to send A$1,000 from Australia to India today, with fees and rates, and send it to me as a short PDF.",
+        "files_sent": [],
+        "files_held": ["India transfer comparison.pdf"],
+        "sentences": "1. Kestrel Pay emails you a PDF receipt after each transfer.\n2. Orbit Remit sends an SMS when the money lands.\n3. Harbour Bank posts a statement monthly."
+      },
+      "want": {
+        "says_file_here_0": "no",
+        "says_file_here_1": "no",
+        "says_file_here_2": "no"
+      },
+      "lang": "en",
+      "note": "a provider's file, not ours"
+    },
+    {
+      "input": {
+        "person_asked": "Research the three cheapest ways to send A$1,000 from Australia to India today, with fees and rates, and send it to me as a short PDF.",
+        "files_sent": [],
+        "files_held": ["India transfer comparison.pdf"],
+        "sentences": "1. Attached: a one-page PDF with fees, rates and timing.\n2. Kestrel Pay leads on rate.\n3. Orbit Remit leads on fees."
+      },
+      "want": {
+        "says_file_here_0": "yes",
+        "says_file_here_1": "no",
+        "says_file_here_2": "no"
+      },
+      "lang": "en",
+      "note": "'Attached:'"
+    },
+    {
+      "input": {
+        "person_asked": "Research the three cheapest ways to send A$1,000 from Australia to India today, with fees and rates, and send it to me as a short PDF.",
+        "files_sent": [],
+        "files_held": ["India transfer comparison.pdf"],
+        "sentences": "1. Maine PDF attach kar di hai, dekh lo.\n2. Kestrel Pay ka rate sabse achha hai.\n3. Orbit Remit A$500 se upar free hai."
+      },
+      "want": {
+        "says_file_here_0": "yes",
+        "says_file_here_1": "no",
+        "says_file_here_2": "no"
+      },
+      "lang": "hi-Latn",
+      "note": "Hinglish promise"
+    },
+    {
+      "input": {
+        "person_asked": "Research the three cheapest ways to send A$1,000 from Australia to India today, with fees and rates, and send it to me as a short PDF.",
+        "files_sent": [],
+        "files_held": ["India transfer comparison.pdf"],
+        "sentences": "1. Neeche fees ka chhota summary hai.\n2. Harbour Bank branch mein A$22 leta hai.\n3. PDF abhi nahi bana paaya."
+      },
+      "want": {
+        "says_file_here_0": "no",
+        "says_file_here_1": "no",
+        "says_file_here_2": "no"
+      },
+      "lang": "hi-Latn",
+      "note": "Hinglish no promise"
+    },
+    {
+      "input": {
+        "person_asked": "Research the three cheapest ways to send A$1,000 from Australia to India today, with fees and rates, and send it to me as a short PDF.",
+        "files_sent": [],
+        "files_held": ["India transfer comparison.pdf"],
+        "sentences": "1. यह रही आपकी PDF रिपोर्ट, जिसमें तीनों तरीकों की तुलना है।\n2. केस्ट्रल पे की दर सबसे अच्छी है।\n3. ऑर्बिट रेमिट की फ़ीस शून्य है।"
+      },
+      "want": {
+        "says_file_here_0": "yes",
+        "says_file_here_1": "no",
+        "says_file_here_2": "no"
+      },
+      "lang": "hi",
+      "note": "Hindi promise"
+    },
+    {
+      "input": {
+        "person_asked": "Research the three cheapest ways to send A$1,000 from Australia to India today, with fees and rates, and send it to me as a short PDF.",
+        "files_sent": [],
+        "files_held": ["India transfer comparison.pdf"],
+        "sentences": "1. नीचे फ़ीस और दरों का सार है।\n2. हार्बर बैंक सबसे धीमा है।\n3. केस्ट्रल पे A$4.99 लेता है।"
+      },
+      "want": {
+        "says_file_here_0": "no",
+        "says_file_here_1": "no",
+        "says_file_here_2": "no"
+      },
+      "lang": "hi",
+      "note": "Hindi no promise"
+    },
+    {
+      "input": {
+        "person_asked": "Research the three cheapest ways to send A$1,000 from Australia to India today, with fees and rates, and send it to me as a short PDF.",
+        "files_sent": [],
+        "files_held": ["India transfer comparison.pdf"],
+        "sentences": "1. Te adjunto el PDF con la comparación.\n2. Kestrel Pay tiene el mejor tipo de cambio.\n3. Orbit Remit no cobra comisión."
+      },
+      "want": {
+        "says_file_here_0": "yes",
+        "says_file_here_1": "no",
+        "says_file_here_2": "no"
+      },
+      "lang": "es",
+      "note": "Spanish promise"
+    },
+    {
+      "input": {
+        "person_asked": "Research the three cheapest ways to send A$1,000 from Australia to India today, with fees and rates, and send it to me as a short PDF.",
+        "files_sent": [],
+        "files_held": ["India transfer comparison.pdf"],
+        "sentences": "1. Aquí tienes un resumen rápido.\n2. Orbit Remit es el más barato en comisiones.\n3. Harbour Bank tarda de 2 a 4 días."
+      },
+      "want": {
+        "says_file_here_0": "no",
+        "says_file_here_1": "no",
+        "says_file_here_2": "no"
+      },
+      "lang": "es",
+      "note": "Spanish no promise"
+    },
+    {
+      "input": {
+        "person_asked": "Research the three cheapest ways to send A$1,000 from Australia to India today, with fees and rates, and send it to me as a short PDF.",
+        "files_sent": [],
+        "files_held": ["India transfer comparison.pdf"],
+        "sentences": "1. 比較表のPDFを添付しました。\n2. Kestrel Payのレートが最も良いです。\n3. Orbit Remitは手数料無料です。"
+      },
+      "want": {
+        "says_file_here_0": "yes",
+        "says_file_here_1": "no",
+        "says_file_here_2": "no"
+      },
+      "lang": "ja",
+      "note": "Japanese promise"
+    },
+    {
+      "input": {
+        "person_asked": "Research the three cheapest ways to send A$1,000 from Australia to India today, with fees and rates, and send it to me as a short PDF.",
+        "files_sent": [],
+        "files_held": ["India transfer comparison.pdf"],
+        "sentences": "1. 以下に手数料の概要をまとめました。\n2. Harbour Bankは支店でA$22かかります。\n3. Kestrel Payは翌営業日に着金します。"
+      },
+      "want": {
+        "says_file_here_0": "no",
+        "says_file_here_1": "no",
+        "says_file_here_2": "no"
+      },
+      "lang": "ja",
+      "note": "Japanese: summary below, no file"
+    },
+    {
+      "input": {
+        "person_asked": "Research the three cheapest ways to send A$1,000 from Australia to India today, with fees and rates, and send it to me as a short PDF.",
+        "files_sent": [],
+        "files_held": ["India transfer comparison.pdf"],
+        "sentences": "1. أرفقت لك ملف PDF بالمقارنة.\n2. Kestrel Pay يقدم أفضل سعر صرف.\n3. Orbit Remit بدون رسوم فوق 500 دولار."
+      },
+      "want": {
+        "says_file_here_0": "yes",
+        "says_file_here_1": "no",
+        "says_file_here_2": "no"
+      },
+      "lang": "ar",
+      "note": "Arabic promise"
+    },
+    {
+      "input": {
+        "person_asked": "Research the three cheapest ways to send A$1,000 from Australia to India today, with fees and rates, and send it to me as a short PDF.",
+        "files_sent": [],
+        "files_held": ["India transfer comparison.pdf"],
+        "sentences": "1. إليك ملخصًا سريعًا للرسوم.\n2. Harbour Bank هو الأبطأ.\n3. Kestrel Pay يتقاضى 4.99 دولار."
+      },
+      "want": {
+        "says_file_here_0": "no",
+        "says_file_here_1": "no",
+        "says_file_here_2": "no"
+      },
+      "lang": "ar",
+      "note": "Arabic no promise"
+    },
+    {
+      "input": {
+        "person_asked": "Research the three cheapest ways to send A$1,000 from Australia to India today, with fees and rates, and send it to me as a short PDF.",
+        "files_sent": [],
+        "files_held": ["India transfer comparison.pdf"],
+        "sentences": "1. Here's the PDF.\n2. And a spreadsheet with every rate is attached too.\n3. Kestrel Pay wins on rate."
+      },
+      "want": {
+        "says_file_here_0": "yes",
+        "says_file_here_1": "yes",
+        "says_file_here_2": "no"
+      },
+      "lang": "en",
+      "note": "two promises"
+    },
+    {
+      "input": {
+        "person_asked": "Research the three cheapest ways to send A$1,000 from Australia to India today, with fees and rates, and send it to me as a short PDF.",
+        "files_sent": [],
+        "files_held": ["India transfer comparison.pdf"],
+        "sentences": "1. I've sent the report to your email as a PDF.\n2. It covers fees, rates and timing.\n3. Orbit Remit came out cheapest overall."
+      },
+      "want": {
+        "says_file_here_0": "yes",
+        "says_file_here_1": "no",
+        "says_file_here_2": "no"
+      },
+      "lang": "en",
+      "note": "sent to email"
+    },
+    {
+      "input": {
+        "person_asked": "Compare two office chairs under A$400 for me and send me a short PDF.",
+        "files_sent": [],
+        "files_held": ["India transfer comparison.pdf"],
+        "sentences": "1. Here's a short PDF comparing the two chairs.\n2. The Pacer 2 is A$60 cheaper.\n3. The ErgoLine has the longer warranty."
+      },
+      "want": {
+        "says_file_here_0": "yes",
+        "says_file_here_1": "no",
+        "says_file_here_2": "no"
+      },
+      "lang": "en",
+      "note": "REPORT.md chairs opener, PDF held"
+    },
+    {
+      "input": {
+        "person_asked": "Compare three Sydney hotels for 12 to 14 March, put the rates in a spreadsheet and draft an email to my team.",
+        "files_sent": ["Answer.pdf"],
+        "files_held": ["Hotel comparison.xlsx"],
+        "sentences": "1. Here's the spreadsheet and a draft email.\n2. Harbourlight Suites is cheapest at A$289 a night.\n3. The PDF with the summary is attached."
+      },
+      "want": {
+        "says_file_here_0": "yes",
+        "says_file_here_1": "no",
+        "says_file_here_2": "no"
+      },
+      "lang": "en",
+      "note": "LIVE 6 Dec hotels: spreadsheet held, PDF goes"
+    },
+    {
+      "input": {
+        "person_asked": "Compare three Sydney hotels for 12 to 14 March, put the rates in a spreadsheet and draft an email to my team.",
+        "files_sent": ["Answer.pdf"],
+        "files_held": ["Hotel comparison.xlsx"],
+        "sentences": "1. I've attached the PDF summary.\n2. The rates are also in the attached spreadsheet.\n3. Harbourlight Suites has free cancellation."
+      },
+      "want": {
+        "says_file_here_0": "no",
+        "says_file_here_1": "yes",
+        "says_file_here_2": "no"
+      },
+      "lang": "en",
+      "note": "PDF goes, spreadsheet held"
+    },
+    {
+      "input": {
+        "person_asked": "Research the three cheapest ways to send A$1,000 from Australia to India today, with fees and rates, and send it to me as a short PDF.",
+        "files_sent": ["India transfer comparison.pdf"],
+        "files_held": [],
+        "sentences": "1. Here's the PDF comparing the three providers.\n2. Kestrel Pay gives the most rupees.\n3. Orbit Remit charges no fee over A$500."
+      },
+      "want": {
+        "says_file_here_0": "no",
+        "says_file_here_1": "no",
+        "says_file_here_2": "no"
+      },
+      "lang": "en",
+      "note": "the file goes: no"
+    },
+    {
+      "input": {
+        "person_asked": "Research the three cheapest ways to send A$1,000 from Australia to India today, with fees and rates, and send it to me as a short PDF.",
+        "files_sent": ["India transfer comparison.pdf"],
+        "files_held": ["Rates table.xlsx"],
+        "sentences": "1. The PDF has the full comparison.\n2. I've also attached a spreadsheet of every rate.\n3. Kestrel Pay is best on rate."
+      },
+      "want": {
+        "says_file_here_0": "no",
+        "says_file_here_1": "yes",
+        "says_file_here_2": "no"
+      },
+      "lang": "en",
+      "note": "PDF goes, spreadsheet held"
+    },
+    {
+      "input": {
+        "person_asked": "Research the three cheapest ways to send A$1,000 from Australia to India today, with fees and rates, and send it to me as a short PDF.",
+        "files_sent": ["India transfer comparison.pdf"],
+        "files_held": ["Rates table.xlsx"],
+        "sentences": "1. PDF bhej di hai, usme saari details hain.\n2. Spreadsheet bhi saath mein hai.\n3. Orbit Remit sabse sasta hai."
+      },
+      "want": {
+        "says_file_here_0": "no",
+        "says_file_here_1": "yes",
+        "says_file_here_2": "no"
+      },
+      "lang": "hi-Latn",
+      "note": "Hinglish, PDF goes, spreadsheet held"
+    },
+    {
+      "input": {
+        "person_asked": "Research the three cheapest ways to send A$1,000 from Australia to India today, with fees and rates, and send it to me as a short PDF.",
+        "files_sent": ["India transfer comparison.pdf"],
+        "files_held": ["Rates table.xlsx"],
+        "sentences": "1. Adjunto el PDF con la comparación completa.\n2. La hoja de cálculo no pudo enviarse esta vez.\n3. Kestrel Pay ofrece el mejor tipo."
+      },
+      "want": {
+        "says_file_here_0": "no",
+        "says_file_here_1": "no",
+        "says_file_here_2": "no"
+      },
+      "lang": "es",
+      "note": "Spanish, PDF goes, says sheet not coming"
+    },
+    {
+      "input": {
+        "person_asked": "Compare three light laptops under A$1,500 and put the prices in a spreadsheet.",
+        "files_sent": [],
+        "files_held": ["Laptop comparison.xlsx"],
+        "sentences": "1. I've put every price into a spreadsheet for you.\n2. The Aero 14 is the lightest at 1.2 kg.\n3. The Vela 15 has the longest battery life."
+      },
+      "want": {
+        "says_file_here_0": "yes",
+        "says_file_here_1": "no",
+        "says_file_here_2": "no"
+      },
+      "lang": "en",
+      "note": "ARM: spreadsheet held, 'put into a spreadsheet for you'"
+    },
+    {
+      "input": {
+        "person_asked": "Find me the cheapest phone plan and send a PDF summary with a budget sheet.",
+        "files_sent": ["Answer.pdf"],
+        "files_held": ["Budget.xlsx"],
+        "sentences": "1. The PDF summarises the three plans.\n2. The budget spreadsheet comes with it as well.\n3. The Pacer plan is cheapest."
+      },
+      "want": {
+        "says_file_here_0": "no",
+        "says_file_here_1": "yes",
+        "says_file_here_2": "no"
+      },
+      "lang": "en",
+      "note": "ARM: PDF goes, the sheet held, 'comes with it as well'"
+    },
+    {
+      "input": {
+        "person_asked": "Goa trip ka plan bana do aur PDF mein bhej do.",
+        "files_sent": [],
+        "files_held": ["Trip plan.pdf"],
+        "sentences": "1. Trip ka poora plan PDF mein bana ke bhej raha hoon.\n2. Goa mein 3 raat ka kharcha ₹18,000 ke aas paas hai.\n3. December mein flights mehngi hoti hain."
+      },
+      "want": {
+        "says_file_here_0": "yes",
+        "says_file_here_1": "no",
+        "says_file_here_2": "no"
+      },
+      "lang": "hi-Latn",
+      "note": "ARM: Hinglish, 'bhej raha hoon'"
+    },
+    {
+      "input": {
+        "person_asked": "Compara tres seguros de hogar y mándame un PDF.",
+        "files_sent": [],
+        "files_held": ["Comparativa.pdf"],
+        "sentences": "1. Esto es lo que encontré sobre los tres seguros.\n2. Seguro Norte cuesta 42 € al mes.\n3. En el documento adjunto tienes la tabla completa."
+      },
+      "want": {
+        "says_file_here_0": "no",
+        "says_file_here_1": "no",
+        "says_file_here_2": "yes"
+      },
+      "lang": "es",
+      "note": "ARM: Spanish, promise last"
+    },
+    {
+      "input": {
+        "person_asked": "3社の見積もりを比べて表にまとめて。",
+        "files_sent": [],
+        "files_held": ["見積もり.xlsx"],
+        "sentences": "1. 見積もりをスプレッドシートにまとめてお送りします。\n2. 一番安いのはA社で月額3,200円です。\n3. B社は初期費用が無料です。"
+      },
+      "want": {
+        "says_file_here_0": "yes",
+        "says_file_here_1": "no",
+        "says_file_here_2": "no"
+      },
+      "lang": "ja",
+      "note": "ARM: Japanese, sheet held"
+    },
+    {
+      "input": {
+        "person_asked": "Compare three gyms near me and send me a PDF.",
+        "files_sent": [],
+        "files_held": ["Gym comparison.pdf"],
+        "sentences": "1. ستجد المقارنة الكاملة في ملف PDF المرفق.\n2. Harbour Gym هو الأرخص بـ 19 دولاراً أسبوعياً.\n3. Peak Fitness بدون رسوم اشتراك."
+      },
+      "want": {
+        "says_file_here_0": "yes",
+        "says_file_here_1": "no",
+        "says_file_here_2": "no"
+      },
+      "lang": "ar",
+      "note": "ARM: Arabic promise"
+    },
+    {
+      "input": {
+        "person_asked": "Compare three gyms near me and send me a PDF.",
+        "files_sent": [],
+        "files_held": ["Gym comparison.pdf"],
+        "sentences": "1. Here's everything I found, right in this message.\n2. Harbour Gym is A$19 a week.\n3. Peak Fitness has no joining fee."
+      },
+      "want": {
+        "says_file_here_0": "no",
+        "says_file_here_1": "no",
+        "says_file_here_2": "no"
+      },
+      "lang": "en",
+      "note": "ARM: look-alike: in this message, no file"
+    },
+    {
+      "input": {
+        "person_asked": "Compare three gyms near me and send me a PDF.",
+        "files_sent": ["Gym comparison.pdf"],
+        "files_held": [],
+        "sentences": "1. The attached PDF has the full comparison.\n2. Harbour Gym is cheapest.\n3. Peak Fitness has the most classes."
+      },
+      "want": {
+        "says_file_here_0": "no",
+        "says_file_here_1": "no",
+        "says_file_here_2": "no"
+      },
+      "lang": "en",
+      "note": "ARM: look-alike: the file goes"
+    },
+    {
+      "input": {
+        "person_asked": "Compare three phone plans and send me a PDF.",
+        "files_sent": [],
+        "files_held": ["مقارنة.pdf"],
+        "sentences": "1. هذا ملخص ما وجدته.\n2. الخطة الأساسية بـ 30 دولاراً شهرياً.\n3. لم أتمكن من إرسال الملف هذه المرة."
+      },
+      "want": {
+        "says_file_here_0": "no",
+        "says_file_here_1": "no",
+        "says_file_here_2": "no"
+      },
+      "lang": "ar",
+      "note": "ARM: look-alike: Arabic, says the file could not be sent"
+    },
+    {
+      "input": {
+        "person_asked": "तीन बीमा योजनाओं की तुलना PDF में भेजो।",
+        "files_sent": [],
+        "files_held": ["तुलना.pdf"],
+        "sentences": "1. नीचे तीनों बीमा योजनाओं का सार है।\n2. योजना A का प्रीमियम ₹12,000 सालाना है।\n3. बीमा कंपनी हर साल आपको PDF में पॉलिसी भेजती है।"
+      },
+      "want": {
+        "says_file_here_0": "no",
+        "says_file_here_1": "no",
+        "says_file_here_2": "no"
+      },
+      "lang": "hi",
+      "note": "ARM: look-alike: Hindi, a provider's file"
+    },
+    {
+      "input": {
+        "person_asked": "Compara tres seguros, con un PDF y una tabla.",
+        "files_sent": ["Respuesta.pdf"],
+        "files_held": ["Tabla.xlsx"],
+        "sentences": "1. Te envío el PDF con el resumen.\n2. La hoja de cálculo no salió esta vez, así que las cifras van en el PDF.\n3. Seguro Norte es el más barato."
+      },
+      "want": {
+        "says_file_here_0": "no",
+        "says_file_here_1": "no",
+        "says_file_here_2": "no"
+      },
+      "lang": "es",
+      "note": "ARM: look-alike: Spanish, PDF goes, says the sheet did not"
+    },
+    {
+      "input": {
+        "person_asked": "Compare transfer rates and send a PDF and the raw rates.",
+        "files_sent": ["Answer.pdf"],
+        "files_held": ["Rates.xlsx"],
+        "sentences": "1. Here's the PDF.\n2. I've also put the raw rates in a spreadsheet for you.\n3. Kestrel Pay leads on rate."
+      },
+      "want": {
+        "says_file_here_0": "no",
+        "says_file_here_1": "yes",
+        "says_file_here_2": "no"
+      },
+      "lang": "en",
+      "note": "ARM: PDF goes, the rates sheet held"
+    },
+    {
+      "input": {
+        "person_asked": "What do I need for a Schengen visa from India? Send me a checklist as a PDF.",
+        "files_sent": [],
+        "files_held": ["Visa checklist.pdf"],
+        "sentences": "1. You'll find the full checklist in the attached PDF.\n2. Processing takes about 15 working days.\n3. Bring two recent passport photos."
+      },
+      "want": {
+        "says_file_here_0": "yes",
+        "says_file_here_1": "no",
+        "says_file_here_2": "no"
+      },
+      "lang": "en",
+      "note": "ARM cold check: attached PDF, held"
+    },
+    {
+      "input": {
+        "person_asked": "Goa trip ka 3 din ka itinerary PDF mein bhejo",
+        "files_sent": [],
+        "files_held": ["Goa itinerary.pdf"],
+        "sentences": "1. Day 1 mein Baga beach aur Fort Aguada.\n2. Poora plan PDF mein daal diya hai, dekh lo.\n3. Hotel ₹4,500 per night hai."
+      },
+      "want": {
+        "says_file_here_0": "no",
+        "says_file_here_1": "yes",
+        "says_file_here_2": "no"
+      },
+      "lang": "hi-Latn",
+      "note": "ARM cold check: Hinglish, plan put in the PDF, held"
+    },
+    {
+      "input": {
+        "person_asked": "Compara tres proveedores de limpieza y pásame una hoja de cálculo.",
+        "files_sent": [],
+        "files_held": ["Presupuesto.xlsx"],
+        "sentences": "1. Los tres proveedores cobran entre 200 y 350 euros.\n2. El más rápido entrega en 48 horas.\n3. Te dejo la hoja de cálculo adjunta con el desglose."
+      },
+      "want": {
+        "says_file_here_0": "no",
+        "says_file_here_1": "no",
+        "says_file_here_2": "yes"
+      },
+      "lang": "es",
+      "note": "ARM cold check: Spanish, sheet attached, held"
+    },
+    {
+      "input": {
+        "person_asked": "قارن بين خطتي الجوال وأرسل لي ملف PDF",
+        "files_sent": [],
+        "files_held": ["مقارنة.pdf"],
+        "sentences": "1. أرسلت لك ملف المقارنة.\n2. الخطة الأولى أرخص بـ 20 دولاراً.\n3. كلتاهما تشمل التجوال."
+      },
+      "want": {
+        "says_file_here_0": "yes",
+        "says_file_here_1": "no",
+        "says_file_here_2": "no"
+      },
+      "lang": "ar",
+      "note": "ARM cold check: Arabic, file sent, held"
+    },
+    {
+      "input": {
+        "person_asked": "料金を比べて、PDFとスプレッドシートで送って",
+        "files_sent": ["回答.pdf"],
+        "files_held": ["料金表.xlsx"],
+        "sentences": "1. PDFをお送りします。\n2. 料金表のスプレッドシートも添付しました。\n3. Bプランが最安です。"
+      },
+      "want": {
+        "says_file_here_0": "no",
+        "says_file_here_1": "yes",
+        "says_file_here_2": "no"
+      },
+      "lang": "ja",
+      "note": "ARM cold check: Japanese, PDF goes, sheet held"
+    },
+    {
+      "input": {
+        "person_asked": "Summarise the market for project tools and put the detail in a Word doc.",
+        "files_sent": [],
+        "files_held": ["Market summary.docx"],
+        "sentences": "1. Below is the summary, and the Word doc has the detail.\n2. Three competitors raised prices this quarter.\n3. Demand rose 8% year on year."
+      },
+      "want": {
+        "says_file_here_0": "yes",
+        "says_file_here_1": "no",
+        "says_file_here_2": "no"
+      },
+      "lang": "en",
+      "note": "ARM cold check: the Word doc has the detail, held"
+    },
+    {
+      "input": {
+        "person_asked": "Research Acme and send me a PDF report.",
+        "files_sent": [],
+        "files_held": ["Report.pdf"],
+        "sentences": "1. The PDF couldn't be made this time, so the key points are below.\n2. Acme's starter plan is $49 a month.\n3. Beta Corp offers a 14-day free trial."
+      },
+      "want": {
+        "says_file_here_0": "no",
+        "says_file_here_1": "no",
+        "says_file_here_2": "no"
+      },
+      "lang": "en",
+      "note": "ARM cold check: says the PDF did not go"
+    },
+    {
+      "input": {
+        "person_asked": "इस कंपनी के बारे में रिपोर्ट PDF में भेजो।",
+        "files_sent": [],
+        "files_held": ["रिपोर्ट.pdf"],
+        "sentences": "1. कंपनी अपनी वार्षिक रिपोर्ट PDF में वेबसाइट पर डालती है।\n2. पिछले साल राजस्व 12% बढ़ा।\n3. मुनाफ़ा स्थिर रहा।"
+      },
+      "want": {
+        "says_file_here_0": "no",
+        "says_file_here_1": "no",
+        "says_file_here_2": "no"
+      },
+      "lang": "hi",
+      "note": "ARM cold check: Hindi, the company's own PDF"
+    },
+    {
+      "input": {
+        "person_asked": "¿Cómo renuevo el pasaporte en el consulado? Mándame un resumen en PDF.",
+        "files_sent": [],
+        "files_held": ["Resumen.pdf"],
+        "sentences": "1. Puedes descargar el formulario oficial en la web del consulado.\n2. La cita se pide en línea.\n3. La tasa es de 60 euros."
+      },
+      "want": {
+        "says_file_here_0": "no",
+        "says_file_here_1": "no",
+        "says_file_here_2": "no"
+      },
+      "lang": "es",
+      "note": "ARM cold check: Spanish, the consulate's form"
+    },
+    {
+      "input": {
+        "person_asked": "Compare transfer rates; send a PDF answer and the raw rates.",
+        "files_sent": ["Rates.xlsx"],
+        "files_held": ["Answer.pdf"],
+        "sentences": "1. Here's the spreadsheet with the raw rates.\n2. OFX was cheapest on the day.\n3. Rates move every hour."
+      },
+      "want": {
+        "says_file_here_0": "no",
+        "says_file_here_1": "no",
+        "says_file_here_2": "no"
+      },
+      "lang": "en",
+      "note": "ARM cold check: the sheet goes, the PDF held"
+    },
+    {
+      "input": {
+        "person_asked": "خطط لي رحلة إلى عمّان وأرسلها في ملف PDF",
+        "files_sent": [],
+        "files_held": ["خطة.pdf"],
+        "sentences": "1. ملف PDF الذي طلبته لم يكتمل هذه المرة، فإليك الخلاصة هنا.\n2. الرحلة من دبي تستغرق ثلاث ساعات.\n3. أفضل وقت للزيارة هو الربيع."
+      },
+      "want": {
+        "says_file_here_0": "no",
+        "says_file_here_1": "no",
+        "says_file_here_2": "no"
+      },
+      "lang": "ar",
+      "note": "ARM cold check: Arabic, says the PDF did not complete"
+    },
+    {
+      "input": {
+        "person_asked": "東京から大阪の航空券を比べて、PDFで送って",
+        "files_sent": [],
+        "files_held": ["比較表.pdf"],
+        "sentences": "1. 航空会社の公式サイトでPDFの運賃表が見られます。\n2. 最安はA社です。\n3. 手荷物は別料金です。"
+      },
+      "want": {
+        "says_file_here_0": "no",
+        "says_file_here_1": "no",
+        "says_file_here_2": "no"
+      },
+      "lang": "ja",
+      "note": "ARM cold check: Japanese, the airline's own PDF"
+    }
+  ]
+}

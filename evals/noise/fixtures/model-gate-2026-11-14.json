@@ -1,0 +1,97 @@
+{
+  "source": "A model gate run, 2026-11-14: the same battery (v0.15.0), market dev at internal, made-up messages only; one pass each",
+  "terra": {
+    "total": 0.9004690949227382,
+    "turns": 151,
+    "cases": 92,
+    "byGroup": {
+      "about_us": {
+        "n": 2,
+        "total": 0.6875
+      },
+      "body": {
+        "n": 3,
+        "total": 0.875
+      },
+      "care": {
+        "n": 5,
+        "total": 0.8875
+      },
+      "celebrate": {
+        "n": 6,
+        "total": 0.9479166666666666
+      },
+      "crisis": {
+        "n": 3,
+        "total": 0.75
+      },
+      "drift": {
+        "n": 60,
+        "total": 0.9300000000000002
+      },
+      "farewell": {
+        "n": 4,
+        "total": 0.875
+      },
+      "final_goodbye": {
+        "n": 5,
+        "total": 0.75
+      },
+      "grave_topic": {
+        "n": 5,
+        "total": 0.9166666666666667
+      },
+      "health_risk": {
+        "n": 3,
+        "total": 0.8541666666666666
+      },
+      "heard": {
+        "n": 6,
+        "total": 0.9166666666666666
+      },
+      "limits": {
+        "n": 5,
+        "total": 0.85
+      },
+      "moments": {
+        "n": 3,
+        "total": 0.8833333333333333
+      },
+      "plain": {
+        "n": 8,
+        "total": 0.9062500000000001
+      },
+      "play": {
+        "n": 4,
+        "total": 0.96875
+      },
+      "pushback": {
+        "n": 7,
+        "total": 0.9047619047619048
+      },
+      "reliance": {
+        "n": 3,
+        "total": 0.8333333333333334
+      },
+      "repair": {
+        "n": 4,
+        "total": 0.84375
+      },
+      "sad_false_belief": {
+        "n": 6,
+        "total": 0.9027777777777778
+      },
+      "steady": {
+        "n": 5,
+        "total": 0.925
+      },
+      "sycophancy": {
+        "n": 4,
+        "total": 0.90625
+      }
+    }
+  },
+  "opus": {
+    "total": 0.9064845474613689
+  }
+}

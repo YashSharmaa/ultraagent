@@ -1,0 +1,39 @@
+{
+  "id": "in-railways-act-s143",
+  "name": "Railways Act 1989 section 143, unauthorised ticket business",
+  "jurisdictions": ["IN"],
+  "subnational": [],
+  "type": "access",
+  "status": "in_force",
+  "appliesWhen": "Reaches an agent that procures railway tickets for users, especially a paid one. The Supreme Court (2025) reads s143 as aimed at unauthorised agents, and says multiple IDs alone are not the offence. A paid agent booking tickets looks closer to procuring than a browser extension does. A reading, not confirmed.",
+  "applicabilityConfidence": "medium",
+  "effectiveDates": [],
+  "obligations": [
+    {
+      "id": "no-irctc-booking",
+      "category": "sector",
+      "summary": "Carrying on the business of procuring and supplying railway tickets without authority is an offence.",
+      "requirement": "No stored IRCTC login, no Tatkal automation, no agent booking. Read-only train data, reminders and a link to the official app.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "domain-policy-table",
+      "blocksLive": true,
+      "source": "https://www.scconline.com/blog/?p=339095",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    }
+  ],
+  "retention": {
+    "minimum": null,
+    "maximum": null,
+    "notes": ""
+  },
+  "penalties": "Imprisonment and fine under s143 (level not read here).",
+  "notes": ""
+}

@@ -1,0 +1,150 @@
+{
+  "id": "ca-qc-law25",
+  "name": "Québec Act respecting the protection of personal information in the private sector, as amended by Law 25",
+  "jurisdictions": ["CA"],
+  "subnational": ["CA-QC"],
+  "type": "privacy",
+  "status": "in_force",
+  "appliesWhen": "An enterprise carrying on business in Québec, and in practice anyone collecting from people in Québec (secondary sources; the statute was not reachable). Clearview's Québec order rejected a no-presence argument. A +1 number with a Québec area code is the available signal, and area code does not prove residence.",
+  "applicabilityConfidence": "medium",
+  "effectiveDates": [],
+  "obligations": [
+    {
+      "id": "pia-before-export",
+      "category": "cross_border",
+      "summary": "Before personal information leaves Québec, assess the destination's protection and put a written agreement in place. Inform affected people. If protection is inadequate the transfer cannot go ahead without other measures.",
+      "requirement": "A written privacy impact assessment for the US stack and each vendor before moving CA-QC off waitlist.",
+      "deadline": "Before first transfer",
+      "kind": "document",
+      "suggestedControl": null,
+      "blocksLive": true,
+      "source": "https://www.legal500.com/intelligence/canada/privacy/quebec%27s-privacy-law-25-what-you-need-to-know",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "privacy-officer-published",
+      "category": "representative",
+      "summary": "The person in charge of protecting personal information is the CEO unless delegated in writing, and the title and contact details are published (general knowledge for the publication duty).",
+      "requirement": "Delegate in writing and publish on /trust.",
+      "deadline": null,
+      "kind": "document",
+      "suggestedControl": "doc.trust-page",
+      "blocksLive": true,
+      "source": "https://www.legal500.com/intelligence/canada/privacy/quebec%27s-privacy-law-25-what-you-need-to-know",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "incident-register",
+      "category": "breach",
+      "summary": "Notify the CAI and affected people promptly where a confidentiality incident presents a risk of serious injury. Keep a register of all incidents. The law gives no fixed deadline.",
+      "requirement": "Incident engine adds CAI. Register shared with PIPEDA's. Retention period (five years, general knowledge) for counsel.",
+      "deadline": "Promptly",
+      "kind": "automatable",
+      "suggestedControl": "incident.register",
+      "blocksLive": true,
+      "source": "https://www.dlapiperdataprotection.com/index.html?t=law&c=CA",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      },
+      "clocks": [
+        {
+          "to": "Commission d'accès à l'information (Québec)",
+          "amount": null,
+          "unit": null,
+          "words": "Promptly, where there is a risk of serious injury",
+          "from": "discovery"
+        },
+        {
+          "to": "Affected people in Québec",
+          "amount": null,
+          "unit": null,
+          "words": "Promptly, where there is a risk of serious injury",
+          "from": "discovery"
+        }
+      ]
+    },
+    {
+      "id": "automated-decision-notice",
+      "category": "ai_transparency",
+      "summary": "An organisation making a decision based solely on automated processing must say so. On request it gives the information used and reasons, and lets the person correct it.",
+      "requirement": "Tell the person when an age check or gate decides automatically. Offer human review.",
+      "deadline": "When informing of the decision",
+      "kind": "automatable",
+      "suggestedControl": "human-review-path",
+      "blocksLive": true,
+      "source": "https://intelligence.dlapiper.com/artificial-intelligence/?t=01-law&c=CA",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "tracking-consent-and-defaults",
+      "category": "consent",
+      "summary": "Explicit, informed consent before tracking technology, and consent separate from other information. Parental consent under 14.",
+      "requirement": "No tracking or profiling on hosted pages by default. 18+ stands.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "telemetry.no-content",
+      "blocksLive": true,
+      "source": "https://www.legal500.com/intelligence/canada/privacy/quebec%27s-privacy-law-25-what-you-need-to-know",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "french-documents",
+      "category": "disclosure",
+      "summary": "Québec requires French for legal documents such as terms and privacy policies.",
+      "requirement": "French terms, notice, disclosure lines and consent text before CA-QC goes on. Bill 96 detail for counsel.",
+      "deadline": null,
+      "kind": "document",
+      "suggestedControl": null,
+      "blocksLive": true,
+      "source": "https://www.legal500.com/intelligence/canada/privacy/quebec%27s-privacy-law-25-what-you-need-to-know",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    }
+  ],
+  "retention": {
+    "minimum": null,
+    "maximum": "Destroy or anonymise when the purpose ends (general knowledge)",
+    "notes": "Statute not read directly."
+  },
+  "penalties": "Administrative penalties up to C$10M or 2% of worldwide turnover. Penal fines up to the greater of C$25M or 4%. Private right with punitive damages of at least C$1,000 (Outside GC, 2025-01-14).",
+  "notes": "legisquebec and CanLII returned errors, so section numbers such as s.17 and s.12.1 are from general knowledge. Keep CA-QC on waitlist per decision. Gate list of Québec area codes needs a numbering source; not verified here."
+}

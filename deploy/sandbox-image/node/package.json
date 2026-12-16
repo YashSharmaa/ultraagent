@@ -1,0 +1,16 @@
+{
+  "name": "sandbox-node-set",
+  "private": true,
+  "license": "UNLICENSED",
+  "description": "The npm packages the code machine carries for the Office skills (decision HX50). Installed with npm ci --ignore-scripts from package-lock.json, never at run time. image-size is held at 2.0.3 under pptxgenjs 4.0.1, its one dependent, which declares it and never loads it: 1.x has two high advisories and no fix (decisions DU3 and FC12).",
+  "dependencies": {
+    "docx": "9.15.4",
+    "pdf-lib": "1.17.1",
+    "pptxgenjs": "4.0.1"
+  },
+  "overrides": {
+    "pptxgenjs@4.0.1": {
+      "image-size": "2.0.3"
+    }
+  }
+}

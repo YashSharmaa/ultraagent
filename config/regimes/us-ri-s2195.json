@@ -1,0 +1,91 @@
+{
+  "id": "us-ri-s2195",
+  "name": "Rhode Island S 2195, AI Companion Models Act",
+  "jurisdictions": ["US"],
+  "subnational": ["US-RI"],
+  "type": "ai",
+  "status": "future",
+  "appliesWhen": "Same three-part definition as New York Article 47, with exclusions for tools used solely for customer service, tools built mainly for efficiency or research and technical help, and internal use. Same exclusion argument as New York (a reading).",
+  "applicabilityConfidence": "medium",
+  "effectiveDates": [
+    {
+      "what": "Act binds",
+      "date": "2027-01-01",
+      "source": "https://www.nixonpeabody.com/insights/alerts/2026/07/20/rhode-island-joins-the-wave-of-states-regulating-ai-in-healthcare-and-ai-companion-tools"
+    },
+    {
+      "what": "Annual reports to the attorney general begin",
+      "date": "2027-07-01",
+      "source": "https://www.nixonpeabody.com/insights/alerts/2026/07/20/rhode-island-joins-the-wave-of-states-regulating-ai-in-healthcare-and-ai-companion-tools"
+    }
+  ],
+  "obligations": [
+    {
+      "id": "notice-start-and-3-hours",
+      "category": "ai_transparency",
+      "summary": "Notice at the beginning of any interaction and at least every 3 hours in continuing sessions.",
+      "requirement": "Disclosure engine.",
+      "deadline": "2027-01-01",
+      "kind": "automatable",
+      "suggestedControl": "disclosure.engine",
+      "blocksLive": true,
+      "source": "https://www.nixonpeabody.com/insights/alerts/2026/07/20/rhode-island-joins-the-wave-of-states-regulating-ai-in-healthcare-and-ai-companion-tools",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": false,
+      "inForceFrom": "2027-01-01",
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "automated",
+        "control": "disclosure.engine"
+      }
+    },
+    {
+      "id": "protocol-includes-harm-to-others",
+      "category": "content_safety",
+      "summary": "Protocol for suicidal ideation or self-harm, and for possible physical harm to others.",
+      "requirement": "Extend the crisis protocol to harm to others, everywhere.",
+      "deadline": "2027-01-01",
+      "kind": "automatable",
+      "suggestedControl": "crisis-protocol",
+      "blocksLive": true,
+      "source": "https://www.nixonpeabody.com/insights/alerts/2026/07/20/rhode-island-joins-the-wave-of-states-regulating-ai-in-healthcare-and-ai-companion-tools",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": false,
+      "inForceFrom": "2027-01-01",
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "automated",
+        "control": "crisis.protocol"
+      }
+    },
+    {
+      "id": "annual-report",
+      "category": "record_keeping",
+      "summary": "Annual report to the attorney general from 2027-07-01.",
+      "requirement": "Counts only, no content.",
+      "deadline": "Annually from 2027-07-01",
+      "kind": "document",
+      "suggestedControl": "ai.crisis-counters",
+      "blocksLive": false,
+      "source": "https://www.nixonpeabody.com/insights/alerts/2026/07/20/rhode-island-joins-the-wave-of-states-regulating-ai-in-healthcare-and-ai-companion-tools",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": false,
+      "inForceFrom": "2027-07-01",
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "unmet",
+        "supportedBy": "crisis.counters"
+      }
+    }
+  ],
+  "retention": {
+    "minimum": null,
+    "maximum": null,
+    "notes": ""
+  },
+  "penalties": "Attorney general: up to $15,000 a day, injunction.",
+  "notes": "Bill text refused the connection. This rests on Nixon Peabody (2026-07-20) and Astraea. Also signed: S 2197 on AI in mental health care, see us-state-ai-therapy-bars."
+}

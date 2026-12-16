@@ -1,0 +1,134 @@
+{
+  "id": "us-co-hb1263",
+  "name": "Colorado HB 26-1263, conversational AI services",
+  "jurisdictions": ["US"],
+  "subnational": ["US-CO"],
+  "type": "ai",
+  "status": "in_force",
+  "appliesWhen": "A public AI service that primarily simulates human conversation and interaction. The Act excludes a service primarily designed to provide commerce-related or transactional assistance, including recommendations, shopping, ordering, payments, delivery, returns and customer support. It also excludes business-only and narrow-topic tools. It is the only statute read here with an express commerce exclusion, but it turns on primary design, and a general agent that chats about anything fits poorly (a reading). It also excludes use by or for HIPAA covered entities and business associates.",
+  "applicabilityConfidence": "medium",
+  "effectiveDates": [
+    {
+      "what": "Act effective; the age-estimate sentence has no later date of its own",
+      "date": "2026-08-12",
+      "source": "https://leg.colorado.gov/bill_files/116851/download"
+    },
+    {
+      "what": "Disclosure, crisis and known-minor duties",
+      "date": "2027-01-01",
+      "source": "https://leg.colorado.gov/bill_files/116851/download"
+    },
+    {
+      "what": "Annual reports",
+      "date": "2027-07-01",
+      "source": "https://leg.colorado.gov/bill_files/116851/download"
+    }
+  ],
+  "obligations": [
+    {
+      "id": "age-estimate",
+      "category": "age",
+      "summary": "Use commercially reasonable or generally accepted methods to estimate the age of account holders or users. Do not wilfully disregard clear information that a user is a minor.",
+      "requirement": "Age port live for US-CO by 2027-01-01 at the latest. Counsel to say if this binds since 2026-08-12.",
+      "deadline": "Possibly already in force; 2027-01-01 at the latest",
+      "kind": "automatable",
+      "suggestedControl": "age-assurance-port",
+      "blocksLive": true,
+      "source": "https://leg.colorado.gov/bill_files/116851/download",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "disclosure-daily-3-hours",
+      "category": "ai_transparency",
+      "summary": "From 2027-01-01: disclose to every user at the first interaction each day, at least every 3 hours or persistently, and on any prompt asking.",
+      "requirement": "Disclosure engine. Whether a contact name counts as persistent is for counsel, so do both.",
+      "deadline": "2027-01-01",
+      "kind": "automatable",
+      "suggestedControl": "disclosure.engine",
+      "blocksLive": true,
+      "source": "https://leg.colorado.gov/bill_files/116851/download",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": "2027-01-01",
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "crisis-and-professional-claims",
+      "category": "content_safety",
+      "summary": "Keep a crisis protocol with escalation, and do not claim to be a licensed professional.",
+      "requirement": "Crisis protocol and output guard.",
+      "deadline": "2027-01-01",
+      "kind": "automatable",
+      "suggestedControl": "crisis-protocol",
+      "blocksLive": true,
+      "source": "https://leg.colorado.gov/bill_files/116851/download",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": false,
+      "inForceFrom": "2027-01-01",
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "automated",
+        "control": "crisis.protocol"
+      }
+    },
+    {
+      "id": "known-minor-duties",
+      "category": "age",
+      "summary": "If a user is known or estimated to be a minor: disclosures, no variable rewards, no explicit sexual content, and no simulated dependence, including any claim to be human or sentient.",
+      "requirement": "Minor signal ends the session.",
+      "deadline": "2027-01-01",
+      "kind": "automatable",
+      "suggestedControl": "age.gate_18_stop_on_signal",
+      "blocksLive": true,
+      "source": "https://leg.colorado.gov/bill_files/116851/download",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": false,
+      "inForceFrom": "2027-01-01",
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "automated",
+        "control": "age.stop_on_signal"
+      }
+    },
+    {
+      "id": "annual-report",
+      "category": "record_keeping",
+      "summary": "Annual reporting begins 2027-07-01.",
+      "requirement": "Counts only, no content.",
+      "deadline": "Annually from 2027-07-01",
+      "kind": "automatable",
+      "suggestedControl": "ai.crisis-counters",
+      "blocksLive": false,
+      "source": "https://leg.colorado.gov/bill_files/116851/download",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": false,
+      "inForceFrom": "2027-07-01",
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "automated",
+        "control": "crisis.counters"
+      }
+    }
+  ],
+  "retention": {
+    "minimum": null,
+    "maximum": null,
+    "notes": ""
+  },
+  "penalties": "Attorney general under the Consumer Protection Act as a deceptive trade practice. Up to $20,000 per violation per one advocacy source. Whether consumers can sue is open per Astraea.",
+  "notes": "Text read by OCR of the signed act, so quote only after checking the original. Colorado SB 26-189 replaced the AI Act from 2027-01-01 and reaches only consequential decisions, so it adds no chatbot duty. AG rules were still proposed at last check."
+}

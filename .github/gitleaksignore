@@ -1,0 +1,4 @@
+# Findings of the secret scan in this repository's own history that were read and are no key of
+# ours (decision CI6), by gitleaks fingerprint (commit:file:rule:line), one a line: a commit never
+# changes, so a fingerprint holds. Nothing in today's tree may be listed here; fix the tree instead.
+# None is listed: this repository's history holds no finding.

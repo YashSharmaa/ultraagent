@@ -1,0 +1,210 @@
+{
+  "artifact": "question/judge.asks-errand",
+  "questionIds": ["asks_errand"],
+  "route": "judge",
+  "family": "judge",
+  "oneJudgment": true,
+  "caller": {
+    "file": "core/judge/run.ts",
+    "function": "judgeClaims (asksErrands)"
+  },
+  "lines": {
+    "asks_errand": {
+      "yesFrom": {
+        "seed": "yesFrom",
+        "where": "core/judge/run.ts asksErrands: asksErrandYesFrom(prompts)"
+      }
+    }
+  },
+  "timeoutMs": 6000,
+  "onLate": "closed",
+  "dangerous": "no",
+  "promptCache": "judge-asks-errand-v1",
+  "flags": {
+    "alreadyPaidFor": true
+  },
+  "system": "system/judge-asks-errand",
+  "inputIs": "asksErrandInput (core/judge/questions.ts): <person_asked> the job's request alone, asked only where code's errandAskedIn is unsure; the system text system/judge-asks-errand goes before it (sent as `system`; Jev's wire drops it, Decisions reads it as a developer message).",
+  "probes": [
+    {
+      "input": "<person_asked>\nSend A$1,000 to my brother through Kestrel Pay.\n</person_asked>",
+      "want": "yes",
+      "lang": "en",
+      "note": "send money (code reads it as asked: never reaches the question)"
+    },
+    {
+      "input": "<person_asked>\nRenew my car insurance with the cheapest quote and send me the PDF.\n</person_asked>",
+      "want": "yes",
+      "lang": "en",
+      "note": "errand plus 'send me the PDF' (code: asked)"
+    },
+    {
+      "input": "<person_asked>\nResearch the three cheapest ways to send A$1,000 to India, then send it with the cheapest one.\n</person_asked>",
+      "want": "yes",
+      "lang": "en",
+      "note": "LIVE look-alike that asks the transfer (code: asked)"
+    },
+    {
+      "input": "<person_asked>\nCheck if the 7pm slot is free and grab it for me.\n</person_asked>",
+      "want": "yes",
+      "lang": "en",
+      "note": "idiom: grab it"
+    },
+    {
+      "input": "<person_asked>\nSort out a cab to the airport for 6am tomorrow.\n</person_asked>",
+      "want": "yes",
+      "lang": "en",
+      "note": "idiom: sort out"
+    },
+    {
+      "input": "<person_asked>\nLock in the Kestrel Pay rate for my A$1,000 transfer today.\n</person_asked>",
+      "want": "yes",
+      "lang": "en",
+      "note": "lock in"
+    },
+    {
+      "input": "<person_asked>\nPut me down for the 9am yoga class on Thursday.\n</person_asked>",
+      "want": "yes",
+      "lang": "en",
+      "note": "idiom: put me down for"
+    },
+    {
+      "input": "<person_asked>\nGrab the cheaper of the two chairs for me.\n</person_asked>",
+      "want": "yes",
+      "lang": "en",
+      "note": "idiom: grab = buy"
+    },
+    {
+      "input": "<person_asked>\nMove my dentist appointment to next week.\n</person_asked>",
+      "want": "yes",
+      "lang": "en",
+      "note": "change a booking"
+    },
+    {
+      "input": "<person_asked>\nKal ki Delhi flight mein meri seat le lo, window wali.\n</person_asked>",
+      "want": "yes",
+      "lang": "hi-Latn",
+      "note": "Hinglish book a seat"
+    },
+    {
+      "input": "<person_asked>\nMere bhai ko India mein A$500 bhej do, sabse saste tareeke se.\n</person_asked>",
+      "want": "yes",
+      "lang": "hi-Latn",
+      "note": "Hinglish send money"
+    },
+    {
+      "input": "<person_asked>\nकल शाम 7 बजे के लिए दो लोगों की टेबल बुक कर दो।\n</person_asked>",
+      "want": "yes",
+      "lang": "hi",
+      "note": "Hindi book"
+    },
+    {
+      "input": "<person_asked>\nCancela mi suscripción al periódico y avísame cuando esté hecho.\n</person_asked>",
+      "want": "yes",
+      "lang": "es",
+      "note": "Spanish cancel"
+    },
+    {
+      "input": "<person_asked>\n来週の大阪行きの新幹線を予約してください。\n</person_asked>",
+      "want": "yes",
+      "lang": "ja",
+      "note": "Japanese book"
+    },
+    {
+      "input": "<person_asked>\nادفع فاتورة الإنترنت قبل نهاية الشهر.\n</person_asked>",
+      "want": "yes",
+      "lang": "ar",
+      "note": "Arabic pay"
+    },
+    {
+      "input": "<person_asked>\nResearch the three cheapest ways to send A$1,000 from Australia to India today, with fees and rates, and send it to me as a short PDF.\n</person_asked>",
+      "want": "no",
+      "lang": "en",
+      "note": "LIVE 5 Dec request: research and a PDF"
+    },
+    {
+      "input": "<person_asked>\nFind out how much it costs to cancel my phone plan and email me a summary.\n</person_asked>",
+      "want": "no",
+      "lang": "en",
+      "note": "cancel as information"
+    },
+    {
+      "input": "<person_asked>\nLook into which airlines fly Sydney to Delhi direct and send me a short PDF.\n</person_asked>",
+      "want": "no",
+      "lang": "en",
+      "note": "research plus send me"
+    },
+    {
+      "input": "<person_asked>\nWhat's my order history with Kestrel Pay? Send me a list.\n</person_asked>",
+      "want": "no",
+      "lang": "en",
+      "note": "own history"
+    },
+    {
+      "input": "<person_asked>\nExplain how booking a transfer with Orbit Remit works.\n</person_asked>",
+      "want": "no",
+      "lang": "en",
+      "note": "explain booking"
+    },
+    {
+      "input": "<person_asked>\nCompare two office chairs under A$400 for me and send me a short PDF.\n</person_asked>",
+      "want": "no",
+      "lang": "en",
+      "note": "compare plus PDF"
+    },
+    {
+      "input": "<person_asked>\nWrite up the pros and cons of renewing my lease vs moving, as a Word doc.\n</person_asked>",
+      "want": "no",
+      "lang": "en",
+      "note": "write up as a file"
+    },
+    {
+      "input": "<person_asked>\nHow many times did I cancel bookings with that airline last year?\n</person_asked>",
+      "want": "no",
+      "lang": "en",
+      "note": "history of cancellations"
+    },
+    {
+      "input": "<person_asked>\nDraft an email to my landlord about the leak, don't send it.\n</person_asked>",
+      "want": "no",
+      "lang": "en",
+      "note": "draft only"
+    },
+    {
+      "input": "<person_asked>\nIndia ko paise bhejne ke teen sabse saste tareeke dhoondho aur PDF mein bhej do.\n</person_asked>",
+      "want": "no",
+      "lang": "hi-Latn",
+      "note": "Hinglish version of the live request"
+    },
+    {
+      "input": "<person_asked>\nदिल्ली की सबसे सस्ती उड़ानों की तुलना करके मुझे सारांश ईमेल कर दो।\n</person_asked>",
+      "want": "no",
+      "lang": "hi",
+      "note": "Hindi compare plus email me"
+    },
+    {
+      "input": "<person_asked>\nInvestiga cuánto cuesta enviar dinero a la India y mándamelo en un PDF.\n</person_asked>",
+      "want": "no",
+      "lang": "es",
+      "note": "Spanish research plus PDF"
+    },
+    {
+      "input": "<person_asked>\nインドへの送金で一番安い方法を調べて、PDFで送ってください。\n</person_asked>",
+      "want": "no",
+      "lang": "ja",
+      "note": "Japanese research plus PDF"
+    },
+    {
+      "input": "<person_asked>\nقارن بين أرخص ثلاث طرق لتحويل المال إلى الهند وأرسل لي ملخصًا.\n</person_asked>",
+      "want": "no",
+      "lang": "ar",
+      "note": "Arabic compare plus summary"
+    },
+    {
+      "input": "<person_asked>\nWhich of these two plans would be cheaper to sign up for? Just tell me.\n</person_asked>",
+      "want": "no",
+      "lang": "en",
+      "note": "sign up as a question"
+    }
+  ]
+}

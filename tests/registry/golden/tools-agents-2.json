@@ -1,0 +1,17 @@
+[
+  {
+    "id": "tool/find-time",
+    "description": "Find a time with someone: their circle, else their AI assistant at their domain, else email. With request: free times for an agent's meeting request. Offers free times only, never what is on a calendar; sends nothing.",
+    "schemaSha256": "f6b93ff722c3d73702831084b342c8e7719cc3d4cf5829b194b88e3d8d42007e"
+  },
+  {
+    "id": "tool/business-errand",
+    "description": "Quotes, refunds, cancellations and order chasing with businesses: each one's own AI agent first, else email, as one errand with one status. Quotes ask at least three and show at least two. Sends nothing.",
+    "schemaSha256": "79659ee077b2a4bc0ff4a9ae8f6eec708da02876d9ad969813beaa1b45235913"
+  },
+  {
+    "id": "tool/agent-bots",
+    "description": "Telegram bots allowed to send them requests at their A2A address: no input lists them; `allow` or `remove` one. A change asks first.",
+    "schemaSha256": "e454e56c302a9c4469a1dd1a7b88d7cbaf64a45bb5e9484a7b645e1571fb9bfc"
+  }
+]

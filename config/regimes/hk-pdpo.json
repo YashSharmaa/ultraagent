@@ -1,0 +1,59 @@
+{
+  "id": "hk-pdpo",
+  "name": "Personal Data (Privacy) Ordinance (Cap. 486)",
+  "jurisdictions": ["HK"],
+  "subnational": [],
+  "type": "privacy",
+  "status": "in_force",
+  "appliesWhen": "Applies to data users who control data in or from Hong Kong (general knowledge, e-Legislation did not render). A foreign service with no Hong Kong control may sit outside, apart from anti-doxxing powers with extraterritorial effect. Not a launch market: OpenAI does not support Hong Kong.",
+  "applicabilityConfidence": "low",
+  "effectiveDates": [],
+  "obligations": [
+    {
+      "id": "vendor-deny-gate",
+      "category": "sector",
+      "summary": "OpenAI's supported list omits Hong Kong and access outside it 'may result in your account being blocked or suspended'. Azure reportedly stayed available in Hong Kong for enterprise customers as of 2024.",
+      "requirement": "+852 and any Hong Kong evidence routes to __deny__ before any AI call. To serve Hong Kong: non-OpenAI route, for example Azure if still offered, with its own review.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "gate.deny_market",
+      "blocksLive": true,
+      "source": "https://developers.openai.com/api/docs/supported-countries",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "automated",
+        "control": "gate.deny_market"
+      }
+    },
+    {
+      "id": "if-ever-served",
+      "category": "consent",
+      "summary": "If ever served: data retention limit, direct marketing consent and notice, processor control by contract. s33 cross-border limits are not in force. Breach notification is voluntary.",
+      "requirement": "Build as elsewhere. Re-read when a route exists.",
+      "deadline": null,
+      "kind": "document",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "https://www.dlapiperdataprotection.com/index.html?t=law&c=HK",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    }
+  ],
+  "retention": {
+    "minimum": null,
+    "maximum": null,
+    "notes": ""
+  },
+  "penalties": "Enforcement notice breach: HK$50,000 and 2 years. Doxxing up to HK$1M and 5 years.",
+  "notes": "Mandatory breach reporting is reported as being revived for 2026 consultation (SCMP, search extract only, 403 on read), no bill found. PCPD AI Model Framework PDF did not load. DLA last modified 2026-03-08."
+}

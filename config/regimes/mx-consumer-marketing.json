@@ -1,0 +1,58 @@
+{
+  "id": "mx-consumer-marketing",
+  "name": "Mexican consumer law on marketing and e-commerce (LFPC, PROFECO registry)",
+  "jurisdictions": ["MX"],
+  "subnational": [],
+  "type": "marketing",
+  "status": "in_force",
+  "appliesWhen": "UNREAD, from general knowledge only. The Federal Consumer Protection Law regulates advertising and electronic commerce, and PROFECO keeps a public opt-out registry (REPEP). Likely reaches anyone promoting to Mexican consumers. Have counsel confirm.",
+  "applicabilityConfidence": "low",
+  "effectiveDates": [],
+  "obligations": [
+    {
+      "id": "promo-off-until-reviewed",
+      "category": "marketing",
+      "summary": "Promotional messages to people on the registry are restricted (general knowledge, law page returned 404 or refused).",
+      "requirement": "Keep promotional messages off in MX until counsel reviews.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": "promo.written_optin_gate",
+      "blocksLive": true,
+      "source": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LFPC.pdf",
+      "retrieved": "2026-11-04",
+      "confidence": "low",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "ecommerce-duties",
+      "category": "disclosure",
+      "summary": "Article 76 bis sets duties for e-commerce suppliers such as clear terms and supplier identity (general knowledge, not read).",
+      "requirement": "Counsel confirms before any paid plan or booking in MX.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": "paid-plan-gate",
+      "blocksLive": false,
+      "source": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LFPC.pdf",
+      "retrieved": "2026-11-04",
+      "confidence": "low",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    }
+  ],
+  "retention": {
+    "minimum": null,
+    "maximum": null,
+    "notes": "Unread."
+  },
+  "penalties": "Unread.",
+  "notes": "Kept as a placeholder so that the market cannot pass by silence. Replace this with a read source before MX leaves waitlist."
+}

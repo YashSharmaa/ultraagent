@@ -1,0 +1,45 @@
+{
+  "id": "vn-data-law",
+  "name": "Law on Data (60/2024/QH15)",
+  "jurisdictions": ["VN"],
+  "subnational": [],
+  "type": "security",
+  "status": "in_force",
+  "appliesWhen": "Classes data as important, core and other. DLA gives non-government thresholds of 100,000 or more citizens' basic data for important and 1,000,000 or more for core. A separate assessment applies to their cross-border transfer, though EY says that where these include personal data, PDPL dossiers suffice.",
+  "applicabilityConfidence": "medium",
+  "effectiveDates": [
+    {
+      "what": "Law in force",
+      "date": "2025-07-01",
+      "source": "https://www.dlapiperdataprotection.com/index.html?t=law&c=VN"
+    }
+  ],
+  "obligations": [
+    {
+      "id": "volume-threshold-watch",
+      "category": "cross_border",
+      "summary": "Crossing the thresholds could change transfer duties.",
+      "requirement": "Count Vietnamese users. Counsel review at 50,000.",
+      "deadline": null,
+      "kind": "document",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "https://www.ey.com/en_vn/technical/tax/tax-and-law-updates/legal-alert-march-2026-decree-no-356-2025-nd-cp-providing-detailed-guidance-for-implementation-of-personal-data-protection-law",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    }
+  ],
+  "retention": {
+    "minimum": null,
+    "maximum": null,
+    "notes": ""
+  },
+  "penalties": "",
+  "notes": "Effective date is general knowledge, and the DLA page read gives thresholds, not the date. Decree 165/2025 and the Prime Minister's data list not read."
+}

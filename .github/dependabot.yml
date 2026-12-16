@@ -1,0 +1,50 @@
+# Dependabot (decision CI10). Security updates come as soon as an advisory lands, from the
+# repository's own setting, and the scan in security.yml fails on the same advisories. The version
+# updates below come once a month, grouped, so each ecosystem opens one pull request a month and
+# not one a package: every pull request runs every scan.
+#
+# A release waits three days before Dependabot offers it, past pnpm's own minimumReleaseAge of a
+# day (pnpm-workspace.yaml), so a pull request never asks for a release pnpm would refuse.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: monthly
+      time: "04:30"
+      timezone: Asia/Kolkata
+    cooldown:
+      default-days: 3
+    open-pull-requests-limit: 3
+    groups:
+      minor-and-patch:
+        update-types:
+          - minor
+          - patch
+    ignore:
+      # Pinned to an exact release, and moved by hand with its own decision row (decisions 4 and HX13).
+      - dependency-name: eve
+      # Node 24 and TypeScript 6 are the pins (`engines`, taze.config.ts): their majors move by hand.
+      - dependency-name: "@types/node"
+        update-types:
+          - version-update:semver-major
+      - dependency-name: typescript
+        update-types:
+          - version-update:semver-major
+    labels:
+      - dependencies
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+      time: "04:30"
+      timezone: Asia/Kolkata
+    cooldown:
+      default-days: 3
+    groups:
+      actions:
+        patterns:
+          - "*"
+    labels:
+      - dependencies

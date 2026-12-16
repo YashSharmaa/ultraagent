@@ -1,0 +1,111 @@
+{
+  "id": "vn-ai-law",
+  "name": "Law on Artificial Intelligence (134/2025/QH15) and Decree 142/2026",
+  "jurisdictions": ["VN"],
+  "subnational": [],
+  "type": "ai",
+  "status": "in_force",
+  "appliesWhen": "Applies to foreign organisations participating in AI activities in Vietnam (Art 2). Firms say it is unclear for overseas providers serving Vietnamese customers directly. A chatbot could plausibly be medium risk because users may not realise they are talking to AI.",
+  "applicabilityConfidence": "medium",
+  "effectiveDates": [
+    {
+      "what": "Law in force",
+      "date": "2026-03-01",
+      "source": "https://en.baochinhphu.vn/viet-nams-law-on-artificial-intelligence-111260715113551787.htm"
+    },
+    {
+      "what": "Decree 142 in force",
+      "date": "2026-05-01",
+      "source": "https://www.tilleke.com/insights/vietnam-takes-major-step-in-ai-governance-with-new-guiding-decree/"
+    },
+    {
+      "what": "Existing non-sensitive systems must comply, 12 months after law",
+      "date": "2027-03-01",
+      "source": "https://en.baochinhphu.vn/viet-nams-law-on-artificial-intelligence-111260715113551787.htm"
+    }
+  ],
+  "obligations": [
+    {
+      "id": "inform-interaction-with-ai",
+      "category": "ai_transparency",
+      "summary": "Providers must ensure users are informed they are interacting with an AI system (Art 11(1)). Audio, image and video output needs machine-readable marking, not text (Art 11(2), Decree 142).",
+      "requirement": "Disclosure engine in Vietnamese. Image and voice generation off until marking is built.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "disclosure.engine",
+      "blocksLive": true,
+      "source": "https://en.baochinhphu.vn/viet-nams-law-on-artificial-intelligence-111260715113551787.htm",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "unmet",
+        "supportedBy": "disclosure.engine",
+        "note": "The engine is built and the Vietnamese words are not."
+      }
+    },
+    {
+      "id": "risk-classification-dossier",
+      "category": "record_keeping",
+      "summary": "Classify each system before operation. Medium and high risk need a classification dossier and notification through a Ministry portal that was not live by June 2026.",
+      "requirement": "Prepare a dossier treating the agent as medium risk. File when the portal opens, with counsel.",
+      "deadline": "Before operation",
+      "kind": "legal_action",
+      "suggestedControl": "vn.ai_risk_dossier",
+      "blocksLive": true,
+      "source": "https://www.aplawjapan.com/en/newsletter/20260528",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "serious-incident-report",
+      "category": "breach",
+      "summary": "Report serious incidents within 72 hours if urgent or 5 working days otherwise, with follow-up in 15 days.",
+      "requirement": "Incident clock entry for AI incidents.",
+      "deadline": "72 hours; 5 working days",
+      "kind": "automatable",
+      "suggestedControl": "incident.clock.vn_ai",
+      "blocksLive": false,
+      "source": "https://www.tilleke.com/insights/vietnam-takes-major-step-in-ai-governance-with-new-guiding-decree/",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      },
+      "clocks": [
+        {
+          "to": "Vietnam's AI authority",
+          "amount": 72,
+          "unit": "hours",
+          "words": "Within 72 hours if urgent",
+          "from": "discovery"
+        },
+        {
+          "to": "Vietnam's AI authority, if not urgent",
+          "amount": 5,
+          "unit": "business_days",
+          "words": "Within 5 working days otherwise",
+          "from": "discovery"
+        }
+      ]
+    }
+  ],
+  "retention": {
+    "minimum": null,
+    "maximum": null,
+    "notes": ""
+  },
+  "penalties": "Administrative or criminal sanctions, amounts for a later decree (Art 29).",
+  "notes": "Government English page read for articles. High-risk list expected Q3 2026: one source mentions a Decision 33 dated 2026-08-15, unverified."
+}

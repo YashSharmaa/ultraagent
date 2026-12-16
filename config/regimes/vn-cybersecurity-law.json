@@ -1,0 +1,88 @@
+{
+  "id": "vn-cybersecurity-law",
+  "name": "Vietnam Law on Cybersecurity 116/2025/QH15 and Decree 333/2026/ND-CP",
+  "jurisdictions": ["VN"],
+  "subnational": [],
+  "type": "security",
+  "status": "in_force",
+  "appliesWhen": "Local and foreign providers of telecom, internet and value-added services in cyberspace that handle personal or user data in Vietnam. Decree 333 expressly lists online applications among the foreign sectors. A foreign firm's storage and local-presence duty does not start because Vietnamese users exist. It starts on a trigger, including three unremedied written requests in six months, followed by a Ministry of Public Security decision. Whether a messaging-only agent is a covered online application is a reading, not confirmed.",
+  "applicabilityConfidence": "medium",
+  "effectiveDates": [
+    {
+      "what": "Law 116/2025/QH15 in force, replacing the 2018 Cybersecurity Law",
+      "date": "2026-07-01",
+      "source": "https://www.allenandgledhill.com/vn/publication/articles/32083/s-new-cybersecurity-law-to-come-into-effect-1-july-2026"
+    },
+    {
+      "what": "Decree 333/2026/ND-CP in force",
+      "date": "2026-08-19",
+      "source": "https://www.dfdl.com/insights/legal-and-tax-updates/vietnam-cybersecurity-decrees-business-impact/"
+    }
+  ],
+  "obligations": [
+    {
+      "id": "authority-request-runbook",
+      "category": "record_keeping",
+      "summary": "Written requests from the cybersecurity authority on violations are what start the localisation clock for a foreign firm, and three unremedied requests in six months is the listed trigger.",
+      "requirement": "Before VN leaves waitlist: a named owner, a log of every Vietnamese authority request, and a same-day escalation to counsel, so a request is never left unanswered by accident.",
+      "deadline": "Three written requests within six months is the trigger",
+      "kind": "document",
+      "suggestedControl": "ops.authority_request_log",
+      "blocksLive": true,
+      "source": "https://www.dfdl.com/insights/legal-and-tax-updates/vietnam-cybersecurity-decrees-business-impact/",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "localise-on-decision",
+      "category": "cross_border",
+      "summary": "If the Ministry decides, a foreign firm must store listed data in Vietnam and open a branch or representative office within 12 months. Listed data: personal information of users in Vietnam and user-created data such as account names, usage time, card details, email, last login IPs and registered phone numbers. Minimum storage 24 months, form of storage is flexible.",
+      "requirement": "No local store needed at launch on this reading. Keep a costed plan for a Vietnam cell, and keep VN off the one US deployment's public list until counsel confirms the reading of the Decree text.",
+      "deadline": "12 months from the decision",
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "https://www.dfdl.com/insights/legal-and-tax-updates/vietnam-cybersecurity-decrees-business-impact/",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "takedown-and-user-data-duties",
+      "category": "content_safety",
+      "summary": "Providers must verify account information, identify IP addresses, retain specified user data, remove illegal content, and cooperate with the specialised forces, on faster timelines in urgent cases.",
+      "requirement": "Counsel lists which duties reach a one-to-one agent. Build a takedown and disclosure route with the timeframes counsel confirms, and square it with the claims on /trust.",
+      "deadline": "Prescribed timeframes, not read",
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": true,
+      "source": "https://www.allenandgledhill.com/vn/publication/articles/32083/s-new-cybersecurity-law-to-come-into-effect-1-july-2026",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    }
+  ],
+  "retention": {
+    "minimum": "24 months for listed data, if a storage decision issues",
+    "maximum": null,
+    "notes": "Applies only after a Ministry decision, on DFDL's summary. Decree text not read."
+  },
+  "penalties": "Escalates through warnings, remediation orders and administrative fines, per flaw.vn. Mori Hamada reports a decree on cybersecurity and personal data penalties now in effect (https://www.morihamada.com/en/insights/newsletters/144846), unread because the site returned 406.",
+  "notes": "Added by the fact-check pass of 2026-11-04. Rests on law firm notes: Allen & Gledhill on the Law, DFDL (updated 2026-10-05) on Decree 333, and https://flaw.vn/en/data-localization-under-the-cybersecurity-law-which-businesses-must-comply/ on the foreign-firm trigger. Neither the Law nor the Decree text was read."
+}

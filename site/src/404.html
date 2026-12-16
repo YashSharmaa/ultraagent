@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>{{notFoundTitle}}</title>
+    <meta name="robots" content="noindex" />
+    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="{{ground}}" />
+    <meta http-equiv="Content-Security-Policy" content="{{metaCsp}}" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="192x192"
+      href="/brand/icon-192.png"
+    />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <div class="page">
+      {{header}}
+      <main class="doc lost">
+        <h1>{{notFoundTitle}}</h1>
+        <p class="opening">{{notFoundBody}}</p>
+        <a class="act" href="/"><span>{{notFoundAction}}</span>{{arrowSvg}}</a>
+      </main>
+      {{colophon}}
+    </div>
+  </body>
+</html>

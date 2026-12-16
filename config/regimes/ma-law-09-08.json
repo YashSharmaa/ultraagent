@@ -1,0 +1,103 @@
+{
+  "id": "ma-law-09-08",
+  "name": "Law No. 09-08 on the protection of individuals in relation to personal data, and CNDP deliberations",
+  "jurisdictions": ["MA"],
+  "subnational": [],
+  "type": "privacy",
+  "status": "in_force",
+  "appliesWhen": "Covers controllers established in Morocco or using means located in Morocco. A foreign service with no such means may fall outside. That reading is mine, and whether a phone in Morocco counts is for counsel.",
+  "applicabilityConfidence": "low",
+  "effectiveDates": [
+    {
+      "what": "Law promulgated (Dahir 1-09-15, general knowledge, not re-read)",
+      "date": "2009-02-18",
+      "source": "https://www.dlapiperdataprotection.com/index.html?t=law&c=MA"
+    }
+  ],
+  "obligations": [
+    {
+      "id": "cndp-declaration-or-authorisation",
+      "category": "registration",
+      "summary": "Prior declaration to the CNDP, and prior authorisation for sensitive data, purpose changes and some other classes.",
+      "requirement": "Counsel confirms if we are in scope, then file.",
+      "deadline": "Before processing",
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": true,
+      "source": "https://www.dlapiperdataprotection.com/index.html?t=law&c=MA",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "transfer-authorisation",
+      "category": "cross_border",
+      "summary": "CNDP prior authorisation is required before any transfer abroad, with an adequate destination or an exception. The CNDP prefers consent.",
+      "requirement": "File per destination if in scope. Consent step.",
+      "deadline": "Before transfer",
+      "kind": "legal_action",
+      "suggestedControl": "consent.transfer_step",
+      "blocksLive": true,
+      "source": "https://www.dlapiperdataprotection.com/index.html?t=law&c=MA",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "marketing-prior-consent",
+      "category": "marketing",
+      "summary": "Unsolicited direct marketing by automated call, fax or email needs express prior consent, with an existing-customer exception.",
+      "requirement": "Promotional off without a consent row.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "promo.written_optin_gate",
+      "blocksLive": true,
+      "source": "https://www.dlapiperdataprotection.com/index.html?t=law&c=MA",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "automated",
+        "control": "promo.off"
+      }
+    },
+    {
+      "id": "automated-decisions",
+      "category": "rights",
+      "summary": "Decisions with legal effects cannot be based solely on automated profiling.",
+      "requirement": "Approval gate.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "approval.human_gate",
+      "blocksLive": false,
+      "source": "https://intelligence.dlapiper.com/artificial-intelligence/?t=01-law&c=MA",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    }
+  ],
+  "retention": {
+    "minimum": null,
+    "maximum": null,
+    "notes": ""
+  },
+  "penalties": "DH10,000 to 600,000 and/or 3 months to 4 years in prison, doubled for companies, with confiscation and closure possible.",
+  "notes": "No DPO or breach duty in the law. No AI law, and drafts discussed but unpublished (DLA, 2026-06-16). Reform under discussion. Thin coverage: DLA and one tracker only."
+}

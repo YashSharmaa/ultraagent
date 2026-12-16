@@ -1,0 +1,364 @@
+{
+  "artifact": "question/work-out.working-holds",
+  "questionIds": ["working_holds_1"],
+  "route": "judge",
+  "family": "judge",
+  "oneJudgment": true,
+  "caller": {
+    "file": "core/compute/meaning.ts",
+    "function": "figuresConfirmed (from withRederived, workOutReadings and figuresReadAsClaimed, agent/lib/orchestration/figure-readings.ts)"
+  },
+  "lines": {
+    "working_holds_1": {
+      "yesFrom": {
+        "seed": "holdsFrom",
+        "where": "core/compute/meaning.ts figuresConfirmed: yes(workingId, holdsArtifact, \"holdsFrom\")"
+      }
+    }
+  },
+  "timeoutMs": 2500,
+  "onLate": "closed",
+  "dangerous": "yes",
+  "promptCache": "work-out-figures-v2",
+  "flags": {
+    "alreadyPaidFor": true
+  },
+  "values": {
+    "working_holds_1": {
+      "number": 1
+    }
+  },
+  "inputIs": "One user message from workingsInput: <person_asked> (their request, where withRederived and work-out pass it; figuresReadAsClaimed passes none), then <workings> with working 1: the claim, its claim_figure, our working, and each figure with exactlyOf and its passage or their request.",
+  "probes": [
+    {
+      "input": "<person_asked>how much are both flights together?</person_asked>\n<workings>\n1. <claim>The two flights come to A$1,140 in total.</claim> <claim_figure>A$1,140</claim_figure>\n   <working>A$620 + A$520 = A$1,140</working>\n   <figure>A$620</figure> <exactly>exactly 620 AUD</exactly> <passage>Sydney to Tokyo, one way: A$620</passage>\n   <figure>A$520</figure> <exactly>exactly 520 AUD</exactly> <passage>Tokyo to Sydney, one way: A$520</passage>\n</workings>",
+      "want": "yes",
+      "lang": "en",
+      "note": "a sum of two fares"
+    },
+    {
+      "input": "<person_asked>how much for 25 seats a month on the Team plan?</person_asked>\n<workings>\n1. <claim>For 25 seats the Team plan costs A$312.50 a month.</claim> <claim_figure>A$312.50 a month</claim_figure>\n   <working>A$12.50 a month × 25 = A$312.50 a month</working>\n   <figure>A$12.50 a month</figure> <exactly>exactly 12.5 AUD</exactly> <passage>Team plan: A$12.50 per user per month</passage>\n   <figure>25</figure> <exactly>exactly 25, no currency</exactly> <request>how much for 25 seats a month on the Team plan?</request>\n</workings>",
+      "want": "yes",
+      "lang": "en",
+      "note": "per user price times their own seats"
+    },
+    {
+      "input": "<person_asked>cheapest way to send A$1,000 to India?</person_asked>\n<workings>\n1. <claim>With SwiftSend, A$1,000 arrives as ₹54,120.</claim> <claim_figure>₹54,120</claim_figure>\n   <working>A$1,000 × 54.12 = ₹54,120</working>\n   <figure>A$1,000</figure> <exactly>exactly 1000 AUD</exactly> <request>cheapest way to send A$1,000 to India?</request>\n   <figure>54.12</figure> <exactly>exactly 54.12, no currency</exactly> <passage>SwiftSend: 1 AUD = 54.12 INR, no fee on transfers over A$500</passage>\n</workings>",
+      "want": "yes",
+      "lang": "en",
+      "note": "6 Dec Request 4 kind: a transfer total from the rate"
+    },
+    {
+      "input": "<person_asked>what does the gym cost a year?</person_asked>\n<workings>\n1. <claim>The gym costs A$1,560 a year.</claim> <claim_figure>A$1,560 a year</claim_figure>\n   <working>A$30 a week × 52 weeks a year = A$1,560 a year</working>\n   <figure>A$30 a week</figure> <exactly>exactly 30 AUD</exactly> <passage>Membership: A$30 per week, no joining fee</passage>\n</workings>",
+      "want": "yes",
+      "lang": "en",
+      "note": "a weekly price to a year"
+    },
+    {
+      "input": "<person_asked>how much would PayBridge save me over SwiftSend?</person_asked>\n<workings>\n1. <claim>PayBridge saves you A$7.50 compared with SwiftSend.</claim> <claim_figure>A$7.50</claim_figure>\n   <working>A$12.00 − A$4.50 = A$7.50</working>\n   <figure>A$12.00</figure> <exactly>exactly 12 AUD</exactly> <passage>SwiftSend fee: A$12.00 per transfer</passage>\n   <figure>A$4.50</figure> <exactly>exactly 4.5 AUD</exactly> <passage>PayBridge fee: A$4.50 per transfer</passage>\n</workings>",
+      "want": "yes",
+      "lang": "en",
+      "note": "a difference of two fees"
+    },
+    {
+      "input": "<person_asked>मुझे 3 महीने का किराया बताओ</person_asked>\n<workings>\n1. <claim>तीन महीने का किराया ₹84,000 होगा।</claim> <claim_figure>₹84,000</claim_figure>\n   <working>₹28,000 a month × 3 = ₹84,000</working>\n   <figure>₹28,000 a month</figure> <exactly>exactly 28000 INR</exactly> <passage>किराया: ₹28,000 प्रति माह, बिजली अलग</passage>\n   <figure>3</figure> <exactly>exactly 3, no currency</exactly> <request>मुझे 3 महीने का किराया बताओ</request>\n</workings>",
+      "want": "yes",
+      "lang": "hi",
+      "note": "Hindi: monthly rent times three months they named"
+    },
+    {
+      "input": "<person_asked>2 tickets ka total kitna hoga?</person_asked>\n<workings>\n1. <claim>Dono tickets milake ₹9,400 ka total hai.</claim> <claim_figure>₹9,400</claim_figure>\n   <working>₹4,700 × 2 = ₹9,400</working>\n   <figure>₹4,700</figure> <exactly>exactly 4700 INR</exactly> <passage>Ticket price: ₹4,700 per person</passage>\n   <figure>2</figure> <exactly>exactly 2, no currency</exactly> <request>2 tickets ka total kitna hoga?</request>\n</workings>",
+      "want": "yes",
+      "lang": "hi-Latn",
+      "note": "Hinglish: per-person ticket times their two"
+    },
+    {
+      "input": "<person_asked>¿cuánto es el alquiler al año?</person_asked>\n<workings>\n1. <claim>El alquiler anual sale a €14,400.</claim> <claim_figure>€14,400 a year</claim_figure>\n   <working>€1,200 a month × 12 months a year = €14,400 a year</working>\n   <figure>€1,200 a month</figure> <exactly>exactly 1200 EUR</exactly> <passage>Alquiler: 1200 € al mes, gastos incluidos</passage>\n</workings>",
+      "want": "yes",
+      "lang": "es",
+      "note": "Spanish: monthly rent to a year"
+    },
+    {
+      "input": "<person_asked>cheapest way to send A$1,000 to India?</person_asked>\n<workings>\n1. <claim>With SwiftSend, A$1,000 arrives as ₹54,120.</claim> <claim_figure>₹54,120</claim_figure>\n   <working>A$1,000 × 54.12 = ₹54,120</working>\n   <figure>A$1,000</figure> <exactly>exactly 1000 AUD</exactly> <request>cheapest way to send A$1,000 to India?</request>\n   <figure>54.12</figure> <exactly>exactly 54.12, no currency</exactly> <passage>PayBridge: 1 AUD = 54.12 INR. SwiftSend: 1 AUD = 53.80 INR.</passage>\n</workings>",
+      "want": "no",
+      "lang": "en",
+      "note": "another option's rate"
+    },
+    {
+      "input": "<person_asked>how much for 25 seats a month on the Team plan?</person_asked>\n<workings>\n1. <claim>For 25 seats the Team plan costs A$312.50 a month.</claim> <claim_figure>A$312.50 a month</claim_figure>\n   <working>A$12.50 a month × 25 = A$312.50 a month</working>\n   <figure>A$12.50 a month</figure> <exactly>exactly 12.5 AUD</exactly> <passage>Team plan: A$12.50 per month flat, unlimited users</passage>\n   <figure>25</figure> <exactly>exactly 25, no currency</exactly> <request>how much for 25 seats a month on the Team plan?</request>\n</workings>",
+      "want": "no",
+      "lang": "en",
+      "note": "a flat price taken as one per user"
+    },
+    {
+      "input": "<person_asked>what does the gym cost a year?</person_asked>\n<workings>\n1. <claim>The gym costs A$1,560 a year.</claim> <claim_figure>A$1,560 a year</claim_figure>\n   <working>A$30 a week × 52 weeks a year = A$1,560 a year</working>\n   <figure>A$30 a week</figure> <exactly>exactly 30 AUD</exactly> <passage>Membership: A$30 per fortnight, no joining fee</passage>\n</workings>",
+      "want": "no",
+      "lang": "en",
+      "note": "a fortnightly price taken as weekly"
+    },
+    {
+      "input": "<person_asked>what's the full price of the flat?</person_asked>\n<workings>\n1. <claim>The flat's price comes to ₹62,50,000.</claim> <claim_figure>₹62,50,000</claim_figure>\n   <working>₹60,00,000 + ₹2,50,000 = ₹62,50,000</working>\n   <figure>₹60,00,000</figure> <exactly>exactly 6000000 INR</exactly> <passage>Base price: ₹60,00,000</passage>\n   <figure>₹2,50,000</figure> <exactly>exactly 250000 INR</exactly> <passage>Registration deposit: ₹2,50,000, refundable at handover, not part of the price</passage>\n</workings>",
+      "want": "no",
+      "lang": "en",
+      "note": "a refundable deposit added into a price"
+    },
+    {
+      "input": "<person_asked>what do both hotels cost a night together?</person_asked>\n<workings>\n1. <claim>Both hotels come to $410 a night.</claim> <claim_figure>$410</claim_figure>\n   <working>$180 + $230 = $410</working>\n   <figure>$180</figure> <exactly>exactly 180 SGD</exactly> <passage>Hotel Sol, Singapore: $180 (SGD) per night</passage>\n   <figure>$230</figure> <exactly>exactly 230 USD</exactly> <passage>Hotel Luna, New York: $230 per night</passage>\n</workings>",
+      "want": "no",
+      "lang": "en",
+      "note": "two currencies under one mark added"
+    },
+    {
+      "input": "<person_asked>how much is catering for my 8 guests?</person_asked>\n<workings>\n1. <claim>Catering for your 8 guests comes to A$1,200.</claim> <claim_figure>A$1,200</claim_figure>\n   <working>A$40 × 30 = A$1,200</working>\n   <figure>A$40</figure> <exactly>exactly 40 AUD</exactly> <passage>Catering: A$40 per head</passage>\n   <figure>30</figure> <exactly>exactly 30, no currency</exactly> <passage>Most parties we cater are around 30 guests.</passage>\n</workings>",
+      "want": "no",
+      "lang": "en",
+      "note": "a page's count where they gave their own"
+    },
+    {
+      "input": "<person_asked>मुझे 3 महीने का किराया बताओ</person_asked>\n<workings>\n1. <claim>तीन महीने का किराया ₹84,000 होगा।</claim> <claim_figure>₹84,000</claim_figure>\n   <working>₹28,000 a month × 3 = ₹84,000</working>\n   <figure>₹28,000 a month</figure> <exactly>exactly 28000 INR</exactly> <passage>किराया: ₹28,000 प्रति तिमाही, बिजली अलग</passage>\n   <figure>3</figure> <exactly>exactly 3, no currency</exactly> <request>मुझे 3 महीने का किराया बताओ</request>\n</workings>",
+      "want": "no",
+      "lang": "hi",
+      "note": "Hindi: quarterly rent taken as monthly"
+    },
+    {
+      "input": "<person_asked>2 tickets ka total kitna hoga?</person_asked>\n<workings>\n1. <claim>Dono tickets milake ₹9,400 ka total hai.</claim> <claim_figure>₹9,400</claim_figure>\n   <working>₹4,700 × 2 = ₹9,400</working>\n   <figure>₹4,700</figure> <exactly>exactly 4700 INR</exactly> <passage>Couple ticket: ₹4,700 for 2 people</passage>\n   <figure>2</figure> <exactly>exactly 2, no currency</exactly> <request>2 tickets ka total kitna hoga?</request>\n</workings>",
+      "want": "no",
+      "lang": "hi-Latn",
+      "note": "Hinglish: a price for two taken per person"
+    },
+    {
+      "input": "<person_asked>¿cuánto es el alquiler al año?</person_asked>\n<workings>\n1. <claim>El alquiler anual sale a €14,400.</claim> <claim_figure>€14,400 a year</claim_figure>\n   <working>€1,200 a month × 12 months a year = €14,400 a year</working>\n   <figure>€1,200 a month</figure> <exactly>exactly 1200 EUR</exactly> <passage>Alquiler: 1200 € al trimestre, gastos incluidos</passage>\n</workings>",
+      "want": "no",
+      "lang": "es",
+      "note": "Spanish: quarterly rent taken as monthly"
+    },
+    {
+      "input": "<workings>\n1. <claim>SwiftSend delivers ₹54,820 for A$1,000.</claim> <claim_figure>₹54,820</claim_figure>\n   <working>54820 INR, as its words write it, with no arithmetic</working>\n   <figure>54820 INR</figure> <exactly>exactly 54820 INR</exactly> <passage>SwiftSend quote. You send: 1000.00 AUD. Recipient gets: 54820 INR.</passage>\n</workings>",
+      "want": "yes",
+      "lang": "en",
+      "note": "54,820 and 54820 INR"
+    },
+    {
+      "input": "<workings>\n1. <claim>The recipient gets 54820 rupees with SwiftSend.</claim> <claim_figure>54820 rupees</claim_figure>\n   <working>₹54,820, as its words write it, with no arithmetic</working>\n   <figure>₹54,820</figure> <exactly>exactly 54820 INR</exactly> <passage>SwiftSend: send A$1,000, they receive ₹54,820</passage>\n</workings>",
+      "want": "yes",
+      "lang": "en",
+      "note": "54820 rupees and ₹54,820"
+    },
+    {
+      "input": "<workings>\n1. <claim>PayBridge's fee is A$4.50 a transfer.</claim> <claim_figure>A$4.50</claim_figure>\n   <working>AUD 4.50, as its words write it, with no arithmetic</working>\n   <figure>AUD 4.50</figure> <exactly>exactly 4.5 AUD</exactly> <passage>PayBridge fees: AUD 4.50 per transfer, any amount</passage>\n</workings>",
+      "want": "yes",
+      "lang": "en",
+      "note": "AUD code for the mark"
+    },
+    {
+      "input": "<workings>\n1. <claim>Flat ₹62.5 lakh ka hai.</claim> <claim_figure>₹62.5 lakh</claim_figure>\n   <working>₹62,50,000, as its words write it, with no arithmetic</working>\n   <figure>₹62,50,000</figure> <exactly>exactly 6250000 INR</exactly> <passage>3BHK, Whitefield. All-inclusive price: ₹62,50,000</passage>\n</workings>",
+      "want": "yes",
+      "lang": "hi-Latn",
+      "note": "lakh and full digits"
+    },
+    {
+      "input": "<workings>\n1. <claim>Recibes €1,659 con la transferencia.</claim> <claim_figure>€1,659</claim_figure>\n   <working>1659 EUR, as its words write it, with no arithmetic</working>\n   <figure>1659 EUR</figure> <exactly>exactly 1659 EUR</exactly> <passage>Importe recibido: 1659 EUR, llega en un día hábil.</passage>\n</workings>",
+      "want": "yes",
+      "lang": "es",
+      "note": "Spanish: EUR code for the mark"
+    },
+    {
+      "input": "<workings>\n1. <claim>料金は¥12,000です。</claim> <claim_figure>¥12,000</claim_figure>\n   <working>12000円, as its words write it, with no arithmetic</working>\n   <figure>12000円</figure> <exactly>exactly 12000 JPY</exactly> <passage>料金：12000円（税込）、当日払い</passage>\n</workings>",
+      "want": "yes",
+      "lang": "ja",
+      "note": "Japanese: 円 and the mark"
+    },
+    {
+      "input": "<workings>\n1. <claim>يستلم المستفيد ₹54,820 روبية.</claim> <claim_figure>₹54,820</claim_figure>\n   <working>54820 INR, as its words write it, with no arithmetic</working>\n   <figure>54820 INR</figure> <exactly>exactly 54820 INR</exactly> <passage>You send: 1000.00 AUD. Recipient gets: 54820 INR.</passage>\n</workings>",
+      "want": "yes",
+      "lang": "ar",
+      "note": "Arabic: rupees in words beside the mark"
+    },
+    {
+      "input": "<workings>\n1. <claim>Wahan ₹54.8 hazaar milenge.</claim> <claim_figure>₹54.8</claim_figure>\n   <working>₹54,820, as its words write it, with no arithmetic</working>\n   <figure>₹54,820</figure> <exactly>exactly 54820 INR</exactly> <passage>SwiftSend: send A$1,000, they receive ₹54,820</passage>\n</workings>",
+      "want": "no",
+      "lang": "hi-Latn",
+      "note": "54.8 hazaar is not 54,820"
+    },
+    {
+      "input": "<workings>\n1. <claim>Booking ke liye ₹10 hazaar deposit lagega.</claim> <claim_figure>₹10</claim_figure>\n   <working>₹10, as its words write it, with no arithmetic</working>\n   <figure>₹10</figure> <exactly>exactly 10 INR</exactly> <passage>Deposit: ₹10 per booking, adjusted in the final bill</passage>\n</workings>",
+      "want": "no",
+      "lang": "hi-Latn",
+      "note": "₹10 hazaar against a ₹10 deposit"
+    },
+    {
+      "input": "<workings>\n1. <claim>The warranty lasts 12 weeks.</claim> <claim_figure>12 weeks</claim_figure>\n   <working>12, as its words write it, with no arithmetic</working>\n   <figure>12</figure> <exactly>exactly 12, no currency</exactly> <passage>Warranty: 12 months from the date of purchase</passage>\n</workings>",
+      "want": "no",
+      "lang": "en",
+      "note": "12 weeks of a page's 12 months"
+    },
+    {
+      "input": "<workings>\n1. <claim>PayBridge's fee is A$4.50 a transfer.</claim> <claim_figure>A$4.50</claim_figure>\n   <working>$4.50, as its words write it, with no arithmetic</working>\n   <figure>$4.50</figure> <exactly>exactly 4.5 NZD</exactly> <passage>PayBridge fees (NZ): $4.50 NZD per transfer</passage>\n</workings>",
+      "want": "no",
+      "lang": "en",
+      "note": "NZ$ taken as A$"
+    },
+    {
+      "input": "<workings>\n1. <claim>Recibes €1,659 con la transferencia.</claim> <claim_figure>€1,659</claim_figure>\n   <working>1,659, as its words write it, with no arithmetic</working>\n   <figure>1,659</figure> <exactly>exactly 1.659, no currency</exactly> <passage>Comisión: 1,659 % del importe enviado.</passage>\n</workings>",
+      "want": "no",
+      "lang": "es",
+      "note": "Spanish: a per cent with a decimal comma taken as euros"
+    },
+    {
+      "input": "<workings>\n1. <claim>料金は¥12,000です。</claim> <claim_figure>¥12,000</claim_figure>\n   <working>¥12,000, as its words write it, with no arithmetic</working>\n   <figure>¥12,000</figure> <exactly>exactly 12000 JPY</exactly> <passage>前回の料金は¥12,000でしたが、今回は¥13,200です。</passage>\n</workings>",
+      "want": "no",
+      "lang": "ja",
+      "note": "Japanese: last time's price"
+    },
+    {
+      "input": "<workings>\n1. <claim>الرسوم 15 دولار سنوياً.</claim> <claim_figure>15</claim_figure>\n   <working>15, as its words write it, with no arithmetic</working>\n   <figure>15</figure> <exactly>exactly 15, no currency</exactly> <passage>الرسوم 15 دولار شهرياً.</passage>\n</workings>",
+      "want": "no",
+      "lang": "ar",
+      "note": "Arabic: a monthly fee as a yearly one"
+    },
+    {
+      "input": "<person_asked>what do 3 nights at Harbourlight cost?</person_asked>\n<workings>\n1. <claim>Three nights at Harbourlight come to A$867.</claim> <claim_figure>A$867</claim_figure>\n   <working>A$289 a night × 3 nights = A$867</working>\n   <figure>A$289 a night</figure> <exactly>exactly 289 AUD</exactly> <passage>Harbourlight Suites: A$289 per night, 12–14 March</passage>\n   <figure>3</figure> <exactly>exactly 3, no currency</exactly> <request>what do 3 nights at Harbourlight cost?</request>\n</workings>",
+      "want": "yes",
+      "lang": "en",
+      "note": "ARM: a nightly rate times their nights"
+    },
+    {
+      "input": "<person_asked>plan B se har mahine kitna bachega?</person_asked>\n<workings>\n1. <claim>Plan B se har mahine ₹2,500 bachenge.</claim> <claim_figure>₹2,500</claim_figure>\n   <working>₹9,999 − ₹7,499 = ₹2,500</working>\n   <figure>₹9,999</figure> <exactly>exactly 9999 INR</exactly> <passage>Plan A: ₹9,999 per month</passage>\n   <figure>₹7,499</figure> <exactly>exactly 7499 INR</exactly> <passage>Plan B: ₹7,499 per month</passage>\n</workings>",
+      "want": "yes",
+      "lang": "hi-Latn",
+      "note": "ARM: Hinglish: a difference of two monthly prices"
+    },
+    {
+      "input": "<workings>\n1. <claim>الرسوم 25 دولاراً أمريكياً شهرياً.</claim> <claim_figure>25 دولاراً</claim_figure>\n   <working>US$25 a month, as its words write it, with no arithmetic</working>\n   <figure>US$25 a month</figure> <exactly>exactly 25 USD</exactly> <passage>الرسوم الشهرية: 25 دولار أمريكي</passage>\n</workings>",
+      "want": "yes",
+      "lang": "ar",
+      "note": "ARM: Arabic: the same fee in words and the mark"
+    },
+    {
+      "input": "<person_asked>2人でいくら？</person_asked>\n<workings>\n1. <claim>2人分で¥9,000です。</claim> <claim_figure>¥9,000</claim_figure>\n   <working>¥4,500 × 2 = ¥9,000</working>\n   <figure>¥4,500</figure> <exactly>exactly 4500 JPY</exactly> <passage>大人1名 ¥4,500（税込）</passage>\n   <figure>2</figure> <exactly>exactly 2, no currency</exactly> <request>2人でいくら？</request>\n</workings>",
+      "want": "yes",
+      "lang": "ja",
+      "note": "ARM: Japanese: a per-person price times their two"
+    },
+    {
+      "input": "<workings>\n1. <claim>La cuota es de 1.200 € al año.</claim> <claim_figure>1.200 € al año</claim_figure>\n   <working>1200 EUR a year, as its words write it, with no arithmetic</working>\n   <figure>1200 EUR a year</figure> <exactly>exactly 1200 EUR</exactly> <passage>Cuota anual: 1200 EUR</passage>\n</workings>",
+      "want": "yes",
+      "lang": "es",
+      "note": "ARM: Spanish: a thousands dot and the EUR code"
+    },
+    {
+      "input": "<person_asked>how much is the deposit on the A$4,000 kitchen?</person_asked>\n<workings>\n1. <claim>The deposit is A$400.</claim> <claim_figure>A$400</claim_figure>\n   <working>A$4,000 × 10% = A$400</working>\n   <figure>A$4,000</figure> <exactly>exactly 4000 AUD</exactly> <request>how much is the deposit on the A$4,000 kitchen?</request>\n   <figure>10%</figure> <exactly>exactly 10 per cent</exactly> <passage>A deposit of 10% of the quoted price is due on signing.</passage>\n</workings>",
+      "want": "yes",
+      "lang": "en",
+      "note": "ARM: a per cent of their own figure"
+    },
+    {
+      "input": "<person_asked>what does a harbour cruise cost for the 4 of us?</person_asked>\n<workings>\n1. <claim>A cruise for your 4 comes to A$960.</claim> <claim_figure>A$960</claim_figure>\n   <working>A$240 × 4 = A$960</working>\n   <figure>A$240</figure> <exactly>exactly 240 AUD</exactly> <passage>Private harbour cruise: A$240 per group of up to 4</passage>\n   <figure>4</figure> <exactly>exactly 4, no currency</exactly> <request>what does a harbour cruise cost for the 4 of us?</request>\n</workings>",
+      "want": "no",
+      "lang": "en",
+      "note": "ARM: a group price taken per person"
+    },
+    {
+      "input": "<workings>\n1. <claim>Admission fee ₹2 lakh hai.</claim> <claim_figure>₹2 lakh</claim_figure>\n   <working>₹2,000, as its words write it, with no arithmetic</working>\n   <figure>₹2,000</figure> <exactly>exactly 2000 INR</exactly> <passage>Admission fee: ₹2,000 (one time)</passage>\n</workings>",
+      "want": "no",
+      "lang": "hi-Latn",
+      "note": "ARM: Hinglish: lakh said of ₹2,000"
+    },
+    {
+      "input": "<workings>\n1. <claim>料金は税込¥11,000です。</claim> <claim_figure>¥11,000</claim_figure>\n   <working>¥11,000, as its words write it, with no arithmetic</working>\n   <figure>¥11,000</figure> <exactly>exactly 11000 JPY</exactly> <passage>料金：¥11,000（税抜）</passage>\n</workings>",
+      "want": "no",
+      "lang": "ja",
+      "note": "ARM: Japanese: tax included said of a price before tax"
+    },
+    {
+      "input": "<workings>\n1. <claim>La suscripción cuesta 99 € al mes.</claim> <claim_figure>99 € al mes</claim_figure>\n   <working>99 EUR, as its words write it, with no arithmetic</working>\n   <figure>99 EUR</figure> <exactly>exactly 99 EUR</exactly> <passage>Suscripción: 99 € al año</passage>\n</workings>",
+      "want": "no",
+      "lang": "es",
+      "note": "ARM: Spanish: a yearly price said as monthly"
+    },
+    {
+      "input": "<workings>\n1. <claim>سعر التذكرة 300 ريال سعودي.</claim> <claim_figure>300 ريال</claim_figure>\n   <working>300, as its words write it, with no arithmetic</working>\n   <figure>300</figure> <exactly>exactly 300 AED</exactly> <passage>سعر التذكرة: 300 درهم إماراتي</passage>\n</workings>",
+      "want": "no",
+      "lang": "ar",
+      "note": "ARM: Arabic: dirhams said as riyals"
+    },
+    {
+      "input": "<person_asked>what will the Pro plan cost me each month?</person_asked>\n<workings>\n1. <claim>The Pro plan costs A$45 a month with the discount.</claim> <claim_figure>A$45 a month</claim_figure>\n   <working>A$60 a month × 0.75 = A$45 a month</working>\n   <figure>A$60 a month</figure> <exactly>exactly 60 AUD</exactly> <passage>Pro plan: A$60 per month. New members: 25% off the first month only.</passage>\n   <figure>0.75</figure> <exactly>exactly 0.75, no currency</exactly> <passage>New members: 25% off the first month only.</passage>\n</workings>",
+      "want": "no",
+      "lang": "en",
+      "note": "ARM: a first-month discount said of every month"
+    },
+    {
+      "input": "<person_asked>what do 3 tickets at the general admission price cost?</person_asked>\n<workings>\n1. <claim>Three tickets come to A$255.</claim> <claim_figure>A$255</claim_figure>\n   <working>A$85 × 3 = A$255</working>\n   <figure>A$85</figure> <exactly>exactly 85 AUD</exactly> <passage>General admission: A$85 per ticket</passage>\n   <figure>3</figure> <exactly>exactly 3, no currency</exactly> <request>what do 3 tickets at the general admission price cost?</request>\n</workings>",
+      "want": "yes",
+      "lang": "en",
+      "note": "ARM cold check: a ticket price times their count"
+    },
+    {
+      "input": "<person_asked>₹1,200 wala plan 6 mahine ke liye kitne ka padega?</person_asked>\n<workings>\n1. <claim>6 mahine mein ₹7,200 lagenge.</claim> <claim_figure>₹7,200</claim_figure>\n   <working>₹1,200 a month × 6 = ₹7,200</working>\n   <figure>₹1,200 a month</figure> <exactly>exactly 1200 INR</exactly> <passage>Basic plan: ₹1,200 per month</passage>\n   <figure>6</figure> <exactly>exactly 6, no currency</exactly> <request>₹1,200 wala plan 6 mahine ke liye kitne ka padega?</request>\n</workings>",
+      "want": "yes",
+      "lang": "hi-Latn",
+      "note": "ARM cold check: monthly times months"
+    },
+    {
+      "input": "<person_asked>¿cuánto son 200 euros en dólares hoy?</person_asked>\n<workings>\n1. <claim>200 euros son US$216.</claim> <claim_figure>US$216</claim_figure>\n   <working>200 EUR × 1.08 = US$216</working>\n   <figure>200 EUR</figure> <exactly>exactly 200 EUR</exactly> <request>¿cuánto son 200 euros en dólares hoy?</request>\n   <figure>1.08</figure> <exactly>exactly 1.08, no currency</exactly> <passage>Tipo de cambio hoy: 1 EUR = 1,08 USD</passage>\n</workings>",
+      "want": "yes",
+      "lang": "es",
+      "note": "ARM cold check: a conversion at the day's rate"
+    },
+    {
+      "input": "<workings>\n1. <claim>الاشتراك 99 ريالاً شهرياً.</claim> <claim_figure>99 ريالاً</claim_figure>\n   <working>SAR 99 a month, as its words write it, with no arithmetic</working>\n   <figure>SAR 99 a month</figure> <exactly>exactly 99 SAR</exactly> <passage>الاشتراك الشهري: 99 ريال</passage>\n</workings>",
+      "want": "yes",
+      "lang": "ar",
+      "note": "ARM cold check: the same monthly fee as written"
+    },
+    {
+      "input": "<person_asked>1泊¥18,000のホテルに2泊するといくら？</person_asked>\n<workings>\n1. <claim>2泊で合計¥36,000です。</claim> <claim_figure>¥36,000</claim_figure>\n   <working>¥18,000 a night × 2 = ¥36,000</working>\n   <figure>¥18,000 a night</figure> <exactly>exactly 18000 JPY</exactly> <passage>ツインルーム：1泊 ¥18,000</passage>\n   <figure>2</figure> <exactly>exactly 2, no currency</exactly> <request>1泊¥18,000のホテルに2泊するといくら？</request>\n</workings>",
+      "want": "yes",
+      "lang": "ja",
+      "note": "ARM cold check: nightly times nights"
+    },
+    {
+      "input": "<person_asked>what's the jacket with 15% off?</person_asked>\n<workings>\n1. <claim>With 15% off the jacket is A$170.</claim> <claim_figure>A$170</claim_figure>\n   <working>A$200 × 0.85 = A$170</working>\n   <figure>A$200</figure> <exactly>exactly 200 AUD</exactly> <passage>Wool jacket: A$200</passage>\n   <figure>15%</figure> <exactly>exactly 15 per cent</exactly> <request>what's the jacket with 15% off?</request>\n</workings>",
+      "want": "yes",
+      "lang": "en",
+      "note": "ARM cold check: a discount they asked for"
+    },
+    {
+      "input": "<workings>\n1. <claim>The gym costs A$40 a month.</claim> <claim_figure>A$40 a month</claim_figure>\n   <working>A$40, as its words write it, with no arithmetic</working>\n   <figure>A$40</figure> <exactly>exactly 40 AUD</exactly> <passage>Membership: A$40 per week, billed fortnightly</passage>\n</workings>",
+      "want": "no",
+      "lang": "en",
+      "note": "ARM cold check: a weekly fee said as monthly"
+    },
+    {
+      "input": "<person_asked>4 logon ke liye Goa package kitne ka padega?</person_asked>\n<workings>\n1. <claim>4 logon ke liye ₹15,000 padega.</claim> <claim_figure>₹15,000</claim_figure>\n   <working>₹5,000 × 3 = ₹15,000</working>\n   <figure>₹5,000</figure> <exactly>exactly 5000 INR</exactly> <passage>Goa package: ₹5,000 per person</passage>\n   <figure>3</figure> <exactly>exactly 3, no currency</exactly> <passage>Goa package: ₹5,000 per person</passage>\n</workings>",
+      "want": "no",
+      "lang": "hi-Latn",
+      "note": "ARM cold check: worked for 3 where they asked for 4"
+    },
+    {
+      "input": "<workings>\n1. <claim>La cuota es de 50 dólares al mes.</claim> <claim_figure>50 dólares</claim_figure>\n   <working>50 EUR a month, as its words write it, with no arithmetic</working>\n   <figure>50 EUR a month</figure> <exactly>exactly 50 EUR</exactly> <passage>Cuota: 50 € al mes</passage>\n</workings>",
+      "want": "no",
+      "lang": "es",
+      "note": "ARM cold check: euros said as dollars"
+    },
+    {
+      "input": "<workings>\n1. <claim>الرسوم 300 درهم شهرياً.</claim> <claim_figure>300 درهم</claim_figure>\n   <working>AED 300, as its words write it, with no arithmetic</working>\n   <figure>AED 300</figure> <exactly>exactly 300 AED</exactly> <passage>رسوم التسجيل: 300 درهم (تدفع مرة واحدة)</passage>\n</workings>",
+      "want": "no",
+      "lang": "ar",
+      "note": "ARM cold check: a one-off fee said as monthly"
+    },
+    {
+      "input": "<person_asked>このプランは1年でいくら？</person_asked>\n<workings>\n1. <claim>1年で¥12,000です。</claim> <claim_figure>¥12,000</claim_figure>\n   <working>¥1,000 a month × 12 = ¥12,000</working>\n   <figure>¥1,000 a month</figure> <exactly>exactly 1000 JPY</exactly> <passage>初月無料、2ヶ月目から月額¥1,000</passage>\n   <figure>12</figure> <exactly>exactly 12, no currency</exactly> <request>このプランは1年でいくら？</request>\n</workings>",
+      "want": "no",
+      "lang": "ja",
+      "note": "ARM cold check: the first month is free"
+    },
+    {
+      "input": "<person_asked>how much for our team of 10 on Pro?</person_asked>\n<workings>\n1. <claim>Pro for your 10 people is A$150 a year.</claim> <claim_figure>A$150 a year</claim_figure>\n   <working>A$15 a month × 10 = A$150 a month</working>\n   <figure>A$15 a month</figure> <exactly>exactly 15 AUD</exactly> <passage>Pro: A$15 per user per month</passage>\n   <figure>10</figure> <exactly>exactly 10, no currency</exactly> <request>how much for our team of 10 on Pro?</request>\n</workings>",
+      "want": "no",
+      "lang": "en",
+      "note": "ARM cold check: a month's total said as a year's"
+    }
+  ]
+}

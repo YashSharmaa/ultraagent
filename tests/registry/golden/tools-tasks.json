@@ -1,0 +1,8 @@
+[
+  {
+    "id": "tool/finish-task",
+    "description": "Hand back what you found, each claim one checkable fact citing what backs it. This ends your work.",
+    "beforeSchemaSha256": "d5ceb2c291250bbeca76526f003f07784f0ba107c6c6c4519f6208ac0bd30f49",
+    "schemaSha256": "bb837c7f19e8ed336a19ce188a728e4c722d315aa977ecb7a5c2922e3dfcace2"
+  }
+]

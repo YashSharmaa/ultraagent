@@ -1,0 +1,39 @@
+{
+  "id": "jp-banking-act-edpsp",
+  "name": "Banking Act Article 2(17), electronic payment intermediate service providers",
+  "jurisdictions": ["JP"],
+  "subnational": [],
+  "type": "payments",
+  "status": "in_force",
+  "appliesWhen": "Reaches any service that uses a depositor's login to read accounts or pass payment instructions. A Japanese law firm note places credential-based scraping inside the definition, and says services that do not use APIs may be covered too.",
+  "applicabilityConfidence": "medium",
+  "effectiveDates": [],
+  "obligations": [
+    {
+      "id": "no-bank-login-without-registration",
+      "category": "registration",
+      "summary": "Passing payment instructions or fetching account data for a depositor as a business is a registered activity, and credential use is treated the same way as API use.",
+      "requirement": "Vault and browser refuse Japanese bank domains. Any bank read in Japan goes through a registered provider.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "domain-policy-table",
+      "blocksLive": true,
+      "source": "https://www.businesslawyers.jp/practices/876",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    }
+  ],
+  "retention": {
+    "minimum": null,
+    "maximum": null,
+    "notes": ""
+  },
+  "penalties": "Not read here.",
+  "notes": "Source is a 2018 law firm note. Counsel should confirm current FSA guidance and whether an agent falls in the definition."
+}

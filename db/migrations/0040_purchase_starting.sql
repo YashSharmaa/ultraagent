@@ -1,0 +1,2 @@
+ALTER TABLE "purchases" DROP CONSTRAINT "purchases_status_check";--> statement-breakpoint
+ALTER TABLE "purchases" ADD CONSTRAINT "purchases_status_check" CHECK ("purchases"."status" IN ('approved', 'starting', 'awaiting_wallet', 'handed_off', 'paid', 'booked', 'held', 'failed', 'denied', 'expired', 'cancelled', 'return_requested'));

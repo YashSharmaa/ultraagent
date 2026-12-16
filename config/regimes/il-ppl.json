@@ -1,0 +1,135 @@
+{
+  "id": "il-ppl",
+  "name": "Protection of Privacy Law 5741-1981 (Amendment 13), Data Security Regulations 2017, Transfer Regulations 2001",
+  "jurisdictions": ["IL"],
+  "subnational": [],
+  "type": "privacy",
+  "status": "in_force",
+  "appliesWhen": "No explicit scope clause. Per Chambers (2026-03-10), reach to foreign companies comes from case law and the Authority's interpretation: targeting the Israeli market such as a Hebrew interface or local marketing, holding significant sensitive data on Israelis, or processing in Israel. A Ministry of Justice draft on extraterritorial reach was mentioned in one search extract, with status unknown.",
+  "applicabilityConfidence": "medium",
+  "effectiveDates": [
+    {
+      "what": "Amendment 13 in force",
+      "date": "2025-08-14",
+      "source": "https://practiceguides.chambers.com/practice-guides/data-protection-privacy-2026/israel"
+    },
+    {
+      "what": "First published administrative fines (July 2026, day not stated)",
+      "date": "2026-07-01",
+      "source": "https://www.inplp.com/publications/israel-s-first-administrative-fines-under-amendment-13-a-new-enforcement-era-for-privacy-c"
+    }
+  ],
+  "obligations": [
+    {
+      "id": "transfer-regulation-2-basis",
+      "category": "cross_border",
+      "summary": "Transfers abroad are barred unless the destination is at least as protective, or a Regulation 2 basis applies, such as informed consent, Convention 108 or EU-adequate destinations, or contractual safeguards. No Authority approval needed.",
+      "requirement": "Contract with each vendor plus informed consent at onboarding. Record the basis.",
+      "deadline": null,
+      "kind": "document",
+      "suggestedControl": "transfer.register",
+      "blocksLive": true,
+      "source": "https://practiceguides.chambers.com/practice-guides/data-protection-privacy-2026/israel",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "notice-at-collection",
+      "category": "disclosure",
+      "summary": "Notice when collecting, including whether required, purpose and recipients. A karting company was fined for an incomplete online privacy notice.",
+      "requirement": "Hebrew and English notice from declarations.",
+      "deadline": null,
+      "kind": "document",
+      "suggestedControl": "trust.privacy_notice",
+      "blocksLive": true,
+      "source": "https://www.inplp.com/publications/israel-s-first-administrative-fines-under-amendment-13-a-new-enforcement-era-for-privacy-c",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "unmet"
+      }
+    },
+    {
+      "id": "dpo-if-monitoring-or-sensitive",
+      "category": "representative",
+      "summary": "A DPO is needed for systematic monitoring or large-scale processing of data of special sensitivity. Our agent likely fits (a reading).",
+      "requirement": "Appoint and register per Authority guidance. Most guidance is in Hebrew: use local counsel.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": true,
+      "source": "https://practiceguides.chambers.com/practice-guides/data-protection-privacy-2026/israel",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "security-regulations-and-incidents",
+      "category": "breach",
+      "summary": "Security Regulations set levels by database. Severe incidents must be reported under s11 and PPA guidance, with territorial and exception tests. A health fund was fined NIS 256,000 for late reporting.",
+      "requirement": "Classify the database. Incident entry for Israel with immediate reporting of severe incidents (timing from general knowledge, for counsel).",
+      "deadline": "Immediately for severe incidents (general knowledge)",
+      "kind": "automatable",
+      "suggestedControl": "incident.deadline_engine",
+      "blocksLive": true,
+      "source": "https://practiceguides.chambers.com/practice-guides/data-protection-privacy-2026/israel",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      },
+      "clocks": [
+        {
+          "to": "Privacy Protection Authority",
+          "amount": null,
+          "unit": null,
+          "words": "Immediately for severe incidents (general knowledge, for counsel)",
+          "from": "discovery"
+        }
+      ]
+    },
+    {
+      "id": "minimise-and-outsourcing",
+      "category": "retention",
+      "summary": "Amendment 13 adds fines for minimisation and retention breaches. A municipality was fined NIS 64,000 for not identifying a supplier as a holder and for weak outsourcing procedures.",
+      "requirement": "Schedule and purge. Vendor register names each holder, with contracts.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "vendor.declaration_register",
+      "blocksLive": true,
+      "source": "https://www.inplp.com/publications/israel-s-first-administrative-fines-under-amendment-13-a-new-enforcement-era-for-privacy-c",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "unmet"
+      }
+    }
+  ],
+  "retention": {
+    "minimum": null,
+    "maximum": null,
+    "notes": ""
+  },
+  "penalties": "Administrative fines reach millions of shekels, up to NIS 320,000 per cyber violation. Continuing violations add 1% per day, and repeats within two years double. Total capped at 5% of turnover. Opt-out failures NIS 15,000 per breach.",
+  "notes": "No AI statute. PPA AI guidance of 2025-04-28 is still draft, though the Authority treats its guidance as binding in practice. No general AI disclosure duty (DLA, 2026-07-08). Not on the rollout list, so default waitlist. Israel has EU adequacy (general knowledge)."
+}

@@ -1,0 +1,45 @@
+{
+  "id": "br-pl-2338",
+  "name": "Brazil AI Bill (PL 2338/2023, proposed)",
+  "jurisdictions": ["BR"],
+  "subnational": [],
+  "type": "ai",
+  "status": "proposed",
+  "appliesWhen": "Would apply to AI systems offered in Brazil if enacted. Senate approved it 2024-12-10, and it is in the Chamber of Deputies' Special Committee.",
+  "applicabilityConfidence": "low",
+  "effectiveDates": [
+    {
+      "what": "Senate approval",
+      "date": "2024-12-10",
+      "source": "https://intelligence.dlapiper.com/artificial-intelligence/?t=01-law&c=BR"
+    }
+  ],
+  "obligations": [
+    {
+      "id": "watch-pl-2338",
+      "category": "ai_transparency",
+      "summary": "Timing cannot be predicted, per DLA (2026-07-07).",
+      "requirement": "Track. No build now.",
+      "deadline": null,
+      "kind": "document",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "https://intelligence.dlapiper.com/artificial-intelligence/?t=01-law&c=BR",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "unmet"
+      }
+    }
+  ],
+  "retention": {
+    "minimum": null,
+    "maximum": null,
+    "notes": ""
+  },
+  "penalties": "None. Not law.",
+  "notes": ""
+}

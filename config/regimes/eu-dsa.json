@@ -1,0 +1,126 @@
+{
+  "id": "eu-dsa",
+  "name": "Digital Services Act, Regulation (EU) 2022/2065",
+  "jurisdictions": ["EU"],
+  "subnational": [],
+  "type": "sector",
+  "status": "in_force",
+  "appliesWhen": "Applies to intermediary services offered in the Union with a substantial connection: an establishment, a significant number of recipients, or targeting. The Commission says ChatGPT 'can engage with and respond to users' prompts and queries, including by searching the web' and is therefore 'a hybrid service that qualifies as an online search engine'. Our agent also searches the web, so treat it as an online search engine if we launch (a reading). Shared pages or files we host for users would add hosting duties. While held, there is no offer or substantial connection.",
+  "applicabilityConfidence": "medium",
+  "effectiveDates": [
+    {
+      "what": "Applies to all providers",
+      "date": "2024-02-17",
+      "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32022R2065"
+    },
+    {
+      "what": "ChatGPT designated a very large online search engine, with extra duties by January 2027",
+      "date": "2026-08-31",
+      "source": "https://ec.europa.eu/commission/presscorner/api/files/document/print/en/ip_26_1772/IP_26_1772_EN.pdf"
+    }
+  ],
+  "obligations": [
+    {
+      "id": "art11-12-contact-points",
+      "category": "registration",
+      "summary": "Name a single point of contact for authorities and one for users, and the user route must not rely only on automated tools.",
+      "requirement": "Publish both on the trust page. Add a human route from chat.",
+      "deadline": null,
+      "kind": "document",
+      "suggestedControl": "trust.contact_points",
+      "blocksLive": true,
+      "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32022R2065",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "art13-legal-representative",
+      "category": "representative",
+      "summary": "A provider with no EU establishment must designate a legal representative in a Member State in writing, notify the coordinator there and publish the details. The representative can be held liable.",
+      "requirement": "Sign a mandate. Check whether the GDPR Art 27 firm will take it, given the liability. Publish.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": true,
+      "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32022R2065",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "art14-terms",
+      "category": "disclosure",
+      "summary": "Terms must state any restrictions on use, including moderation policies and algorithmic decisions, and they must be applied diligently and proportionately.",
+      "requirement": "Terms list what the agent refuses and how a user can complain. Log refusals by tag.",
+      "deadline": null,
+      "kind": "document",
+      "suggestedControl": null,
+      "blocksLive": true,
+      "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32022R2065",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "art15-transparency-report",
+      "category": "record_keeping",
+      "summary": "Annual moderation report, unless a micro or small enterprise that is not very large.",
+      "requirement": "Record our size status. If above small, generate the report from telemetry tags.",
+      "deadline": "Annual",
+      "kind": "document",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32022R2065",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "unmet"
+      }
+    },
+    {
+      "id": "art16-notice-and-action",
+      "category": "content_safety",
+      "summary": "Hosting services need an electronic route for anyone to notify illegal content. This applies only if we host user-visible pages or files.",
+      "requirement": "Keep generated pages private by default. If sharing ships, add a notice form first.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "report.illegal_content_intake",
+      "blocksLive": false,
+      "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32022R2065",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    }
+  ],
+  "retention": {
+    "minimum": null,
+    "maximum": null,
+    "notes": ""
+  },
+  "penalties": "Art 52: up to 6% of worldwide turnover, set by Member States for smaller providers. Liability exemptions do not cover content the provider itself supplies, which is the hard point for generated output.",
+  "notes": "The 45M-user tier (Arts 33 to 43) is out of reach for us. Using ChatGPT or the OpenAI API does not pass on OpenAI's status. No case law yet, and the Commission decision text was not published when read. Section 3 duties for online platforms exempt micro and small enterprises and would apply only with user-to-user dissemination."
+}

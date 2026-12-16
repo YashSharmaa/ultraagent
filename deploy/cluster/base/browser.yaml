@@ -1,0 +1,164 @@
+# The browser service: every Chromium in the cell, so a browser one agent replica opened can be
+# driven from any other (decision BW15). Exactly one, as in compose.yaml, and a StatefulSet so a
+# second never starts while the first may still hold browsers (decision DK2). It is the one pod that
+# runs what the open web sends it, so it gets one key, BROWSER_POD_SECRET, and the way-out logins
+# by name, never the rest of the cell's keys (decision DK4).
+apiVersion: v1
+kind: Service
+metadata:
+  name: browser
+  namespace: agent
+  labels:
+    app.kubernetes.io/name: browser
+    app.kubernetes.io/part-of: agent
+    deploy-phase: base
+spec:
+  clusterIP: None
+  selector:
+    app.kubernetes.io/name: browser
+  ports:
+    - name: browser
+      port: 3200
+      targetPort: browser
+      protocol: TCP
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: browser
+  namespace: agent
+  labels:
+    app.kubernetes.io/name: browser
+    app.kubernetes.io/part-of: agent
+    deploy-phase: serve
+spec:
+  serviceName: browser
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: browser
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: browser
+        app.kubernetes.io/part-of: agent
+        egress-public: web
+    spec:
+      serviceAccountName: app
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      imagePullSecrets:
+        - name: registry-agent
+      # A process to reap what Chromium leaves behind, as compose's `init: true` does: with the
+      # namespace shared, the pod's own pause process is the first one and reaps orphans.
+      shareProcessNamespace: true
+      # On a stop it takes no new browser, ends live views as gone and closes each (compose's
+      # `stop_grace_period: 20s`).
+      terminationGracePeriodSeconds: 20
+      securityContext:
+        runAsNonRoot: true
+        # The image's `node` user. Chromium refuses its sandbox as root.
+        runAsUser: 1000
+        runAsGroup: 1000
+        fsGroup: 1000
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: browser
+          image: agent:local
+          command: ["/bin/sh", "-c"]
+          args:
+            - ulimit -c 0 && exec node_modules/.bin/tsx scripts/browser-service.ts
+          env:
+            - name: NODE_ENV
+              value: production
+            - name: BROWSER_SERVICE_PORT
+              value: "3200"
+            # The 16 GB plan (ST1, RH9): four browsers of 2,048 MB each, then a new one is refused
+            # as busy before the container meets its limit.
+            - name: NODE_OPTIONS
+              value: --max-old-space-size=5840 --max-semi-space-size=16
+            - name: BROWSER_MEMORY_CAP_MB
+              value: "2048"
+            - name: BROWSER_MAX_OPEN
+              value: "4"
+            - name: BROWSER_REAP_ORPHANS
+              value: "1"
+            - name: BROWSER_POD_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: agent-env
+                  key: BROWSER_POD_SECRET
+            - name: BROWSER_EGRESS_PROXY_LOGIN_IN
+              valueFrom:
+                secretKeyRef:
+                  name: agent-env
+                  key: BROWSER_EGRESS_PROXY_LOGIN_IN
+                  optional: true
+            - name: BROWSER_EGRESS_PROXY_LOGIN_AU
+              valueFrom:
+                secretKeyRef:
+                  name: agent-env
+                  key: BROWSER_EGRESS_PROXY_LOGIN_AU
+                  optional: true
+          ports:
+            - name: browser
+              containerPort: 3200
+              protocol: TCP
+          # Request: one real store page's browser (BR9's 2,048 MB) beside its own Node process; the
+          # beta gate's soak on Linux held 862 MB with three light pages open (HS15). Limit: the
+          # 16 GB plan's 8,352 MB, four store pages at once (BR9), the pool the soak's load asks
+          # for (HS14).
+          resources:
+            requests:
+              cpu: 500m
+              memory: 2Gi
+            limits:
+              cpu: 7200m
+              memory: 8352Mi
+          # Its own health route, with the secret every caller shows, read from the container's
+          # environment by name, as compose.yaml's health check asks it (decision HS10).
+          startupProbe:
+            exec:
+              command: &browser-health
+                - node
+                - -e
+                - "fetch('http://127.0.0.1:3200/internal/browser/health', { headers: { 'x-browser-pod-secret': process.env.BROWSER_POD_SECRET ?? '' } }).then((r) => process.exit(r.ok ? 0 : 1), () => process.exit(1))"
+            periodSeconds: 5
+            timeoutSeconds: 5
+            failureThreshold: 24
+          readinessProbe:
+            exec:
+              command: *browser-health
+            periodSeconds: 10
+            timeoutSeconds: 5
+            failureThreshold: 3
+          livenessProbe:
+            exec:
+              command: *browser-health
+            periodSeconds: 10
+            timeoutSeconds: 5
+            failureThreshold: 6
+          securityContext:
+            allowPrivilegeEscalation: false
+            # Chromium's sandbox chroots each renderer in a user namespace, which keeps this
+            # container's capability set: with none, it aborts at `sys_chroot` (VA10).
+            capabilities:
+              drop: [ALL]
+              add: [SYS_CHROOT]
+            # Making that namespace is `clone` or `unshare` with CLONE_NEWUSER, which the node's
+            # default profile allows only with CAP_SYS_ADMIN, as Docker Engine's does (HS11, RN11).
+            # compose.yaml's own profile, put on every node by `deploy/cluster/node` (HX204); the
+            # pod's other processes keep the default.
+            seccompProfile:
+              type: Localhost
+              localhostProfile: profiles/chromium.json
+          volumeMounts:
+            # A renderer needs more shared memory than a pod gets by default (`shm_size: 1gb`).
+            - name: shm
+              mountPath: /dev/shm
+      volumes:
+        - name: shm
+          emptyDir:
+            medium: Memory
+            sizeLimit: 1Gi

@@ -1,0 +1,10 @@
+# The runner's own services (Docker, containerd, the control service, the egress proxy, the
+# mirrors): kept first for memory, CPU and disk, so no machine can starve them (SR3, HX69).
+[Unit]
+Description=Runner host services, ahead of every machine
+Before=slices.target
+
+[Slice]
+MemoryMin=3G
+CPUWeight=1000
+IOWeight=1000

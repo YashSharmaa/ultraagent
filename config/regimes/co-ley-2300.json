@@ -1,0 +1,79 @@
+{
+  "id": "co-ley-2300",
+  "name": "Colombia Law 2300 of 2023, limits on commercial contact",
+  "jurisdictions": ["CO"],
+  "subnational": [],
+  "type": "marketing",
+  "status": "in_force",
+  "appliesWhen": "Article 5 applies the law's rules to commercial relations between suppliers and consumers for advertising by SMS, messaging apps or web, email and calls. Requested information and confirmations are excepted (Article 8).",
+  "applicabilityConfidence": "medium",
+  "effectiveDates": [],
+  "obligations": [
+    {
+      "id": "marketing-hours",
+      "category": "marketing",
+      "summary": "Advertising messages by SMS, apps, email or calls only Monday to Friday 7 a.m. to 7 p.m. and Saturday 8 a.m. to 3 p.m., not Sundays or holidays, unless the consumer asks otherwise in a separate instrument.",
+      "requirement": "Quiet hours for promotional messages in CO use this table. Promotional off until reviewed.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "quiet-hours",
+      "blocksLive": false,
+      "source": "http://www.secretariasenado.gov.co/senado/basedoc/ley_2300_2023.html",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "automated",
+        "control": "promo.off"
+      }
+    },
+    {
+      "id": "frequency-limit",
+      "category": "marketing",
+      "summary": "The law's first rule limits contact to one channel a week and one contact a day. Article 5 says it applies 'in the same terms' to advertising (a reading, not confirmed).",
+      "requirement": "Apply one promotional message a day, one channel a week, in CO.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "quiet-hours",
+      "blocksLive": false,
+      "source": "http://www.secretariasenado.gov.co/senado/basedoc/ley_2300_2023.html",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel",
+        "supportedBy": "proactive.initiate"
+      }
+    },
+    {
+      "id": "excluded-numbers",
+      "category": "marketing",
+      "summary": "A registry of excluded numbers applies. The consumer cannot be forced to accept messages as a condition, and needs an easy opt-out.",
+      "requirement": "Check before promotional messages. Counsel confirms how a foreign sender accesses it.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": "promo.written_optin_gate",
+      "blocksLive": false,
+      "source": "http://www.secretariasenado.gov.co/senado/basedoc/ley_2300_2023.html",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    }
+  ],
+  "retention": {
+    "minimum": null,
+    "maximum": null,
+    "notes": ""
+  },
+  "penalties": "SIC and Financial Superintendence under Law 1266 of 2008.",
+  "notes": "Help messages the user asked for are excepted by Article 8. Agent-initiated help that is not requested is a grey area for counsel."
+}

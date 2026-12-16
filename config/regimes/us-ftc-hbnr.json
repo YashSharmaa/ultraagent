@@ -1,0 +1,106 @@
+{
+  "id": "us-ftc-hbnr",
+  "name": "FTC Health Breach Notification Rule",
+  "jurisdictions": ["US"],
+  "subnational": [],
+  "type": "sector",
+  "status": "in_force",
+  "appliesWhen": "A vendor of personal health records outside HIPAA. A personal health record has the technical capacity to draw information from multiple sources and is managed for the individual. The FTC says a calendar API is enough for the second source, if health data comes from at least one source. A vendor's offering must relate more than tangentially to health. A general agent is not clearly one, but medication reminders, symptom tracking or health connectors move it closer (a reading).",
+  "applicabilityConfidence": "medium",
+  "effectiveDates": [
+    {
+      "what": "Amended Rule effective",
+      "date": "2024-07-29",
+      "source": "https://www.govinfo.gov/content/pkg/FR-2024-05-30/pdf/2024-10855.pdf"
+    }
+  ],
+  "obligations": [
+    {
+      "id": "health-breach-notice",
+      "category": "breach",
+      "summary": "Notify individuals without unreasonable delay and within 60 calendar days of discovery. Notify the FTC at the same time if 500 or more people are affected, otherwise annually within 60 days of year end. Notify media where required. The vendor carries the burden of proof.",
+      "requirement": "Incident engine adds this deadline for US incidents touching health-related data, and keeps proof of each notice.",
+      "deadline": "60 calendar days at most",
+      "kind": "automatable",
+      "suggestedControl": "incident.register",
+      "blocksLive": true,
+      "source": "https://www.law.cornell.edu/cfr/text/16/318.4",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      },
+      "clocks": [
+        {
+          "to": "Affected people",
+          "amount": 60,
+          "unit": "calendar_days",
+          "words": "Without unreasonable delay and within 60 calendar days of discovery, for health-related data",
+          "from": "discovery"
+        },
+        {
+          "to": "FTC",
+          "amount": 60,
+          "unit": "calendar_days",
+          "words": "At the same time if 500 or more people are affected, otherwise annually",
+          "from": "discovery"
+        },
+        {
+          "to": "Media, where required",
+          "amount": 60,
+          "unit": "calendar_days",
+          "words": "Where required, on the same clock",
+          "from": "discovery"
+        }
+      ]
+    },
+    {
+      "id": "unauthorized-disclosure-is-breach",
+      "category": "breach",
+      "summary": "A breach includes unauthorized disclosure, not just hacking, and unauthorized acquisition is presumed from unauthorized access. GoodRx paid a $1.5 million penalty over sharing health data with advertisers.",
+      "requirement": "No ad pixels or analytics on health-related flows. Telemetry holds no content. Vendors named in the notice and covered by contract. Sending a user's data to a vendor the notice does not name is a reportable event.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "telemetry.no-content",
+      "blocksLive": true,
+      "source": "https://www.govinfo.gov/content/pkg/FR-2024-05-30/pdf/2024-10855.pdf",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "health-positioning-decision",
+      "category": "sector",
+      "summary": "The Commission said general retailers are not vendors merely because purchases reveal health facts, but an app with an offering relating more than tangentially to health can be.",
+      "requirement": "Do not market health tracking or medication management until counsel has decided whether we accept vendor status. If we do, add the health notice content.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "https://www.govinfo.gov/content/pkg/FR-2024-05-30/pdf/2024-10855.pdf",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    }
+  ],
+  "retention": {
+    "minimum": null,
+    "maximum": null,
+    "notes": "No retention period. Keep notification proof, since the vendor has the burden of showing notice."
+  },
+  "penalties": "Up to $53,088 per violation (FTC figure, unchanged for 2026). GoodRx $1.5 million was the first action.",
+  "notes": "HIPAA-covered entities and business associates are excluded, to the extent they act as such. Two enforcement actions in 2023 per the FR preamble. No 2026 action was found in one search."
+}

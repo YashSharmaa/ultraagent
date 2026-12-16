@@ -1,0 +1,65 @@
+{
+  "id": "cn-pipl",
+  "name": "Personal Information Protection Law",
+  "jurisdictions": ["CN"],
+  "subnational": [],
+  "type": "privacy",
+  "status": "in_force",
+  "appliesWhen": "Reaches processing outside China of people in China where the purpose is to provide them products or services, or to analyse their behaviour (Art 3). We would be caught if we served them. We do not: market is __deny__.",
+  "applicabilityConfidence": "high",
+  "effectiveDates": [
+    {
+      "what": "Law in force",
+      "date": "2021-11-01",
+      "source": "https://www.cac.gov.cn/2021-08/20/c_1631050028355286.htm"
+    }
+  ],
+  "obligations": [
+    {
+      "id": "vendor-and-law-deny-gate",
+      "category": "cross_border",
+      "summary": "Art 39 needs separate consent naming the foreign recipient, Art 38 needs a security assessment, standard contract or certification, and Art 53 needs a local body or representative for foreign handlers. None of these exists for us, and OpenAI does not serve China.",
+      "requirement": "+86 and China evidence routes to __deny__ before any AI call. No capture beyond a hash.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "gate.deny_market",
+      "blocksLive": true,
+      "source": "https://www.cac.gov.cn/2021-08/20/c_1631050028355286.htm",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "automated",
+        "control": "gate.deny_market"
+      }
+    },
+    {
+      "id": "if-ever-served",
+      "category": "representative",
+      "summary": "If ever served: local entity or representative, separate consent, transfer mechanism or no transfer, breach notice on actual or possible leaks with reporting that DLA says can be as short as 4 hours, under-14 guardian consent (Art 31), automated decision fairness (Art 24).",
+      "requirement": "Would be a separate stack and legal entity.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "https://www.dlapiperdataprotection.com/index.html?t=law&c=CN",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    }
+  ],
+  "retention": {
+    "minimum": null,
+    "maximum": null,
+    "notes": ""
+  },
+  "penalties": "Art 66: up to RMB 50M or 5% of prior-year turnover for serious cases, suspension of business, and personal fines. Read in the Chinese text, which resolves DLA's truncated figure.",
+  "notes": "Statute read on CAC's site in Chinese."
+}

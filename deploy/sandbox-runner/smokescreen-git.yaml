@@ -1,0 +1,14 @@
+# The `git` preset's proxy (port 4750), at `internal`, for the founders only, while the project
+# holds nothing of theirs (HX15). Public GitHub, by name, over 443; Smokescreen resolves each name
+# once and dials the address it screened, so a rebinding answer reaches nothing. The hosts are
+# `presetHosts("git")` in `core/compute/egress.ts`, and a test holds them equal.
+version: v1
+services: []
+default:
+  name: git
+  project: workspace
+  action: enforce
+  allowed_domains:
+    - github.com
+    - codeload.github.com
+    - objects.githubusercontent.com

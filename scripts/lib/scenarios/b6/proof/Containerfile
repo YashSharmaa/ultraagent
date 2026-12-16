@@ -1,0 +1,15 @@
+# The HyperFrames proof run's image (the files-and-media round, B6; decision MMV4): the code
+# machine's own image (SANDBOX_BASE, B6's tag, never :arm64) plus the shared libraries the headless
+# shell links against that the image lacks. The `video` bundle itself is not in it: as the runner
+# mounts the models bundle, the proof mounts the bundle folder read-only at /opt/sandbox/bundles/video
+# (fetched by `fetch-bundle.sh`). Build it with `podman build --isolation chroot`, as build.sh does:
+# under gVisor a RUN step's files never reach the layer. Only for the proof; the real list goes to the integrator's row sheet.
+ARG SANDBOX_BASE=localhost/sandbox-image:media-b6
+FROM ${SANDBOX_BASE}
+USER root
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends libnss3 libnspr4 libgbm1 libatk1.0-0t64 libatk-bridge2.0-0t64 \
+      libcups2t64 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libasound2t64 libdbus-1-3 \
+      libatspi2.0-0t64 libx11-6 libxext6 libxcb1 libexpat1 libglib2.0-0t64 \
+ && rm -rf /var/lib/apt/lists/*
+USER 1000:1000

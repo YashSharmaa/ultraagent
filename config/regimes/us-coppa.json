@@ -1,0 +1,89 @@
+{
+  "id": "us-coppa",
+  "name": "Children's Online Privacy Protection Act and Rule",
+  "jurisdictions": ["US"],
+  "subnational": [],
+  "type": "child_safety",
+  "status": "in_force",
+  "appliesWhen": "Services directed to children under 13, or any service with actual knowledge it is collecting from a child under 13. An 18+ agent is not child-directed, so actual knowledge is the live trigger, such as a user saying they are 11. Data a parent shares about a child is not collected from the child (a reading).",
+  "applicabilityConfidence": "high",
+  "effectiveDates": [
+    {
+      "what": "Amended Rule took effect",
+      "date": "2025-06-23",
+      "source": "https://www.federalregister.gov/documents/2025/04/22/2025-05904/childrens-online-privacy-protection-rule"
+    },
+    {
+      "what": "Compliance date for most of the amended Rule",
+      "date": "2026-04-22",
+      "source": "https://www.federalregister.gov/documents/2025/04/22/2025-05904/childrens-online-privacy-protection-rule"
+    }
+  ],
+  "obligations": [
+    {
+      "id": "under-13-stop-and-delete",
+      "category": "age",
+      "summary": "On actual knowledge that a user is under 13, an operator needs verifiable parental consent or must stop and delete.",
+      "requirement": "A stated or strongly signalled age under 13 ends the session with one short line, deletes the account data, and writes an audit row without content.",
+      "deadline": "At once",
+      "kind": "automatable",
+      "suggestedControl": "age.gate_18_stop_on_signal",
+      "blocksLive": true,
+      "source": "https://www.ftc.gov/business-guidance/resources/complying-coppa-frequently-asked-questions",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel",
+        "supportedBy": "age.stop_on_signal"
+      }
+    },
+    {
+      "id": "neutral-age-screen",
+      "category": "age",
+      "summary": "The Rule does not require asking age. If you ask, ask neutrally without signalling which answer gets access.",
+      "requirement": "Onboarding asks date of birth or age in a neutral way. A failed answer cannot be retried by changing it in the same flow.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "neutral-age-gate",
+      "blocksLive": true,
+      "source": "https://www.ftc.gov/business-guidance/resources/complying-coppa-frequently-asked-questions",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "unmet"
+      }
+    },
+    {
+      "id": "age-check-data-limits",
+      "category": "age",
+      "summary": "FTC's 2026 policy statement says it will not bring COPPA action over collecting data solely to determine age, if used only for that, deleted promptly, shared only with vetted vendors and kept secure.",
+      "requirement": "Age-check data goes to the vendor only, is locked to that purpose, and is deleted after the result. Keep only the result and method, as New York's records rule also needs.",
+      "deadline": "Promptly after the check",
+      "kind": "automatable",
+      "suggestedControl": "age-data-purpose-lock",
+      "blocksLive": false,
+      "source": "https://www.ftc.gov/news-events/news/press-releases/2026/02/ftc-issues-coppa-policy-statement-incentivize-use-age-verification-technologies-protect-children",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    }
+  ],
+  "retention": {
+    "minimum": null,
+    "maximum": null,
+    "notes": "If children's data is ever collected, the amended Rule's retention limits apply. Not expected for an 18+ product."
+  },
+  "penalties": "Up to $53,088 per violation (FTC Act civil penalty figure, unchanged for 2026).",
+  "notes": "Compliance date confirmed. Written retention policy detail in the amended Rule was not read, since it does not apply to an 18+ service."
+}

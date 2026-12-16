@@ -1,0 +1,48 @@
+{
+  "wire": [
+    {
+      "to": "telegram",
+      "method": "POST",
+      "path": "/bot<token>/sendMessage",
+      "body": {
+        "chat_id": "<chat>",
+        "link_preview_options": {
+          "is_disabled": true
+        },
+        "text": "Good morning. Three things on today.\n9:30am Standup with the Pier 7 team (video)\n1:00pm Lease review with Marlow Pike, Tern Harbour Freight\n4:40pm Last ferry back from Saltmarsh Bay\nTwo replies are still owed: Asha Kerr about the forklift, and the depot about the parking code."
+      },
+      "files": []
+    }
+  ],
+  "messages": [
+    {
+      "direction": "out",
+      "status": "sent",
+      "idempotencyKey": "proactive:monitor:golden-brief:brief:2026-12-02",
+      "body": "Good morning. Three things on today.\n9:30am Standup with the Pier 7 team (video)\n1:00pm Lease review with Marlow Pike, Tern Harbour Freight\n4:40pm Last ferry back from Saltmarsh Bay\nTwo replies are still owed: Asha Kerr about the forklift, and the depot about the parking code.",
+      "cutAt": null,
+      "offer": null,
+      "attempt": null,
+      "providerMessageId": "<msg-1>",
+      "laterProviderMessageIds": null
+    }
+  ],
+  "offers": [],
+  "resultSets": [],
+  "made": [],
+  "reactions": [],
+  "ledger": [
+    {
+      "call": "require",
+      "type": "send.proactive",
+      "effectClass": "irreversible",
+      "reasonCode": "report",
+      "dedupeKey": "send.proactive:monitor:golden-brief:brief:2026-12-02"
+    }
+  ],
+  "asked": [],
+  "returned": {
+    "outcome": "sent"
+  },
+  "failures": []
+}

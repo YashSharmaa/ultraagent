@@ -1,0 +1,144 @@
+{
+  "wire": [
+    {
+      "to": "telegram",
+      "method": "POST",
+      "path": "/bot<token>/sendMessage",
+      "body": {
+        "chat_id": "<chat>",
+        "link_preview_options": {
+          "is_disabled": true
+        },
+        "text": "Three day passes near the harbour: Kiln House Desks is cheapest at $19, Bluegrid Commons opens at 7am for $24, and Harbour Loft includes lunch for $31.",
+        "reply_parameters": {
+          "message_id": "<asked>",
+          "allow_sending_without_reply": true
+        },
+        "reply_markup": {
+          "inline_keyboard": [
+            [
+              {
+                "text": "Day passes near the harbour",
+                "url": "https://example.com/files/<tok b64url43-1>"
+              }
+            ]
+          ]
+        }
+      },
+      "files": []
+    }
+  ],
+  "messages": [
+    {
+      "direction": "out",
+      "status": "sent",
+      "idempotencyKey": "proactive:result:<root>",
+      "body": "Three day passes near the harbour: Kiln House Desks is cheapest at $19, Bluegrid Commons opens at 7am for $24, and Harbour Loft includes lunch for $31.",
+      "cutAt": null,
+      "offer": null,
+      "attempt": {
+        "at": "2026-12-01T23:00:00.000Z",
+        "cut": {
+          "chars": 151,
+          "depth": true,
+          "bubbles": [
+            [
+              {
+                "to": 151,
+                "from": 0,
+                "kind": "body"
+              }
+            ]
+          ],
+          "carried": false
+        },
+        "lines": [
+          1
+        ],
+        "tries": 1,
+        "buttons": [
+          [
+            {
+              "kind": "url",
+              "label": "Day passes near the harbour",
+              "value": "https://example.com/files/<tok b64url43-1>",
+              "ownLink": true
+            }
+          ]
+        ],
+        "resends": 0
+      },
+      "providerMessageId": "<msg-1>",
+      "laterProviderMessageIds": null
+    }
+  ],
+  "offers": [],
+  "resultSets": [],
+  "made": [
+    {
+      "id": "<id-1>",
+      "kind": "page",
+      "name": "page.json",
+      "title": "Day passes near the harbour",
+      "mediaType": "application/vnd.agent-page+json",
+      "link": "/files/<tok b64url43-1>"
+    }
+  ],
+  "reactions": [
+    {
+      "to": "telegram",
+      "method": "POST",
+      "path": "/bot<token>/setMessageReaction",
+      "body": {
+        "chat_id": "<chat>",
+        "message_id": "<asked>",
+        "reaction": [
+          {
+            "type": "emoji",
+            "emoji": "👌"
+          }
+        ]
+      },
+      "files": []
+    }
+  ],
+  "ledger": [
+    {
+      "call": "require",
+      "type": "send.proactive",
+      "effectClass": "irreversible",
+      "reasonCode": "result",
+      "dedupeKey": "send.proactive:result:<root>"
+    }
+  ],
+  "asked": [
+    "complete system/fan-in-compose",
+    "decide question/fan-in.says-unavailable",
+    "decide question/work-out.working-holds",
+    "decide question/work-out.working-holds",
+    "decide question/work-out.working-holds",
+    "decide question/own-records.claim-stated",
+    "decide question/asked-rest.cut-part",
+    "decide question/answer.count-asked",
+    "decide question/answer.count-given"
+  ],
+  "secondLook": {
+    "notQueued": [
+      "second_look.skipped feature_off"
+    ]
+  },
+  "failures": [
+    {
+      "type": "page_picture",
+      "tag": "Error"
+    },
+    {
+      "type": "page_picture",
+      "tag": "Error"
+    },
+    {
+      "type": "page_picture",
+      "tag": "Error"
+    }
+  ]
+}

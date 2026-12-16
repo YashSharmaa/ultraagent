@@ -1,0 +1,40 @@
+{
+  "id": "in-it-act-s43-s66",
+  "name": "IT Act 2000 sections 43 and 66, access without permission",
+  "jurisdictions": ["IN"],
+  "subnational": [],
+  "type": "access",
+  "status": "in_force",
+  "appliesWhen": "Reaches our browser logging in to Indian services. Section 43 turns on the permission of the owner or person in charge of the computer, which reads as the site operator, not the account holder. Section 66 makes it an offence when done dishonestly or fraudulently. A reading, not confirmed.",
+  "applicabilityConfidence": "medium",
+  "effectiveDates": [],
+  "obligations": [
+    {
+      "id": "operator-permission-first",
+      "category": "sector",
+      "summary": "Accessing a computer without permission of its owner or person in charge attracts compensation, and criminal liability when dishonest or fraudulent.",
+      "requirement": "In IN, keep logged-in automation off unless the site allows it or has an official rail. Swiggy and Zepto's official routes are the pattern. Counsel signs any exception.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": "domain-policy-table",
+      "blocksLive": true,
+      "source": "https://www.indiacode.nic.in/bitstream/123456789/13116/1/it_act_2000_updated.pdf",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel",
+        "supportedBy": "account_automation.gate"
+      }
+    }
+  ],
+  "retention": {
+    "minimum": null,
+    "maximum": null,
+    "notes": ""
+  },
+  "penalties": "Compensation under s43. Up to 3 years or INR 5 lakh under s66 (read in the India Code consolidation).",
+  "notes": "No case on agents found."
+}

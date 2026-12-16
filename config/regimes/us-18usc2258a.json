@@ -1,0 +1,66 @@
+{
+  "id": "us-18usc2258a",
+  "name": "18 U.S.C. 2258A, reporting child sexual abuse material",
+  "jurisdictions": ["US"],
+  "subnational": [],
+  "type": "child_safety",
+  "status": "in_force",
+  "appliesWhen": "An electronic communication service or remote computing service provider that obtains actual knowledge of apparent child sexual abuse material on its service. The duty is to report, not to search. An upload a vendor's model refuses as such material is the likeliest way we would learn of it (legal review 2026-11-06).",
+  "applicabilityConfidence": "medium",
+  "effectiveDates": [
+    {
+      "what": "REPORT Act extended the preservation period after a report from 90 days to one year",
+      "date": "2024-05-07",
+      "source": "https://www.congress.gov/bill/118th-congress/senate-bill/474"
+    }
+  ],
+  "obligations": [
+    {
+      "id": "report-on-actual-knowledge",
+      "category": "content_safety",
+      "summary": "On actual knowledge of apparent child sexual abuse material, report it to NCMEC's CyberTipline as soon as reasonably possible.",
+      "requirement": "A vendor's refusal of an upload as such material opens an operator case at once, the file is never re-sent, described or shown to a model again, and a person reports it. Register with NCMEC before the first US user.",
+      "deadline": "As soon as reasonably possible",
+      "kind": "legal_action",
+      "suggestedControl": "csam.operator_case",
+      "blocksLive": true,
+      "source": "https://www.law.cornell.edu/uscode/text/18/2258A",
+      "retrieved": "2026-11-06",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel",
+        "note": "Not built: no operator case opens on a vendor's refusal yet, and nobody is registered with NCMEC. Disclosure wording says checked by our AI provider, not by us."
+      }
+    },
+    {
+      "id": "preserve-one-year-sealed",
+      "category": "record_keeping",
+      "summary": "Preserve what was reported for one year after the report, sealed, and keep it out of anything a deletion receipt or an export shows.",
+      "requirement": "A sealed one-year hold on the reported item, outside erasure and receipts, readable only through break-glass.",
+      "deadline": "One year from the report",
+      "kind": "automatable",
+      "suggestedControl": "csam.sealed_hold",
+      "blocksLive": true,
+      "source": "https://www.law.cornell.edu/uscode/text/18/2258A",
+      "retrieved": "2026-11-06",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel",
+        "note": "Not built. Legal holds exist (`pnpm ctl audit hold`), and a hold that leaves deletion receipts silent does not."
+      }
+    }
+  ],
+  "retention": {
+    "minimum": "One year after a report, for what was reported",
+    "maximum": null,
+    "notes": "Preservation is of the reported material and its context, sealed. Read from the statute's summary in the legal review, not a lawyer's reading."
+  },
+  "penalties": "Fines for a knowing and wilful failure to report, rising for a second failure (18 U.S.C. 2258A(e)).",
+  "notes": ""
+}

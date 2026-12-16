@@ -1,0 +1,195 @@
+{
+  "wire": [
+    {
+      "to": "telegram",
+      "method": "POST",
+      "path": "/bot<token>/sendPhoto",
+      "body": {
+        "chat_id": "<chat>",
+        "caption": "The Corvid Air 13 is $799 at Bramble Tech, and the Fernline 14 is $849 at Northstore.\r\n\r\nLaptops under $900\r\n1. Corvid Air 13\r\n2. Fernline 14\r\n✓ 2 of 2 checked on the stores' pages\r\n\r\nWant me to open Bramble Tech and take number 1 to the step before payment? Or say another number.",
+        "reply_markup": "{\"inline_keyboard\":[[{\"text\":\"Corvid Air 13\",\"url\":\"https://bramble.example/air13\"}],[{\"text\":\"Fernline 14\",\"url\":\"https://northstore.example/fern14\"}],[{\"text\":\"Take #1\",\"callback_data\":\"c:o:1\"}],[{\"text\":\"#2\",\"callback_data\":\"c:o:2\"}]]}",
+        "reply_parameters": "{\"message_id\":\"<asked>\",\"allow_sending_without_reply\":true}"
+      },
+      "files": [
+        {
+          "field": "photo",
+          "name": "options.png",
+          "type": "image/png",
+          "bytes": 28,
+          "sha256": "63223eb0aafbb2a44e654aa6e036fcaa65bae93e0ea73160ba1d4962071d4e81"
+        }
+      ]
+    }
+  ],
+  "messages": [
+    {
+      "direction": "out",
+      "status": "sent",
+      "idempotencyKey": "proactive:result:<root>",
+      "body": "The Corvid Air 13 is $799 at Bramble Tech, and the Fernline 14 is $849 at Northstore.\nWant me to open Bramble Tech and take number 1 to the step before payment? Or say another number.",
+      "cutAt": null,
+      "offer": null,
+      "attempt": {
+        "at": "2026-12-01T23:00:00.000Z",
+        "cut": {
+          "chars": 183,
+          "depth": false,
+          "bubbles": [
+            [
+              {
+                "to": 86,
+                "from": 0,
+                "kind": "body"
+              },
+              {
+                "to": 183,
+                "from": 85,
+                "kind": "body"
+              }
+            ]
+          ],
+          "carried": true
+        },
+        "lines": [
+          1,
+          1
+        ],
+        "tries": 1,
+        "buttons": [
+          [
+            {
+              "kind": "callback",
+              "label": "Take #1",
+              "value": "o:1"
+            }
+          ],
+          [
+            {
+              "kind": "callback",
+              "label": "#2",
+              "value": "o:2"
+            }
+          ]
+        ],
+        "resends": 0
+      },
+      "providerMessageId": "<msg-1>",
+      "laterProviderMessageIds": null
+    }
+  ],
+  "offers": [
+    {
+      "source": "card",
+      "action": "checkout",
+      "label": "Laptops under $900",
+      "line": "The Corvid Air 13 is $799 at Bramble Tech, and the Fernline 14 is $849 at Northstore.\nWant me to open Bramble Tech and take number 1 to the step before payment? Or say another number.",
+      "tool": null,
+      "slots": {
+        "cap": "$900"
+      },
+      "picks": [
+        {
+          "link": "https://bramble.example/air13",
+          "site": "Bramble Tech",
+          "price": "$799",
+          "title": "Corvid Air 13",
+          "number": 1
+        },
+        {
+          "link": "https://northstore.example/fern14",
+          "site": "Northstore",
+          "price": "$849",
+          "title": "Fernline 14",
+          "number": 2
+        }
+      ],
+      "pick": 1,
+      "messageKey": "proactive:result:<root>",
+      "state": "open",
+      "expiresAt": "2026-12-02T11:00:00.000Z"
+    }
+  ],
+  "resultSets": [
+    {
+      "action": "checkout",
+      "label": "Laptops under $900",
+      "picks": [
+        {
+          "link": "https://bramble.example/air13",
+          "site": "Bramble Tech",
+          "price": "$799",
+          "title": "Corvid Air 13",
+          "number": 1
+        },
+        {
+          "link": "https://northstore.example/fern14",
+          "site": "Northstore",
+          "price": "$849",
+          "title": "Fernline 14",
+          "number": 2
+        }
+      ],
+      "pick": 1,
+      "messageKey": "proactive:result:<root>",
+      "expiresAt": "2027-03-01T23:00:00.000Z"
+    }
+  ],
+  "made": [
+    {
+      "id": "<id-1>",
+      "kind": "image",
+      "name": "options.png",
+      "title": "Laptops under $900\n1. Corvid Air 13\nhttps://bramble.example/air13\n2. Fernline 14\nhttps://northstore.example/fern14",
+      "mediaType": "image/png",
+      "link": null
+    },
+    {
+      "id": "<id-2>",
+      "kind": "image",
+      "name": "photo.png",
+      "title": "Corvid Air 13",
+      "mediaType": "image/png",
+      "link": null
+    }
+  ],
+  "reactions": [
+    {
+      "to": "telegram",
+      "method": "POST",
+      "path": "/bot<token>/setMessageReaction",
+      "body": {
+        "chat_id": "<chat>",
+        "message_id": "<asked>",
+        "reaction": [
+          {
+            "type": "emoji",
+            "emoji": "👌"
+          }
+        ]
+      },
+      "files": []
+    }
+  ],
+  "ledger": [
+    {
+      "call": "require",
+      "type": "send.proactive",
+      "effectClass": "irreversible",
+      "reasonCode": "result",
+      "dedupeKey": "send.proactive:result:<root>"
+    }
+  ],
+  "asked": [
+    "complete system/fan-in-compose",
+    "decide question/fan-in.says-unavailable",
+    "decide question/own-records.claim-stated",
+    "decide question/answer.count-asked",
+    "decide question/answer.count-given"
+  ],
+  "secondLook": {
+    "notQueued": [
+      "second_look.skipped feature_off"
+    ]
+  },
+  "failures": []
+}

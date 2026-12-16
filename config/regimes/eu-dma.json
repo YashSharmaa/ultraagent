@@ -1,0 +1,25 @@
+{
+  "id": "eu-dma",
+  "name": "Digital Markets Act, Regulation (EU) 2022/1925",
+  "jurisdictions": ["EU"],
+  "subnational": [],
+  "type": "sector",
+  "status": "in_force",
+  "appliesWhen": "Binds designated gatekeepers, not us. It matters for what we can ask of them. WhatsApp and Messenger are designated, and iMessage is not, so the DMA gives no right of access to iMessage.",
+  "applicabilityConfidence": "high",
+  "effectiveDates": [
+    {
+      "what": "Commission review: no amendment needed, AI as a priority, assessing whether some AI services should be designated as virtual assistants",
+      "date": "2026-04-28",
+      "source": "https://digital-markets-act.ec.europa.eu/system/files/2026-04/DMA%20Review%20Report_COM_2026_178_1_EN.pdf"
+    }
+  ],
+  "obligations": [],
+  "retention": {
+    "minimum": null,
+    "maximum": null,
+    "notes": ""
+  },
+  "penalties": "Not applicable to us. Gatekeeper fines are up to 10% of worldwide turnover (general knowledge).",
+  "notes": "No obligations on us, so none are seeded. WhatsApp's Art 7 third-party chats need end-to-end encrypted interoperability and show no fit for an agent. The WhatsApp AI lane rests on competition orders, not the DMA. A second round of specification proceedings covers Android interoperability for AI services. Watch it: a future route, not a current right. Regulation text was not read (EUR-Lex refused). The Commission's gatekeeper list was read directly."
+}

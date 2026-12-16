@@ -1,0 +1,64 @@
+cat > /usr/local/sbin/ultra-reboot-guard <<'EOF'
+#!/bin/sh
+# The weekly reboot window's guard (HDK4). Exit 0 only when a reboot now cuts
+# nothing off. To move into deploy/au-host/server.sh `units`.
+no() { logger -t ultra-reboot "weekly window: no reboot this time: $1"; exit 1; }
+command -v fuser >/dev/null 2>&1 || no "fuser (psmisc) is missing, so dpkg cannot be checked"
+fuser /var/lib/dpkg/lock-frontend /var/lib/dpkg/lock >/dev/null 2>&1 && no "dpkg is running"
+[ -e /var/lib/ultra/hold ] && no "stop-app holds the stack"
+[ -e /var/lib/ultra/release.lock ] && no "a release is running"
+systemctl is-active -q ultra-backup.service apt-daily.service apt-daily-upgrade.service && no "a backup or an apt run is active"
+pgrep -f 'server[.]sh (image|release|restore|drill|backup|runner|sandbox-image|sandbox-record|code-proof|units|migrations|dump-out|anchor-import)' >/dev/null && no "a server.sh part is running"
+pgrep -f 'sandbox-image/build[.]sh' >/dev/null && no "the code machine image is building"
+pgrep -f 'docker-compose compose (build|run)|buildx (build|bake)' >/dev/null && no "a build or a one-off container is running"
+logger -t ultra-reboot "weekly window: rebooting for $(paste -sd ' ' /run/reboot-required.pkgs 2>/dev/null)"
+exit 0
+EOF
+chmod 0700 /usr/local/sbin/ultra-reboot-guard && cat > /etc/systemd/system/ultra-reboot.service <<'EOF'
+# The weekly maintenance reboot (HDK4): only when a package asked for one, after
+# the guard, with the stack stopped cleanly first (ultra-stack.service starts it at boot). The
+# kernel may be the provider's: this reboots the container alone. To move into server.sh `units`.
+[Unit]
+Description=Reboot for updated packages, only when one asked for it
+ConditionPathExists=/run/reboot-required
+ConditionPathExists=!/var/lib/ultra/hold
+ConditionPathExists=!/var/lib/ultra/release.lock
+
+[Service]
+Type=oneshot
+TimeoutStartSec=15min
+ExecStartPre=/usr/local/sbin/ultra-reboot-guard
+ExecStartPre=-/bin/sh -c 'cd /opt/agent && COMPOSE_FILE=compose.yaml:deploy/au-host/compose.tunnel.yaml docker compose stop -t 60'
+ExecStart=/usr/bin/systemctl reboot
+EOF
+cat > /etc/systemd/system/ultra-reboot.timer <<'EOF'
+[Unit]
+Description=The weekly maintenance window: Sunday 03:30 India time (Saturday 22:00 UTC)
+
+[Timer]
+OnCalendar=Sat *-*-* 22:00:00 UTC
+Persistent=false
+AccuracySec=1min
+
+[Install]
+WantedBy=timers.target
+EOF
+cat > /etc/systemd/system/ultra-stack.service <<'EOF'
+# The stack at boot, in compose's order (postgres healthy, migrate, then the rest). It is needed
+# after the window's clean stop, which unless-stopped does not undo; harmless after any other boot.
+[Unit]
+Description=The stack, started in compose's order at boot
+Wants=network-online.target docker.service
+After=network-online.target containerd.service docker.service oi-compute-docker.service
+ConditionPathExists=!/var/lib/ultra/hold
+ConditionPathExists=!/var/lib/ultra/release.lock
+
+[Service]
+Type=oneshot
+TimeoutStartSec=15min
+ExecStart=/bin/sh -c 'cd /opt/agent && COMPOSE_FILE=compose.yaml:deploy/au-host/compose.tunnel.yaml docker compose up -d --no-build'
+
+[Install]
+WantedBy=multi-user.target
+EOF
+systemd-analyze verify /etc/systemd/system/ultra-reboot.service /etc/systemd/system/ultra-reboot.timer /etc/systemd/system/ultra-stack.service && systemctl daemon-reload && systemctl enable ultra-stack.service && systemctl enable --now ultra-reboot.timer && systemctl list-timers ultra-reboot.timer --no-pager && systemd-analyze calendar 'Sat *-*-* 22:00:00 UTC' --iterations=2

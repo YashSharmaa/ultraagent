@@ -1,0 +1,50 @@
+# ultra-host: the droplet stand-in for the hosting rehearsal (B1-STACK; decisions HS1 and HS2).
+# `scripts/local-host.sh up` makes it from this file and starts the whole stack in it.
+#
+# A Lima VM, not a Podman machine: Podman runs one machine at a time on a Mac ("only one VM can be
+# active at a time", Podman 6.1.4), and a local `ultra-runner` may stay up for code jobs.
+# Lima (Apache-2.0, from Homebrew) is only run, never shipped.
+#
+# The droplet it stands in for: Ubuntu 24.04 LTS, 4 vCPU, 8 GB and 80 GB,
+# with Ubuntu's own Docker packages, as the droplet's first boot installs them (HX201;
+# `deploy/local-host/provision.sh`). It shares nothing with the host machine: no folder, no SSH
+# agent, no proxy setting, and no way to the host's own loopback services (a bot running there and
+# its database, the compute service on 3300). Files go in and out by `limactl copy` alone. Only the
+# guest's 443 comes back, to the host's 127.0.0.1:63143, for a person to look.
+minimumLimaVersion: 2.0.0
+vmType: vz
+images:
+  - location: https://cloud-images.ubuntu.com/releases/noble/release-20261017/ubuntu-24.04-server-cloudimg-arm64.img
+    arch: aarch64
+    digest: sha256:50e24e1fb79e89116e939d90aa7738f7af48c442fa1bc2510131e0b39c50348e
+  - location: https://cloud-images.ubuntu.com/releases/noble/release-20261017/ubuntu-24.04-server-cloudimg-amd64.img
+    arch: x86_64
+    digest: sha256:04e8f2461a16a44e78a370284471f29616cdd9baf1893df25807b71f985b6c94
+cpus: 4
+memory: 8GiB
+disk: 80GiB
+mounts: []
+containerd:
+  system: false
+  user: false
+ssh:
+  forwardAgent: false
+  forwardX11: false
+propagateProxyEnv: false
+networkOpts:
+  hostLoopback: false
+portForwards:
+  - guestPort: 443
+    guestIP: 0.0.0.0
+    guestIPMustBeZero: false
+    hostIP: 127.0.0.1
+    hostPort: 63143
+  - guestIP: 0.0.0.0
+    guestIPMustBeZero: false
+    guestPortRange: [1, 65535]
+    proto: any
+    ignore: true
+  - guestIP: 127.0.0.1
+    guestPortRange: [1, 65535]
+    proto: any
+    ignore: true

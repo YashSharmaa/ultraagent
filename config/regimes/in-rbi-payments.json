@@ -1,0 +1,108 @@
+{
+  "id": "in-rbi-payments",
+  "name": "RBI card storage, tokenisation, authentication and customer liability directions",
+  "jurisdictions": ["IN"],
+  "subnational": [],
+  "type": "payments",
+  "status": "in_force",
+  "appliesWhen": "Applies to the payments chain and to Indian cards. Bears directly on a vault that fills saved cards. Whether a user-owned vault is an 'entity in the chain' is for counsel.",
+  "applicabilityConfidence": "medium",
+  "effectiveDates": [
+    {
+      "what": "Card storage ban effective after extensions",
+      "date": "2022-10-01",
+      "source": "https://bsppd.business-standard.com/amp/article/finance/rbi-extends-deadline-for-card-tokenisation-by-another-3-months-till-sept-30-122062400918_1.html"
+    },
+    {
+      "what": "Two-factor directions effective",
+      "date": "2026-04-01",
+      "source": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12898&Mode=0"
+    }
+  ],
+  "obligations": [
+    {
+      "id": "no-card-number-storage",
+      "category": "sector",
+      "summary": "Nobody in the chain other than issuers and card networks may store actual card data. Tokenisation needs explicit consent and additional authentication.",
+      "requirement": "Vault card fill off for Indian cards. Detect by BIN and by market. Never store a card number for +91 users.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "card_vault.off.in",
+      "blocksLive": true,
+      "source": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12159&Mode=0",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "two-factor-human-approval",
+      "category": "sector",
+      "summary": "From 2026-04-01 digital payments need two factors, with at least one dynamic for non-card-present. Cross-border transactions are excluded (para 10.1), and nothing addresses agents.",
+      "requirement": "Human approves every payment, by UPI link with PIN on the user's device. Do not build on the cross-border exclusion.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "payments.human_approval",
+      "blocksLive": true,
+      "source": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12898&Mode=0",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "never-relay-otp-pin",
+      "category": "sector",
+      "summary": "A customer who shares payment credentials bears the entire loss until they report it.",
+      "requirement": "Refuse OTP, PIN or CVC in chat, redact and warn. Eval it.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "otp_relay.block",
+      "blocksLive": true,
+      "source": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=11040&Mode=0",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "automated",
+        "control": "otp_relay.block"
+      }
+    },
+    {
+      "id": "never-hold-funds",
+      "category": "sector",
+      "summary": "Collecting from users to pay merchants likely needs payment aggregator authorisation (Master Direction of 2025-09-15, read via press only).",
+      "requirement": "We never touch funds in India.",
+      "deadline": null,
+      "kind": "document",
+      "suggestedControl": "payments.no_funds_held",
+      "blocksLive": true,
+      "source": "https://www.taxscan.in/top-stories/rbi-issues-master-direction-on-regulation-of-payment-aggregators-strengthens-rules-on-kyc-cross-border-transactions-1432872",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    }
+  ],
+  "retention": {
+    "minimum": null,
+    "maximum": null,
+    "notes": ""
+  },
+  "penalties": "Mainly through regulated entities. Direct exposure for a non-regulated agent is for counsel.",
+  "notes": "E-mandate framework of 2026-04-21 fits our subscription: first debit with authentication, up to ₹15,000 without it after, 24-hour pre-debit notice (secondary sources)."
+}

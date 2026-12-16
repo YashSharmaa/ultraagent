@@ -1,0 +1,1 @@
+ALTER TABLE "conversation_messages" ADD COLUMN "later_provider_message_ids" text[];

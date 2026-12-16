@@ -1,0 +1,98 @@
+{
+  "id": "au-spam-act",
+  "name": "Spam Act 2003 and ACMA rules",
+  "jurisdictions": ["AU"],
+  "subnational": [],
+  "type": "marketing",
+  "status": "in_force",
+  "appliesWhen": "Covers commercial electronic messages to email, instant messaging and phone accounts with an Australian link, including a recipient physically present in Australia when accessing the message (ss5 to 7), so overseas senders are caught. Commercial if one of the purposes is to offer or promote. A reminder the user asked for is not commercial (a reading).",
+  "applicabilityConfidence": "high",
+  "effectiveDates": [],
+  "obligations": [
+    {
+      "id": "consent-before-commercial",
+      "category": "marketing",
+      "summary": "Have express or inferred consent before any commercial message. The sender must prove consent. ACMA: 'You cannot send an electronic message to ask for consent, because this is a marketing message.'",
+      "requirement": "Promotional off by default with a written opt-in in the consent ledger. Remove any outbound or decline text in AU that offers future marketing unless counsel clears it.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "promo.written_optin",
+      "blocksLive": true,
+      "source": "https://www.acma.gov.au/avoid-sending-spam",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "sender-identity",
+      "category": "marketing",
+      "summary": "Identify the sender accurately, including legal name, with contact details valid for at least 30 days.",
+      "requirement": "Commercial message template carries legal entity name and contact.",
+      "deadline": "Valid 30 days",
+      "kind": "automatable",
+      "suggestedControl": "promo.sender_id",
+      "blocksLive": true,
+      "source": "https://www.acma.gov.au/avoid-sending-spam",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "automated",
+        "control": "spam.no_commercial_messages"
+      }
+    },
+    {
+      "id": "unsubscribe",
+      "category": "marketing",
+      "summary": "Every commercial message has a clear unsubscribe that works for at least 30 days, is free, needs no login or extra data, and is honoured within 5 working days.",
+      "requirement": "STOP and natural-language opt-outs act at once, across channels.",
+      "deadline": "5 working days",
+      "kind": "automatable",
+      "suggestedControl": "optout.natural_language",
+      "blocksLive": true,
+      "source": "https://www.acma.gov.au/avoid-sending-spam",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "automated",
+        "control": "spam.no_commercial_messages"
+      }
+    },
+    {
+      "id": "no-harvested-lists",
+      "category": "marketing",
+      "summary": "No address-harvesting software or lists made with it.",
+      "requirement": "No bought lists. Agent cannot harvest contacts for our own marketing.",
+      "deadline": null,
+      "kind": "document",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "https://www.acma.gov.au/avoid-sending-spam",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "unmet"
+      }
+    }
+  ],
+  "retention": {
+    "minimum": null,
+    "maximum": null,
+    "notes": ""
+  },
+  "penalties": "Formal warnings, enforceable undertakings, infringement notices and court penalties. Latitude Finance was reported at A$3.96M (search result title only). Statutory amounts not re-read.",
+  "notes": "Federal Register shows C2016C00614 (2016-03-10) as the latest compilation on a 2026-10-11 snapshot, so it is current. ACMA page read through a 2026-07-09 archive copy, last updated 2024-11-29."
+}

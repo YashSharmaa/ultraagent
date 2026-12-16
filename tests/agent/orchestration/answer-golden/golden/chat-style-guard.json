@@ -1,0 +1,55 @@
+{
+  "wire": [
+    {
+      "to": "telegram",
+      "method": "POST",
+      "path": "/bot<token>/sendMessage",
+      "body": {
+        "chat_id": "<chat>",
+        "link_preview_options": {
+          "is_disabled": true
+        },
+        "text": "The depot's parking code is 4471, it changes on the first of each month, so check the gate notice after Monday.",
+        "reply_parameters": {
+          "message_id": "<asked>",
+          "allow_sending_without_reply": true
+        }
+      },
+      "files": []
+    }
+  ],
+  "messages": [
+    {
+      "direction": "in",
+      "status": "received",
+      "idempotencyKey": null,
+      "body": "can you remind me what the parking code at the depot is",
+      "cutAt": null,
+      "offer": null,
+      "attempt": null,
+      "providerMessageId": "<asked>",
+      "laterProviderMessageIds": null
+    },
+    {
+      "direction": "out",
+      "status": "sent",
+      "idempotencyKey": "<turn>:reply:p",
+      "body": "The depot's parking code is 4471 — it changes on the first of each month, so check the gate notice after Monday.",
+      "cutAt": null,
+      "offer": null,
+      "attempt": null,
+      "providerMessageId": "<msg-1>",
+      "laterProviderMessageIds": null
+    }
+  ],
+  "offers": [],
+  "resultSets": [],
+  "made": [],
+  "reactions": [],
+  "ledger": [],
+  "asked": [],
+  "turn": {
+    "first_bubbles": "1"
+  },
+  "failures": []
+}

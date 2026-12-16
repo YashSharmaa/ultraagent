@@ -1,0 +1,154 @@
+{
+  "wire": [
+    {
+      "to": "telegram",
+      "method": "POST",
+      "path": "/bot<token>/sendMessage",
+      "body": {
+        "chat_id": "<chat>",
+        "link_preview_options": {
+          "is_disabled": true
+        },
+        "text": "My pick: Kiln House Desks. Cheapest at $19 a day.\n\nBluegrid Commons sells a day pass for $24 and opens at 7am.\n\nKiln House Desks sells a day pass for $19 and has no phone booths.\n\nHarbour Loft sells a day pass for $31 and includes lunch.\n\nSources: https://bluegrid.example/day-pass https://kilnhouse.example/passes https://harbourloft.example/day",
+        "reply_parameters": {
+          "message_id": "<asked>",
+          "allow_sending_without_reply": true
+        },
+        "reply_markup": {
+          "inline_keyboard": [
+            [
+              {
+                "text": "Day passes near the harbour",
+                "url": "https://example.com/files/<tok b64url43-1>"
+              }
+            ]
+          ]
+        }
+      },
+      "files": []
+    }
+  ],
+  "messages": [
+    {
+      "direction": "out",
+      "status": "sent",
+      "idempotencyKey": "proactive:result:<root>",
+      "body": "My pick: Kiln House Desks. Cheapest at $19 a day.\nBluegrid Commons sells a day pass for $24 and opens at 7am.\nKiln House Desks sells a day pass for $19 and has no phone booths.\nHarbour Loft sells a day pass for $31 and includes lunch.\nSources: https://bluegrid.example/day-pass https://kilnhouse.example/passes https://harbourloft.example/day",
+      "cutAt": null,
+      "offer": null,
+      "attempt": {
+        "at": "2026-12-01T23:00:00.000Z",
+        "cut": {
+          "full": true,
+          "chars": 342,
+          "depth": true,
+          "bubbles": [
+            [
+              {
+                "to": 50,
+                "from": 0,
+                "kind": "body"
+              },
+              {
+                "to": 110,
+                "from": 49,
+                "kind": "body"
+              },
+              {
+                "to": 177,
+                "from": 109,
+                "kind": "body"
+              },
+              {
+                "to": 235,
+                "from": 176,
+                "kind": "body"
+              },
+              {
+                "to": 342,
+                "from": 234,
+                "kind": "body"
+              }
+            ]
+          ],
+          "carried": false
+        },
+        "tries": 1,
+        "buttons": [
+          [
+            {
+              "kind": "url",
+              "label": "Day passes near the harbour",
+              "value": "https://example.com/files/<tok b64url43-1>",
+              "ownLink": true
+            }
+          ]
+        ],
+        "resends": 0
+      },
+      "providerMessageId": "<msg-1>",
+      "laterProviderMessageIds": null
+    }
+  ],
+  "offers": [],
+  "resultSets": [],
+  "made": [
+    {
+      "id": "<id-1>",
+      "kind": "page",
+      "name": "page.json",
+      "title": "Day passes near the harbour",
+      "mediaType": "application/vnd.agent-page+json",
+      "link": "/files/<tok b64url43-1>"
+    }
+  ],
+  "reactions": [
+    {
+      "to": "telegram",
+      "method": "POST",
+      "path": "/bot<token>/setMessageReaction",
+      "body": {
+        "chat_id": "<chat>",
+        "message_id": "<asked>",
+        "reaction": [
+          {
+            "type": "emoji",
+            "emoji": "👌"
+          }
+        ]
+      },
+      "files": []
+    }
+  ],
+  "ledger": [
+    {
+      "call": "require",
+      "type": "send.proactive",
+      "effectClass": "irreversible",
+      "reasonCode": "result",
+      "dedupeKey": "send.proactive:result:<root>"
+    }
+  ],
+  "asked": [
+    "complete system/fan-in-compose.full-opener"
+  ],
+  "secondLook": {
+    "notQueued": [
+      "second_look.skipped feature_off"
+    ]
+  },
+  "failures": [
+    {
+      "type": "page_picture",
+      "tag": "Error"
+    },
+    {
+      "type": "page_picture",
+      "tag": "Error"
+    },
+    {
+      "type": "page_picture",
+      "tag": "Error"
+    }
+  ]
+}

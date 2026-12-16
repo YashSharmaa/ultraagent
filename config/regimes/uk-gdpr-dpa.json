@@ -1,0 +1,313 @@
+{
+  "id": "uk-gdpr-dpa",
+  "name": "UK GDPR and Data Protection Act 2018, as amended by the Data (Use and Access) Act 2025",
+  "jurisdictions": ["GB"],
+  "subnational": [],
+  "type": "privacy",
+  "status": "in_force",
+  "appliesWhen": "UK GDPR Art 3(2) has the same offering and monitoring limbs as the EU text, for people in the UK and controllers not established there. Art 27 still requires a UK representative. While held, the same controls apply as for the EU. On launch we are controller and all of this applies.",
+  "applicabilityConfidence": "high",
+  "effectiveDates": [
+    {
+      "what": "DUAA Royal Assent",
+      "date": "2025-06-19",
+      "source": "https://privacymatters.dlapiper.com/2026/02/uk-commencement-of-the-data-protection-provisions-in-the-data-use-and-access-act/"
+    },
+    {
+      "what": "Main data protection provisions in force (SI 2026/82)",
+      "date": "2026-02-05",
+      "source": "https://www.legislation.gov.uk/uksi/2026/82/regulation/2/made"
+    },
+    {
+      "what": "Controller complaints duty (DPA 2018 s164A) in force",
+      "date": "2026-06-19",
+      "source": "https://www.legislation.gov.uk/ukpga/2018/12/section/164A"
+    },
+    {
+      "what": "ICO call for evidence on agentic AI closes",
+      "date": "2026-11-20",
+      "source": "https://ico.org.uk/about-the-ico/ico-and-stakeholder-consultations/2026/10/agentic-ai-call-for-evidence/"
+    }
+  ],
+  "obligations": [
+    {
+      "id": "held-no-targeting",
+      "category": "sector",
+      "summary": "While held, avoid UK targeting and monitoring under Art 3(2), as for the EU.",
+      "requirement": "Same gate, decline and ad exclusions as eu-gdpr. A UK user who says so moves to held and starts deletion.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "gate.held_no_capture",
+      "blocksLive": false,
+      "source": "https://www.legislation.gov.uk/eur/2016/679/article/3",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel",
+        "supportedBy": "gate.held_no_capture"
+      }
+    },
+    {
+      "id": "art27-representative",
+      "category": "representative",
+      "summary": "A controller with no UK establishment under Art 3(2) must designate a UK representative in writing. The DUAA did not remove this: the provision reads the same as of 2026-09-14.",
+      "requirement": "Written mandate. Named in the notice. Holds the records.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": true,
+      "source": "https://www.legislation.gov.uk/eur/2016/679/article/27",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "art13-14-notice",
+      "category": "disclosure",
+      "summary": "Tell people who we are, purposes, recipients, transfers, retention and rights. Now also the right to complain to us.",
+      "requirement": "Generated notice, UK version, with the complaint route.",
+      "deadline": null,
+      "kind": "document",
+      "suggestedControl": "trust.privacy_notice",
+      "blocksLive": true,
+      "source": "https://www.insideprivacy.com/artificial-intelligence/ico-shares-early-views-on-agentic-ai-data-protection/",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "unmet"
+      }
+    },
+    {
+      "id": "s164a-complaints",
+      "category": "rights",
+      "summary": "Controllers must help people complain, such as through an electronic form, acknowledge within 30 days, respond without undue delay and report the outcome.",
+      "requirement": "Complaint intake in chat and on the web. Timer starts on receipt. Row in the audit ledger, no content.",
+      "deadline": "30 days to acknowledge",
+      "kind": "automatable",
+      "suggestedControl": "rights.complaint_intake",
+      "blocksLive": true,
+      "source": "https://www.legislation.gov.uk/ukpga/2018/12/section/164A",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "unmet"
+      }
+    },
+    {
+      "id": "rights-one-month",
+      "category": "rights",
+      "summary": "Access and other rights within one month, extendable, with searches now required to be reasonable and proportionate and a stop-the-clock while awaiting needed clarification.",
+      "requirement": "Rights in chat with the timer. Pause only when a clarification is pending, and log the reason.",
+      "deadline": "1 month",
+      "kind": "automatable",
+      "suggestedControl": "rights.request_timer",
+      "blocksLive": true,
+      "source": "https://privacymatters.dlapiper.com/2026/02/uk-commencement-of-the-data-protection-provisions-in-the-data-use-and-access-act/",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "automated",
+        "control": "rights.request_timer"
+      },
+      "requestClock": {
+        "amount": 28,
+        "unit": "calendar_days",
+        "words": "One calendar month, extendable by two. Held as 28 days, the shortest month."
+      }
+    },
+    {
+      "id": "art22a-d-adm",
+      "category": "rights",
+      "summary": "Solely automated significant decisions are now broadly allowed with safeguards: information, a chance to make representations, human intervention and a way to contest. Special-category data still needs a qualifying basis. 'Meaningful human involvement' is the test, and profiling counts against it.",
+      "requirement": "Approval gate outside the model. Plain explanation on request. Human review route. Do not use special-category data for automated decisions. The ICO has flagged enforcement interest and a code is coming.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "approval.human_gate",
+      "blocksLive": true,
+      "source": "https://www.legislation.gov.uk/eur/2016/679/article/22A",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "art9-and-third-parties",
+      "category": "consent",
+      "summary": "As in the EU: special-category data in messages and mail, and third parties who gave no consent. The ICO says agents may infer sensitive data unexpectedly, and consent may be hard to secure.",
+      "requirement": "Explicit consent step, memory filter, minimise third-party data. Counsel opinion.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": "memory.sensitive_filter",
+      "blocksLive": true,
+      "source": "https://www.insideprivacy.com/artificial-intelligence/ico-shares-early-views-on-agentic-ai-data-protection/",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "transfers-idta-tra",
+      "category": "cross_border",
+      "summary": "Restricted transfers need adequacy regulations, or an IDTA or Addendum with a transfer risk assessment, using the 'not materially lower' test. Remote access counts. The UK-US data bridge covers certified US organisations.",
+      "requirement": "For each vendor record the mechanism and assessment. Do not imply AI runs in the UK: OpenAI UK hosting is storage only (README).",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": "transfer.register",
+      "blocksLive": true,
+      "source": "https://www.kennedyslaw.com/en/thought-leadership/article/2026/the-ico-s-2026-updated-international-transfer-guidance-decoding-the-new-uk-regime/",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "art33-breach",
+      "category": "breach",
+      "summary": "Notify the ICO within 72 hours of awareness unless risk is unlikely, and tell people without undue delay if risk is high.",
+      "requirement": "Incident command computes the deadline.",
+      "deadline": "72 hours",
+      "kind": "automatable",
+      "suggestedControl": "incident.deadline_engine",
+      "blocksLive": true,
+      "source": "https://www.legislation.gov.uk/eur/2016/679/article/33",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "automated",
+        "control": "incident.clocks"
+      },
+      "clocks": [
+        {
+          "to": "ICO",
+          "amount": 72,
+          "unit": "hours",
+          "words": "Within 72 hours of awareness unless risk is unlikely",
+          "from": "discovery"
+        },
+        {
+          "to": "Affected people",
+          "amount": null,
+          "unit": null,
+          "words": "Without undue delay if risk is high",
+          "from": "discovery"
+        }
+      ]
+    },
+    {
+      "id": "art35-dpia",
+      "category": "record_keeping",
+      "summary": "DPIA before likely high-risk processing. The ICO recommends one for high-risk agentic deployments.",
+      "requirement": "Written DPIA before any UK user, reviewed when connectors change.",
+      "deadline": "Before processing",
+      "kind": "document",
+      "suggestedControl": null,
+      "blocksLive": true,
+      "source": "https://www.insideprivacy.com/artificial-intelligence/ico-shares-early-views-on-agentic-ai-data-protection/",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "children-design",
+      "category": "age",
+      "summary": "Services likely to be accessed by children must consider how to protect them in design. The DUAA adds this to the existing Children's Code position.",
+      "requirement": "Record why an 18+ service with age checks is not likely to be accessed by children, or apply the Code. Links to the Online Safety Act children's access assessment.",
+      "deadline": null,
+      "kind": "document",
+      "suggestedControl": "age.gate_18_stop_on_signal",
+      "blocksLive": true,
+      "source": "https://www.gov.uk/guidance/data-use-and-access-act-2025-data-protection-and-privacy-changes",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel",
+        "supportedBy": "age.stop_on_signal"
+      }
+    },
+    {
+      "id": "processors-records-security",
+      "category": "record_keeping",
+      "summary": "Art 28 contracts, Art 30 records and Art 32 security apply as in the EU.",
+      "requirement": "Reuse the declaration register, generated records and security controls. UK-specific counterparties where a vendor has one.",
+      "deadline": null,
+      "kind": "document",
+      "suggestedControl": "vendor.declaration_register",
+      "blocksLive": true,
+      "source": "https://privacymatters.dlapiper.com/2026/02/uk-commencement-of-the-data-protection-provisions-in-the-data-use-and-access-act/",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "unmet"
+      }
+    },
+    {
+      "id": "ico-agentic-call",
+      "category": "sector",
+      "summary": "The ICO is collecting evidence for agentic AI guidance until 2026-11-20. It covers security, transparency, accountability, automated decisions, fairness and lawfulness.",
+      "requirement": "Decide whether to respond. Re-read the final guidance before launch and adjust the DPIA.",
+      "deadline": "2026-11-20",
+      "kind": "document",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "https://ico.org.uk/about-the-ico/ico-and-stakeholder-consultations/2026/10/agentic-ai-call-for-evidence/",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": false,
+      "inForceFrom": "2026-11-20",
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "unmet"
+      }
+    }
+  ],
+  "retention": {
+    "minimum": null,
+    "maximum": null,
+    "notes": "No fixed periods. Storage limitation applies."
+  },
+  "penalties": "UK GDPR: up to GBP 17.5M or 4% of worldwide turnover.",
+  "notes": "The ICO's Tech Futures report (January 2026) is non-binding and says organisations stay responsible for agents they develop or deploy. One search extract says the Information Commission replaced the ICO's functions from 2026-09-30: not confirmed, and the ICO's page of 2026-10-08 still uses the old name. Statute text read from Internet Archive snapshots of legislation.gov.uk, Sept to Oct 2026, because the site blocks automated fetches."
+}

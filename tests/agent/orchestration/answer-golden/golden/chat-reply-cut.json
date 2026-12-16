@@ -1,0 +1,69 @@
+{
+  "wire": [
+    {
+      "to": "telegram",
+      "method": "POST",
+      "path": "/bot<token>/sendMessage",
+      "body": {
+        "chat_id": "<chat>",
+        "link_preview_options": {
+          "is_disabled": true
+        },
+        "text": "The coast track from Gull Point to Saltmarsh Bay is open again after the November washout, but the boardwalk over the reed beds is still closed, so the rangers send walkers up the inland detour past the old school.\n\nWant the rest?",
+        "reply_parameters": {
+          "message_id": "<asked>",
+          "allow_sending_without_reply": true
+        }
+      },
+      "files": []
+    }
+  ],
+  "messages": [
+    {
+      "direction": "in",
+      "status": "received",
+      "idempotencyKey": null,
+      "body": "is the gull point coast track open this weekend",
+      "cutAt": null,
+      "offer": null,
+      "attempt": null,
+      "providerMessageId": "<asked>",
+      "laterProviderMessageIds": null
+    },
+    {
+      "direction": "out",
+      "status": "sent",
+      "idempotencyKey": "<turn>:reply:p",
+      "body": "The coast track from Gull Point to Saltmarsh Bay is open again after the November washout, but the boardwalk over the reed beds is still closed, so the rangers send walkers up the inland detour past the old school. That adds about forty minutes and a steady climb of 120 metres, with no water between the car park and the lookout, so carry two litres each. The ferry back from Saltmarsh Bay runs every ninety minutes on weekends, the last one at 4:40pm, and it does not take bikes. If the wind is above 30 km/h the headland section gets closed at short notice; the ranger station posts it on the board by the toilets by 8am.\nWant the rest?",
+      "cutAt": "walkers up the inland detour past the old school.",
+      "offer": null,
+      "attempt": null,
+      "providerMessageId": "<msg-1>",
+      "laterProviderMessageIds": null
+    },
+    {
+      "direction": "out",
+      "status": "suppressed",
+      "idempotencyKey": "<turn>:rest:p",
+      "body": "That adds about forty minutes and a steady climb of 120 metres, with no water between the car park and the lookout, so carry two litres each. The ferry back from Saltmarsh Bay runs every ninety minutes on weekends, the last one at 4:40pm, and it does not take bikes. If the wind is above 30 km/h the headland section gets closed at short notice; the ranger station posts it on the board by the toilets by 8am.",
+      "cutAt": null,
+      "offer": null,
+      "attempt": null,
+      "providerMessageId": null,
+      "laterProviderMessageIds": null
+    }
+  ],
+  "offers": [],
+  "resultSets": [],
+  "made": [],
+  "reactions": [],
+  "ledger": [],
+  "asked": [
+    "decide question/asked-rest.cut-part"
+  ],
+  "turn": {
+    "rest_read": "extra",
+    "first_bubbles": "3"
+  },
+  "failures": []
+}

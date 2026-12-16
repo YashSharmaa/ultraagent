@@ -1,0 +1,117 @@
+{
+  "id": "eu-package-travel",
+  "name": "Package Travel Directive (EU) 2015/2302, as amended by Directive (EU) 2026/1024",
+  "jurisdictions": ["EU"],
+  "subnational": [],
+  "type": "sector",
+  "status": "in_force",
+  "appliesWhen": "Whenever a trader combines at least two types of travel service for one trip, including at the traveller's request, or sells them from one point of sale selected before paying, or at a total price. An agent that books flight and hotel for the same trip can be the organiser (a reading). Calling ourselves an intermediary does not help: Art 23 says such a declaration does not absolve an organiser. Non-EU organisers directing activity to a Member State must provide insolvency security under its law (Art 17(1)).",
+  "applicabilityConfidence": "medium",
+  "effectiveDates": [
+    {
+      "what": "2015 Directive applies",
+      "date": "2018-07-01",
+      "source": "https://eur-lex.europa.eu/eli/dir/2015/2302/oj/eng"
+    },
+    {
+      "what": "Directive (EU) 2026/1024 enters into force",
+      "date": "2026-05-28",
+      "source": "https://transition-pathways.europa.eu/tourism/legislation/revised-package-travel-directive-now-force"
+    },
+    {
+      "what": "Transposition deadline",
+      "date": "2028-09-29",
+      "source": "https://eur-lex.europa.eu/eli/dir/2026/1024/oj"
+    },
+    {
+      "what": "New rules apply. Linked travel arrangements removed. Identifying data passed between traders plus a booking within 24 hours creates a package.",
+      "date": "2029-03-29",
+      "source": "https://eur-lex.europa.eu/eli/dir/2026/1024/oj"
+    }
+  ],
+  "obligations": [
+    {
+      "id": "bundle-guard",
+      "category": "sector",
+      "summary": "Combining travel services for the same trip creates a package, with full organiser liability. Booking a flight and hotel for one trip through one agent thread fits the wording closely (a reading).",
+      "requirement": "In EU config, the agent books at most one type of travel service per trip unless the seller of the bundle is the organiser and says so. Otherwise give deep links to separate sellers. Never quote a combined total.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "travel.bundle_guard",
+      "blocksLive": true,
+      "source": "https://eur-lex.europa.eu/eli/dir/2015/2302/oj/eng",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "no-targeted-addon",
+      "category": "sector",
+      "summary": "Today, facilitating a second service in a targeted way with a contract inside 24 hours is a linked travel arrangement, with information and insolvency duties for payments received. From 2029, inviting further bookings requires telling the traveller it is not a package.",
+      "requirement": "In EU config, no proactive 'want a hotel too?' with a booking link within 24 hours of a travel booking. Show the standard notice if asked to continue.",
+      "deadline": "24 hours",
+      "kind": "automatable",
+      "suggestedControl": "travel.no_addon_prompt_24h",
+      "blocksLive": true,
+      "source": "https://eur-lex.europa.eu/eli/dir/2015/2302/oj/eng",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "organiser-duties-if-bundling",
+      "category": "sector",
+      "summary": "An organiser owes standard pre-contract information, responsibility for performance, refunds and insolvency protection for payments and repatriation.",
+      "requirement": "Do not enable bundling without a licensed partner or insolvency cover in each Member State. Counsel signs off first.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": true,
+      "source": "https://eur-lex.europa.eu/eli/dir/2015/2302/oj/eng",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "not-a-package-notice-2029",
+      "category": "disclosure",
+      "summary": "From 2029-03-29, where a trader invites a traveller to add services and no package results, it must say so and say the traveller is not protected.",
+      "requirement": "Template and test ready before the date.",
+      "deadline": "2029-03-29",
+      "kind": "automatable",
+      "suggestedControl": "travel.not_a_package_notice",
+      "blocksLive": false,
+      "source": "https://eur-lex.europa.eu/eli/dir/2026/1024/oj",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": "2029-03-29",
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    }
+  ],
+  "retention": {
+    "minimum": null,
+    "maximum": null,
+    "notes": ""
+  },
+  "penalties": "Set by Member States. Organiser liability and refund exposure can far exceed fines.",
+  "notes": "Researched for planning. No source addresses an AI agent directly. Text read from Internet Archive snapshots of EUR-Lex (2015 Directive 2026-10-13, 2026 Directive 2026-08-19)."
+}

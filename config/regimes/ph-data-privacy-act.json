@@ -1,0 +1,146 @@
+{
+  "id": "ph-data-privacy-act",
+  "name": "Data Privacy Act of 2012 (RA 10173) and NPC issuances",
+  "jurisdictions": ["PH"],
+  "subnational": [],
+  "type": "privacy",
+  "status": "in_force",
+  "appliesWhen": "Applies to acts outside the Philippines relating to personal information about a citizen or resident where the entity has a link such as a contract entered in the Philippines or other links listed in s6. A consumer signing up there likely fits (a reading). A pending bill, HB 898, would clarify reach.",
+  "applicabilityConfidence": "medium",
+  "effectiveDates": [
+    {
+      "what": "Act approved",
+      "date": "2012-08-15",
+      "source": "https://lawphil.net/statutes/repacts/ra2012/ra_10173_2012.html"
+    }
+  ],
+  "obligations": [
+    {
+      "id": "notice-and-consent",
+      "category": "consent",
+      "summary": "Lawful criteria and informed consent, with the right to be told purposes and recipients (ss12, 13, 16).",
+      "requirement": "First-run notice and consent ledger.",
+      "deadline": "At or before collection",
+      "kind": "automatable",
+      "suggestedControl": "consent.ledger",
+      "blocksLive": true,
+      "source": "https://lawphil.net/statutes/repacts/ra2012/ra_10173_2012.html",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "unmet",
+        "supportedBy": "consent.ledger",
+        "note": "Consent is recorded where a channel asks first, and a channel that does not has no row for this."
+      }
+    },
+    {
+      "id": "accountability-for-transfers",
+      "category": "cross_border",
+      "summary": "A controller stays responsible for data sent to a third party, domestic or international, and must use contract or other means to give comparable protection (s21). NPC issued model clauses in May 2024.",
+      "requirement": "DPA with each vendor. Name the accountable person on request.",
+      "deadline": null,
+      "kind": "document",
+      "suggestedControl": "vendor.dpa_on_file",
+      "blocksLive": true,
+      "source": "https://lawphil.net/statutes/repacts/ra2012/ra_10173_2012.html",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "breach-72-hours",
+      "category": "breach",
+      "summary": "Notify NPC and affected people within 72 hours of knowledge of a reportable breach, with a full report within 5 days. No delay allowed if 100 or more people are affected or harm is likely.",
+      "requirement": "Incident clock for PH.",
+      "deadline": "72 hours; full report 5 days",
+      "kind": "automatable",
+      "suggestedControl": "incident.clock.ph",
+      "blocksLive": true,
+      "source": "https://www.dlapiperdataprotection.com/index.html?t=law&c=PH",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      },
+      "clocks": [
+        {
+          "to": "National Privacy Commission",
+          "amount": 72,
+          "unit": "hours",
+          "words": "Within 72 hours of knowledge of a reportable breach",
+          "from": "discovery"
+        },
+        {
+          "to": "Affected people",
+          "amount": 72,
+          "unit": "hours",
+          "words": "Within 72 hours of knowledge of a reportable breach",
+          "from": "discovery"
+        },
+        {
+          "to": "National Privacy Commission, full report",
+          "amount": 5,
+          "unit": "calendar_days",
+          "words": "Full report within 5 days",
+          "from": "discovery"
+        }
+      ]
+    },
+    {
+      "id": "npc-registration",
+      "category": "registration",
+      "summary": "NPC Circular 2022-04: register if 250 or more employees, sensitive data of 1,000 or more people, or processing likely to pose risk. Certificates last one year.",
+      "requirement": "Assume yes for an agent holding mail and financial data past 1,000 Filipino users. Counsel confirms for foreign controllers.",
+      "deadline": "Annual",
+      "kind": "legal_action",
+      "suggestedControl": "ph.npc_registration",
+      "blocksLive": true,
+      "source": "https://www.dlapiperdataprotection.com/index.html?t=law&c=PH",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "ai-advisory",
+      "category": "ai_transparency",
+      "summary": "NPC Advisory 2024-04: tell people how AI processes their data, run a PIA, have human intervention protocols and a way to challenge automated decisions, and honour rights even inside AI datasets.",
+      "requirement": "PIA on file, human route in chat, no training.",
+      "deadline": null,
+      "kind": "document",
+      "suggestedControl": "trust.pia_register",
+      "blocksLive": true,
+      "source": "https://ph.rajahtannasia.com/?p=95783",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    }
+  ],
+  "retention": {
+    "minimum": null,
+    "maximum": null,
+    "notes": ""
+  },
+  "penalties": "Criminal penalties including imprisonment from 1 to 7 years by offence, with fines from ₱100,000 to ₱5M (ss25 to 33 text). NPC cease and desist, processing bans, administrative fines under an August 2022 circular.",
+  "notes": "privacy.gov.ph returned 403. Statute read on lawphil. Advisory read through Rajah & Tann. NPC opened consultation on new PIA guidelines on 2026-08-10 (search extract). Children: no specific provision in the Act, HB 898 would set a digital age of consent above 15."
+}

@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "description": "The code machine's image: every pinned input, the size budget, and the paths the runner and the skills rely on (decisions HX11 and HX50 to HX57). The Dockerfile's argument defaults must match this file, and tools/spec.ts says so in a test.",
+  "name": "localhost/sandbox-image",
+  "platforms": ["linux/amd64", "linux/arm64"],
+  "base": {
+    "image": "docker.io/library/debian:trixie-20261104-slim",
+    "digest": "sha256:a72b4433de1cf7d6bae0c4cee74d0547f58601a643b3375f070c51600d63b6b2"
+  },
+  "debianSnapshot": "20261110T000000Z",
+  "sourceDateEpoch": 1794268800,
+  "python": "3.13",
+  "ffmpeg": {
+    "version": "n9.1-7-gb19b76de55",
+    "release": "autobuild-2026-11-30-12-45",
+    "variant": "lgpl-shared",
+    "licence": "LGPL-3.0-or-later",
+    "assets": {
+      "linux/amd64": {
+        "file": "ffmpeg-n9.1-7-gb19b76de55-linux64-lgpl-shared-9.1.tar.xz",
+        "sha256": "aa4a7da5ba80ffa819dd4eed785a40a5b3e28b513d72e48670208ec8f2afbbfc"
+      },
+      "linux/arm64": {
+        "file": "ffmpeg-n9.1-7-gb19b76de55-linuxarm64-lgpl-shared-9.1.tar.xz",
+        "sha256": "db3966c106193787308e1fcbdd3d5357f837c1fc51c3d48c2275fcc912ea9f59"
+      }
+    }
+  },
+  "budget": {
+    "uncompressedMiB": 2600,
+    "compressedMiB": 900,
+    "note": "Measured and set in HX53. Heavy optional assets stay out of the image as bundles (bundles/bundles.json, SR19)."
+  },
+  "user": {
+    "uid": 1000,
+    "gid": 1000,
+    "home": "/home/sandbox"
+  },
+  "paths": {
+    "workspace": "/workspace",
+    "skills": "/home/sandbox/.agents/skills",
+    "bundles": "/opt/sandbox/bundles",
+    "venv": "/opt/sandbox/venv",
+    "manifest": "/opt/sandbox/image-manifest.json",
+    "sbom": "/opt/sandbox/sbom.cdx.json"
+  }
+}

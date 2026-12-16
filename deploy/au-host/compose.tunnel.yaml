@@ -1,0 +1,209 @@
+# One host behind a tunnel (decisions AH1 to AH16): compose.yaml as it is, with the three
+# differences a host that has no public address of its own needs. It is named after compose.yaml in
+# COMPOSE_FILE (`compose.yaml:deploy/au-host/compose.tunnel.yaml`, which server.sh writes into the
+# host's .env), so every `docker compose` that scripts/deploy.sh and deploy/backup/backup.sh run
+# reads both files.
+#
+# - The ingress publishes no port. Nothing reaches the host from outside but SSH: the only way in
+#   for the web is the tunnel below, which dials out to Cloudflare. Caddy stays in front of the app,
+#   on plain HTTP inside the stack's network, with this folder's Caddyfile: the route table, the
+#   refusals, the body caps and the log filter are deploy/Caddyfile's, and TLS ends at Cloudflare's
+#   edge (AH3).
+# - The tunnel: cloudflared, one exact release (the one the host's own service ran, 2026.11.1), as
+#   the operator's tunnel `<tunnel>` (AH20). Its credentials and config are read-only from
+#   /etc/ultra/cloudflared (root's, owned by the image's own user), never from .env or this tree;
+#   `server.sh release` stops the host's cloudflared.service before this one starts, so the tunnel
+#   only ever has one connector.
+# - The one-off services that print what they read (`ctl`, `migrate`, `preflight`) keep no log:
+#   their output goes to whoever ran them, and never into the journal (AH19). `ctl internal list`
+#   prints the acknowledgement for the listed people at internal, and the backup's and the drill's ctl runs read keys.
+# - The code machines' service (profile `runner`), on the runner's own gVisor engine, started only
+#   once the preflight has shown gVisor runs on this host and COMPOSE_PROFILES names it (AH13).
+# - The ledger's checkpoint copies (OPH28): kept on this server, outside the database; no copy off
+#   the server. A folder of this host's own disk, /var/lib/ultra-anchor (made by `server.sh release`
+#   for the image's own user, mode 0700, before the stack starts), mounted into the agents, the
+#   scheduler and ctl alone, which write and read the copies, and named to them by
+#   AUDIT_ANCHOR_SERVER_DIR. The database's container never mounts it, nor does the web app.
+#
+# Never on another host: deploy/droplet's hosts have their own address, and Caddy holds TLS there.
+
+services:
+  ingress:
+    # compose.yaml publishes 80 and 443 (and 443 over UDP). Here none: the tunnel reaches the
+    # ingress on the stack's own network.
+    ports: !reset []
+    volumes:
+      - ./deploy/au-host/Caddyfile:/etc/caddy/Caddyfile:ro
+    # Only port 80 listens here: Caddy gets no certificate behind the tunnel.
+    healthcheck:
+      test: ["CMD-SHELL", "nc -z 127.0.0.1 80"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 10s
+    # scripts/deploy.sh starts `ingress web agent scheduler browser` by name, so the tunnel comes up
+    # with the ingress.
+    depends_on:
+      tunnel: { condition: service_started }
+
+  tunnel:
+    image: cloudflare/cloudflared:2026.11.1
+    restart: unless-stopped
+    command:
+      [
+        "tunnel",
+        "--no-autoupdate",
+        "--config",
+        "/etc/cloudflared/config.yml",
+        "run",
+      ]
+    volumes:
+      - /etc/ultra/cloudflared:/etc/cloudflared:ro
+    logging:
+      driver: journald
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    ulimits:
+      core: 0
+    mem_limit: 192m
+    memswap_limit: 192m
+    cpus: 1.0
+    pids_limit: 256
+
+  # The runner droplet's machine service (deploy/sandbox-runner/oi-compute.service), here in a
+  # container on the runner's own engine socket, as deploy/local-host/compose.local.yaml runs it
+  # beside the stack. It gets no app credential and no .env: only its own names (SR12).
+  compute:
+    profiles: [runner]
+    image: agent:local
+    pull_policy: never
+    init: true
+    restart: unless-stopped
+    command: ["node_modules/.bin/tsx", "scripts/compute-service.ts"]
+    environment:
+      NODE_ENV: production
+      # `:-`, not `:?`: compose reads the whole file whatever the profile, and an unset name here
+      # would stop every command on a host whose runner is not on. server.sh runner sets it.
+      COMPUTE_POD_SECRET: ${COMPUTE_POD_SECRET:-}
+      COMPUTE_ENGINE_HOST: unix:///run/oi-compute/docker.sock
+      COMPUTE_RUNNER_RUNTIME: runsc
+      COMPUTE_RUNNER_NODE: gp-8-32
+      COMPUTE_RUNNER_MEMORY_MB: ${COMPUTE_RUNNER_MEMORY_MB:-8192}
+      COMPUTE_RUNNER_MACHINES: ${COMPUTE_RUNNER_MACHINES:-2}
+      COMPUTE_SERVICE_PORT: "3300"
+    # The runner engine's folder, not its socket: a restart of that engine makes a new socket, which
+    # a mounted socket file would never see, and at boot a missing socket file would be made a
+    # folder by Docker and keep the engine from starting (AH29). Read-only: a socket still connects.
+    volumes:
+      - /run/oi-compute:/run/oi-compute:ro
+    group_add:
+      - "${RUNNER_SOCKET_GID:-0}"
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    ulimits:
+      core: 0
+    logging:
+      driver: journald
+    mem_limit: 256m
+    memswap_limit: 256m
+    cpus: 1.0
+    pids_limit: 256
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://127.0.0.1:3300/internal/compute/health', { headers: { 'x-compute-pod-secret': process.env.COMPUTE_POD_SECRET ?? '' } }).then((r) => process.exit(r.ok ? 0 : 1), () => process.exit(1))"
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 20s
+
+  # The file store (AH27): until the cell has a bucket of its own, photos on their way to a model
+  # and the files made for someone rest on this host's own disk, behind rclone's S3 server
+  # (MIT, the release deploy/backup/backup.sh pins), on the stack's network alone: no port, no
+  # route through the ingress. The s3-compatible adapter signs every call with the keys server.sh
+  # files-store made; they reach rclone by environment, never its command line. Whatever is older
+  # than 7 days goes each night (server.sh backup), as the attestation says.
+  files:
+    image: rclone/rclone:1.75.2
+    restart: unless-stopped
+    entrypoint: ["sh", "-c"]
+    command:
+      [
+        "mkdir -p /data/agent-au-files && exec rclone serve s3 /data --addr :8080 --config /dev/null --cache-dir /tmp --log-level NOTICE",
+      ]
+    environment:
+      # rclone reads a list flag from the environment as CSV, so the one pair is quoted.
+      RCLONE_AUTH_KEY: '"${BLOB_S3_ACCESS_KEY_ID:-},${BLOB_S3_SECRET_ACCESS_KEY:-}"'
+    volumes:
+      - files-data:/data
+    tmpfs:
+      - /tmp
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    ulimits:
+      core: 0
+    logging:
+      driver: journald
+    mem_limit: 256m
+    memswap_limit: 256m
+    cpus: 1.0
+    pids_limit: 128
+
+  # Attached one-off runs: what they print goes to the terminal that ran them, and nowhere else.
+  ctl:
+    logging: { driver: none }
+    environment:
+      INGRESS_EDGE: vendor
+      AUDIT_ANCHOR_SERVER_DIR: /var/lib/anchor
+    volumes:
+      - /var/lib/ultra-anchor:/var/lib/anchor
+  # They take compose's app environment too, so they are told the same (LND17): the preflight's
+  # reach lines then say the vault stays closed here, as it does.
+  migrate:
+    logging: { driver: none }
+    environment:
+      INGRESS_EDGE: vendor
+  preflight:
+    logging: { driver: none }
+    environment:
+      INGRESS_EDGE: vendor
+
+  # With the runner's profile on, the agents and the scheduler start it first; without it, compose
+  # leaves it out and they start as before.
+  #
+  # TLS ends at the vendor's edge here, so the vault stays closed (Caddyfile, difference 3), and
+  # every service that writes a link or a page says so, so nothing links to it or draws it
+  # (`INGRESS_EDGE`, core/net/origin.ts; the site audit of 2026-11-28, LND5).
+  agent:
+    depends_on:
+      compute: { condition: service_started, required: false }
+      files: { condition: service_started }
+    environment:
+      INGRESS_EDGE: vendor
+      AUDIT_ANCHOR_SERVER_DIR: /var/lib/anchor
+    volumes:
+      - /var/lib/ultra-anchor:/var/lib/anchor
+  scheduler:
+    depends_on:
+      compute: { condition: service_started, required: false }
+      files: { condition: service_started }
+    environment:
+      INGRESS_EDGE: vendor
+      AUDIT_ANCHOR_SERVER_DIR: /var/lib/anchor
+    volumes:
+      - /var/lib/ultra-anchor:/var/lib/anchor
+  web:
+    depends_on:
+      files: { condition: service_started }
+    environment:
+      INGRESS_EDGE: vendor
+  browser:
+    environment:
+      INGRESS_EDGE: vendor
+
+volumes:
+  files-data:

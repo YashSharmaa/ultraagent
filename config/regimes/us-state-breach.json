@@ -1,0 +1,149 @@
+{
+  "id": "us-state-breach",
+  "name": "US state data breach notification laws",
+  "jurisdictions": ["US"],
+  "subnational": [],
+  "type": "security",
+  "status": "in_force",
+  "appliesWhen": "Every US state has a breach law (general knowledge; NCSL page returned 403). They apply to anyone holding the covered data of state residents, with no size floor in the two read. A vault breach or a leak of email plus password triggers them.",
+  "applicabilityConfidence": "high",
+  "effectiveDates": [],
+  "obligations": [
+    {
+      "id": "notify-residents-30-days",
+      "category": "breach",
+      "summary": "California and New York set 30 calendar days. California's SB 446 version allows delay for law enforcement or to determine scope. Other states range to 60 days or use no fixed number (general knowledge). Medical and health insurance information is covered.",
+      "requirement": "Plan to the strictest: 30 calendar days for all US residents. Incident engine computes per state and flags shorter duties. Nothing sends automatically.",
+      "deadline": "30 calendar days",
+      "kind": "automatable",
+      "suggestedControl": "incident.register",
+      "blocksLive": true,
+      "source": "https://california.public.law/codes/civil_code_section_1798.82",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      },
+      "clocks": [
+        {
+          "to": "Affected US residents",
+          "amount": 30,
+          "unit": "calendar_days",
+          "words": "30 calendar days is the planning figure, from California and New York. Other states differ",
+          "from": "discovery"
+        }
+      ]
+    },
+    {
+      "id": "notify-regulators",
+      "category": "breach",
+      "summary": "California: sample notice to the attorney general within 15 days of notifying consumers, if over 500 residents. New York: attorney general, Department of State and State Police, plus credit agencies if over 5,000 residents.",
+      "requirement": "Incident engine lists regulators by state. Counsel owns the full list.",
+      "deadline": "15 calendar days after consumer notice in California",
+      "kind": "automatable",
+      "suggestedControl": "incident.register",
+      "blocksLive": true,
+      "source": "https://www.nysenate.gov/legislation/laws/GBS/899-AA",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      },
+      "clocks": [
+        {
+          "to": "California attorney general, when over 500 residents",
+          "amount": 15,
+          "unit": "calendar_days",
+          "words": "Within 15 days of notifying consumers",
+          "from": "notice_to_people"
+        },
+        {
+          "to": "New York attorney general, Department of State and State Police",
+          "amount": null,
+          "unit": null,
+          "words": "Listed by New York. Credit agencies too if over 5,000 residents. Counsel owns the full list",
+          "from": "discovery"
+        }
+      ]
+    },
+    {
+      "id": "credentials-count",
+      "category": "breach",
+      "summary": "A username or email with a password or security answer that permits account access counts as personal information. Encrypted data still triggers notice if the key was taken too.",
+      "requirement": "Keep vault keys separate from data. Rotate on incident. Assume a key compromise means notice.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "vault-key-separation",
+      "blocksLive": true,
+      "source": "https://california.public.law/codes/civil_code_section_1798.82",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "unmet"
+      }
+    },
+    {
+      "id": "vendor-breach-clause",
+      "category": "breach",
+      "summary": "Those maintaining data for another must tell the owner immediately. In New York, within 30 days.",
+      "requirement": "Each vendor contract states a notice period short enough to meet 30 days overall.",
+      "deadline": "30 days at most in New York",
+      "kind": "document",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "https://www.nysenate.gov/legislation/laws/GBS/899-AA",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "unmet"
+      }
+    },
+    {
+      "id": "vermont-ag-14-business-days",
+      "category": "breach",
+      "summary": "[corrected] Added. 9 V.S.A. 2435(b)(3): notify the Vermont attorney general of the breach dates with a preliminary description within 14 business days of discovery, or when consumers are told if sooner. A company that swore in advance to the attorney general that it keeps written security and breach policies instead notifies before it tells consumers. Consumers have up to 45 days.",
+      "requirement": "Incident engine carries a Vermont regulator clock of 14 business days, shorter than the 30-day planning figure. Counsel decides whether to file the advance attestation.",
+      "deadline": "14 business days from discovery",
+      "kind": "automatable",
+      "suggestedControl": "incident.deadline_engine",
+      "blocksLive": true,
+      "source": "https://legislature.vermont.gov/statutes/section/09/062/02435",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      },
+      "clocks": [
+        {
+          "to": "Vermont attorney general",
+          "amount": 14,
+          "unit": "business_days",
+          "words": "Within 14 business days of discovery, or when consumers are told if sooner",
+          "from": "discovery"
+        }
+      ]
+    }
+  ],
+  "retention": {
+    "minimum": null,
+    "maximum": null,
+    "notes": "Keep incident files. The California and New York texts read set no retention period."
+  },
+  "penalties": "New York: greater of $5,000 or up to $20 per failed notice, capped at $250,000, for knowing or reckless violations. California: private suits through CCPA for covered businesses. Others vary.",
+  "notes": "This is one seed by design: a full 50-state table belongs to counsel or a paid chart. Only California and New York were read directly. [corrected] Vermont's statute was read through an Internet Archive copy of 2026-10-14, because the state site refuses the connection. The 30-day figure holds for individuals as a planning number, not for every regulator."
+}

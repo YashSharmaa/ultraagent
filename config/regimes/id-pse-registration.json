@@ -1,0 +1,96 @@
+{
+  "id": "id-pse-registration",
+  "name": "Private scope Electronic System Operator registration, MR 5 of 2020 as amended, GR 71 of 2019",
+  "jurisdictions": ["ID"],
+  "subnational": [],
+  "type": "access",
+  "status": "in_force",
+  "appliesWhen": "A foreign operator must register if it provides services in Indonesia, does business there, or its system is used or offered there (Art 4). No minimum size. Registration comes before users access the system. Komdigi's position: failure means access can be cut. Whether a small chat agent reachable only through Telegram and iMessage counts is for counsel, but assume yes.",
+  "applicabilityConfidence": "medium",
+  "effectiveDates": [],
+  "obligations": [
+    {
+      "id": "register-before-launch",
+      "category": "registration",
+      "summary": "Register through OSS before users in Indonesia access the system. Sanction is access termination (Art 7). PayPal, Steam and Yahoo were blocked on 2022-07-30, and Komdigi notified 25 more in 2026.",
+      "requirement": "Do not open ID until registration is confirmed by local counsel. Market status gate.",
+      "deadline": "Before first Indonesian user",
+      "kind": "legal_action",
+      "suggestedControl": "id.pse_registered",
+      "blocksLive": true,
+      "source": "https://xpnd.co.id/guides/pse-registration-foreign-digital-companies-2026/",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "local-contact-person",
+      "category": "representative",
+      "summary": "Appoint a contact person who lives in Indonesia to receive access and takedown requests (Art 25).",
+      "requirement": "Appoint through a local firm.",
+      "deadline": "With registration",
+      "kind": "legal_action",
+      "suggestedControl": "id.pse_contact",
+      "blocksLive": true,
+      "source": "https://xpnd.co.id/guides/pse-registration-foreign-digital-companies-2026/",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "authority-access-statement",
+      "category": "sector",
+      "summary": "Registration includes a statement on giving access to systems and data for supervision and criminal law enforcement. This matters for our privacy claims.",
+      "requirement": "Counsel reviews against vendor contracts and the trust page. Disclose on /trust for ID.",
+      "deadline": "With registration",
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": true,
+      "source": "https://xpnd.co.id/guides/pse-registration-foreign-digital-companies-2026/",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "takedown-24h-4h",
+      "category": "content_safety",
+      "summary": "Remove prohibited content within 24 hours of a ministry order, and within 4 hours for urgent cases such as terrorism, child sexual material or public order disturbance (Arts 14, 15).",
+      "requirement": "On-call route to per-account off switch. Agent output is rarely hosted content, so counsel confirms scope.",
+      "deadline": "24 hours; 4 hours",
+      "kind": "automatable",
+      "suggestedControl": "takedown.id_clock",
+      "blocksLive": true,
+      "source": "https://xpnd.co.id/guides/pse-registration-foreign-digital-companies-2026/",
+      "retrieved": "2026-11-04",
+      "confidence": "low",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    }
+  ],
+  "retention": {
+    "minimum": null,
+    "maximum": null,
+    "notes": ""
+  },
+  "penalties": "Access block. Fines under the SAMAN system: not verified.",
+  "notes": "Article numbers come from one 2026 guide that says it did not verify against official text, supported by Rouse (2022) for the blocks. Regulation text not read. Figures on the 2026 notice rounds conflict: 15 foreign of 25 in June, 2 foreign of 25 in September."
+}

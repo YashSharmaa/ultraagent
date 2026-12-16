@@ -1,0 +1,260 @@
+{
+  "id": "pci-dss",
+  "name": "PCI DSS v4.0.1 and the card-scheme rules that reach AI agents",
+  "jurisdictions": ["GLOBAL"],
+  "subnational": [],
+  "type": "payments",
+  "status": "in_force",
+  "appliesWhen": "PCI DSS is contract, not statute, and is 'intended for all entities that store, process, or transmit' card data. A hosted vault that keeps a card and fills it into merchant pages makes us a service provider on PCI SSC's own wording (FAQ 1574 names password vaults, FAQ 1280 names concierge services). Whether an assessment is demanded is decided by acquirers and brands, so nobody may ask until a breach, a scheme registration or an enterprise buyer. Our own subscription billing through Stripe Checkout or Elements is a separate, light SAQ A path. If stored cards are removed and no card data touches our runtime, almost none of this applies beyond keeping that true. Service-provider reading is mine, for a QSA.",
+  "applicabilityConfidence": "medium",
+  "effectiveDates": [
+    {
+      "what": "PCI DSS v4.0 retired. v4.0.1 is the only active version",
+      "date": "2024-12-31",
+      "source": "https://blog.pcisecuritystandards.org/just-published-pci-dss-v4-0-1"
+    },
+    {
+      "what": "Future-dated v4 requirements became mandatory, including 3.2.1 coverage of pre-authorization SAD, 3.3.2, 10.4.1.1, 10.7.2, 6.4.3 and 11.6.1",
+      "date": "2025-03-31",
+      "source": "https://listings.pcisecuritystandards.org/documents/PCI-DSS-v4-0-SAQ-D-Service-Provider.pdf"
+    },
+    {
+      "what": "Edition of the Visa Rules read, including Agentic Platform Requirements 4.1.23 (last updated April 2026) and the Agentic Payment Provider definition",
+      "date": "2026-10-24",
+      "source": "https://usa.visa.com/content/dam/VCOM/download/about-visa/visa-rules-public.pdf"
+    }
+  ],
+  "obligations": [
+    {
+      "id": "no-sad-storage",
+      "category": "security",
+      "summary": "A card verification code may not be kept once the purchase it was collected for is authorized, and may not be held for possible future purchases. Encryption and customer consent make no difference. PCI SSC names concierge-style services for restaurant reservations and theatre tickets, and password vaults.",
+      "requirement": "Remove securityCode from shared/vault/schema.ts and the card form, delete every stored value including test data, and fail CI on any cc-csc or securityCode outside the guard's tests. Never accept a PIN or track data.",
+      "deadline": "Before any real card is entered",
+      "kind": "automatable",
+      "suggestedControl": "card.no-sad",
+      "blocksLive": true,
+      "source": "https://www.pcisecuritystandards.org/faqs/1280/",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "automated",
+        "control": "card.no_stored_security_code"
+      }
+    },
+    {
+      "id": "no-stored-pan-in-hosted-product",
+      "category": "security",
+      "summary": "If a developer stores, processes or transmits payment account data on a consumer's behalf, PCI DSS applies to its environment. Today that would be the app server, database, key store, browser worker and browser host with no segmentation, and a service provider's only SAQ is SAQ D, with a Report on Compliance at higher volumes.",
+      "requirement": "Remove payment as a vault kind in the hosted product and keep features.storedCards false. pnpm ctl doctor fails a market with it true unless a QSA's written scoping is recorded as a sign-off. Keep a one-page data-flow note showing no cardholder data environment exists.",
+      "deadline": "Before any real card is entered",
+      "kind": "legal_action",
+      "suggestedControl": "card.stored-cards-off",
+      "blocksLive": true,
+      "source": "https://www.pcisecuritystandards.org/faqs/1283/",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel",
+        "supportedBy": "card.stored_cards_off"
+      }
+    },
+    {
+      "id": "no-card-data-in-model-logs-traces",
+      "category": "security",
+      "summary": "Stored PAN must be unreadable anywhere it is kept (3.5.1) and SAD must not persist. A measured leak today puts filled card values into browser snapshots, then the model request, session rows and browser traces.",
+      "requirement": "Run a card guard (Luhn-valid digit runs plus nearby code patterns) at inbound ingestion, LLM port input, tool-result storage, logs and trace export. A canary eval plants a test PAN and CVC at each surface and asserts none reaches any sink. card.guard_hit must stay at zero.",
+      "deadline": "Before any payment mode is enabled",
+      "kind": "automatable",
+      "suggestedControl": "card.pan-guard",
+      "blocksLive": true,
+      "source": "https://listings.pcisecuritystandards.org/documents/PCI-DSS-v4-0-SAQ-D-Service-Provider.pdf",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "automated",
+        "control": "card.pan_guard"
+      }
+    },
+    {
+      "id": "card-numbers-sent-in-chat",
+      "category": "security",
+      "summary": "PAN must be secured with strong cryptography whenever sent via end-user messaging technologies (4.2.2). A user can text a card number and code to the agent over Telegram or iMessage whatever we ask.",
+      "requirement": "Inbound ingestion detects card data before any store or model call, discards it, and replies with a short instruction not to send cards in chat. Log only that the guard fired and on which surface.",
+      "deadline": "Before launch",
+      "kind": "automatable",
+      "suggestedControl": "card.pan-guard",
+      "blocksLive": true,
+      "source": "https://listings.pcisecuritystandards.org/documents/PCI-DSS-v4-0-SAQ-D-Service-Provider.pdf",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel",
+        "supportedBy": "card.pan_guard"
+      }
+    },
+    {
+      "id": "link-virtual-card-transit",
+      "category": "security",
+      "summary": "Link's card credential returns the full number and CVC to the agent, and Stripe warns this can be captured in model context, transcripts and log aggregation. Single use lowers harm, but card data still crosses our runtime and the browser host.",
+      "requirement": "Keep the link_card mode off until a QSA note exists, values stay in memory only, the scrub canary passes, browser replays and page telemetry are off in payment flows, and Kernel's attestation and responsibility split are on file. Prefer link_pay_token and shared_payment_token.",
+      "deadline": "Before enabling link_card",
+      "kind": "automatable",
+      "suggestedControl": "payments.link-card-guard",
+      "blocksLive": false,
+      "source": "https://docs.stripe.com/agentic-commerce/agents/link-agent-wallet/use-link-wallet-pay-online.md",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "own-billing-saq-a",
+      "category": "sector",
+      "summary": "Taking subscription payments makes us a merchant. With Stripe Checkout or Elements, card entry sits in Stripe's iframe and the form is SAQ A. Nevada also requires PCI DSS compliance from data collectors accepting cards there.",
+      "requirement": "Use Checkout or Elements only, complete Stripe's PCI wizard before the first charge, and renew each year. Never handle card fields in our own code.",
+      "deadline": "Before the first charge, then every 12 months",
+      "kind": "document",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "https://stripe.com/guides/pci-compliance",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "unmet"
+      }
+    },
+    {
+      "id": "visa-agentic-provider-registration",
+      "category": "registration",
+      "summary": "Visa defines an Agentic Payment Provider as an application that searches and buys for a cardholder at more than one merchant. It must enrol in Visa Intelligent Commerce and register, directly or via an enabler, and obtain a token if it uses a stored credential. It is not a merchant under the rules.",
+      "requirement": "Ask counsel and Stripe how these rules bind a non-member and how Link fits. Apply to Visa Intelligent Commerce and Mastercard Agent Pay. Do not use any stored raw card number for agent purchases.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "https://usa.visa.com/content/dam/VCOM/download/about-visa/visa-rules-public.pdf",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "agentic-consent-and-instruction",
+      "category": "consent",
+      "summary": "Before an agentic transaction the provider must obtain consent to the cardholder's payment instruction, state when it expires, get an acknowledgement that the cardholder is responsible, use only cardholder-defined criteria, and get consent for limited refund terms, delayed charges and estimated amounts (4.1.23.3, .4, .6).",
+      "requirement": "Approval records bind merchant, amount, currency, criteria, expiry and refund terms to one hash, are single use, and are kept for the life of the agreement. Wording goes in config and is reviewed by counsel.",
+      "deadline": "Before any agent purchase with a card credential",
+      "kind": "automatable",
+      "suggestedControl": "payments.approval-binding",
+      "blocksLive": false,
+      "source": "https://usa.visa.com/content/dam/VCOM/download/about-visa/visa-rules-public.pdf",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "agentic-order-confirmation",
+      "category": "record_keeping",
+      "summary": "After an agentic transaction, an order confirmation must stay available to the cardholder with item, merchant contact, total, currency and refund terms (4.1.23.8).",
+      "requirement": "Store a confirmation per purchase, encrypted under the subject key, sendable in chat on request for at least 120 days from processing. Offer it in the export before any erasure.",
+      "deadline": "At least 120 days from the Processing Date",
+      "kind": "automatable",
+      "suggestedControl": "payments.order-confirmation",
+      "blocksLive": false,
+      "source": "https://usa.visa.com/content/dam/VCOM/download/about-visa/visa-rules-public.pdf",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "req10-audit-logs-if-in-scope",
+      "category": "record_keeping",
+      "summary": "For any in-scope system: log access to card data, admin actions, reads of logs, invalid access, credential changes, log start and stop, and system object changes, with user, type, time, result, origin and resource. Protect them, review daily with automation, alert on logging failures, sync clocks.",
+      "requirement": "The audit ledger already carries these fields. Tier R13 meets the period. Only assert this control if a component is in scope.",
+      "deadline": "12 months, with the most recent 3 months immediately available",
+      "kind": "automatable",
+      "suggestedControl": "audit.signed-checkpoint",
+      "blocksLive": false,
+      "source": "https://listings.pcisecuritystandards.org/documents/PCI-DSS-v4-0-SAQ-D-Service-Provider.pdf",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "unmet"
+      }
+    },
+    {
+      "id": "card-compromise-report",
+      "category": "breach",
+      "summary": "Visa members must immediately report suspected or confirmed compromise of account information, and agents and merchants flow from that (10.3.1.2). A card breach also triggers state breach laws and possible forensic investigation.",
+      "requirement": "Incident runbook names Stripe, the payment partner and counsel as first calls for any suspected card exposure, and treats a card.guard_hit on a real card as an incident.",
+      "deadline": "Immediately",
+      "kind": "document",
+      "suggestedControl": "incident.register",
+      "blocksLive": false,
+      "source": "https://usa.visa.com/content/dam/VCOM/download/about-visa/visa-rules-public.pdf",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "unmet",
+        "supportedBy": "incident.clocks",
+        "note": "The clock is computed. The runbook naming who to call does not exist."
+      },
+      "clocks": [
+        {
+          "to": "The payment partner and the card networks",
+          "amount": null,
+          "unit": null,
+          "words": "Immediately, on a suspected or confirmed compromise of account information",
+          "from": "discovery"
+        }
+      ]
+    }
+  ],
+  "retention": {
+    "minimum": "12 months of audit logs for in-scope components, 3 months immediately available (10.5.1)",
+    "maximum": "SAD: none after authorization. PAN: only as a documented need, with a check every three months that expired data is gone (3.2.1)",
+    "notes": "Under the recommended design no card data is retained, so the minimum applies only if a component comes into scope. Visa adds 120 days for order confirmations and the life of the agreement for consent terms."
+  },
+  "penalties": "Contractual. Visa may charge non-compliance assessments to issuers and acquirers, require a forensic investigator, recover issuer costs through its compromise programme, and permanently bar or disqualify an Agentic Payment Provider (1.9.1.4, 4.1.23.11). Minnesota 325E.64 makes a breached violator reimburse issuers, and Nevada NRS 603A.215 requires PCI DSS from data collectors accepting cards. FTC Act section 5 and state breach laws apply separately. Amounts are not public in the sources read.",
+  "notes": "PCI DSS v4.0.1 PDF returned 403, so requirement text comes from PCI SSC's SAQ D for Service Providers v4.0. PCI SSC says v4.0.1 has no new or deleted requirements. The usual service-provider level split at 300,000 transactions could not be read on Visa's or Mastercard's pages (Mastercard 403) and stays unverified. Mastercard's rules are unread. Reg E and Reg Z treat use by someone the cardholder authorised as authorised, and Visa 4.1.23.10 makes the cardholder responsible for the agent, so a wrong purchase may land on the user. For counsel."
+}

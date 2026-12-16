@@ -1,0 +1,45 @@
+{
+  "id": "kr-network-act",
+  "name": "Act on Promotion of Information and Communications Network Utilization, advertising rules",
+  "jurisdictions": ["KR"],
+  "subnational": [],
+  "type": "marketing",
+  "status": "in_force",
+  "appliesWhen": "Anyone sending advertising by electronic transmission media needs the recipient's explicit consent. Whether messages to +82 numbers from abroad are in scope in practice is for counsel, but assume yes.",
+  "applicabilityConfidence": "medium",
+  "effectiveDates": [
+    {
+      "what": "National Assembly approved amendments, effective six months after promulgation, date unread",
+      "date": "2026-03-12",
+      "source": "https://chambers.com/articles/amendments-to-the-network-act-passed-by-the-national-assembly"
+    }
+  ],
+  "obligations": [
+    {
+      "id": "ad-explicit-consent",
+      "category": "marketing",
+      "summary": "Explicit consent before advertising, identify the sender, and explain how to withdraw. A separate consent for sends between 21:00 and 08:00 is general knowledge, not re-read.",
+      "requirement": "Promotional off by default, written opt-in, quiet hours from 21:00 to 08:00 for any promotion.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "promo.written_optin",
+      "blocksLive": true,
+      "source": "https://www.dlapiperdataprotection.com/index.html?t=law&c=KR",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    }
+  ],
+  "retention": {
+    "minimum": null,
+    "maximum": null,
+    "notes": ""
+  },
+  "penalties": "2026 amendment: fines up to 6% of related revenue for prescribed failures around unlawful advertising transmission (Chambers).",
+  "notes": "Added beyond the requested list because proactive messaging is core. Korean text not read."
+}

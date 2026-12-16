@@ -1,0 +1,183 @@
+{
+  "id": "nist-ai-rmf",
+  "name": "NIST AI Risk Management Framework 1.0 and Generative AI Profile (NIST AI 600-1)",
+  "jurisdictions": ["US"],
+  "subnational": [],
+  "type": "ai",
+  "status": "in_force",
+  "appliesWhen": "Voluntary US federal guidance with worldwide use. It binds nobody directly, and it reaches us through buyer questionnaires and as a reasonable-practice benchmark. NIST says AI RMF 1.0 is being revised under the White House AI Action Plan. Nothing here blocks a market.",
+  "applicabilityConfidence": "high",
+  "effectiveDates": [
+    {
+      "what": "AI RMF 1.0 released",
+      "date": "2023-01-26",
+      "source": "https://www.nist.gov/itl/ai-risk-management-framework"
+    },
+    {
+      "what": "Generative AI Profile, NIST AI 600-1, released",
+      "date": "2024-07-26",
+      "source": "https://www.nist.gov/itl/ai-risk-management-framework"
+    }
+  ],
+  "obligations": [
+    {
+      "id": "gv-1-6-ai-inventory",
+      "category": "record_keeping",
+      "summary": "GOVERN 1.6: 'Mechanisms are in place to inventory AI systems'.",
+      "requirement": "Generated inventory of models, routes, tools and adapters per market, from config and declarations.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "ai.inventory",
+      "blocksLive": false,
+      "source": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "unmet"
+      }
+    },
+    {
+      "id": "gv-1-5-retention-policy",
+      "category": "retention",
+      "summary": "GV-1.5-003: 'Maintain a document retention policy to keep history for test, evaluation, validation, and verification (TEVV)'. No period is given.",
+      "requirement": "Keep eval results and prompt and model versions in the change log, and list them in the retention schedule.",
+      "deadline": null,
+      "kind": "document",
+      "suggestedControl": "ai.change-log",
+      "blocksLive": false,
+      "source": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "unmet"
+      }
+    },
+    {
+      "id": "gv-4-3-incident-identification",
+      "category": "breach",
+      "summary": "GOVERN 4.3: practices that 'enable AI testing, identification of incidents, and information sharing'.",
+      "requirement": "AI incident kinds in a closed set, and a way for users and staff to report one. Near misses feed the register.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "incident.ai-register",
+      "blocksLive": false,
+      "source": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "unmet"
+      }
+    },
+    {
+      "id": "ms-2-4-production-monitoring",
+      "category": "security",
+      "summary": "MEASURE 2.4: functionality and behaviour of the AI system 'are monitored when in production'.",
+      "requirement": "Metrics for approvals, denies, taint blocks, output guard hits, failures and silence, reviewed weekly, with thresholds that open an incident.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "ai.production-monitoring",
+      "blocksLive": false,
+      "source": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "unmet"
+      }
+    },
+    {
+      "id": "ms-2-8-transparency-accountability",
+      "category": "ai_transparency",
+      "summary": "MEASURE 2.8: risks associated with transparency and accountability 'are examined and documented'.",
+      "requirement": "Every delivered message traces to its tool calls and sources, and 'what did you do' answers come from the ledger.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "trace.delivery-provenance",
+      "blocksLive": false,
+      "source": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "unmet"
+      }
+    },
+    {
+      "id": "mg-4-1-post-deployment-plan",
+      "category": "record_keeping",
+      "summary": "MANAGE 4.1: post-deployment monitoring plans including capturing user input, appeal and override, decommissioning, incident response, recovery and change management.",
+      "requirement": "A one-page monitoring plan naming thresholds, owners and rollback. Chat lets the user stop or undo where possible.",
+      "deadline": null,
+      "kind": "document",
+      "suggestedControl": "ai.production-monitoring",
+      "blocksLive": false,
+      "source": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "unmet"
+      }
+    },
+    {
+      "id": "mg-4-3-incident-tracking",
+      "category": "record_keeping",
+      "summary": "MANAGE 4.3: 'Processes for tracking, responding to, and recovering from incidents and errors are followed and documented'. MG-4.3-002: 'record and track GAI system reported errors, near-misses, and negative impacts'.",
+      "requirement": "Use the incident table with kind ai. Every Sev 1 or 2 adds a regression eval before closing.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "incident.ai-register",
+      "blocksLive": false,
+      "source": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "unmet"
+      }
+    },
+    {
+      "id": "gv-6-third-party",
+      "category": "security",
+      "summary": "GOVERN 6.1: policies address AI risks from third-party entities. GV-6.2-003 asks for incident response plans covering third-party GAI, which should be rehearsed.",
+      "requirement": "Vendor notice clause and a fallback path in the runbook for OpenAI, Linq and Kernel. Rehearse one vendor outage a year.",
+      "deadline": "At least annually",
+      "kind": "document",
+      "suggestedControl": "vendor.assurance-review",
+      "blocksLive": false,
+      "source": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "unmet"
+      }
+    }
+  ],
+  "retention": {
+    "minimum": null,
+    "maximum": null,
+    "notes": "No periods. GV-1.5-003 asks for a document retention policy for test and evaluation history."
+  },
+  "penalties": "None. Voluntary. It can influence what counts as reasonable practice in a dispute (a reading).",
+  "notes": "Read directly from NIST PDFs. NIST's CAISI also runs an AI Agent Standards Initiative with an RFI on agent security and a draft concept paper on agent identity and authorization, created 2026-02-17 and updated 2026-08-14 (https://www.nist.gov/caisi/ai-agent-standards-initiative). Neither was read in full. Re-read the AI RMF when the revision publishes."
+}

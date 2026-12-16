@@ -1,0 +1,98 @@
+{
+  "id": "us-hipaa-boundary",
+  "name": "HIPAA boundary for the consumer product",
+  "jurisdictions": ["US"],
+  "subnational": [],
+  "type": "sector",
+  "status": "in_force",
+  "appliesWhen": "Attach this to the US market. The consumer product is outside HIPAA as long as it serves individuals directly. A person becomes a business associate by definition, not by contract, the moment it handles protected health information on behalf of a covered entity, so a clinician connecting a work inbox could cross the line without us knowing. [corrected] A 30-day cure defense applies in that case, see flag-covered-entity-signals.",
+  "applicabilityConfidence": "high",
+  "effectiveDates": [],
+  "obligations": [
+    {
+      "id": "terms-bar-covered-entity-use",
+      "category": "sector",
+      "summary": "Status follows from the facts, so terms alone do not prevent it, but they set the scope and allocate breach of it. Apple's iCloud terms are an example of this clause.",
+      "requirement": "Terms bar use by or for a covered entity or business associate, and bar processing protected health information on their behalf, outside a signed hipaa workspace.",
+      "deadline": null,
+      "kind": "document",
+      "suggestedControl": null,
+      "blocksLive": true,
+      "source": "https://www.govinfo.gov/content/pkg/FR-2013-01-25/pdf/2013-01073.pdf",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "flag-covered-entity-signals",
+      "category": "sector",
+      "summary": "Liability attaches once the definition is met, and knowledge is not required for status. [corrected] But OCR recognises a provider may lack actual or constructive knowledge, and 45 CFR 160.410(c) gives an affirmative defense if the violation is not due to willful neglect and is corrected within 30 days of when it knew or, with reasonable diligence, would have known. Once aware, it must comply or securely return or destroy the data. OCR wrote this for cloud providers, so applying it to us is a reading.",
+      "requirement": "Route declared signals to a decline: a user stating they use it for patients or plan members, or connecting a clinic or health-plan work domain. [corrected] A signal also opens a 30-day case: stop the connector, delete or return the data, and record the dates. Do not scan content for this beyond what the task already reads.",
+      "deadline": "30 days from when we knew or should have known",
+      "kind": "automatable",
+      "suggestedControl": "covered-entity-signal",
+      "blocksLive": true,
+      "source": "https://www.law.cornell.edu/cfr/text/45/160.410",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel",
+        "supportedBy": "health.covered_entity_signal"
+      }
+    },
+    {
+      "id": "no-hipaa-claims",
+      "category": "disclosure",
+      "summary": "Saying the consumer product is HIPAA compliant when no BAA or program exists would be deceptive under section 5.",
+      "requirement": "Generated copy may not use the words HIPAA compliant unless the hipaa profile is live for that workspace.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "claims-from-declarations",
+      "blocksLive": true,
+      "source": "https://www.law.cornell.edu/uscode/text/15/45",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "automated",
+        "control": "copy.no_hipaa_claim"
+      }
+    },
+    {
+      "id": "consumer-directed-only",
+      "category": "sector",
+      "summary": "OCR's guidance says a developer offering services directly to consumers, chosen and controlled by the consumer, is not likely a business associate. An app that helps a person get their own records at their request does not become one for that reason alone.",
+      "requirement": "Patient portal logins and health tasks run only for the individual's own records, on their instruction, with no payment from or direction by a covered entity.",
+      "deadline": null,
+      "kind": "document",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "https://www.hhs.gov/sites/default/files/ocr-health-app-developer-scenarios-2-2016.pdf",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    }
+  ],
+  "retention": {
+    "minimum": null,
+    "maximum": null,
+    "notes": "None under HIPAA while outside it. FTC and state rules apply instead."
+  },
+  "penalties": "See us-hipaa if the line is crossed.",
+  "notes": "[corrected] OCR's Health App Use Scenarios and cloud guidance were read through Internet Archive copies of 2026-01-03 and 2026-10-23, because hhs.gov returns 403 here. The access FAQ is still from a search extract. The 'by definition' wording was read directly in the 2013 Omnibus Rule preamble. Cloud guidance: https://www.hhs.gov/hipaa/for-professionals/special-topics/health-information-technology/cloud-computing/index.html"
+}

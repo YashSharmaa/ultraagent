@@ -1,0 +1,186 @@
+{
+  "id": "eu-ai-act",
+  "name": "AI Act, Regulation (EU) 2024/1689, as amended by Digital Omnibus on AI, Regulation (EU) 2026/1744",
+  "jurisdictions": ["EU"],
+  "subnational": [],
+  "type": "ai",
+  "status": "in_force",
+  "appliesWhen": "Art 2(1)(a): providers placing an AI system on the EU market, wherever established. Art 2(1)(c): third-country providers and deployers where the output is used in the Union. We are the provider of the agent, under our own name, even on OpenAI's model (Commission guidelines para 11). On one reading it is not high-risk by default and we are not a general-purpose model provider. Art 2(1)(c) can reach messages our agent sends to people in the EU even while the EU is held: sources differ, and Recital 22 points to intended use.",
+  "applicabilityConfidence": "high",
+  "effectiveDates": [
+    {
+      "what": "Prohibitions and AI literacy",
+      "date": "2025-02-02",
+      "source": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/timeline/timeline-implementation-eu-ai-act"
+    },
+    {
+      "what": "Digital Omnibus on AI in force (third day after OJ of 2026-07-24)",
+      "date": "2026-07-27",
+      "source": "https://eur-lex.europa.eu/eli/reg/2026/1744/oj/eng"
+    },
+    {
+      "what": "General application, Art 50 transparency, enforcement",
+      "date": "2026-08-02",
+      "source": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/timeline/timeline-implementation-eu-ai-act"
+    },
+    {
+      "what": "New Art 5 bans on CSAM and non-consensual intimate imagery systems. Art 50(2) deadline for systems on the market before 2026-08-02",
+      "date": "2026-12-02",
+      "source": "https://eur-lex.europa.eu/eli/reg/2026/1744/oj/eng"
+    },
+    {
+      "what": "Annex III high-risk rules",
+      "date": "2027-12-02",
+      "source": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/timeline/timeline-implementation-eu-ai-act"
+    },
+    {
+      "what": "Annex I high-risk rules",
+      "date": "2028-08-02",
+      "source": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/timeline/timeline-implementation-eu-ai-act"
+    }
+  ],
+  "obligations": [
+    {
+      "id": "art50-1-disclose-ai",
+      "category": "ai_transparency",
+      "summary": "A system meant to interact with people must tell them they are dealing with AI, clearly and by the first interaction, unless obvious. The guidelines read 'obvious' narrowly, and a product built to feel human cannot rely on it.",
+      "requirement": "Disclosure engine from architecture.md section 13. Test that the first bubble of any channel states AI before anything else.",
+      "deadline": "By first interaction",
+      "kind": "automatable",
+      "suggestedControl": "disclosure.engine",
+      "blocksLive": true,
+      "source": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "automated",
+        "control": "disclosure.engine"
+      }
+    },
+    {
+      "id": "art50-agent-third-party",
+      "category": "ai_transparency",
+      "summary": "The Commission's guidelines say agents must disclose both that they are AI and on whose behalf they act, including to other people, and repeat at key steps and new interactions.",
+      "requirement": "First message to any new person says 'AI assistant for [name]'. Email carries a label at the top. Calls open with a spoken statement. Keep this on in every market, since recipients in the EU exist even while it is held.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "disclosure.third_party_label",
+      "blocksLive": true,
+      "source": "https://ai-act-service-desk.ec.europa.eu/sites/default/files/2026-07/guidelines_on_the_implementation_of_the_transparency_obligations_for_certain_ai_systems_under_article_50_of_the_ai_act_bzptwqhk0ikg1dtlddap41psfy_131215.pdf",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel",
+        "supportedBy": "disclosure.third_party_label"
+      }
+    },
+    {
+      "id": "art50-2-marking",
+      "category": "ai_transparency",
+      "summary": "Generated audio, image, video and text must be marked in machine-readable form. Under the Code of Practice, free-form chat text under 200 tokens needs no watermark, while media and containerised text need more. A product launching after 2026-08-02 gets no grace.",
+      "requirement": "ProvenancePolicy on the channel port. Bubbles well under 200 tokens by design. Longer output as a marked page or PDF. Keep a route for regulators to check. Confirm whether OpenAI API output carries any mark.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "provenance.policy",
+      "blocksLive": true,
+      "source": "https://ec.europa.eu/newsroom/dae/redirection/document/129555",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "art5-prohibited-output",
+      "category": "content_safety",
+      "summary": "From 2026-12-02 a system is banned if generating CSAM or non-consensual intimate imagery of an identifiable person is a foreseeable and reproducible outcome and it lacks adequate safeguards. Manipulative and exploitative systems are already banned.",
+      "requirement": "Block sexual imagery of real people and any CSAM in the output guard, with evals and evidence. Applies in every market as a design rule, since it costs little.",
+      "deadline": "2026-12-02",
+      "kind": "automatable",
+      "suggestedControl": "output.guard_prohibited_content",
+      "blocksLive": true,
+      "source": "https://eur-lex.europa.eu/eli/reg/2026/1744/oj/eng",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": false,
+      "inForceFrom": "2026-12-02",
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "unmet"
+      }
+    },
+    {
+      "id": "annex3-high-risk-fence",
+      "category": "sector",
+      "summary": "An agent becomes high-risk if used for credit scoring, life or health insurance pricing, emergency triage or hiring. Those duties start 2027-12-02.",
+      "requirement": "Written classification memo. Feature flags refuse these uses, including when a user asks the agent to score or rank other people for hiring or lending.",
+      "deadline": null,
+      "kind": "document",
+      "suggestedControl": "feature.high_risk_block",
+      "blocksLive": false,
+      "source": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "art50-3-no-emotion-inference",
+      "category": "ai_transparency",
+      "summary": "Inferring emotion or intent from biometric data, such as voice, makes an emotion recognition system. That needs notice under Art 50(3) and may be high-risk.",
+      "requirement": "Do not infer emotion from voice notes or images. Text sentiment is not biometric (a reading).",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "voice.no_emotion_inference",
+      "blocksLive": false,
+      "source": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "art4-ai-literacy",
+      "category": "record_keeping",
+      "summary": "Providers and deployers must take measures to support AI literacy of staff. The Omnibus softened this, and no specific level is required.",
+      "requirement": "Short training record for staff who operate the agent.",
+      "deadline": null,
+      "kind": "document",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "https://eur-lex.europa.eu/eli/reg/2026/1744/oj/eng",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "unmet"
+      }
+    }
+  ],
+  "retention": {
+    "minimum": null,
+    "maximum": null,
+    "notes": ""
+  },
+  "penalties": "Art 99: Art 5 up to EUR 35M or 7% of worldwide turnover. Art 50 up to EUR 15M or 3%. For SMEs, whichever is lower.",
+  "notes": "No authorised representative is needed: Art 22 applies only to high-risk systems, and Art 54 only to general-purpose model providers. High-risk classification guidelines are still draft per FPF. EEA incorporation was not checked. Italy's Law 132/2025 on under-14s and AI is from general knowledge, not re-read. Text read from Internet Archive snapshots of EUR-Lex dated 2026-10-27. The consolidated act was not available, so the original text and the amending act were read side by side."
+}

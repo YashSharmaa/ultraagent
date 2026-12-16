@@ -1,0 +1,82 @@
+{
+  "id": "br-marco-civil",
+  "name": "Marco Civil da Internet (Law 12,965/2014)",
+  "jurisdictions": ["BR"],
+  "subnational": [],
+  "type": "privacy",
+  "status": "in_force",
+  "appliesWhen": "Applies to foreign companies offering a service to the Brazilian public when any operation takes place in Brazil. Sets a minimum retention for application access logs, which is easy to miss when building deletion receipts.",
+  "applicabilityConfidence": "high",
+  "effectiveDates": [],
+  "obligations": [
+    {
+      "id": "application-logs-6-months",
+      "category": "retention",
+      "summary": "Application providers run as organised businesses for profit must keep access logs under secrecy for 6 months.",
+      "requirement": "Retention class for Brazilian access logs: 6 months, no content, excluded from early erasure with the basis recorded. Deletion receipts must say this.",
+      "deadline": "6 months minimum",
+      "kind": "automatable",
+      "suggestedControl": "retention.schedule",
+      "blocksLive": true,
+      "source": "https://www2.camara.leg.br/legin/fed/lei/2014/lei-12965-23-abril-2014-778630-publicacaooriginal-143980-pl.html",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel",
+        "supportedBy": "retention.schedule"
+      }
+    },
+    {
+      "id": "highlighted-express-consent",
+      "category": "consent",
+      "summary": "Consent to collection, use, storage and processing must be express and stand out from other clauses.",
+      "requirement": "Separate tap in the first-run flow in Portuguese, not bundled with terms.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "consent.ledger",
+      "blocksLive": true,
+      "source": "https://www2.camara.leg.br/legin/fed/lei/2014/lei-12965-23-abril-2014-778630-publicacaooriginal-143980-pl.html",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "unmet",
+        "supportedBy": "consent.ledger",
+        "note": "The tap and its record run on channels that ask first, in English only for now."
+      }
+    },
+    {
+      "id": "delete-at-end",
+      "category": "rights",
+      "summary": "A user can ask for definitive deletion of data given to an application at the end of the relationship, except mandatory retention. Holding data excessive for the consented purpose is barred.",
+      "requirement": "Delete everything flow, with a stated carve-out for logs.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "rights.chat-intents",
+      "blocksLive": true,
+      "source": "https://www2.camara.leg.br/legin/fed/lei/2014/lei-12965-23-abril-2014-778630-publicacaooriginal-143980-pl.html",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "unmet",
+        "supportedBy": "rights.chat_intents",
+        "note": "Deleting everything and the carve-out for logs both run, and the receipt saying so is in English only for now."
+      }
+    }
+  ],
+  "retention": {
+    "minimum": "6 months for application access logs",
+    "maximum": null,
+    "notes": "Courts can order longer preservation. LGPD incident records run 5 years."
+  },
+  "penalties": "Warnings, fines up to 10% of the group's Brazilian revenue, temporary suspension (Art. 12).",
+  "notes": "What counts as an application log for a bot on Telegram or iMessage, with no IP, is a question for counsel."
+}

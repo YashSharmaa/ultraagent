@@ -1,0 +1,70 @@
+{
+  "id": "us-ut-ai",
+  "name": "Utah Artificial Intelligence Policy Act (SB 149, SB 226, SB 332) and HB 452",
+  "jurisdictions": ["US"],
+  "subnational": ["US-UT"],
+  "type": "ai",
+  "status": "in_force",
+  "appliesWhen": "A supplier using generative AI to interact with someone in connection with a consumer transaction. HB 452 adds rules for mental health chatbots: AI conversations similar to confidential communication with a therapist, where a reasonable person would believe it can provide therapy. The AI Policy Act repeals automatically on 2027-07-01 unless extended.",
+  "applicabilityConfidence": "medium",
+  "effectiveDates": [
+    {
+      "what": "SB 226 and HB 452 effective",
+      "date": "2025-05-07",
+      "source": "https://fpf.org/wp-content/uploads/2025/04/Overview-of-Utahs-2025-Enacted-AI-Legislation.pdf"
+    },
+    {
+      "what": "AI Policy Act repeal date under SB 332",
+      "date": "2027-07-01",
+      "source": "https://davispolk.com/insights/client-update/utah-scales-back-reach-generative-ai-consumer-protection-law"
+    }
+  ],
+  "obligations": [
+    {
+      "id": "disclose-on-clear-request",
+      "category": "ai_transparency",
+      "summary": "Disclose generative AI use if the person makes a clear and unambiguous request. Safe harbour if the system clearly and conspicuously discloses at the outset of any interaction or throughout.",
+      "requirement": "Disclosure engine meets the safe harbour.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "disclosure.engine",
+      "blocksLive": true,
+      "source": "https://fpf.org/wp-content/uploads/2025/04/Overview-of-Utahs-2025-Enacted-AI-Legislation.pdf",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "automated",
+        "control": "disclosure.engine"
+      }
+    },
+    {
+      "id": "not-a-mental-health-chatbot",
+      "category": "content_safety",
+      "summary": "A mental health chatbot may not sell or share health data or user input, may not target ads using inputs, and must disclose it is not human before access, after 7 days away and on request.",
+      "requirement": "Do not position as therapy or conversation about mental health treatment. Crisis referral stays. Never use inputs for ads anywhere.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "no-therapy-positioning",
+      "blocksLive": true,
+      "source": "https://fpf.org/wp-content/uploads/2025/04/Overview-of-Utahs-2025-Enacted-AI-Legislation.pdf",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    }
+  ],
+  "retention": {
+    "minimum": null,
+    "maximum": null,
+    "notes": "HB 452's affirmative defence needs kept documentation, if ever relied on."
+  },
+  "penalties": "Up to $2,500 per violation, through the Division of Consumer Protection.",
+  "notes": "le.utah.gov refused the connection, so this rests on FPF's 2025 overview and Davis Polk. High-risk interaction disclosure binds regulated occupations only. HB 438 (2026) died. Utah code not read directly."
+}

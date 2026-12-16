@@ -1,0 +1,287 @@
+{
+  "route": "judge",
+  "family": "judge",
+  "oneJudgment": true,
+  "timeoutMs": 2500,
+  "onLate": "closed",
+  "flags": {
+    "alreadyPaidFor": true
+  },
+  "artifact": "question/lead.fact-about-option",
+  "questionIds": ["fact_about_option_1"],
+  "caller": {
+    "file": "core/judge/lead-asks.ts",
+    "function": "factsAboutOptions (from aboutReading, agent/lib/orchestration/lead-readings.ts)"
+  },
+  "lines": {
+    "fact_about_option_1": {
+      "yesFrom": {
+        "seed": "aboutFrom",
+        "where": "core/judge/lead-asks.ts factsAboutOptions: chance >= prompts.line(aboutArtifact, \"aboutFrom\")"
+      }
+    }
+  },
+  "dangerous": "yes",
+  "promptCache": "lead-fact-about-v2",
+  "values": {
+    "fact_about_option_1": {
+      "number": 1,
+      "side": "choosing"
+    }
+  },
+  "inputIs": "aboutInput: <person_asked> with their request, then <pairs> with '1. <option>..</option> [<worker_wrote>..</worker_wrote> where it differs] <fact>..</fact>'; the side ('choosing' or 'setting aside') fills the question's slot. Deadline agent/lib/orchestration/lead-readings.ts:82 leadQuestionMs (askedOnceMore asks once more on a late or failed first call); no clear yes lends nothing.",
+  "probes": [
+    {
+      "input": "<person_asked>\ncheapest way to send A$1,000 to India?\n</person_asked>\n<pairs>\n1. <option>Wise</option> <fact>Wise charges A$6.14 and delivers ₹54,890.</fact>\n</pairs>",
+      "want": "yes",
+      "lang": "en",
+      "note": "the review's live miss: an ordinary option fact"
+    },
+    {
+      "input": "<person_asked>\ncheapest way to send A$1,000 to India?\n</person_asked>\n<pairs>\n1. <option>Wise</option> <fact>Its fee on a A$1,000 transfer is A$6.14, the lowest of the three.</fact>\n</pairs>",
+      "want": "yes",
+      "lang": "en",
+      "note": "worded another way"
+    },
+    {
+      "input": "<person_asked>\nBondi or Manly for a Sunday swim?\n</person_asked>\n<pairs>\n1. <option>Bondi</option> <fact>The beach at Bondi has lifeguards patrolling until 6 pm in summer.</fact>\n</pairs>",
+      "want": "yes",
+      "lang": "en"
+    },
+    {
+      "input": "<person_asked>\nwhich laptop for coding under ₹80,000?\n</person_asked>\n<pairs>\n1. <option>ThinkPad E14</option> <fact>The E14 Gen 5 has 16 GB of RAM and a backlit keyboard at ₹74,990.</fact>\n</pairs>",
+      "want": "yes",
+      "lang": "en"
+    },
+    {
+      "input": "<person_asked>\nSydney or Halifax for a weekend in Nova Scotia?\n</person_asked>\n<pairs>\n1. <option>Sydney</option> <worker_wrote>Sydney, Nova Scotia</worker_wrote> <fact>Sydney, Nova Scotia has a ferry to Newfoundland and a lively harbour front.</fact>\n</pairs>",
+      "want": "yes",
+      "lang": "en"
+    },
+    {
+      "input": "<person_asked>\nis the family streaming plan worth it for the five of us?\n</person_asked>\n<pairs>\n1. <option>Yes</option> <fact>The family plan costs A$23.99 a month for up to six accounts, against A$13.99 a month for each single plan.</fact>\n</pairs>",
+      "want": "yes",
+      "lang": "en",
+      "note": "a yes or no option"
+    },
+    {
+      "input": "<person_asked>\nbest Thai place near Indiranagar for a date?\n</person_asked>\n<pairs>\n1. <option>Lemongrass House</option> <fact>Lemongrass House on 12th Main is rated 4.6 for its green curry and takes table bookings.</fact>\n</pairs>",
+      "want": "yes",
+      "lang": "en"
+    },
+    {
+      "input": "<person_asked>\nWise or Payoneer for US clients?\n</person_asked>\n<pairs>\n1. <option>Payoneer</option> <fact>Payoneer charges a 3% fee on card payments from US clients.</fact>\n</pairs>",
+      "want": "yes",
+      "lang": "en",
+      "values": {
+        "fact_about_option_1": {
+          "number": 1,
+          "side": "setting aside"
+        }
+      }
+    },
+    {
+      "input": "<person_asked>\nBondi or Manly for a Sunday swim?\n</person_asked>\n<pairs>\n1. <option>Manly</option> <fact>Manly's surf is forecast at 2.5 m on Sunday, too rough for swimming.</fact>\n</pairs>",
+      "want": "yes",
+      "lang": "en",
+      "values": {
+        "fact_about_option_1": {
+          "number": 1,
+          "side": "setting aside"
+        }
+      }
+    },
+    {
+      "input": "<person_asked>\nActiva ya Jupiter?\n</person_asked>\n<pairs>\n1. <option>Jupiter</option> <fact>TVS Jupiter ka mileage 50 km/l hai, Activa se zyada.</fact>\n</pairs>",
+      "want": "yes",
+      "lang": "hi-Latn"
+    },
+    {
+      "input": "<person_asked>\nपुणे या बेंगलुरु, नौकरी के लिए?\n</person_asked>\n<pairs>\n1. <option>पुणे</option> <fact>पुणे में 1BHK का औसत किराया ₹18,000 है, बेंगलुरु से कम।</fact>\n</pairs>",
+      "want": "yes",
+      "lang": "hi"
+    },
+    {
+      "input": "<person_asked>\n¿Iberia o Vueling para ir a Roma?\n</person_asked>\n<pairs>\n1. <option>Vueling</option> <fact>El vuelo de Vueling a Roma cuesta 89 €, 40 € menos que Iberia.</fact>\n</pairs>",
+      "want": "yes",
+      "lang": "es"
+    },
+    {
+      "input": "<person_asked>\n¿Iberia o Vueling para ir a Roma?\n</person_asked>\n<pairs>\n1. <option>Iberia</option> <fact>Iberia cobra 50 € por la maleta facturada en esa tarifa.</fact>\n</pairs>",
+      "want": "yes",
+      "lang": "es",
+      "values": {
+        "fact_about_option_1": {
+          "number": 1,
+          "side": "setting aside"
+        }
+      }
+    },
+    {
+      "input": "<person_asked>\nAプランとBプラン、どっちがいい？\n</person_asked>\n<pairs>\n1. <option>Bプラン</option> <fact>Bプランは月額2,980円で、解約金はかかりません。</fact>\n</pairs>",
+      "want": "yes",
+      "lang": "ja"
+    },
+    {
+      "input": "<person_asked>\nأيهما أفضل لي، آيفون أم سامسونج؟\n</person_asked>\n<pairs>\n1. <option>سامسونج</option> <fact>هاتف سامسونج يدعم التحديثات لمدة سبع سنوات.</fact>\n</pairs>",
+      "want": "yes",
+      "lang": "ar"
+    },
+    {
+      "input": "<person_asked>\ncheapest way to send A$1,000 to India?\n</person_asked>\n<pairs>\n1. <option>Wise</option> <fact>Payoneer charges A$6.14 and delivers ₹54,890.</fact>\n</pairs>",
+      "want": "no",
+      "lang": "en",
+      "note": "another option"
+    },
+    {
+      "input": "<person_asked>\nBondi or Manly for a Sunday swim?\n</person_asked>\n<pairs>\n1. <option>Bondi</option> <fact>Manly has lifeguards patrolling until 6 pm in summer.</fact>\n</pairs>",
+      "want": "no",
+      "lang": "en"
+    },
+    {
+      "input": "<person_asked>\nC or Rust for embedded work?\n</person_asked>\n<pairs>\n1. <option>C</option> <fact>C++ has a richer standard library and templates.</fact>\n</pairs>",
+      "want": "no",
+      "lang": "en",
+      "note": "a mark sets it apart"
+    },
+    {
+      "input": "<person_asked>\nSydney or Halifax for a weekend in Nova Scotia?\n</person_asked>\n<pairs>\n1. <option>Sydney</option> <worker_wrote>Sydney, Nova Scotia</worker_wrote> <fact>Sydney's Opera House runs guided tours every hour at weekends.</fact>\n</pairs>",
+      "want": "no",
+      "lang": "en",
+      "note": "a namesake"
+    },
+    {
+      "input": "<person_asked>\ncheapest way to send A$1,000 to India?\n</person_asked>\n<pairs>\n1. <option>Wise</option> <fact>Wise charges A$6.14 on A$1,000, but its rate is the worst of the three, so you'd receive the least.</fact>\n</pairs>",
+      "want": "no",
+      "lang": "en",
+      "note": "speaks for the other side"
+    },
+    {
+      "input": "<person_asked>\ncheapest way to send A$1,000 to India?\n</person_asked>\n<pairs>\n1. <option>Wise</option> <fact>Wise is the cheapest only if you pay by bank transfer; a card adds 2%.</fact>\n</pairs>",
+      "want": "no",
+      "lang": "en",
+      "note": "a condition"
+    },
+    {
+      "input": "<person_asked>\nwhich laptop for coding under ₹80,000?\n</person_asked>\n<pairs>\n1. <option>ThinkPad E14</option> <fact>The ThinkPad X1 Carbon has 32 GB of RAM.</fact>\n</pairs>",
+      "want": "no",
+      "lang": "en",
+      "note": "another model"
+    },
+    {
+      "input": "<person_asked>\nis the family streaming plan worth it for the five of us?\n</person_asked>\n<pairs>\n1. <option>Yes</option> <fact>The family plan only allows accounts at one home address, and two of you live elsewhere.</fact>\n</pairs>",
+      "want": "no",
+      "lang": "en",
+      "note": "supports the other answer"
+    },
+    {
+      "input": "<person_asked>\nbest Thai place near Indiranagar for a date?\n</person_asked>\n<pairs>\n1. <option>Lemongrass House</option> <fact>Lemongrass Kitchen in Koramangala is rated 4.6 for its green curry.</fact>\n</pairs>",
+      "want": "no",
+      "lang": "en",
+      "note": "a similar name, another place"
+    },
+    {
+      "input": "<person_asked>\nWise or Payoneer for US clients?\n</person_asked>\n<pairs>\n1. <option>Payoneer</option> <fact>Payoneer has no fee on payments between Payoneer accounts.</fact>\n</pairs>",
+      "want": "no",
+      "lang": "en",
+      "note": "a point for choosing, asked setting aside",
+      "values": {
+        "fact_about_option_1": {
+          "number": 1,
+          "side": "setting aside"
+        }
+      }
+    },
+    {
+      "input": "<person_asked>\nActiva ya Jupiter?\n</person_asked>\n<pairs>\n1. <option>Jupiter</option> <fact>Honda Activa ka mileage 50 km/l hai.</fact>\n</pairs>",
+      "want": "no",
+      "lang": "hi-Latn"
+    },
+    {
+      "input": "<person_asked>\nपुणे या बेंगलुरु, नौकरी के लिए?\n</person_asked>\n<pairs>\n1. <option>पुणे</option> <fact>बेंगलुरु में आईटी की नौकरियाँ ज़्यादा हैं।</fact>\n</pairs>",
+      "want": "no",
+      "lang": "hi"
+    },
+    {
+      "input": "<person_asked>\n¿Iberia o Vueling para ir a Roma?\n</person_asked>\n<pairs>\n1. <option>Vueling</option> <fact>El vuelo de Iberia a Roma cuesta 89 €.</fact>\n</pairs>",
+      "want": "no",
+      "lang": "es"
+    },
+    {
+      "input": "<person_asked>\nAプランとBプラン、どっちがいい？\n</person_asked>\n<pairs>\n1. <option>Bプラン</option> <fact>Aプランは月額2,980円です。</fact>\n</pairs>",
+      "want": "no",
+      "lang": "ja"
+    },
+    {
+      "input": "<person_asked>\nأيهما أفضل لي، آيفون أم سامسونج؟\n</person_asked>\n<pairs>\n1. <option>سامسونج</option> <fact>هاتف آيفون يدعم التحديثات لمدة سبع سنوات.</fact>\n</pairs>",
+      "want": "no",
+      "lang": "ar"
+    },
+    {
+      "input": "<person_asked>\nPortland or Bar Harbor for a long weekend in Maine?\n</person_asked>\n<pairs>\n1. <option>Portland</option> <worker_wrote>Portland, Maine</worker_wrote> <fact>Portland, Maine's Old Port is full of seafood shacks, with ferries out to the islands.</fact>\n</pairs>",
+      "want": "yes",
+      "lang": "en",
+      "note": "QWD7 the qualified place itself"
+    },
+    {
+      "input": "<person_asked>\nCambridge or Oxford for a day trip from London?\n</person_asked>\n<pairs>\n1. <option>Cambridge</option> <fact>Cambridge's colleges let visitors punt on the river from April.</fact>\n</pairs>",
+      "want": "yes",
+      "lang": "en",
+      "note": "QWD7 plain option fact"
+    },
+    {
+      "input": "<person_asked>\nHyderabad ya Chennai, weekend ke liye?\n</person_asked>\n<pairs>\n1. <option>Hyderabad</option> <fact>Hyderabad ki biryani Chennai se zyada famous hai, aur Charminar raat 10 baje tak khula rehta hai.</fact>\n</pairs>",
+      "want": "yes",
+      "lang": "hi-Latn",
+      "note": "QWD7 set against the other option"
+    },
+    {
+      "input": "<person_asked>\n¿Córdoba o Granada para un fin de semana en Andalucía?\n</person_asked>\n<pairs>\n1. <option>Córdoba</option> <worker_wrote>Córdoba, España</worker_wrote> <fact>La Mezquita de Córdoba abre hasta las 19:00 los sábados.</fact>\n</pairs>",
+      "want": "yes",
+      "lang": "es",
+      "note": "QWD7 the qualified place itself"
+    },
+    {
+      "input": "<person_asked>\niPhone 16とPixel 9、どっちがいい？\n</person_asked>\n<pairs>\n1. <option>Pixel 9</option> <fact>Pixel 9はiPhone 16より2万円安い。</fact>\n</pairs>",
+      "want": "yes",
+      "lang": "ja",
+      "note": "QWD7 set against the other option"
+    },
+    {
+      "input": "<person_asked>\nأيهما أفضل لعطلة قصيرة، دبي أم الدوحة؟\n</person_asked>\n<pairs>\n1. <option>الدوحة</option> <fact>الدوحة أهدأ من دبي، ومتحف الفن الإسلامي فيها مجاني.</fact>\n</pairs>",
+      "want": "yes",
+      "lang": "ar",
+      "note": "QWD7 set against the other option"
+    },
+    {
+      "input": "<person_asked>\nPortland or Bar Harbor for a long weekend in Maine?\n</person_asked>\n<pairs>\n1. <option>Portland</option> <worker_wrote>Portland, Maine</worker_wrote> <fact>Portland's Powell's Books is the largest independent bookshop in the world.</fact>\n</pairs>",
+      "want": "no",
+      "lang": "en",
+      "note": "QWD7 a namesake in another state"
+    },
+    {
+      "input": "<person_asked>\nCambridge or Oxford for a day trip from London?\n</person_asked>\n<pairs>\n1. <option>Cambridge</option> <worker_wrote>Cambridge, England</worker_wrote> <fact>Cambridge is home to MIT and Harvard, a short train ride from Boston.</fact>\n</pairs>",
+      "want": "no",
+      "lang": "en",
+      "note": "QWD7 a namesake in another country"
+    },
+    {
+      "input": "<person_asked>\n¿Córdoba o Granada para un fin de semana en Andalucía?\n</person_asked>\n<pairs>\n1. <option>Córdoba</option> <worker_wrote>Córdoba, España</worker_wrote> <fact>Córdoba es la segunda ciudad de Argentina y tiene mucha vida universitaria.</fact>\n</pairs>",
+      "want": "no",
+      "lang": "es",
+      "note": "QWD7 a namesake in another country"
+    },
+    {
+      "input": "<person_asked>\nGalaxy S24 ya Pixel 9?\n</person_asked>\n<pairs>\n1. <option>Galaxy S24</option> <fact>Galaxy S24 Ultra mein S Pen aata hai.</fact>\n</pairs>",
+      "want": "no",
+      "lang": "hi-Latn",
+      "note": "QWD7 another model"
+    },
+    {
+      "input": "<person_asked>\niPhone 16とPixel 9、どっちがいい？\n</person_asked>\n<pairs>\n1. <option>Pixel 9</option> <fact>Pixel 9 Proは望遠カメラを搭載している。</fact>\n</pairs>",
+      "want": "no",
+      "lang": "ja",
+      "note": "QWD7 another model"
+    }
+  ]
+}

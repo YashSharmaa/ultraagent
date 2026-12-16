@@ -1,0 +1,29 @@
+# One namespace holds a cell's whole stack. Pod Security enforces `baseline`, the strictest level
+# the browser service can meet: Chromium's own sandbox needs SYS_CHROOT back (decision VA10), which
+# `restricted` refuses. Every other pod here meets `restricted`, so the namespace warns and audits
+# at that level, and a pod that slips below it is named on every apply.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: agent
+  labels:
+    app.kubernetes.io/part-of: agent
+    # Applied before anything else, so the cell's keys and the registry's pull secret have a place.
+    deploy-phase: namespace
+    pod-security.kubernetes.io/enforce: baseline
+    pod-security.kubernetes.io/enforce-version: v1.37
+    pod-security.kubernetes.io/warn: restricted
+    pod-security.kubernetes.io/warn-version: v1.37
+    pod-security.kubernetes.io/audit: restricted
+    pod-security.kubernetes.io/audit-version: v1.37
+---
+# Nothing in this stack talks to the Kubernetes API, so no pod gets a token for it.
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: app
+  namespace: agent
+  labels:
+    app.kubernetes.io/part-of: agent
+    deploy-phase: base
+automountServiceAccountToken: false

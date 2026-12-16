@@ -1,0 +1,66 @@
+{
+  "wire": [
+    {
+      "to": "linq",
+      "method": "POST",
+      "path": "/api/partner/v3/chats/<chat>/messages",
+      "body": {
+        "message": {
+          "parts": [
+            {
+              "type": "text",
+              "value": "It closes at 5pm on Saturdays, and opens again at 9am on Sunday."
+            }
+          ],
+          "idempotency_key": "<tok hex64-1>",
+          "reply_to": {
+            "message_id": "<asked>"
+          }
+        }
+      },
+      "files": []
+    }
+  ],
+  "messages": [
+    {
+      "direction": "in",
+      "status": "received",
+      "idempotencyKey": null,
+      "body": "what time does the pharmacy on Wren Street close on saturdays",
+      "cutAt": null,
+      "offer": null,
+      "attempt": null,
+      "providerMessageId": "<asked>",
+      "laterProviderMessageIds": null
+    },
+    {
+      "direction": "out",
+      "status": "sent",
+      "idempotencyKey": "<turn>:reply:p",
+      "body": "It closes at 5pm on Saturdays, and opens again at 9am on Sunday.",
+      "cutAt": null,
+      "offer": null,
+      "attempt": null,
+      "providerMessageId": "<id-1>",
+      "laterProviderMessageIds": null
+    }
+  ],
+  "offers": [],
+  "resultSets": [],
+  "made": [],
+  "reactions": [
+    {
+      "to": "linq",
+      "method": "DELETE",
+      "path": "/api/partner/v3/chats/<chat>/typing",
+      "body": null,
+      "files": []
+    }
+  ],
+  "ledger": [],
+  "asked": [],
+  "turn": {
+    "first_bubbles": "1"
+  },
+  "failures": []
+}

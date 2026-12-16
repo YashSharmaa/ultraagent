@@ -1,0 +1,59 @@
+{
+  "id": "jp-ucaa",
+  "name": "Act on the Prohibition of Unauthorized Computer Access",
+  "jurisdictions": ["JP"],
+  "subnational": [],
+  "type": "access",
+  "status": "in_force",
+  "appliesWhen": "Reaches our browser logging in to Japanese services. The definition carves out input of someone else's code made with the approval of the authorized user, so a login with the user's approval is outside item (i) on its face. Evading an access control by other means needs the administrator's approval instead. A reading, not confirmed. No agent case found.",
+  "applicabilityConfidence": "medium",
+  "effectiveDates": [],
+  "obligations": [
+    {
+      "id": "record-user-approval-per-site",
+      "category": "consent",
+      "summary": "Article 2(4)(i) excludes acts done upon obtaining approval from the access administrator or the authorized user to whom the code belongs.",
+      "requirement": "Capture a per-site approval from the user before the agent uses a saved login, keep it in the consent ledger, and make it revocable.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "vault-per-site-approval",
+      "blocksLive": true,
+      "source": "https://www.japaneselawtranslation.go.jp/en/laws/view/3933/en",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel",
+        "supportedBy": "account_automation.gate"
+      }
+    },
+    {
+      "id": "no-control-bypass",
+      "category": "security",
+      "summary": "Article 2(4)(ii) covers evading the restriction with other information or commands, and only the administrator's approval excuses that.",
+      "requirement": "Never bypass a login, two-factor or similar control in Japan, even when the user asks. Hand off to the user.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "no-access-control-bypass",
+      "blocksLive": true,
+      "source": "https://www.japaneselawtranslation.go.jp/en/laws/view/3933/en",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    }
+  ],
+  "retention": {
+    "minimum": null,
+    "maximum": null,
+    "notes": ""
+  },
+  "penalties": "Up to 3 years or JPY 1 million for unauthorized access (Art 11). Lesser penalties for obtaining and storing codes (Art 12).",
+  "notes": "Read in the Ministry of Justice's English translation, which is not the official text."
+}

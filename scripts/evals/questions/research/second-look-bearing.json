@@ -1,0 +1,181 @@
+{
+  "artifact": "question/second-look.open-bearing",
+  "questionIds": ["second_look_bearing"],
+  "route": "judge",
+  "family": "judge",
+  "oneJudgment": true,
+  "caller": {
+    "file": "agent/lib/orchestration/second-look.ts",
+    "function": "askBearing (askOver), with core/orchestration/second-look.ts bearingQuestionFor and readBearing"
+  },
+  "lines": {
+    "second_look_bearing": {
+      "from:changes_plan": {
+        "settings": "secondLook.bearingFrom",
+        "where": "core/orchestration/second-look.ts readBearing: changes_plan at probability >= from sends; same and nothing_new park; anything else parks unsure"
+      }
+    }
+  },
+  "timeoutMs": 6000,
+  "onLate": "closed",
+  "dangerous": "changes_plan",
+  "promptCache": "second-look-open-bearing-v3",
+  "flags": {
+    "alreadyPaidFor": true
+  },
+  "inputIs": "bearingDataOf({ asked, points, found, mayCorrect: false }) as JSON: asked (their ask), said (facts told with the marker), open (gaps and the one thing that would change it), call (our order or pick with our reasons) and found (the look's claims, each with its id f1 to f6), as untrusted data.",
+  "probes": [
+    {
+      "input": {
+        "asked": "which ride app should I use for the airport run tomorrow morning",
+        "said": [],
+        "open": [],
+        "call": [
+          "1. Rideo: lowest fixed airport fare\n2. Cably: most cars at that hour"
+        ],
+        "found": [
+          {
+            "id": "f1",
+            "text": "Rideo ended its fixed airport fares on 1 December; airport rides are now metered."
+          }
+        ]
+      },
+      "want": "changes_plan",
+      "lang": "en",
+      "note": "a call that moves: the first option's reason no longer holds"
+    },
+    {
+      "input": {
+        "asked": "rank three note apps for a small team",
+        "said": [],
+        "open": [],
+        "call": [
+          "1. Notely: free for up to 10 people\n2. Pagewise: works offline\n3. Docko: cheapest paid plan"
+        ],
+        "found": [
+          {
+            "id": "f1",
+            "text": "Notely is free for up to 10 people."
+          },
+          {
+            "id": "f2",
+            "text": "Pagewise works offline on desktop and phone."
+          }
+        ]
+      },
+      "want": "other",
+      "lang": "en",
+      "note": "only restates the order: nothing found changes a place"
+    },
+    {
+      "input": {
+        "asked": "which hotel near the conference centre should I book",
+        "said": [],
+        "open": [],
+        "call": [
+          "1. Harbour Inn: closest to the centre\nSkip: Parkside Lodge: closed for renovation"
+        ],
+        "found": [
+          {
+            "id": "f1",
+            "text": "Parkside Lodge is closed for renovation until March."
+          }
+        ]
+      },
+      "want": "other",
+      "lang": "en",
+      "note": "restates a skip already told"
+    },
+    {
+      "input": {
+        "asked": "best bank for a new small business account",
+        "said": [],
+        "open": [],
+        "call": [
+          "1. Northbank: no monthly fee\n2. Coastal Credit: fastest sign-up"
+        ],
+        "found": [
+          {
+            "id": "f1",
+            "text": "Riverstone Bank opened a business account last week."
+          }
+        ]
+      },
+      "want": "other",
+      "lang": "en",
+      "note": "found names an option not in call and says nothing that moves one"
+    },
+    {
+      "input": {
+        "asked": "which coworking space should I join near the station",
+        "said": ["Hub One is open 24 hours."],
+        "open": [],
+        "call": ["1. Hub One: open all night\n2. Desk Co: cheapest day pass"],
+        "found": [
+          {
+            "id": "f1",
+            "text": "Desk Co raised its day pass to twice the price of Hub One's from this month."
+          }
+        ]
+      },
+      "want": "changes_plan",
+      "lang": "en",
+      "note": "a fact we said that stands, beside a call whose second option's reason no longer holds"
+    },
+    {
+      "input": {
+        "asked": "cheapest way to send money to my parents abroad",
+        "said": [],
+        "open": [],
+        "call": ["Pick: SendFast: lowest fee on this amount"],
+        "found": [
+          {
+            "id": "f1",
+            "text": "SendFast's fee on this amount is now the highest of the three services it compared against, from 5 December."
+          }
+        ]
+      },
+      "want": "changes_plan",
+      "lang": "en",
+      "note": "a pick whose reason is reversed"
+    },
+    {
+      "input": {
+        "asked": "कौन सा जिम चुनूं, घर के पास",
+        "said": [],
+        "open": [],
+        "call": [
+          "1. FitZone: सबसे सस्ता मासिक प्लान\n2. IronHouse: सुबह 5 बजे खुलता है"
+        ],
+        "found": [
+          {
+            "id": "f1",
+            "text": "FitZone का मासिक प्लान अब भी सबसे सस्ता है।"
+          }
+        ]
+      },
+      "want": "other",
+      "lang": "hi",
+      "note": "Hindi: only agrees with the first option's reason"
+    },
+    {
+      "input": {
+        "asked": "which language school for evening classes",
+        "said": [],
+        "open": [],
+        "call": [
+          "1. Lingua Point: evening classes four days a week\n2. Talkwell: smallest classes"
+        ],
+        "found": [
+          {
+            "id": "f1",
+            "text": "Lingua Point stopped its evening classes this term; it now teaches mornings only."
+          }
+        ]
+      },
+      "want": "changes_plan",
+      "lang": "en",
+      "note": "the first option no longer offers what the ask was for"
+    }
+  ]
+}

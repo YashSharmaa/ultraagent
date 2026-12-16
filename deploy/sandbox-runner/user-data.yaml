@@ -1,0 +1,32 @@
+#cloud-config
+# A runner's first boot (HX69). It carries no secret: the cloud's metadata service hands this file
+# to anything on the droplet that asks over plain HTTP (S-NET-3), so the control service's shared
+# secret arrives later, over the private network, from the deploy and never through here.
+package_update: true
+packages:
+  - nftables
+  - xfsprogs
+  - docker.io
+  # gVisor comes as a .tar.bz2, and Ubuntu's cloud image has no bzip2 (decision HS3).
+  - bzip2
+write_files:
+  - path: /opt/oi/runsc.version
+    permissions: "0644"
+    content: |
+      release-20261102.0
+  - path: /etc/docker/daemon.json
+    permissions: "0644"
+    content: |
+      {"default-runtime": "runsc", "runtimes": {"runsc": {"path": "/usr/local/bin/runsc", "runtimeArgs": ["--platform=systrap"]}}, "data-root": "/var/lib/oi-compute/docker", "storage-driver": "overlay2", "exec-opts": ["native.cgroupdriver=systemd"], "cgroup-parent": "oi-machines.slice", "icc": false, "userland-proxy": false, "no-new-privileges": true, "live-restore": true, "log-driver": "none", "ipv6": false, "default-ulimits": {"core": {"Name": "core", "Soft": 0, "Hard": 0}, "nofile": {"Name": "nofile", "Soft": 4096, "Hard": 4096}}}
+runcmd:
+  # gVisor, pinned to deploy/sandbox-runner/runsc.version and checked against its published hash.
+  # The release's whole folder: it publishes only gvisor.tar.bz2 (runsc alone is a 404), and runsc
+  # needs the gvisor-bin sidecars beside it (decision HS3).
+  - [
+      sh,
+      -c,
+      'v="$(cat /opt/oi/runsc.version)"; v="${v#release-}"; base="https://storage.googleapis.com/gvisor/releases/release/${v%.*}/$(uname -m)"; cd "$(mktemp -d)" && curl -fsSLO "$base/gvisor.tar.bz2" -O "$base/gvisor.tar.bz2.sha512" && sha512sum -c gvisor.tar.bz2.sha512 && tar -xjf gvisor.tar.bz2 && install -m 0755 runsc /usr/local/bin/runsc && cp -r gvisor-bin /usr/local/bin/gvisor-bin',
+    ]
+  - [systemctl, daemon-reload]
+  - [systemctl, enable, --now, nftables]
+  - [systemctl, restart, docker]

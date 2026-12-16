@@ -1,0 +1,64 @@
+{
+  "id": "ca-bill-c36",
+  "name": "Bill C-36, Protecting Privacy and Consumer Data Act (proposed)",
+  "jurisdictions": ["CA"],
+  "subnational": [],
+  "type": "privacy",
+  "status": "proposed",
+  "appliesWhen": "Would replace PIPEDA Part 1 for private-sector privacy. At second reading in the House. Would add a privacy impact assessment for cross-border transfers, direct duties on service providers, a right to an explanation of automated decisions, stricter rules for children, and a new regulator with penalties.",
+  "applicabilityConfidence": "medium",
+  "effectiveDates": [
+    {
+      "what": "First reading",
+      "date": "2026-06-15",
+      "source": "https://www.parl.ca/legisinfo/en/bill/45-1/c-36"
+    }
+  ],
+  "obligations": [
+    {
+      "id": "c36-cross-border-pia",
+      "category": "cross_border",
+      "summary": "Would require a privacy impact assessment for cross-border transfers.",
+      "requirement": "Reuse the Québec assessment. Track final wording.",
+      "deadline": null,
+      "kind": "document",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "https://www.blg.com/en/insights/2026/06/canadas-protecting-privacy-and-consumer-data-act-bill-c36",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "c36-automated-explanation",
+      "category": "ai_transparency",
+      "summary": "Would add a right to an explanation of automated decisions and transparency for automated decision systems.",
+      "requirement": "Track. Build the Québec path in a way that extends to all of Canada.",
+      "deadline": null,
+      "kind": "document",
+      "suggestedControl": "human-review-path",
+      "blocksLive": false,
+      "source": "https://www.blg.com/en/insights/2026/06/canadas-protecting-privacy-and-consumer-data-act-bill-c36",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "unmet"
+      }
+    }
+  ],
+  "retention": {
+    "minimum": null,
+    "maximum": null,
+    "notes": ""
+  },
+  "penalties": "Would bring administrative penalties up to C$10M or 3% of global revenue, and fines up to C$25M or 5%. Not law.",
+  "notes": "Coming-into-force date not stated in the sources read. Two prior federal attempts died on the order paper."
+}

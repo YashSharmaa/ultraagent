@@ -1,0 +1,130 @@
+{
+  "id": "us-ca-sb243",
+  "name": "California SB 243, companion chatbots",
+  "jurisdictions": ["US"],
+  "subnational": ["US-CA"],
+  "type": "ai",
+  "status": "in_force",
+  "appliesWhen": "An AI system with a natural language interface giving adaptive, human-like responses that can meet a user's social needs, including by showing anthropomorphic features and sustaining a relationship across interactions. Excludes a bot used only for customer service, business operations, productivity and analysis related to source information, internal research or technical assistance. An agent with memory that chats about anything does not fit 'used only' (a reading).",
+  "applicabilityConfidence": "medium",
+  "effectiveDates": [
+    {
+      "what": "In force",
+      "date": "2026-01-01",
+      "source": "https://calmatters.digitaldemocracy.org/bills/ca_202520260sb243"
+    },
+    {
+      "what": "Annual reports begin",
+      "date": "2027-07-01",
+      "source": "https://calmatters.digitaldemocracy.org/bills/ca_202520260sb243"
+    }
+  ],
+  "obligations": [
+    {
+      "id": "clear-ai-notice",
+      "category": "ai_transparency",
+      "summary": "If a reasonable person could be misled, give a clear and conspicuous notice that the chatbot is artificially generated.",
+      "requirement": "First-message disclosure and name suffix from the disclosure engine.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "disclosure.engine",
+      "blocksLive": true,
+      "source": "https://calmatters.digitaldemocracy.org/bills/ca_202520260sb243",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "automated",
+        "control": "disclosure.engine"
+      }
+    },
+    {
+      "id": "crisis-protocol-published",
+      "category": "content_safety",
+      "summary": "No engagement unless the operator keeps a protocol preventing suicide or self-harm content, with referral to crisis services, and publishes its details on its website.",
+      "requirement": "Crisis protocol live and published on /trust. Referral to 988 in the US.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "crisis-protocol",
+      "blocksLive": true,
+      "source": "https://calmatters.digitaldemocracy.org/bills/ca_202520260sb243",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "automated",
+        "control": "crisis.protocol"
+      }
+    },
+    {
+      "id": "minors-suitability-notice",
+      "category": "disclosure",
+      "summary": "Disclose, on the application, the browser or any other format a user reaches the companion chatbot through, that companion chatbots may not be suitable for some minors (§22604).",
+      "requirement": "The line on the sign-up page, on /trust and in the bot's description before any California user is served above internal (the EQ round's gate 2). Not built: the words, and whether this bot is a companion chatbot at all, are for whoever runs it to settle.",
+      "deadline": null,
+      "kind": "document",
+      "suggestedControl": null,
+      "blocksLive": true,
+      "source": "https://calmatters.digitaldemocracy.org/bills/ca_202520260sb243",
+      "retrieved": "2026-11-11",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "known-minor-measures",
+      "category": "age",
+      "summary": "For known minors: disclose AI, remind at least every 3 hours to take a break, and take reasonable measures against sexually explicit material. SB 1119 (Adam's Law) deletes these known-minor duties from §22602 and replaces them with its child protections (us-ca-sb1119).",
+      "requirement": "We exclude minors: a signal of minority ends the session. If that policy changes, build SB 1119's child protections, which replace these.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "age.gate_18_stop_on_signal",
+      "blocksLive": true,
+      "source": "https://calmatters.digitaldemocracy.org/bills/ca_202520260sb243",
+      "retrieved": "2026-11-11",
+      "confidence": "high",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "automated",
+        "control": "age.stop_on_signal"
+      }
+    },
+    {
+      "id": "annual-report",
+      "category": "record_keeping",
+      "summary": "From 2027-07-01, report yearly to the Office of Suicide Prevention: crisis referral counts and protocols, with no identifiers. Use evidence-based measurement.",
+      "requirement": "Count referrals with no content. Annual export.",
+      "deadline": "Annually from 2027-07-01",
+      "kind": "automatable",
+      "suggestedControl": "ai.crisis-counters",
+      "blocksLive": false,
+      "source": "https://calmatters.digitaldemocracy.org/bills/ca_202520260sb243",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": false,
+      "inForceFrom": "2027-07-01",
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "automated",
+        "control": "crisis.counters"
+      }
+    }
+  ],
+  "retention": {
+    "minimum": null,
+    "maximum": null,
+    "notes": "Reports carry no personal data."
+  },
+  "penalties": "Private suit for injury in fact: greater of actual damages or $1,000 per violation, plus fees.",
+  "notes": "California's BOT Act (Bus. and Prof. Code 17940 onward) separately bars misleading bots used to drive a sale; disclosure satisfies it. From general knowledge, statute page 403. SB 867 (toys) does not apply. SB 1119 (Adam's Law, chaptered 2026-09-10) deletes the known-minor duties from §22602 and replaces them with its child protections, read in us-ca-sb1119. §22604's notice that companion chatbots may not be suitable for some minors was added from the EQ round's safety review (2026-11-11). Readings for counsel."
+}

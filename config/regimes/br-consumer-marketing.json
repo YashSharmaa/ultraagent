@@ -1,0 +1,115 @@
+{
+  "id": "br-consumer-marketing",
+  "name": "Brazilian Consumer Code and marketing rules",
+  "jurisdictions": ["BR"],
+  "subnational": [],
+  "type": "consumer",
+  "status": "in_force",
+  "appliesWhen": "Anyone supplying a service or promoting to Brazilian consumers. Brazil has no specific electronic marketing statute, so LGPD, the Consumer Code and self-regulation cover it. The national opt-out registry covers telecom and payroll-loan lenders, not us.",
+  "applicabilityConfidence": "medium",
+  "effectiveDates": [],
+  "obligations": [
+    {
+      "id": "marketing-basis-and-opt-out",
+      "category": "marketing",
+      "summary": "Marketing needs a legal basis, consent or legitimate interest, and should stop immediately on request.",
+      "requirement": "Promotional off by default. Natural-language opt-out in Portuguese acts at once.",
+      "deadline": "Immediately",
+      "kind": "automatable",
+      "suggestedControl": "natural-language-opt-out",
+      "blocksLive": true,
+      "source": "https://www.dlapiperdataprotection.com/index.html?t=electronic-marketing&c=BR",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "unmet"
+      }
+    },
+    {
+      "id": "identify-advertising",
+      "category": "disclosure",
+      "summary": "Advertising must be immediately identifiable as such. Misleading advertising, including by omission, is barred.",
+      "requirement": "Any sponsored pick or paid placement is labelled in the message. If we earn on a recommendation, say so.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "no-undisclosed-promo",
+      "blocksLive": true,
+      "source": "https://www2.camara.leg.br/legin/fed/lei/1990/lei-8078-11-setembro-1990-365086-publicacaooriginal-1-pl.html",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "no-unsolicited-service",
+      "category": "consent",
+      "summary": "Providing a service or product without prior request is an abusive practice, and the consumer owes nothing for it.",
+      "requirement": "Approval bound to the exact action before any charge or booking.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "payments.approval-binding",
+      "blocksLive": true,
+      "source": "https://www2.camara.leg.br/legin/fed/lei/1990/lei-8078-11-setembro-1990-365086-publicacaooriginal-1-pl.html",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "unmet"
+      }
+    },
+    {
+      "id": "seven-day-withdrawal",
+      "category": "rights",
+      "summary": "A consumer may withdraw within 7 days of a contract made outside a store, with a refund.",
+      "requirement": "Applies to our paid plan when on, and affects bookings. Say so at confirmation. Merchant rules vary.",
+      "deadline": "7 days",
+      "kind": "legal_action",
+      "suggestedControl": "paid-plan-gate",
+      "blocksLive": true,
+      "source": "https://www2.camara.leg.br/legin/fed/lei/1990/lei-8078-11-setembro-1990-365086-publicacaooriginal-1-pl.html",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "ecommerce-decree",
+      "category": "disclosure",
+      "summary": "Decree 7,962/2013 sets supplier identity and service-channel duties for e-commerce (general knowledge, the page returned 404).",
+      "requirement": "Counsel confirms the list for a chat-only product.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "https://www2.camara.leg.br/legin/fed/lei/1990/lei-8078-11-setembro-1990-365086-publicacaooriginal-1-pl.html",
+      "retrieved": "2026-11-04",
+      "confidence": "low",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    }
+  ],
+  "retention": {
+    "minimum": null,
+    "maximum": null,
+    "notes": "Not checked."
+  },
+  "penalties": "Consumer Code administrative sanctions through Procon, plus collective suits. Amounts not read.",
+  "notes": "CONAR self-regulation not read. Anatel telemarketing rules not read; the opt-out registry page lists telecom and payroll-loan participants only."
+}

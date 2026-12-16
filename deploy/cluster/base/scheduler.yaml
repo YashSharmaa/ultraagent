@@ -1,0 +1,165 @@
+# Exactly one scheduler (compose.yaml's `scheduler`): the sweep and reminders each minute, the
+# ledger's hourly checkpoint, the nightly verify and purge. A second copy would run every job twice,
+# so it is a StatefulSet of one: Kubernetes starts its replacement only once the old pod is gone,
+# even when its node stops answering, where a Deployment would start a second (decision DK2). The
+# ingress sends it nothing. Its name answers for the agent replicas' `/internal/*` calls.
+apiVersion: v1
+kind: Service
+metadata:
+  name: scheduler
+  namespace: agent
+  labels:
+    app.kubernetes.io/name: scheduler
+    app.kubernetes.io/part-of: agent
+    deploy-phase: base
+spec:
+  clusterIP: None
+  selector:
+    app.kubernetes.io/name: scheduler
+  ports:
+    - name: http
+      port: 3100
+      targetPort: http
+      protocol: TCP
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: scheduler
+  namespace: agent
+  labels:
+    app.kubernetes.io/name: scheduler
+    app.kubernetes.io/part-of: agent
+    deploy-phase: serve
+spec:
+  serviceName: scheduler
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: scheduler
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: scheduler
+        app.kubernetes.io/part-of: agent
+        uses-database: "true"
+        egress-public: web
+        egress-runner: "true"
+    spec:
+      serviceAccountName: app
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      imagePullSecrets:
+        - name: registry-agent
+      shareProcessNamespace: true
+      terminationGracePeriodSeconds: 30
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: scheduler
+          image: agent:local
+          command: ["/bin/sh", "-c"]
+          args:
+            - ulimit -c 0 && exec node .output/server/index.mjs
+          envFrom:
+            - configMapRef:
+                name: app-environment
+            - secretRef:
+                name: agent-env
+          env:
+            - name: POSTGRES_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: agent-env
+                  key: POSTGRES_PASSWORD
+            - name: DATABASE_URL
+              value: postgresql://agent:$(POSTGRES_PASSWORD)@postgres:5432/agent
+            - name: DATABASE_URL_UNPOOLED
+              value: postgresql://agent:$(POSTGRES_PASSWORD)@postgres:5432/agent
+            - name: WORKFLOW_POSTGRES_URL
+              value: postgresql://agent:$(POSTGRES_PASSWORD)@postgres:5432/agent
+            - name: PUBLIC_HOST
+              valueFrom:
+                configMapKeyRef:
+                  name: cell-environment
+                  key: PUBLIC_HOST
+            - name: BETTER_AUTH_URL
+              value: https://$(PUBLIC_HOST)
+            - name: WORKFLOW_LOCAL_BASE_URL
+              value: https://$(PUBLIC_HOST)
+            - name: PUBLIC_FILES_ORIGIN
+              valueFrom:
+                configMapKeyRef:
+                  name: cell-environment
+                  key: PUBLIC_FILES_ORIGIN
+            - name: CONTROL_PLANE_OVERRIDES
+              valueFrom:
+                configMapKeyRef:
+                  name: cell-environment
+                  key: CONTROL_PLANE_OVERRIDES
+            - name: COMPUTE_POD_URL
+              valueFrom:
+                configMapKeyRef:
+                  name: cell-environment
+                  key: COMPUTE_POD_URL
+            - name: HOST
+              value: 0.0.0.0
+            - name: PORT
+              value: "3100"
+            - name: BROWSER_POD_URL
+              value: http://browser:3200
+            - name: CHROMIUM_PATH
+              value: ""
+            - name: NODE_OPTIONS
+              value: --max-old-space-size=784 --max-semi-space-size=16
+          ports:
+            - name: http
+              containerPort: 3100
+              protocol: TCP
+          # Request: what it held at most under the beta gate's soak on Linux (1,064 MB, HS15),
+          # rounded up; limit the 16 GB plan's 1,344 MB, a quarter above that (ST1, HX202).
+          # There are no systemd slices here, so `/ops/dashboard#resources` says Postgres's and the
+          # ingress's own memory are not measured, as on a host with the cgroupfs driver (OV30).
+          resources:
+            requests:
+              cpu: 500m
+              memory: 1088Mi
+            limits:
+              cpu: 7200m
+              memory: 1344Mi
+          startupProbe:
+            httpGet:
+              path: /eve/v1/health
+              port: http
+            periodSeconds: 5
+            failureThreshold: 36
+          readinessProbe:
+            httpGet:
+              path: /eve/v1/health
+              port: http
+            periodSeconds: 10
+            timeoutSeconds: 5
+            failureThreshold: 3
+          livenessProbe:
+            httpGet:
+              path: /eve/v1/health
+              port: http
+            periodSeconds: 10
+            timeoutSeconds: 5
+            failureThreshold: 6
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: [ALL]
+          volumeMounts:
+            - name: shm
+              mountPath: /dev/shm
+      volumes:
+        - name: shm
+          emptyDir:
+            medium: Memory
+            sizeLimit: 1Gi

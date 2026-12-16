@@ -1,0 +1,64 @@
+{
+  "id": "za-cpa-ecta",
+  "name": "Consumer Protection Act 2008 (Amendment Regulations 2026) and Electronic Communications and Transactions Act 2002",
+  "jurisdictions": ["ZA"],
+  "subnational": [],
+  "type": "consumer",
+  "status": "in_force",
+  "appliesWhen": "CPA: direct marketers and consumers in South Africa. Whether a foreign sender is caught was not addressed in the sources read. ECTA ss43 to 44: suppliers offering goods or services online must disclose set information and allow a 7-day cooling-off, from general knowledge, not re-read.",
+  "applicabilityConfidence": "medium",
+  "effectiveDates": [
+    {
+      "what": "CPA Amendment Regulations gazetted, effective immediately per one firm",
+      "date": "2026-04-15",
+      "source": "https://inforegulator.org.za/wp-content/uploads/2026/04/MEDIA-STATEMENT-REGULATOR-NOTES-PUBLISHED-GAZETTE-OF-THE-CONSUMER-PROTECT-ACT-AMENDMENT-REGULATIONS-2026.pdf"
+    }
+  ],
+  "obligations": [
+    {
+      "id": "cpa-registry-if-promo",
+      "category": "marketing",
+      "summary": "Direct marketers register with the National Consumer Commission, renew annually, clean lists against the opt-out registry at least monthly, and stop marketing to pre-emptive blocks. POPIA consent is still required regardless.",
+      "requirement": "Promotional off in South Africa. If opened, register and add a monthly clean job.",
+      "deadline": "Monthly cleanse, annual renewal",
+      "kind": "automatable",
+      "suggestedControl": "promo.off_until_registered",
+      "blocksLive": true,
+      "source": "https://mayet.law/the-2026-opt-out-registry-three-legal-axes-that-now-govern-direct-marketing-in-south-africa/",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "ecta-online-disclosures",
+      "category": "disclosure",
+      "summary": "Online suppliers disclose identity, price, terms and allow a cooling-off for certain sales (general knowledge, not re-read).",
+      "requirement": "Paid plan page lists the items. Counsel confirms.",
+      "deadline": "7 days (general knowledge)",
+      "kind": "document",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "https://www.gov.za/documents/electronic-communications-and-transactions-act",
+      "retrieved": "2026-11-04",
+      "confidence": "low",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    }
+  ],
+  "retention": {
+    "minimum": null,
+    "maximum": null,
+    "notes": ""
+  },
+  "penalties": "CPA and ECTA penalties not read.",
+  "notes": "ECTA was not read on this pass, and the URL is the general page. Treat those rows as a prompt for counsel."
+}

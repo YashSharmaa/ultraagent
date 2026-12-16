@@ -1,0 +1,141 @@
+{
+  "wire": [
+    {
+      "to": "telegram",
+      "method": "POST",
+      "path": "/bot<token>/sendDocument",
+      "body": {
+        "chat_id": "<chat>",
+        "caption": "Kiln House Desks is cheapest at $19; the spreadsheet has all three.\r\n\r\nHarbour day passes\r\n\r\nWant files like this in your Google Drive instead? Say yes and I'll send you a link to allow it.",
+        "reply_markup": "{\"inline_keyboard\":[[{\"text\":\"How I got this: Day pass prices\",\"url\":\"https://example.com/files/<tok b64url43-1>\"}]]}",
+        "reply_parameters": "{\"message_id\":\"<asked>\",\"allow_sending_without_reply\":true}"
+      },
+      "files": [
+        {
+          "field": "document",
+          "name": "harbour-day-passes.csv",
+          "type": "text/csv",
+          "bytes": 32,
+          "sha256": "6262bcdfc309252f9ad111a4d33bcb5d7b8087400754d268e464fd9ab2744ffd"
+        }
+      ]
+    }
+  ],
+  "messages": [
+    {
+      "direction": "out",
+      "status": "sent",
+      "idempotencyKey": "proactive:result:<root>",
+      "body": "Kiln House Desks is cheapest at $19; the spreadsheet has all three.",
+      "cutAt": null,
+      "offer": null,
+      "attempt": {
+        "at": "2026-12-01T23:00:00.000Z",
+        "cut": {
+          "chars": 67,
+          "depth": false,
+          "bubbles": [
+            [
+              {
+                "to": 67,
+                "from": 0,
+                "kind": "body"
+              }
+            ]
+          ],
+          "carried": true
+        },
+        "lines": [
+          1
+        ],
+        "tries": 1,
+        "resends": 0
+      },
+      "providerMessageId": "<msg-1>",
+      "laterProviderMessageIds": null
+    }
+  ],
+  "offers": [
+    {
+      "source": "help",
+      "action": "tool",
+      "label": "Google Drive",
+      "line": "Want files like this in your Google Drive instead? Say yes and I'll send you a link to allow it.",
+      "tool": "google-connect",
+      "slots": {
+        "abilities": "files.write"
+      },
+      "picks": [],
+      "pick": null,
+      "messageKey": "result:<root>:file:<id-1>",
+      "state": "open",
+      "expiresAt": "2026-12-02T11:00:00.000Z"
+    }
+  ],
+  "resultSets": [],
+  "made": [
+    {
+      "id": "<id-1>",
+      "kind": "document",
+      "name": "harbour-day-passes.csv",
+      "title": "Harbour day passes",
+      "mediaType": "text/csv",
+      "link": null
+    },
+    {
+      "id": "<id-2>",
+      "kind": "page",
+      "name": "how-i-got-this.json",
+      "title": "How I got this: Day pass prices",
+      "mediaType": "application/vnd.agent-page+json",
+      "link": "/files/<tok b64url43-1>"
+    }
+  ],
+  "reactions": [
+    {
+      "to": "telegram",
+      "method": "POST",
+      "path": "/bot<token>/setMessageReaction",
+      "body": {
+        "chat_id": "<chat>",
+        "message_id": "<asked>",
+        "reaction": [
+          {
+            "type": "emoji",
+            "emoji": "👌"
+          }
+        ]
+      },
+      "files": []
+    }
+  ],
+  "ledger": [
+    {
+      "call": "require",
+      "type": "send.proactive",
+      "effectClass": "irreversible",
+      "reasonCode": "result",
+      "dedupeKey": "send.proactive:result:<root>"
+    }
+  ],
+  "asked": [
+    "complete system/fan-in-compose",
+    "decide question/fan-in.says-unavailable",
+    "decide question/work-out.working-holds",
+    "decide question/own-records.claim-stated",
+    "decide question/asked-rest.cut-part",
+    "decide question/answer.count-asked",
+    "decide question/answer.count-given"
+  ],
+  "secondLook": {
+    "notQueued": [
+      "second_look.skipped kind"
+    ]
+  },
+  "failures": [
+    {
+      "type": "trust_line",
+      "tag": "TypeError"
+    }
+  ]
+}

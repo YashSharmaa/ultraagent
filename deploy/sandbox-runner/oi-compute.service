@@ -1,0 +1,39 @@
+# /etc/systemd/system/oi-compute.service: a runner's machine service (decisions HX30 and HX33),
+# `scripts/compute-service.ts` from this repository, checked out at /opt/oi/app with its
+# dependencies installed. It drives Docker over its socket and answers the cell's agents on the
+# private network only. On a stop it stops listening and leaves every machine as it is: each one
+# still ends itself at its own deadline (the dead-man switch). `dropins/compute-service.conf` puts
+# it in the host's slice, ahead of every machine.
+#
+# Its environment comes from /etc/oi/compute.env, which the deploy writes over the private network
+# and never through `user-data.yaml` (S-NET-3). The names are fixed in docs/architecture.md
+# section 11: COMPUTE_POD_SECRET, COMPUTE_ENGINE_HOST (unix:///run/docker.sock),
+# COMPUTE_SERVICE_PORT and COMPUTE_SERVICE_HOST (the runner's private address), COMPUTE_RUNNER_NODE,
+# COMPUTE_RUNNER_MEMORY_MB, COMPUTE_RUNNER_MACHINES, COMPUTE_RUNNER_RUNTIME (runsc), COMPUTE_FLEET
+# and COMPUTE_SELF_URL, COMPUTE_SPOOL_DIR, and the sealed copies' own bucket in
+# COMPUTE_SNAPSHOT_S3_ENDPOINT, _BUCKET, _REGION, _ACCESS_KEY_ID and _SECRET_ACCESS_KEY.
+[Unit]
+Description=Code machine service (compute runner)
+Requires=docker.service
+After=docker.service network-online.target nftables.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=oi-compute
+Group=docker
+WorkingDirectory=/opt/oi/app
+EnvironmentFile=/etc/oi/compute.env
+Environment=NODE_ENV=production
+ExecStart=/opt/oi/app/node_modules/.bin/tsx scripts/compute-service.ts
+KillSignal=SIGTERM
+TimeoutStopSec=30
+Restart=always
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=true
+
+[Install]
+WantedBy=multi-user.target

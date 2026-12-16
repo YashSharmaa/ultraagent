@@ -1,0 +1,64 @@
+{
+  "id": "uk-psrs",
+  "name": "Payment Services Regulations 2017 and Strong Customer Authentication rules",
+  "jurisdictions": ["GB"],
+  "subnational": [],
+  "type": "payments",
+  "status": "in_force",
+  "appliesWhen": "As with PSD2: binds payment service providers. It reaches us if we provide a regulated service. Consent (reg 67) and refund duties (reg 76) assume human-mandated payments. The FCA said in March 2026 it would consider rule changes, and HM Treasury's July 2026 consultation covers agents that initiate payments. New rules are not expected before 2028, per one firm.",
+  "applicabilityConfidence": "medium",
+  "effectiveDates": [
+    {
+      "what": "HM Treasury consultation covering AI agents initiating payments (July 2026, day not stated)",
+      "date": "2026-07-01",
+      "source": "https://bratby.law/agentic-ai-payments-consent-regulation/"
+    }
+  ],
+  "obligations": [
+    {
+      "id": "no-funds-perimeter",
+      "category": "sector",
+      "summary": "Holding funds or initiating payments is a regulated activity.",
+      "requirement": "Never touch funds. Perimeter memo. Licensed partner only.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": true,
+      "source": "https://bratby.law/agentic-ai-payments-consent-regulation/",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "user-authenticates",
+      "category": "security",
+      "summary": "Consent and SCA sit with the payer. An agent cannot give it for them without a clear mandate that the law recognises, which is unsettled.",
+      "requirement": "Agent stops at any challenge and hands off. Approval row names payee, amount and time.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "payment.user_auth_step",
+      "blocksLive": true,
+      "source": "https://www.legislation.gov.uk/uksi/2017/752/regulation/67",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    }
+  ],
+  "retention": {
+    "minimum": null,
+    "maximum": null,
+    "notes": ""
+  },
+  "penalties": "FCA enforcement. Unauthorised provision is a criminal offence (general knowledge).",
+  "notes": "PSRs text not re-read. Sources are law-firm notes. The FCA's AI Live Testing is worth a question if the UK opens."
+}

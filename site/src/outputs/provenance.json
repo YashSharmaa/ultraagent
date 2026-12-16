@@ -1,0 +1,18 @@
+{
+  "script": "scripts/render-outputs.ts",
+  "note": "Made by the product's own renderers from made-up input. No AI image model and no third-party art.",
+  "stills": {
+    "page": {
+      "bytes": 29716,
+      "how": "pageHtml (core/pages/render.ts) of a made-up comparison page, the shared view, its first screen at 390 px in Chrome"
+    },
+    "deck": {
+      "bytes": 6564,
+      "how": "the local documents adapter's pptx of a made-up deck whose spec is typed for this picture, not made from a recorded voice note, read back and its first slide drawn by slideSheetsHtml (core/documents/slide-pictures.ts) in Chrome"
+    },
+    "receipt": {
+      "bytes": 28880,
+      "how": "receiptPageHtml and receiptLines (core/rights/receipt.ts) of a made-up deletion receipt, signed by a key made for it and thrown away, its first screen at 390 px in Chrome"
+    }
+  }
+}

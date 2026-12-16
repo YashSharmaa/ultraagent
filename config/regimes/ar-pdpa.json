@@ -1,0 +1,142 @@
+{
+  "id": "ar-pdpa",
+  "name": "Personal Data Protection Law 25,326 and No Llame registry (Law 26,951)",
+  "jurisdictions": ["AR"],
+  "subnational": [],
+  "type": "privacy",
+  "status": "in_force",
+  "appliesWhen": "Processing of personal data in Argentina. The pages read do not state extraterritorial reach. Assume it applies if we offer to people in Argentina. AAIP is running a process to amend the law. Convention 108 was ratified in 2022.",
+  "applicabilityConfidence": "low",
+  "effectiveDates": [],
+  "obligations": [
+    {
+      "id": "consent-express-informed",
+      "category": "consent",
+      "summary": "Processing needs free, express and informed consent, in writing or an equivalent, highlighted if given with other statements, unless an exception applies.",
+      "requirement": "Separate consent tap in Spanish, logged.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "consent.ledger",
+      "blocksLive": true,
+      "source": "https://servicios.infoleg.gob.ar/infolegInternet/anexos/60000-64999/64790/norma.htm",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel",
+        "supportedBy": "consent.ledger"
+      }
+    },
+    {
+      "id": "transfer-basis",
+      "category": "cross_border",
+      "summary": "Transfers to countries without adequate protection are prohibited, with exceptions including international judicial cooperation and treaties. DLA also lists express consent. AAIP publishes tools for transfers, including model clauses (general knowledge on content).",
+      "requirement": "Express consent plus contract clauses from AAIP's model. Counsel confirms the US status and the route.",
+      "deadline": "Before first transfer",
+      "kind": "legal_action",
+      "suggestedControl": "vendor.declarations",
+      "blocksLive": true,
+      "source": "https://servicios.infoleg.gob.ar/infolegInternet/anexos/60000-64999/64790/norma.htm",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "register-database",
+      "category": "registration",
+      "summary": "Files and databases that provide information about people must be registered with the AAIP, stating controller, purpose, data, security and retention.",
+      "requirement": "Argentine counsel says whether a foreign consumer service must register. If yes, file before launch.",
+      "deadline": "Before launch",
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": true,
+      "source": "https://www.argentina.gob.ar/aaip/datospersonales",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "access-10-days-rectify-5",
+      "category": "rights",
+      "summary": "Answer an access request within 10 calendar days of a formal demand. Rectify, delete or update within 5 working days.",
+      "requirement": "Set these timers for AR, the tightest rectification clock in this report.",
+      "deadline": "10 calendar days; 5 working days",
+      "kind": "automatable",
+      "suggestedControl": "rights.timer",
+      "blocksLive": true,
+      "source": "https://servicios.infoleg.gob.ar/infolegInternet/anexos/60000-64999/64790/norma.htm",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "automated",
+        "control": "rights.request_timer"
+      },
+      "requestClock": {
+        "amount": 5,
+        "unit": "business_days",
+        "words": "Access in 10 calendar days, rectification in 5 working days. This holds the tighter one."
+      }
+    },
+    {
+      "id": "no-llame-check",
+      "category": "marketing",
+      "summary": "Those advertising or selling by phone must not contact people on the No Llame registry and must check it every 30 days. Texts and messaging are not mentioned, so reach there is unclear.",
+      "requirement": "Promotional off in AR. Counsel reviews before it goes on.",
+      "deadline": "Check every 30 days",
+      "kind": "legal_action",
+      "suggestedControl": "promo.written_optin_gate",
+      "blocksLive": false,
+      "source": "https://servicios.infoleg.gob.ar/infolegInternet/anexos/230000-234999/233066/norma.htm",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "breach-log",
+      "category": "breach",
+      "summary": "No specific breach notification duty. Keep records of incidents, which the authority can request.",
+      "requirement": "Breach register covers AR.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "incident.register",
+      "blocksLive": false,
+      "source": "https://www.dlapiperdataprotection.com/index.html?t=law&c=AR",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "automated",
+        "control": "incident.clocks"
+      }
+    }
+  ],
+  "retention": {
+    "minimum": null,
+    "maximum": null,
+    "notes": "Data destroyed when no longer needed (general principle). Registration must state retention."
+  },
+  "penalties": "Warning, suspension, fines from 1,000 to 100,000 pesos in the 2000 text (AAIP has updated amounts, not read), closure, and criminal offences.",
+  "notes": "DLA page dated 2025-01-28. AI status not checked: DLA's AI tracker has no Argentina page. Consumer law not read."
+}

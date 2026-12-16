@@ -1,0 +1,14 @@
+# What the scan may pass over, each with why (decision CI8). Trivy reads this through
+# .github/trivy.yaml. Keep it short: take an entry out as soon as its fix lands.
+#
+# No vulnerability is excepted today. The last, cross-spawn 7.0.6 (decision CI13, seven days), went
+# with its fix in v0.33.23: an override to 7.1.2 (decision CI14). Before it, image-size 1.2.1 in
+# the code machine's lockfile went with its fix (decisions DU4 and FC12). A new exception names an
+# exact package and version, the one file that holds it, and why, and always lapses
+# (`expired_at`), so the scan fails on it again unless its fix has landed.
+vulnerabilities: []
+misconfigurations:
+  - id: DS-0029
+    paths:
+      - "deploy/sandbox-image/Dockerfile"
+    statement: "Not a finding: the image sets APT::Install-Recommends false for every apt-get, in /etc/apt/apt.conf.d/50snapshot before its first install"

@@ -1,0 +1,844 @@
+/**
+ * What `pnpm site:build` writes for search engines, AI search and browsing agents (decisions SEO1
+ * to SEO12). The build runs once into a folder of its own, and each file it writes is checked
+ * against the decision that asked for it: a real 404 page, the `_headers` file from the one policy,
+ * robots.txt and the sitemap from `landingSite`, a canonical address on every page, the identity
+ * markup, the true description, the supporting pages, the landmark, the PNG icon, llms.txt and
+ * the IndexNow key. The product's name is read from config, never typed. Since 2026-12-16 the code
+ * is public and the hosted beta is gone: the site leads to the repository, holds no form, sends
+ * nothing anywhere and links to nothing on the app's old address.
+ */
+import { execFileSync } from "node:child_process";
+import { randomUUID } from "node:crypto";
+import {
+  existsSync,
+  readFileSync,
+  readdirSync,
+  rmSync,
+  statSync,
+} from "node:fs";
+import { tmpdir } from "node:os";
+import { join, relative } from "node:path";
+import { gzipSync } from "node:zlib";
+import { XMLParser } from "fast-xml-parser";
+import { SyntaxValidator } from "fast-xml-validator";
+import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { z } from "zod";
+import controlPlane from "@config/control-plane";
+import { siteCopy } from "@config/copy";
+import { contacts } from "@config/public-pages";
+import { landingSite } from "@config/settings";
+import { fillName } from "@core/turn/entry";
+import { entityWords } from "../trust/entity-words";
+
+const name = controlPlane.product.name;
+const out = join(tmpdir(), `site-${randomUUID()}`);
+let printed = "";
+
+const read = (file: string) => readFileSync(join(out, file), "utf8");
+const all = (text: string, pattern: RegExp) =>
+  Array.from(text.matchAll(pattern), (match) => match[1] ?? "");
+const canonicalOf = (html: string) =>
+  all(html, /<link rel="canonical" href="([^"]*)"/gu);
+const metaCspOf = (html: string) =>
+  /http-equiv="Content-Security-Policy" content="([^"]*)"/u
+    .exec(html)?.[1]
+    ?.replaceAll("&#39;", "'");
+
+/** The links in a page's header, in order. */
+const headerLinks = (html: string) =>
+  all(
+    /<header class="top">([\s\S]*?)<\/header>/u.exec(html)?.[1] ?? "",
+    /<a (?:class="[^"]*" )?href="([^"]*)"/gu
+  ).filter((href) => href !== "/");
+
+function filesUnder(folder: string): string[] {
+  return readdirSync(folder).flatMap((entry) => {
+    const path = join(folder, entry);
+    return statSync(path).isDirectory() ? filesUnder(path) : [path];
+  });
+}
+
+// `_headers` as Cloudflare Pages reads it: a path, then its indented headers.
+function headerBlocks(text: string) {
+  const blocks = new Map<string, string[]>();
+  let current: string[] = [];
+  for (const line of text.split("\n")) {
+    if (line.trim() === "") continue;
+    if (line.startsWith("  ")) current.push(line.trim());
+    else {
+      current = [];
+      blocks.set(line, current);
+    }
+  }
+  return blocks;
+}
+
+const supportingPages = landingSite.sitePages.filter(
+  (page) => page.path !== "/"
+);
+const htmlOutputs = [
+  "index.html",
+  "404.html",
+  ...supportingPages.map((page) => page.file),
+];
+
+beforeAll(() => {
+  printed = execFileSync(
+    join("node_modules", ".bin", "tsx"),
+    ["scripts/build-site.ts", "--out", out],
+    { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }
+  );
+}, 120_000);
+
+afterAll(() => {
+  rmSync(out, { recursive: true, force: true });
+});
+
+describe("the site's build, for search and agents", () => {
+  it("answers an unknown address with a real 404 page (SEO1)", () => {
+    const page = read("404.html");
+    expect(page).toContain('<meta name="robots" content="noindex" />');
+    expect(page).not.toContain('rel="canonical"');
+    expect(page).not.toContain("<script");
+    expect(page).toMatch(/href="\/style\.css\?v=[0-9a-f]{10}"/u);
+    expect(page).toContain(`<a class="mark" href="/"`);
+  });
+
+  it("writes _headers from the one policy, noindex until the site is opened (SEO2)", () => {
+    const blocks = headerBlocks(read("_headers"));
+    const everything = blocks.get("/*") ?? [];
+    const headerCsp = everything
+      .find((line) => line.startsWith("Content-Security-Policy: "))
+      ?.slice("Content-Security-Policy: ".length);
+    for (const file of htmlOutputs)
+      expect(`${metaCspOf(read(file)) ?? ""}; frame-ancestors 'none'`).toBe(
+        headerCsp
+      );
+    expect(everything).toContain("X-Content-Type-Options: nosniff");
+    expect(everything).toContain(
+      "Referrer-Policy: strict-origin-when-cross-origin"
+    );
+    expect(everything.includes("X-Robots-Tag: noindex")).toBe(
+      !landingSite.indexable
+    );
+    // The copies on pages.dev, and the two files that are for machines, never a search result,
+    // whether or not the site is open.
+    for (const host of [
+      "https://:project.pages.dev/*",
+      "https://:version.:project.pages.dev/*",
+      "/llms.txt",
+      `/${landingSite.indexNowKey}.txt`,
+    ])
+      expect(blocks.get(host)).toEqual(["X-Robots-Tag: noindex"]);
+    for (const page of landingSite.sitePages) {
+      const paths =
+        page.path === "/" ? ["/", "/index.html"] : [page.path, `/${page.file}`];
+      for (const path of paths)
+        expect(blocks.get(path)?.join()).toMatch(
+          /Cache-Control: .*no-transform/u
+        );
+    }
+  });
+
+  it("lets every crawler in and points at a dated sitemap (SEO3)", () => {
+    const robots = read("robots.txt").split("\n");
+    expect(robots).toContain("User-agent: *");
+    expect(robots).toContain("Allow: /");
+    expect(robots).toContain(`Sitemap: ${landingSite.siteOrigin}/sitemap.xml`);
+    expect(robots.join("\n")).not.toMatch(/Disallow/iu);
+
+    const sitemap = read("sitemap.xml");
+    expect(SyntaxValidator.validate(sitemap)).toBe(true);
+    const parsed = z
+      .object({
+        urlset: z.object({
+          url: z.array(z.object({ loc: z.string(), lastmod: z.string() })),
+        }),
+      })
+      .parse(new XMLParser({ isArray: (tag) => tag === "url" }).parse(sitemap));
+    expect(parsed.urlset.url).toEqual(
+      landingSite.sitePages.map((page) => ({
+        loc: `${landingSite.siteOrigin}${page.path}`,
+        lastmod: page.updated,
+      }))
+    );
+    expect(sitemap).not.toMatch(/priority|changefreq|404|llms|indexnow/u);
+  });
+
+  it("gives every listed page one canonical address of its own (SEO4)", () => {
+    for (const page of landingSite.sitePages) {
+      const html = read(page.file);
+      const expected = `${landingSite.siteOrigin}${page.path}`;
+      expect(canonicalOf(html)).toEqual([expected]);
+      expect(html).toContain(
+        `<meta property="og:url" content="${expected}" />`
+      );
+    }
+  });
+
+  it("says who it is in one JSON-LD graph, and runs no other inline script (SEO5)", () => {
+    const html = read("index.html");
+    const blocks = all(
+      html,
+      /<script type="application\/ld\+json">([\s\S]*?)<\/script>/gu
+    );
+    expect(blocks).toHaveLength(1);
+    const text = blocks[0] ?? "";
+    expect(text).not.toContain("<");
+    const graph = z
+      .object({
+        "@context": z.literal("https://schema.org"),
+        "@graph": z.array(z.record(z.string(), z.unknown())),
+      })
+      .parse(JSON.parse(text))["@graph"];
+    expect(graph.map((node) => node["@type"])).toEqual([
+      "WebSite",
+      "Organization",
+      "SoftwareSourceCode",
+    ]);
+    for (const node of graph) expect(node.name).toBe(name);
+    for (const node of graph.slice(0, 2))
+      expect(node.url).toBe(`${landingSite.siteOrigin}/`);
+    // The code: where it is and its licence (2026-12-16).
+    const code = graph[2] ?? {};
+    expect(code.codeRepository).toBe(
+      "https://github.com/YashSharmaa/ultraagent"
+    );
+    expect(code.license).toBe(
+      "https://github.com/YashSharmaa/ultraagent/blob/main/LICENSE"
+    );
+    const organization = graph[1] ?? {};
+    expect(organization.logo).toBe(
+      `${landingSite.siteOrigin}/brand/icon-512.png`
+    );
+    const sameAs: readonly string[] = landingSite.sameAs;
+    expect("sameAs" in organization).toBe(sameAs.length > 0);
+    // The only scripts anywhere: that data block, and the hero's own module from our origin.
+    for (const file of htmlOutputs) {
+      const scripts = all(read(file), /<script([^>]*)>/gu);
+      for (const attributes of scripts)
+        expect(attributes).toMatch(
+          /^ (?:type="application\/ld\+json"|type="module" src="\/site\.js\?v=[0-9a-f]{10}")$/u
+        );
+    }
+  });
+
+  it("says only what is true, before it is indexed (SEO6)", () => {
+    const description =
+      /<meta name="description" content="([^"]*)"/u.exec(
+        read("index.html")
+      )?.[1] ?? "";
+    // The code is public and free for personal use (2026-12-16); there is no hosted service to
+    // join, so nothing says it is invite only.
+    expect(description).toContain("Its code is public on GitHub");
+    expect(description).toContain("free for personal use");
+    expect(description).not.toMatch(/invite|waitlist|sign up/iu);
+    for (const file of [...htmlOutputs, "llms.txt", "manifest.webmanifest"]) {
+      expect(read(file)).not.toMatch(
+        /voiceover|whatsapp|imessage|check ?out/iu
+      );
+      // An email always asks (gmail-send is irreversible), but a person's own words to someone
+      // they message go at once behind an undo (README, v0.19.0), so no page says it asks before
+      // it sends anything at all.
+      expect(read(file)).not.toMatch(/sends? anything/iu);
+    }
+  });
+
+  it("adds one short, dated supporting page, Privacy, and the header's two links on every page (SEO7, OSS7)", () => {
+    expect(supportingPages.map((page) => page.path)).toEqual(["/privacy"]);
+    for (const page of supportingPages) {
+      const html = read(page.file);
+      expect(all(html, /<h1>/gu)).toHaveLength(1);
+      expect(html).toContain(`<time datetime="${page.updated}">`);
+      expect(html).not.toContain("<script");
+      expect(html).toContain('<a class="mark" href="/"');
+    }
+    // The header: the code on GitHub and a word about enterprise, exactly those two, on every
+    // page (OSS7).
+    for (const file of htmlOutputs)
+      expect({ file, links: headerLinks(read(file)) }).toEqual({
+        file,
+        links: [landingSite.repository, enterpriseMail],
+      });
+  });
+
+  it("has a main landmark and says where the action leads (SEO8)", () => {
+    const html = read("index.html");
+    expect(all(html, /(<main)/gu)).toHaveLength(1);
+    expect(html).toMatch(/<a\s+class="act"[^>]*aria-describedby="start-note"/u);
+    expect(html).toContain(
+      `<span class="sr" id="start-note">${siteCopy.startNote}</span>`
+    );
+  });
+
+  it("names a PNG icon on every page, at a stable address (SEO9)", () => {
+    for (const file of htmlOutputs)
+      expect(read(file)).toMatch(
+        /<link\s+rel="icon"\s+type="image\/png"\s+sizes="192x192"\s+href="\/brand\/icon-192\.png"/u
+      );
+    expect(existsSync(join(out, "brand/icon-192.png"))).toBe(true);
+  });
+
+  it("writes a short, true llms.txt (SEO10)", () => {
+    const text = read("llms.txt");
+    expect(text.startsWith(`# ${name}\n`)).toBe(true);
+    expect(text).toMatch(/^> /mu);
+    expect(text).not.toMatch(/\/about|\/questions/u);
+    expect(text).toContain(`${landingSite.siteOrigin}/privacy`);
+    expect(text).toContain(
+      `- [GitHub](${landingSite.repository}): ${siteCopy.llms.code}`
+    );
+  });
+
+  it("serves the IndexNow key at its own address, out of the sitemap (SEO11)", () => {
+    expect(landingSite.indexNowKey).toMatch(/^[A-Za-z0-9-]{8,128}$/u);
+    // The whole body is the key, byte for byte: no trailing newline for an engine to compare.
+    expect(read(`${landingSite.indexNowKey}.txt`)).toBe(
+      landingSite.indexNowKey
+    );
+    expect(read("sitemap.xml")).not.toContain(landingSite.indexNowKey);
+  });
+
+  it("keeps the retired name out, and the new files off the hero's first paint (SEO12)", () => {
+    const retired = new RegExp(["inst", "inct"].join(""), "iu");
+    const texts = filesUnder(out)
+      .map((path) => relative(out, path))
+      .filter((file) =>
+        /\.(?:html|css|js|txt|xml|webmanifest)$|^_headers$|^_redirects$/u.test(
+          file
+        )
+      );
+    expect(texts.length).toBeGreaterThan(10);
+    expect(texts.filter((file) => retired.test(read(file)))).toEqual([]);
+    // The first paint is the hero's own files alone: none of the new pages or crawl files count.
+    const paint = [
+      "index.html",
+      "style.css",
+      "site.js",
+      "icon.svg",
+      "fonts/ultra-display.woff2",
+      "fonts/ultra-text.woff2",
+    ].reduce((sum, file) => {
+      const raw = readFileSync(join(out, file));
+      return sum + Math.min(raw.length, gzipSync(raw, { level: 9 }).length);
+    }, 0);
+    const reported = /([\d.]+) KB first paint/u.exec(printed)?.[1];
+    expect(reported).toBe((paint / 1024).toFixed(1));
+    expect(paint).toBeLessThan(200 * 1024);
+    // Lighter than the live plush it replaced (101 KB on a phone; LND2), with no WebGL shipped.
+    expect(paint).toBeLessThan(101 * 1024);
+    expect(existsSync(join(out, "fur.js"))).toBe(false);
+    expect(existsSync(join(out, "plush.js"))).toBe(false);
+  });
+
+  it("holds the page to one budget, the first paint, since a phone takes nothing more (cold audit 345)", () => {
+    // A second "whole page on a phone" budget measured the same bytes as the first paint.
+    expect(printed.match(/\(budget /gu) ?? []).toHaveLength(1);
+    expect(printed).toMatch(/ KB first paint \(budget 200\.0 KB\)/u);
+    expect(printed).not.toMatch(/on a phone, the whole page/u);
+  });
+
+  it("writes the same home-screen manifest the web app serves (cold audit copy-public-13)", async () => {
+    // `app/manifest.ts` and this build each type the manifest; this holds them to one another.
+    const { default: manifest } = await import("@app/manifest");
+    expect(JSON.parse(read("manifest.webmanifest"))).toEqual(manifest());
+  });
+
+  it("ships no script or style that spells the name, so a rename reaches every file (FCV13)", () => {
+    const shipped = filesUnder(out)
+      .map((path) => relative(out, path))
+      .filter((file) => /\.(?:css|js)$/u.test(file));
+    // One style sheet and one script since the growth plan's hero (LND2).
+    expect(shipped.toSorted()).toEqual(["site.js", "style.css"]);
+    expect(shipped.filter((file) => read(file).includes(name))).toEqual([]);
+  });
+
+  it("sends the hardening headers with every response (FCV9)", () => {
+    const everything = headerBlocks(read("_headers")).get("/*") ?? [];
+    expect(everything).toContain(
+      "Permissions-Policy: camera=(), microphone=(), geolocation=()"
+    );
+    expect(
+      everything.find((line) => line.startsWith("Content-Security-Policy: "))
+    ).toMatch(/default-src 'none'.*frame-ancestors 'none'/u);
+    // No inline script but the JSON-LD data block, and nothing that evaluates text as code.
+    for (const file of htmlOutputs)
+      for (const tag of read(file).match(/<script[^>]*>/gu) ?? [])
+        expect(tag).toMatch(
+          /type="application\/ld\+json"|src="\/site\.js\?v=/u
+        );
+    expect(read("_headers")).not.toMatch(/unsafe-inline|unsafe-eval/u);
+  });
+});
+
+/** Words as the build writes them: the name filled in, then escaped for HTML. */
+const asBuilt = (text: string) =>
+  fillName(controlPlane, text)
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#39;");
+/** A page's text with its tags gone, so a sentence split by a link still reads whole. */
+const plain = (html: string) =>
+  html
+    .replaceAll(/<[^>]*>/gu, "")
+    .replaceAll(/\s+/gu, " ")
+    .replaceAll("&#39;", "'")
+    .replaceAll("&quot;", '"')
+    .replaceAll("&amp;", "&");
+const said = (text: string) =>
+  fillName(controlPlane, text).replaceAll(/\s+/gu, " ");
+const footLinks = (html: string) =>
+  all(
+    /<footer class="colophon">([\s\S]*?)<\/footer>/u.exec(html)?.[1] ?? "",
+    /<a href="([^"]*)"/gu
+  );
+/** The text of the first element that opens with `open`, up to its next tag. */
+const between = (html: string, open: string) =>
+  new RegExp(`${open}([^<]*)<`, "u").exec(html)?.[1] ?? "";
+/** The hello address as a link that opens the reader's mail. */
+const helloLink = `<a href="mailto:${contacts.hello}">${contacts.hello}</a>`;
+/** The header's second link: a mail to the hello address, its subject filled in (OSS7). */
+const enterpriseMail = `mailto:${contacts.hello}?subject=UltraAgent%20for%20enterprise`;
+
+// The founder chose option 1 on 2026-11-20 (the UI round's ruling R9): an agent for your work that
+// also does the everyday. Since 2026-12-16 the code is public and the one action is "Get the code",
+// to the repository (the founder: "no longer waitlist or anything, just like the open source landing
+// pages are"), and the page is the hero alone (OSS7: "just hero section is enough for landing
+// page"). Each moment is a tool that runs, held by the trust guard's `capabilities` fact.
+describe("the work-first words (SITE-1, ruling R9; the growth plan's hero, LND1; the code, 2026-12-16)", () => {
+  it("leads with an outcome for work, then one plain sentence, and has Get the code as the one action", () => {
+    const html = read("index.html");
+    // The headline is the outcome, never the brand name (LND1); the name is in the mark and title.
+    expect(between(html, '<h1 class="headline">')).toBe(
+      "Text it your work. Consider it done."
+    );
+    expect(html.match(/<h1\b/gu)).toHaveLength(1);
+    // What it is and three jobs it does at work, then how people get it, in plain words (lesson
+    // L1, LND20, OSS7). It names no chat app: the product is not one app's (the founder,
+    // 2026-12-01).
+    expect(between(html, '<p class="lede">')).toBe(
+      "An AI agent that sorts your inbox, finds time on your calendar and writes your documents. You run it yourself: the code is public, and free for personal use."
+    );
+    const hero = /<main class="hero">[\s\S]*?<\/main>/u.exec(html)?.[0] ?? "";
+    expect(plain(hero)).not.toMatch(/telegram|imessage|whatsapp/iu);
+    // One pill in the hero, the action, a plain link to the repository.
+    expect(hero.match(/class="act"/gu)).toHaveLength(1);
+    expect(/class="act"[^>]*>\s*<span>([^<]*)<\/span/u.exec(hero)?.[1]).toBe(
+      "Get the code"
+    );
+    expect(hero).toMatch(
+      /<a\s+class="act"\s+href="https:\/\/github\.com\/YashSharmaa\/ultraagent"\s+aria-describedby="start-note"\s*>/u
+    );
+    expect(hero).not.toMatch(/aria-haspopup|aria-controls|data-join|#join/u);
+  });
+
+  it("says three plain facts under the action, a line of their own (OSS7)", () => {
+    const html = read("index.html");
+    const facts = /<ul class="facts">([\s\S]*?)<\/ul>/u.exec(html)?.[1] ?? "";
+    expect(all(facts, /<li>([^<]*)<\/li>/gu)).toEqual([
+      "Runs on your server",
+      "Your keys, your data",
+      "Free for personal use",
+    ]);
+    expect(html.indexOf('<ul class="facts">')).toBeGreaterThan(
+      html.indexOf('class="act"')
+    );
+    expect(html.indexOf('<ul class="facts">')).toBeLessThan(
+      html.indexOf("<figure")
+    );
+    expect(html).not.toMatch(/class="(?:assure|seats|google-use|licence)"/u);
+  });
+
+  // The hero's visual is the product at work (LND2, lessons L2 and L4): one example chat, said to
+  // be made up, its every part in the page from the start so a still frame tells the whole story.
+  it("shows one example chat as the hero's visual, labelled made up, with the mark as its face", () => {
+    const html = read("index.html");
+    const demo =
+      /<figure class="demo"[\s\S]*?<\/figure>/u.exec(html)?.[0] ?? "";
+    const { demo: words } = siteCopy;
+    for (const line of [words.ask, words.reply, words.pageTitle, words.note])
+      expect(plain(demo)).toContain(plain(asBuilt(line)));
+    expect(demo).toContain(`<figcaption id="demo-note">${asBuilt(words.note)}`);
+    // The chat's face is the mark, drawn flat in ink (OSS7); no picture anywhere on the page.
+    expect(demo).toMatch(
+      /<span class="face" aria-hidden="true"><svg viewBox="0 0 32 32"/u
+    );
+    expect(html).not.toMatch(/<img\b/u);
+    expect(demo).toMatch(/<th scope="col">/u);
+    // No plush art, canvas, WebGL, video or carousel anywhere on the page.
+    expect(html).not.toMatch(
+      /<canvas|<video|still-[sl]\.webp|data-plush|carousel/u
+    );
+    // The moments stay in the copy for the README and the sign-up page, off this page.
+    expect(siteCopy.moments).toHaveLength(6);
+    expect(plain(html)).not.toMatch(
+      /trip photos|Goa|sneakers|about the flat/iu
+    );
+  });
+
+  it("plays the chat only with a script, never under reduced motion, and pauses it off screen", () => {
+    const css = read("style.css");
+    const script = read("site.js");
+    // The story runs only on `.playing`, which the script sets; without it the last frame stands.
+    expect(css).toMatch(
+      /\.demo\.playing \.you \{\s*animation-name: demo-ask;/u
+    );
+    expect(css).toMatch(/\.demo\.paused \*,\s*\.demo\.held \*/u);
+    expect(script).toContain("IntersectionObserver");
+    expect(script).toContain("prefers-reduced-motion: reduce");
+    expect(script).toContain("visibilitychange");
+    // One story, at a readable pace: twelve seconds a turn, never a carousel of slides.
+    expect(css).toMatch(/animation-duration: 12s;/u);
+  });
+
+  it("is the hero alone: one h1, nothing below the hero but the line at the foot (OSS7)", () => {
+    const html = read("index.html");
+    expect(html.match(/<h1\b/gu)).toHaveLength(1);
+    // The page's body: the header, the hero, and the colophon, in that order, and nothing else.
+    const body =
+      /<div class="page">([\s\S]*)<\/div>\s*<\/body>/u.exec(html)?.[1] ?? "";
+    expect(all(body, /<(header|main|footer|section|aside)\b/gu)).toEqual([
+      "header",
+      "main",
+      "footer",
+    ]);
+    expect(html).not.toMatch(
+      /class="(?:outputs|promises|made-list|foot|glow|seats)"/u
+    );
+    // The colophon: who made it, by name alone, then the licence and Privacy.
+    const colophon =
+      /<footer class="colophon">([\s\S]*?)<\/footer>/u.exec(html)?.[1] ?? "";
+    expect(all(colophon, />([^<]+)</gu)).toEqual([
+      "Made by Yash Sharma and Dhruv Oberoi",
+      "Licence",
+      "Privacy",
+    ]);
+    expect(colophon).not.toMatch(/<img\b/u);
+    // No quotes, numbers of people or logos: there are none on file.
+    expect(plain(html)).not.toMatch(
+      /testimonial|\d+\s*(?:users|customers|teams)\b/iu
+    );
+  });
+
+  it("calls it an agent for your work, never a personal one, wherever the site says what it is", () => {
+    expect(
+      [...htmlOutputs, "llms.txt", "manifest.webmanifest"].filter((file) =>
+        /personal (?:AI )?agent/iu.test(read(file))
+      )
+    ).toEqual([]);
+    expect(read("llms.txt")).toMatch(/^> .*an AI agent for your work/mu);
+    const description =
+      /<meta name="description" content="([^"]*)"/u.exec(
+        read("index.html")
+      )?.[1] ?? "";
+    expect(description).toContain("an AI agent for your work");
+    expect(description).toContain("everyday");
+  });
+
+  // The promise is two sentences now: unbalanced, it left "It" alone at a line's end at 1440 and
+  // broke "from one / chat" at 390; a card's reply ended on "invite?" alone (UIS5, the captures).
+  it("balances the two-sentence promise, and lets no card end on one word alone", () => {
+    const css = read("style.css");
+    const rule = (selector: string) =>
+      new RegExp(
+        `(?:^|\\n|\\})\\s*${selector.replace(".", "\\.")}\\s*\\{([^}]*)\\}`,
+        "u"
+      ).exec(css)?.[1] ?? "";
+    expect(rule(".headline")).toMatch(/text-wrap:\s*balance/u);
+    expect(rule(".lede")).toMatch(/text-wrap:\s*pretty/u);
+    expect(rule(".say")).toMatch(/text-wrap:\s*pretty/u);
+  });
+
+  it("dates the pages whose words changed on the day they changed, in the sitemap too", () => {
+    const sitemap = read("sitemap.xml");
+    // Every page's words changed on 2026-12-16, when the code went public.
+    for (const [path, day] of [
+      ["/", "2026-12-16"],
+      ["/privacy", "2026-12-16"],
+    ] as const) {
+      const page = landingSite.sitePages.find((each) => each.path === path);
+      expect({ path, updated: page?.updated }).toEqual({
+        path,
+        updated: day,
+      });
+      expect(sitemap).toContain(
+        `<loc>${new URL(path, landingSite.siteOrigin).href}</loc><lastmod>${day}</lastmod>`
+      );
+    }
+    // The policies the app's own pages render keep their own days, which the site no longer prints.
+    expect(landingSite.pages).toEqual([
+      { path: "/privacy", file: "privacy.html", updated: "2026-12-11" },
+      { path: "/terms", file: "terms.html", updated: "2026-11-29" },
+    ]);
+  });
+
+  it("describes the product the same way in PRODUCT.md and DESIGN.md, so the next design round keeps it", () => {
+    const described = ["PRODUCT.md", "DESIGN.md"].map((file) => {
+      const text = readFileSync(file, "utf8");
+      return {
+        file,
+        personal: /personal (?:AI )?agent/iu.test(text),
+        work: /agent for (?:your|people's) work/iu.test(text),
+        everyday: /everyday/iu.test(text),
+      };
+    });
+    expect(described).toEqual([
+      { file: "PRODUCT.md", personal: false, work: true, everyday: true },
+      { file: "DESIGN.md", personal: false, work: true, everyday: true },
+    ]);
+  });
+});
+
+// The code is public and the hosted beta is gone (2026-12-16): the site's own pages are Home, About,
+// Questions and a short privacy notice; Trust and Terms are no longer built (the licence is the
+// terms now), and every page leads to the code.
+describe("the site's own pages, since the code went public", () => {
+  it("builds Home and Privacy alone: no About, Questions, Trust or Terms page (OSS7)", () => {
+    expect(landingSite.sitePages.map((page) => page.path)).toEqual([
+      "/",
+      "/privacy",
+    ]);
+    for (const file of [
+      "about.html",
+      "questions.html",
+      "trust.html",
+      "terms.html",
+    ])
+      expect({ file, built: existsSync(join(out, file)) }).toEqual({
+        file,
+        built: false,
+      });
+    expect(read("sitemap.xml")).not.toMatch(
+      /\/trust|\/terms|\/about|\/questions/u
+    );
+    expect(read("llms.txt")).not.toMatch(
+      /\/trust|\/terms|\/about|\/questions/u
+    );
+  });
+
+  // Trust and Terms were public for weeks (mail, a consent screen and listings link to them), so
+  // each old address goes on to Privacy with a 302, by Cloudflare Pages' `_redirects`, and nothing
+  // else goes anywhere (2026-12-16).
+  it("sends the old Trust and Terms addresses on to Privacy, and About and Questions home, on the site itself, and nothing else", () => {
+    expect(
+      filesUnder(out)
+        .map((path) => relative(out, path))
+        .includes("_redirects")
+    ).toBe(true);
+    const lines = read("_redirects").trimEnd().split("\n");
+    expect(lines).toEqual([
+      "/terms /privacy 302",
+      "/terms/ /privacy 302",
+      "/terms.html /privacy 302",
+      "/trust /privacy 302",
+      "/trust/ /privacy 302",
+      "/trust.html /privacy 302",
+      "/about / 302",
+      "/about/ / 302",
+      "/about.html / 302",
+      "/questions / 302",
+      "/questions/ / 302",
+      "/questions.html / 302",
+    ]);
+    // Every target is a path on this site, never another origin.
+    for (const line of lines) {
+      const [, target = ""] = line.split(" ");
+      expect({ line, own: /^\/[a-z]*$/u.test(target) }).toEqual({
+        line,
+        own: true,
+      });
+      expect(
+        existsSync(
+          join(out, target === "/" ? "index.html" : `${target.slice(1)}.html`)
+        )
+      ).toBe(true);
+    }
+    // In the build's own list of what it wrote; SEO12 holds it off the first paint.
+    expect(printed).toMatch(/ {2}_redirects\n/u);
+  });
+
+  it("writes Privacy as a short notice: no hosted service, the beta's data deleted on 16 December 2026, nothing collected here", () => {
+    const html = read("privacy.html");
+    const text = plain(html);
+    expect(html).toContain(`<title>${asBuilt(siteCopy.pages.privacy.title)}`);
+    expect(html).toContain("<h1>Privacy</h1>");
+    expect(html).toContain('<time datetime="2026-12-16">');
+    expect(text).toContain("Updated 16 December 2026");
+    for (const section of siteCopy.pages.privacy.sections) {
+      expect(html).toContain(`<h2>${asBuilt(section.heading)}</h2>`);
+      for (const line of section.body) expect(text).toContain(said(line));
+    }
+    expect(text).toContain(
+      "There is no hosted UltraAgent service. The beta's server was shut down on 16 December 2026. Its database and every backup of it have been deleted, with every name and email left on our list."
+    );
+    expect(text).toContain(
+      "This site has no form, sets no cookie and loads nothing from anywhere else, so it collects nothing about you."
+    );
+    expect(text).toContain("you are its operator");
+    expect(html).toContain(helloLink);
+    // A short notice, not the policy it replaced (about 9,000 words).
+    expect(text.split(" ").length).toBeLessThan(300);
+  });
+
+  it("puts GitHub and Contact us for enterprise at the top right of every page, GitHub's mark drawn inline, and nothing else (OSS7)", () => {
+    for (const file of htmlOutputs) {
+      const header =
+        /<header class="top">[\s\S]*?<\/header>/u.exec(read(file))?.[0] ?? "";
+      const code = /<a class="code" href="([^"]*)"\s*>([\s\S]*?)<\/a\s*>/u.exec(
+        header
+      );
+      expect({ file, href: code?.[1] }).toEqual({
+        file,
+        href: "https://github.com/YashSharmaa/ultraagent",
+      });
+      // The word, after the mark, which is a drawing a screen reader skips.
+      expect(code?.[2]).toMatch(
+        /^<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M6\.766 11\.328c[^"]*"\/><\/svg><span>GitHub<\/span>$/u
+      );
+      // A plain link: no star count, no badge.
+      expect(plain(code?.[2] ?? "")).toBe("GitHub");
+      // The second: a mail to the hello address about enterprise, its subject filled in, in its
+      // long form and its phone form, each shown alone.
+      const talk = /<a class="talk" href="([^"]*)">([\s\S]*?)<\/a>/u.exec(
+        header
+      );
+      expect({ file, href: talk?.[1] }).toEqual({ file, href: enterpriseMail });
+      expect(talk?.[2]).toBe(
+        '<span class="long">Contact us for enterprise</span><span class="short">Enterprise</span>'
+      );
+      expect(header).not.toMatch(/href="\/about"|class="about"/u);
+    }
+  });
+
+  it("links the licence and Privacy from every page's one line at the foot, and nothing on the app's old address anywhere", () => {
+    for (const file of htmlOutputs)
+      expect({ file, links: footLinks(read(file)) }).toEqual({
+        file,
+        links: [
+          "https://github.com/YashSharmaa/ultraagent/blob/main/LICENSE",
+          "/privacy",
+        ],
+      });
+    // The beta's app address, which the site names nowhere since 2026-12-16.
+    const appHost = "app.ultraagenthq.com";
+    expect(
+      filesUnder(out)
+        .map((path) => relative(out, path))
+        .filter((file) =>
+          /\.(?:html|css|js|txt|xml|webmanifest)$|^_headers$/u.test(file)
+        )
+        .filter((file) => read(file).includes(appHost))
+    ).toEqual([]);
+  });
+
+  it("names no company and no entity anywhere it is public, and nothing waits on one (cold 1)", () => {
+    const published = [
+      ...htmlOutputs,
+      "llms.txt",
+      "sitemap.xml",
+      "robots.txt",
+      "_headers",
+    ];
+    expect(
+      published
+        .map((file) => ({ file, found: entityWords(read(file)) }))
+        .filter(({ found }) => found.length > 0)
+    ).toEqual([]);
+    expect(
+      [...htmlOutputs, "llms.txt"].filter((file) =>
+        /counsel|final legal text/iu.test(read(file))
+      )
+    ).toEqual([]);
+  });
+
+  it("gives the hello address as a link wherever a page names it", () => {
+    expect(contacts.hello).toBe("hello@ultraagenthq.com");
+    const html = read("privacy.html");
+    expect(html).toContain(helloLink);
+    // Never as bare text beside the link: elsewhere it is only the header's mail link.
+    expect(
+      html
+        .replaceAll(helloLink, "")
+        .replaceAll(`href="${enterpriseMail}"`, "")
+        .includes(contacts.hello)
+    ).toBe(false);
+  });
+
+  it("paints the browser's bars with the site's own ground, as its style sheet sets it (OSS7)", () => {
+    const ground = /--ground:\s*(#[0-9a-f]{6});/u.exec(read("style.css"))?.[1];
+    expect(ground).toBe("#f6f6f6");
+    for (const file of htmlOutputs)
+      expect(read(file)).toContain(
+        `<meta name="theme-color" content="${ground ?? ""}" />`
+      );
+  });
+});
+
+// Since 2026-12-16 there is no waitlist and no hosted service: the site holds no form or dialog,
+// sends nothing anywhere and stores nothing, and its policy says so to the browser too.
+describe("a site that sends nothing (2026-12-16)", () => {
+  it("lets the page connect and post nowhere: its own files alone, and no form at all", () => {
+    const everything = headerBlocks(read("_headers")).get("/*") ?? [];
+    const policy =
+      everything
+        .find((line) => line.startsWith("Content-Security-Policy: "))
+        ?.slice("Content-Security-Policy: ".length)
+        .split("; ") ?? [];
+    expect(policy).toEqual([
+      "default-src 'none'",
+      "script-src 'self'",
+      "style-src 'self'",
+      "img-src 'self'",
+      "font-src 'self'",
+      "manifest-src 'self'",
+      "base-uri 'none'",
+      "form-action 'none'",
+      "frame-ancestors 'none'",
+    ]);
+    // Every page carries the same list in its meta tag, without frame-ancestors.
+    for (const file of htmlOutputs)
+      expect(metaCspOf(read(file))).toBe(policy.slice(0, -1).join("; "));
+    // No inline style or script.
+    for (const file of htmlOutputs)
+      expect(read(file)).not.toMatch(/\sstyle="|\son[a-z]+="/u);
+  });
+
+  it("holds no form, field, button or dialog on any page", () => {
+    for (const file of htmlOutputs)
+      expect({
+        file,
+        found: read(file).match(
+          /<(?:form|input|button|dialog|textarea|select)\b/gu
+        ),
+      }).toEqual({ file, found: null });
+  });
+
+  it("ships a script that only plays the example chat: it sends nothing and stores nothing", () => {
+    const script = read("site.js");
+    expect(script).not.toMatch(
+      /fetch\(|XMLHttpRequest|sendBeacon|WebSocket|EventSource|document\.cookie|localStorage|sessionStorage|indexedDB|\.submit\(/u
+    );
+    expect(read("_headers")).not.toMatch(/Set-Cookie/iu);
+  });
+
+  it("says waitlist, invite, tester, open source and start a chat nowhere a person or an agent reads", () => {
+    const texts = filesUnder(out)
+      .map((path) => relative(out, path))
+      .filter((file) =>
+        /\.(?:html|css|js|txt|xml|webmanifest)$|^_headers$/u.test(file)
+      );
+    expect(texts.length).toBeGreaterThan(10);
+    expect(
+      texts.flatMap((file) =>
+        (
+          plain(read(file)).match(
+            /waitlist|wait list|invit\w*|tester\w*|open[ -]source|start a chat/giu
+          ) ?? []
+        ).map((word) => `${file}: ${word}`)
+      )
+    ).toEqual([]);
+  });
+});

@@ -1,0 +1,54 @@
+# The secret scan (decision CI6). gitleaks' own rules, and three allowlists for what is in the tree
+# on purpose: public test vectors, made-up values that say so in themselves, and a short list of
+# exact made-up values and names the rules misread. A real key is caught wherever it sits, tests
+# included: only the public vectors are allowed by where they are, because gitleaks skips a file
+# whose path a top-level allowlist names before it reads a line, whatever else that allowlist asks.
+# Add an entry only with where it is and why, and run, from the repository's root (the path
+# allowlist is anchored there), `gitleaks dir . --config .github/gitleaks.toml --redact=100`
+# before and after.
+
+title = "Secret scan"
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Public test vectors: C2SP's age vectors, and the DKIM public keys the mail tests resolve"
+paths = [
+  '''^compose/tests/fixtures/age/''',
+  '''^adapters/agent-mail/resend/tests/arc-fixtures\.json$''',
+]
+
+[[allowlists]]
+description = "A made-up value that says so in itself: an ascending run of digits, a -test-secret- part, or a real-stack script's own e2e- key. No generated key holds these"
+regexes = ['''0123456789''', '''-test-secret-''', '''^e2e-[a-z0-9-]+$''']
+
+[[allowlists]]
+description = "Exact made-up values, and names the rules read as keys, each where it is"
+regexes = [
+  # base64 of "test", "contract-test-secret", "fake-subscription-secret" and "too-short": webhook
+  # and key fixtures in adapters/agent-mail/resend/contract.test.ts,
+  # adapters/channel/linq-imessage/contract.test.ts, tests/helpers/fake-linq.ts and
+  # compose/tests/production.test.ts.
+  '''^whsec_dGVzdA==$''',
+  '''^whsec_Y29udHJhY3QtdGVzdC1zZWNyZXQ=$''',
+  '''^whsec_ZmFrZS1zdWJzY3JpcHRpb24tc2VjcmV0$''',
+  '''^dG9vLXNob3J0$''',
+  # RFC 6455's sample nonce ("the sample nonce"), in scripts/lib/tests/live-gate.test.ts.
+  '''^dGhlIHNhbXBsZSBub25jZQ==$''',
+  # The made-up Affinity key tests/safety/key-guard.test.ts pastes, which has to look real for
+  # the key guard to be tested.
+  '''^aff_Zq83kLm2Pq9XvT4bN7wRs1Yd6HcE0uJg5FiKoA$''',
+  # Names, not keys: a media type in adapters/channel/linq-imessage/port.ts, feature and function
+  # names in core/control-plane/overrides.ts, agent/lib/investors/intros.ts and
+  # tests/control-plane/founders-get-everything.test.ts, and prompt cache keys in
+  # core/proactive/moments.ts, evals/eq/battery/run.ts, evals/eq/warmth/probe.ts and
+  # evals/routes/persona.ts (BG-3's persona gate, 2026-11-13).
+  '''^application/epub\+zip$''',
+  '''^linkedinCobrowse$''',
+  '''^readLinkedInMail$''',
+  '''^moment-follow-up-v1$''',
+  '''^eq-battery-rubric-v1$''',
+  '''^eq-warmth-judge-v1$''',
+  '''^persona-gate-v1$''',
+]

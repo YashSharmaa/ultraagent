@@ -1,0 +1,200 @@
+{
+  "id": "jp-appi",
+  "name": "Act on the Protection of Personal Information, with the 2026 amendment",
+  "jurisdictions": ["JP"],
+  "subnational": [],
+  "type": "privacy",
+  "status": "in_force",
+  "appliesWhen": "Applies to a business handling personal information of a person in Japan in connection with supplying a good or service to them, even when handling occurs abroad (Art 171). The 2026 amending act was promulgated 2026-07-17. Criminal penalty changes start 2027-01-17, and most others by Cabinet Order within two years, with PPC's roadmap pointing to 2028.",
+  "applicabilityConfidence": "high",
+  "effectiveDates": [
+    {
+      "what": "Amending act promulgated",
+      "date": "2026-07-17",
+      "source": "https://www.ppc.go.jp/files/pdf/260731_kongonotorikumi.pdf"
+    },
+    {
+      "what": "Criminal penalty changes and digital public notice",
+      "date": "2027-01-17",
+      "source": "https://abe-legal.jp/en/news/privacy-law-ai-reform-2026"
+    },
+    {
+      "what": "Latest date for main provisions, by Cabinet Order",
+      "date": "2028-07-17",
+      "source": "https://www.ppc.go.jp/files/pdf/260717_houritsu.pdf"
+    }
+  ],
+  "obligations": [
+    {
+      "id": "foreign-transfer-consent",
+      "category": "cross_border",
+      "summary": "Before providing personal data to a third party abroad, get consent, unless the country is whitelisted (UK, EU) or the recipient has an equivalent system (Art 28). The domestic entrustment carve-out in Art 27(5) does not by itself cover a foreign recipient (a reading). The US is not whitelisted.",
+      "requirement": "Consent step before the first AI call, naming the US, the vendors and the country information. Use us.api.openai.com if a precise country is needed. Ask OpenAI about CBPR or an equivalent system in writing.",
+      "deadline": "Before first AI call",
+      "kind": "automatable",
+      "suggestedControl": "transfer.consent_step",
+      "blocksLive": true,
+      "source": "https://www.dlapiperdataprotection.com/index.html?t=transfer&c=JP",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "breach-report",
+      "category": "breach",
+      "summary": "Report to PPC and notify people where a leak involves sensitive data, risk of financial harm, a wrongful purpose, or over 1,000 people, including 'likely' cases (Art 26). PPC: report promptly on discovery, and within 60 days where wrongful purpose is suspected. [corrected] Now read in the PPC guideline: 'promptly' is about 3 to 5 days from when any department knew, and the final report is due in 30 days, or 60 for a wrongful purpose.",
+      "requirement": "Incident clock for JP: first report in 3 days, final in 30 or 60. From the amendment's start, low-risk cases can use an alternative to individual notice (Art 26(2)).",
+      "deadline": "Promptly; final within 30 or 60 days",
+      "kind": "automatable",
+      "suggestedControl": "incident.clock.jp",
+      "blocksLive": true,
+      "source": "https://www.ppc.go.jp/personalinfo/legal/guidelines_tsusoku/",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      },
+      "clocks": [
+        {
+          "to": "Personal Information Protection Commission (first report)",
+          "amount": 3,
+          "unit": "calendar_days",
+          "words": "Promptly, read as about 3 to 5 days, and this plans for 3",
+          "from": "discovery"
+        },
+        {
+          "to": "Personal Information Protection Commission (final report)",
+          "amount": 30,
+          "unit": "calendar_days",
+          "words": "Final report within 30 days, or 60 for a wrongful purpose",
+          "from": "discovery"
+        },
+        {
+          "to": "Affected people",
+          "amount": null,
+          "unit": null,
+          "words": "Notify where required by Art 26",
+          "from": "discovery"
+        }
+      ]
+    },
+    {
+      "id": "rights-disclosure-stop-delete",
+      "category": "rights",
+      "summary": "Respond to disclosure, correction, and stop-or-delete requests (Arts 33 to 35). Delete without delay once no longer needed, as an effort duty (Art 22).",
+      "requirement": "Rights in chat with a Japanese-language path. Retention schedule covers it.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "rights.request_timer",
+      "blocksLive": true,
+      "source": "https://www.japaneselawtranslation.go.jp/en/laws/view/4241/en",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "unmet",
+        "supportedBy": "rights.request_timer",
+        "note": "The flow and its wording are in English only for now, and this asks for more than that."
+      },
+      "requestClock": {
+        "amount": null,
+        "unit": null,
+        "words": "No fixed period found in Arts 33 to 35."
+      }
+    },
+    {
+      "id": "sensitive-data-consent",
+      "category": "consent",
+      "summary": "Acquiring special-care-required information needs consent (Art 20(2)). PPC warned OpenAI in 2023 and issued a caution on entering personal data into generative AI. The caution's annexes were not read.",
+      "requirement": "Onboarding consent covers health and similar data appearing in mail and chat. No use of it in promotions. Counsel reads the PPC annexes.",
+      "deadline": null,
+      "kind": "document",
+      "suggestedControl": "consent.ledger",
+      "blocksLive": true,
+      "source": "https://www.ppc.go.jp/news/careful_information/230602_AI_utilize_alert",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "under-16-legal-representative",
+      "category": "age",
+      "summary": "Future, Art 40-2: for a person under 16, consent and notice run to the legal representative, unless the business has justifiable reason not to know the person is under 16. Easier stop requests (Art 35(9), (10)), best-interest duty for minors (Art 58-3).",
+      "requirement": "Keep 18+. Record why we believed the user adult, because that record is the Art 40-2(1) defence (a reading). Stop and delete on a minor signal.",
+      "deadline": "By Cabinet Order, by 2028-07-17",
+      "kind": "automatable",
+      "suggestedControl": "gate.age18",
+      "blocksLive": false,
+      "source": "https://www.ppc.go.jp/files/pdf/260717_houritsu.pdf",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": "2028-07-17",
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel",
+        "supportedBy": "age.stop_on_signal"
+      }
+    },
+    {
+      "id": "entrustee-terms",
+      "category": "cross_border",
+      "summary": "Future, Arts 30-3 and 58-2: processors must stay within the entrusted scope, and contracts should cover handling and breach notice to relax their other duties.",
+      "requirement": "Add terms to vendor DPAs when PPC rules are out.",
+      "deadline": "By Cabinet Order",
+      "kind": "document",
+      "suggestedControl": "vendor.dpa_on_file",
+      "blocksLive": false,
+      "source": "https://www.bakermckenzie.com/en/insight/publications/2026/05/japan-appi-reform-key-changes",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "surcharge-watch",
+      "category": "record_keeping",
+      "summary": "Future: PPC may order payment equal to the benefit from serious violations with economic gain. None where 1,000 or fewer people are affected or due care was taken. 1.5 times for repeat offences within 10 years, half for self-report.",
+      "requirement": "No separate control. Keep due-care evidence: audit ledger and compliance records.",
+      "deadline": "By Cabinet Order",
+      "kind": "document",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "https://abe-legal.jp/en/news/privacy-law-ai-reform-2026",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    }
+  ],
+  "retention": {
+    "minimum": null,
+    "maximum": null,
+    "notes": "Effort duty to delete when no longer needed, Art 22. Third-party transfer record duties in Arts 29, 30 not re-read."
+  },
+  "penalties": "Breach of a PPC order: up to 1 year or JPY 1M, and up to JPY 100M for entities. Amendment adds surcharges and tougher offences from 2027-01-17.",
+  "notes": "DLA's page of 2026-02-12 calls its timing unclear. Amending text and PPC's summary read directly in Japanese. Act number 56 of 2026 comes from one law firm, unverified on the PPC file header read. The 'AI exception' covers statistics-type uses, needs publication and agreements, and helps developers, not a personal agent using one user's data for that user (a reading). PPC signed a cooperation memorandum with Singapore's PDPC on Global CBPR (Hogan Lovells, 2026-07-21)."
+}

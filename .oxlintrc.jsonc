@@ -1,0 +1,493 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": [
+    "typescript",
+    "unicorn",
+    "oxc",
+    "import",
+    "promise",
+    "node",
+    "vitest",
+    "react",
+    "jsx-a11y",
+    "nextjs"
+  ],
+  "options": {
+    "denyWarnings": true,
+    "typeAware": true,
+    "reportUnusedDisableDirectives": "error"
+  },
+  "categories": {
+    "correctness": "error",
+    "suspicious": "error",
+    "perf": "error"
+  },
+  "ignorePatterns": [
+    // Anthropic's apply_theme.js (anthropics/skills 1780c5e), byte for byte, for the code machine (SBX2).
+    "deploy/sandbox-image/office/scripts/apply_theme.js"
+  ],
+  "jsPlugins": [
+    "./tools/oxlint/architecture/index.ts",
+    "./tools/oxlint/registry/index.ts",
+    "./tools/oxlint/anti-slop/index.ts",
+    "./tools/oxlint/registry/index.ts",
+    "./tools/oxlint/next/index.ts",
+    "eslint-plugin-turbo",
+    {
+      "name": "hooks",
+      "specifier": "eslint-plugin-react-hooks"
+    },
+    "oxlint-tailwindcss"
+  ],
+  "settings": {
+    "tailwindcss": {
+      "entryPoint": "app/globals.css"
+    }
+  },
+  "rules": {
+    "local-architecture/no-ambient-environment": "error",
+    // Our reading of their words never where their own words alone decide (OWN7).
+    "local-architecture/no-derived-brief": "error",
+    "local-architecture/no-forbidden-layer-imports": "error",
+    "local-architecture/no-module-mutable-state": "error",
+    "local-architecture/no-raw-outside-text": "error",
+    "local-architecture/no-runtime-reach": "error",
+    // Registry batch 2 (PRG46): every system text is a seed, so one written in code fails the lint.
+    "local-registry/no-written-system-message": "error",
+    // A quick question worded in code (registry design 5.2, decision PRG83). Every other reading of
+    // the registry's is an error here too since every batch landed (PRG197, PRG211).
+    "local-registry/no-unregistered-question": "error",
+    // Registered text, or the snapshot that makes it, outside the registry (design 5.2 items 3
+    // and 7, decision PRG85): `seedSnapshot`, a view or a snapshot built from words in code.
+    "local-registry/no-registered-text-mint": "error",
+    // Words written in code into a seed's trusted slot, which would reach the model as the
+    // seed's own (decision PRG96).
+    "local-registry/no-written-trusted-slot": "error",
+    // A turn's note written in code (registry batch 5, decision PRG155): every note is a seed.
+    "local-registry/no-written-turn-note": "error",
+    // Slot text made outside its named data source, or from words written in code (PRG101).
+    "local-registry/no-written-slot-text": "error",
+    // Words a model reads written in an adapter's, a port's or the composition's code, where
+    // batch 6 left none: each is the registry's (batch 6's cold check, decision PRG200).
+    "local-registry/no-written-adapter-words": "error",
+    // Model-facing words defined outside the registry (design 5.2), an error since every batch
+    // landed (the registry release, PRG197 and PRG211); what is left stands in
+    // `unregisteredTextLeft`, each with its row.
+    "local-registry/no-unregistered-model-text": "error",
+    // Words written in code in a message sent into a running session: a hook's continuation, a
+    // schedule's or a tool's send (registry batch 7, decision PRG221).
+    "local-registry/no-written-session-message": "error",
+    // Framed words made outside the places their kind of words come in (registry batch 7b, PRG237).
+    "local-registry/framed-sources": "error",
+    // TypeScript's unsound features, closed by name in code that ships: the checker's own switches,
+    // a type-safety rule switched off, an overload, an ambient `declare` and a call no type checks,
+    // each but where its reviewed list names it (registry batch 7b, decision PRG247).
+    "local-registry/no-type-escape": "error",
+    // An approval's denial reason, an attachment error and a tool's `toModelOutput`, which no type
+    // reaches yet, held to lists that only shrink (registry batch 7b, decision PRG248).
+    "local-registry/no-unlisted-model-sink": "error",
+    // The roads TypeScript leaves to one of eve's brands with no cast: a looser view in method
+    // syntax, a type predicate, a widened brand, a brand as a call's type argument (PRG257).
+    "local-registry/no-brand-forgery": "error",
+    // A table that keeps words a model reads (the ledger, a job's, an errand's plan, a chain's, a
+    // routine's), written outside its store: `tableWriters` (the cold check on batch 7b's fixes).
+    "local-registry/table-writers": "error",
+    // Function's own call, apply and bind, and the narrowings to Function, in the agent, the core,
+    // the composition and the stores (the convergence cold check on batch 7b, H1; PRG281).
+    "local-registry/no-loose-call": "error",
+    // A value said to be any type from a string (`z.custom<T>()`, a generic read off where its
+    // result is put), and a channel's delivery hook that replaces a message (H2; PRG282).
+    "local-registry/no-as-is": "error",
+    // A module eve reads a definition from exports a definer's own result, unchanged, and no file
+    // that ships imports it (H3; PRG285).
+    "local-registry/definition-modules": "error",
+    "anti-slop/no-chained-type-assertions": "error",
+    "anti-slop/no-conditional-empty-object-spread": "error",
+    "anti-slop/no-known-value-widening": "error",
+    "anti-slop/no-module-mocking": "error",
+    "anti-slop/no-object-parameters": "error",
+    "anti-slop/no-reflect-apply": "error",
+    "anti-slop/no-reflect-get": "error",
+    "anti-slop/no-runtime-typeof": "error",
+    "anti-slop/no-shape-in-symbol-names": "error",
+    "anti-slop/no-unknown-parameters": "error",
+    "anti-slop/no-unknown-returns": "error",
+    "anti-slop/no-unknown-type-aliases": "error",
+    "anti-slop/no-unsafe-dictionary-type": "error",
+    "anti-slop/no-widen-then-assert": "error",
+    "anti-slop/require-safety-comment-for-type-assertion": "error",
+    "local-next/no-route-private-imports": "error",
+    "local-next/prefer-nearest-route-private-owner": "error",
+    "local-next/require-generated-route-props": "error",
+    "local-next/require-page-route-group": "error",
+    "hooks/config": "error",
+    "hooks/error-boundaries": "error",
+    "hooks/gating": "error",
+    "hooks/globals": "error",
+    "hooks/immutability": "error",
+    "hooks/incompatible-library": "warn",
+    "hooks/preserve-manual-memoization": "error",
+    "hooks/purity": "error",
+    "hooks/refs": "error",
+    "hooks/set-state-in-effect": "error",
+    "hooks/set-state-in-render": "error",
+    "hooks/static-components": "error",
+    "hooks/unsupported-syntax": "warn",
+    "hooks/use-memo": "error",
+    "import/no-cycle": "error",
+    "import/no-unassigned-import": [
+      "error",
+      {
+        "allow": ["**/*.css"]
+      }
+    ],
+    "jsx-a11y/alt-text": "error",
+    "jsx-a11y/anchor-has-content": "error",
+    "jsx-a11y/anchor-is-valid": "error",
+    "jsx-a11y/aria-activedescendant-has-tabindex": "error",
+    "jsx-a11y/aria-props": "error",
+    "jsx-a11y/aria-proptypes": "error",
+    "jsx-a11y/aria-role": "error",
+    "jsx-a11y/aria-unsupported-elements": "error",
+    "jsx-a11y/autocomplete-valid": "error",
+    "jsx-a11y/click-events-have-key-events": "error",
+    "jsx-a11y/heading-has-content": "error",
+    "jsx-a11y/html-has-lang": "error",
+    "jsx-a11y/iframe-has-title": "error",
+    "jsx-a11y/img-redundant-alt": "error",
+    "jsx-a11y/interactive-supports-focus": [
+      "error",
+      {
+        "tabbable": [
+          "button",
+          "checkbox",
+          "link",
+          "searchbox",
+          "spinbutton",
+          "switch",
+          "textbox"
+        ]
+      }
+    ],
+    "jsx-a11y/label-has-associated-control": "error",
+    "jsx-a11y/media-has-caption": "error",
+    "jsx-a11y/mouse-events-have-key-events": "error",
+    "jsx-a11y/no-access-key": "error",
+    "jsx-a11y/no-autofocus": "error",
+    "jsx-a11y/no-distracting-elements": "error",
+    "jsx-a11y/no-interactive-element-to-noninteractive-role": [
+      "error",
+      {
+        "tr": ["none", "presentation"],
+        "canvas": ["img"]
+      }
+    ],
+    "jsx-a11y/no-noninteractive-element-interactions": [
+      "error",
+      {
+        "handlers": [
+          "onClick",
+          "onError",
+          "onLoad",
+          "onMouseDown",
+          "onMouseUp",
+          "onKeyPress",
+          "onKeyDown",
+          "onKeyUp"
+        ],
+        "alert": ["onKeyUp", "onKeyDown", "onKeyPress"],
+        "body": ["onError", "onLoad"],
+        "dialog": ["onKeyUp", "onKeyDown", "onKeyPress"],
+        "iframe": ["onError", "onLoad"],
+        "img": ["onError", "onLoad"]
+      }
+    ],
+    "jsx-a11y/no-noninteractive-element-to-interactive-role": [
+      "error",
+      {
+        "ul": [
+          "listbox",
+          "menu",
+          "menubar",
+          "radiogroup",
+          "tablist",
+          "tree",
+          "treegrid"
+        ],
+        "ol": [
+          "listbox",
+          "menu",
+          "menubar",
+          "radiogroup",
+          "tablist",
+          "tree",
+          "treegrid"
+        ],
+        "li": [
+          "menuitem",
+          "menuitemradio",
+          "menuitemcheckbox",
+          "option",
+          "row",
+          "tab",
+          "treeitem"
+        ],
+        "table": ["grid"],
+        "td": ["gridcell"],
+        "fieldset": ["radiogroup", "presentation"]
+      }
+    ],
+    "jsx-a11y/no-noninteractive-tabindex": [
+      "error",
+      {
+        "tags": [],
+        "roles": ["tabpanel"],
+        "allowExpressionValues": true
+      }
+    ],
+    "jsx-a11y/no-redundant-roles": "error",
+    "jsx-a11y/no-static-element-interactions": [
+      "error",
+      {
+        "allowExpressionValues": true,
+        "handlers": [
+          "onClick",
+          "onMouseDown",
+          "onMouseUp",
+          "onKeyPress",
+          "onKeyDown",
+          "onKeyUp"
+        ]
+      }
+    ],
+    "jsx-a11y/role-has-required-aria-props": "error",
+    "jsx-a11y/role-supports-aria-props": "error",
+    "jsx-a11y/scope": "error",
+    "jsx-a11y/tabindex-no-positive": "error",
+    "nextjs/google-font-display": "warn",
+    "nextjs/google-font-preconnect": "warn",
+    "nextjs/next-script-for-ga": "warn",
+    "nextjs/no-async-client-component": "warn",
+    "nextjs/no-before-interactive-script-outside-document": "warn",
+    "nextjs/no-css-tags": "warn",
+    "nextjs/no-head-element": "warn",
+    "nextjs/no-img-element": "warn",
+    "nextjs/no-page-custom-font": "warn",
+    "nextjs/no-styled-jsx-in-document": "warn",
+    "nextjs/no-title-in-document-head": "warn",
+    "nextjs/no-typos": "warn",
+    "nextjs/no-unwanted-polyfillio": "warn",
+    "no-array-constructor": "error",
+    "no-await-in-loop": "error",
+    "no-case-declarations": "error",
+    "no-empty": "error",
+    "no-empty-function": "error",
+    "no-fallthrough": "error",
+    "no-prototype-builtins": "error",
+    "no-redeclare": "error",
+    "no-regex-spaces": "error",
+    "no-restricted-properties": [
+      "error",
+      {
+        "object": "process",
+        "property": "env",
+        "message": "Read environment variables through an env.ts or env/ module validated with @t3-oss/env-nextjs for Next.js or @t3-oss/env-core for other runtimes."
+      }
+    ],
+    "no-shadow": "error",
+    "no-undef": "off",
+    "no-useless-assignment": "error",
+    "no-var": "error",
+    "oxc/no-map-spread": "error",
+    "prefer-const": "error",
+    "prefer-rest-params": "error",
+    "prefer-spread": "error",
+    "react/display-name": "error",
+    "react/exhaustive-deps": "warn",
+    "react/jsx-key": "error",
+    "react/jsx-no-comment-textnodes": "error",
+    "react/jsx-no-duplicate-props": "error",
+    "react/jsx-no-target-blank": "error",
+    "react/jsx-no-undef": "error",
+    "react/no-array-index-key": "error",
+    "react/no-children-prop": "error",
+    "react/no-danger-with-children": "error",
+    "react/no-direct-mutation-state": "error",
+    "react/no-find-dom-node": "error",
+    "react/no-is-mounted": "error",
+    "react/no-render-return-value": "error",
+    "react/no-string-refs": "error",
+    "react/no-unescaped-entities": "error",
+    "react/no-unknown-property": "error",
+    "react/react-in-jsx-scope": "off",
+    "react/require-render-return": "error",
+    "react/rules-of-hooks": "error",
+    "tailwindcss/enforce-consistent-important-position": "warn",
+    "tailwindcss/enforce-negative-arbitrary-values": "warn",
+    "tailwindcss/enforce-shorthand": "warn",
+    "tailwindcss/no-conflicting-classes": "error",
+    // Unsound under the cn()/twMerge + cva composition this codebase assumes.
+    // The rule reads one class string in isolation, so it cannot see that a
+    // "redundant" variant is there to override a class twMerge pulls in from a
+    // component's own variants. Acting on it removes the override and changes
+    // rendering.
+    "tailwindcss/no-contradicting-variants": "off",
+    "tailwindcss/no-deprecated-classes": "warn",
+    "tailwindcss/no-duplicate-classes": "error",
+    // The semantic typography utilities are hand-authored `@layer utilities`
+    // classes in app/styles/brand/typography.css.
+    "tailwindcss/no-unknown-classes": [
+      "warn",
+      {
+        "ignorePrefixes": ["type-"]
+      }
+    ],
+    "tailwindcss/no-unnecessary-arbitrary-value": "warn",
+    "turbo/no-undeclared-env-vars": "warn",
+    "typescript/adjacent-overload-signatures": "error",
+    "typescript/array-type": "error",
+    "typescript/ban-ts-comment": [
+      "error",
+      {
+        "minimumDescriptionLength": 10
+      }
+    ],
+    "typescript/ban-tslint-comment": "error",
+    "typescript/class-literal-property-style": "error",
+    "typescript/consistent-generic-constructors": "error",
+    "typescript/consistent-indexed-object-style": "error",
+    "typescript/consistent-return": "error",
+    "typescript/consistent-type-assertions": "error",
+    "typescript/consistent-type-definitions": "error",
+    "typescript/consistent-type-exports": "error",
+    "typescript/consistent-type-imports": [
+      "error",
+      {
+        "fixStyle": "separate-type-imports",
+        "prefer": "type-imports"
+      }
+    ],
+    "typescript/dot-notation": "error",
+    "typescript/no-confusing-void-expression": "error",
+    "typescript/no-deprecated": "error",
+    "typescript/no-dynamic-delete": "error",
+    "typescript/no-empty-object-type": "error",
+    "typescript/no-explicit-any": "error",
+    "typescript/no-import-type-side-effects": "error",
+    "typescript/no-inferrable-types": "error",
+    "typescript/no-invalid-void-type": "error",
+    "typescript/no-misused-promises": "error",
+    "typescript/no-mixed-enums": "error",
+    "typescript/no-namespace": "error",
+    "typescript/no-non-null-asserted-nullish-coalescing": "error",
+    "typescript/no-non-null-assertion": "error",
+    "typescript/no-require-imports": "error",
+    "typescript/no-unnecessary-condition": "error",
+    "typescript/no-unsafe-argument": "error",
+    "typescript/no-unsafe-assignment": "error",
+    "typescript/no-unsafe-call": "error",
+    "typescript/no-unsafe-function-type": "error",
+    "typescript/no-unsafe-member-access": "error",
+    "typescript/no-unsafe-return": "error",
+    "typescript/non-nullable-type-assertion-style": "error",
+    "typescript/only-throw-error": "error",
+    "typescript/prefer-find": "error",
+    "typescript/prefer-for-of": "error",
+    "typescript/prefer-function-type": "error",
+    "typescript/prefer-includes": "error",
+    "typescript/prefer-literal-enum-member": "error",
+    "typescript/prefer-nullish-coalescing": "error",
+    "typescript/prefer-optional-chain": "error",
+    "typescript/prefer-promise-reject-errors": "error",
+    "typescript/prefer-reduce-type-parameter": "error",
+    "typescript/prefer-regexp-exec": "error",
+    "typescript/prefer-return-this-type": "error",
+    "typescript/related-getter-setter-pairs": "error",
+    "typescript/restrict-plus-operands": [
+      "error",
+      {
+        "allowAny": false,
+        "allowBoolean": false,
+        "allowNullish": false,
+        "allowNumberAndString": false,
+        "allowRegExp": false
+      }
+    ],
+    "typescript/restrict-template-expressions": [
+      "error",
+      {
+        "allowAny": false,
+        "allowBoolean": false,
+        "allowNever": false,
+        "allowNullish": false,
+        "allowNumber": false,
+        "allowRegExp": false
+      }
+    ],
+    "typescript/return-await": ["error", "error-handling-correctness-only"],
+    "typescript/unified-signatures": "error",
+    "typescript/use-unknown-in-catch-callback-variable": "error",
+    // Off since 1.84.0 and 1.89.0 widened it to captures in an ancestor scope: 1,017 placement findings, not defects (HDP1).
+    "unicorn/consistent-function-scoping": "off",
+    "unicorn/no-array-sort": "error",
+    "unicorn/no-instanceof-builtins": [
+      "error",
+      {
+        "exclude": ["Function"]
+      }
+    ]
+  },
+  "overrides": [
+    {
+      "files": ["shared/environment/**/*.{js,cjs,mjs,ts,cts,mts}"],
+      "rules": {
+        "no-restricted-properties": "off"
+      }
+    },
+    {
+      "files": ["**/tests/**/*.{ts,tsx,mts,cts}", "**/*.test.{ts,tsx,mts,cts}"],
+      "rules": {
+        "anti-slop/no-module-mocking": "off",
+        "vitest/consistent-test-filename": [
+          "error",
+          {
+            "allTestPattern": ".*\\.(?:test|spec)\\.(?:js|jsx|mjs|cjs|ts|tsx|mts|cts)$",
+            "pattern": ".*\\.test\\.(?:ts|tsx|mts|cts)$"
+          }
+        ],
+        "vitest/no-disabled-tests": "warn",
+        "vitest/no-identical-title": "error",
+        "vitest/no-import-node-test": "error",
+        "vitest/no-interpolation-in-snapshots": "error",
+        "vitest/no-mocks-import": "error",
+        "vitest/no-unneeded-async-expect-function": "error",
+        "vitest/prefer-called-exactly-once-with": "error"
+      }
+    },
+    {
+      // The vendored anti-slop plugin (MIT, Dillon Mulroy; tools/oxlint/anti-slop/LICENSE), linted
+      // since the fix round's cold check on batch 7b found CI's type check reading it and neither
+      // lint: every rule holds here but these, which its code breaks as written upstream, none a
+      // type-safety rule (tests/registry/lint-config.test.ts holds this list, so it only shrinks).
+      "files": ["tools/oxlint/anti-slop/**/*.ts"],
+      "rules": {
+        "anti-slop/no-runtime-typeof": "off",
+        "anti-slop/no-unknown-parameters": "off",
+        "eslint/no-underscore-dangle": "off",
+        "import/no-unassigned-import": "off",
+        "typescript/consistent-type-definitions": "off",
+        "typescript/no-unnecessary-boolean-literal-compare": "off",
+        "typescript/no-unnecessary-condition": "off",
+        "typescript/prefer-optional-chain": "off"
+      }
+    },
+    {
+      // shadcn registry source uses behavior utilities that the Tailwind
+      // linter cannot resolve through package stylesheet imports.
+      "files": ["web/components/ui/**/*.tsx"],
+      "rules": {
+        "tailwindcss/no-unknown-classes": "off"
+      }
+    }
+  ]
+}

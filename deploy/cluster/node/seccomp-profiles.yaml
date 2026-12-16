@@ -1,0 +1,130 @@
+# The seccomp profile the browser service's container runs under, put on every node where the kubelet
+# looks for one (decision HX204). Chromium's sandbox makes a user namespace for each renderer, which
+# a node's default profile, like Docker Engine's, allows only with CAP_SYS_ADMIN: under it no browser
+# starts its sandbox (decisions HS11, RN11). `deploy/seccomp/chromium.json` is that default with
+# `clone` and `unshare` allowed, the same file compose.yaml's browser service runs under, and the
+# browser's manifest names it as `Localhost`. Until it is on a node, the browser's container cannot
+# start there and the kubelet tries again: nothing runs without it.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: agent-node
+  labels:
+    app.kubernetes.io/part-of: agent
+    deploy-phase: namespace
+    # Writing into the kubelet's own folder takes a host path, which only `privileged` allows.
+    # Nothing else runs here, and nothing here runs anything but the copy.
+    pod-security.kubernetes.io/enforce: privileged
+    pod-security.kubernetes.io/enforce-version: v1.37
+    pod-security.kubernetes.io/warn: baseline
+    pod-security.kubernetes.io/warn-version: v1.37
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: seccomp-profiles
+  namespace: agent-node
+  labels:
+    app.kubernetes.io/name: seccomp-profiles
+    app.kubernetes.io/part-of: agent
+    deploy-phase: base
+automountServiceAccountToken: false
+---
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  name: seccomp-profiles
+  namespace: agent-node
+  labels:
+    app.kubernetes.io/name: seccomp-profiles
+    app.kubernetes.io/part-of: agent
+    deploy-phase: base
+spec:
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: seccomp-profiles
+  updateStrategy:
+    type: RollingUpdate
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: seccomp-profiles
+        app.kubernetes.io/part-of: agent
+    spec:
+      serviceAccountName: seccomp-profiles
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      terminationGracePeriodSeconds: 5
+      securityContext:
+        # The kubelet's folder belongs to root, so it writes there as its owner, with every
+        # capability dropped.
+        runAsUser: 0
+        runAsGroup: 0
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        # compose's own ingress image, for its shell, `cmp` and `install`: no image of its own.
+        - name: install
+          image: caddy:2-alpine
+          command: ["/bin/sh", "-c"]
+          # Copies the profile whenever the node's copy is missing or differs, and looks again every
+          # five minutes, so a replaced node or a removed file has it back.
+          args:
+            - ulimit -c 0 && trap 'exit 0' TERM && while :; do cmp -s /profiles/chromium.json /host/profiles/chromium.json || install -D -m 0644 /profiles/chromium.json /host/profiles/chromium.json || exit 1; sleep 300 & wait $!; done
+          resources:
+            requests:
+              cpu: 10m
+              memory: 16Mi
+            limits:
+              cpu: 100m
+              memory: 32Mi
+          # Ready only once the node holds the profile, byte for byte.
+          readinessProbe:
+            exec:
+              command: &same
+                - cmp
+                - -s
+                - /profiles/chromium.json
+                - /host/profiles/chromium.json
+            periodSeconds: 10
+            failureThreshold: 3
+          livenessProbe:
+            exec:
+              command: *same
+            initialDelaySeconds: 30
+            periodSeconds: 60
+            failureThreshold: 3
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: [ALL]
+          volumeMounts:
+            - name: profiles
+              mountPath: /profiles
+              readOnly: true
+            - name: seccomp
+              mountPath: /host
+      volumes:
+        - name: profiles
+          configMap:
+            name: seccomp-profiles
+        # The kubelet's seccomp root (`<root-dir>/seccomp`); a `Localhost` profile names a path
+        # under it.
+        - name: seccomp
+          hostPath:
+            path: /var/lib/kubelet/seccomp
+            type: DirectoryOrCreate
+---
+# It needs no network at all: nothing in, nothing out, not even DNS.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: default-deny
+  namespace: agent-node
+  labels:
+    app.kubernetes.io/part-of: agent
+    deploy-phase: base
+spec:
+  podSelector: {}
+  policyTypes: [Ingress, Egress]

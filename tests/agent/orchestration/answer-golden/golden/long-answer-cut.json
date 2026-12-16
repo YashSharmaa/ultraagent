@@ -1,0 +1,185 @@
+{
+  "wire": [
+    {
+      "to": "telegram",
+      "method": "POST",
+      "path": "/bot<token>/sendMessage",
+      "body": {
+        "chat_id": "<chat>",
+        "link_preview_options": {
+          "is_disabled": true
+        },
+        "text": "I ranked all twenty-four walks.\n\nWhere I'd start, best first:\n1. Walk 1: Walk 1 on Gull Island runs 4 km from the north pier, climbs 60 metres over the headland, passes two signed lookouts and a stretch of boardwalk over the reed beds that floods after heavy rain, and takes about 1 hours at an easy pace with stops for the views.\n2. Walk 2: Walk 2 on Gull Island runs 5 km from the lighthouse, climbs 75 metres over the headland, passes two signed lookouts and a stretch of boardwalk over the reed beds that floods after heavy rain, and takes about 2 hours at an easy pace with stops for the views.\n3. Walk 3: Walk 3 on Gull Island runs 6 km from the salt flats, climbs 90 metres over the headland, passes two signed lookouts and a stretch of boardwalk over the reed beds that floods after heavy rain, and takes about 3 hours at an easy pace with stops for the views.\n4. Walk 4: Walk 4 on Gull Island runs 7 km from the old school, climbs 105 metres over the headland, passes two signed lookouts and a stretch of boardwalk over the reed beds that floods after heavy rain, and takes about 1 hours at an easy pace with stops for the views.\n5. Walk 5: Walk 5 on Gull Island runs 8 km from the north pier, climbs 120 metres over the headland, passes two signed lookouts and a stretch of boardwalk over the reed beds that floods after heavy rain, and takes about 2 hours at an easy pace with stops for the views.\n6. Walk 6: Walk 6 on Gull Island runs 9 km from the lighthouse, climbs 135 metres over the headland, passes two signed lookouts and a stretch of boardwalk over the reed beds that floods after heavy rain, and takes about 3 hours at an easy pace with stops for the views.\n7. Walk 7: Walk 7 on Gull Island runs 10 km from the salt flats, climbs 150 metres over the headland, passes two signed lookouts and a stretch of boardwalk over the reed beds that floods after heavy rain, and takes about 1 hours at an easy pace with stops for the views.\n8. Walk 8: Walk 8 on Gull Island runs 11 km from the old school, climbs 165 metres over the headland, passes two signed lookouts and a stretch of boardwalk over the reed beds that floods after heavy rain, and takes about 2 hours at an easy pace with stops for the views.\n9. Walk 9: Walk 9 on Gull Island runs 12 km from the north pier, climbs 180 metres over the headland, passes two signed lookouts and a stretch of boardwalk over the reed beds that floods after heavy rain, and takes about 3 hours at an easy pace with stops for the views.\n10. Walk 10: Walk 10 on Gull Island runs 13 km from the lighthouse, climbs 195 metres over the headland, passes two signed lookouts and a stretch of boardwalk over the reed beds that floods after heavy rain, and takes about 1 hours at an easy pace with stops for the views.\n11. Walk 11: Walk 11 on Gull Island runs 14 km from the salt flats, climbs 210 metres over the headland, passes two signed lookouts and a stretch of boardwalk over the reed beds that floods after heavy rain, and takes about 2 hours at an easy pace with stops for the views.\n12. Walk 12: Walk 12 on Gull Island runs 15 km from the old school, climbs 225 metres over the headland, passes two signed lookouts and a stretch of boardwalk over the reed beds that floods after heavy rain, and takes about 3 hours at an easy pace with stops for the views.\n\nThe rest is on the page.\n\nSources: https://gullisland.example/walks/1 https://gullisland.example/walks/2 https://gullisland.example/walks/3 https://gullisland.example/walks/4 https://gullisland.example/walks/5 https://gullisland.example/walks/6",
+        "reply_parameters": {
+          "message_id": "<asked>",
+          "allow_sending_without_reply": true
+        },
+        "reply_markup": {
+          "inline_keyboard": [
+            [
+              {
+                "text": "Gull Island walks",
+                "url": "https://example.com/files/<tok b64url43-1>"
+              }
+            ]
+          ]
+        }
+      },
+      "files": []
+    }
+  ],
+  "messages": [
+    {
+      "direction": "out",
+      "status": "sent",
+      "idempotencyKey": "proactive:result:<root>",
+      "body": "I ranked all twenty-four walks.\nWhere I'd start, best first:\n1. Walk 1: Walk 1 on Gull Island runs 4 km from the north pier, climbs 60 metres over the headland, passes two signed lookouts and a stretch of boardwalk over the reed beds that floods after heavy rain, and takes about 1 hours at an easy pace with stops for the views.\n2. Walk 2: Walk 2 on Gull Island runs 5 km from the lighthouse, climbs 75 metres over the headland, passes two signed lookouts and a stretch of boardwalk over the reed beds that floods after heavy rain, and takes about 2 hours at an easy pace with stops for the views.\n3. Walk 3: Walk 3 on Gull Island runs 6 km from the salt flats, climbs 90 metres over the headland, passes two signed lookouts and a stretch of boardwalk over the reed beds that floods after heavy rain, and takes about 3 hours at an easy pace with stops for the views.\n4. Walk 4: Walk 4 on Gull Island runs 7 km from the old school, climbs 105 metres over the headland, passes two signed lookouts and a stretch of boardwalk over the reed beds that floods after heavy rain, and takes about 1 hours at an easy pace with stops for the views.\n5. Walk 5: Walk 5 on Gull Island runs 8 km from the north pier, climbs 120 metres over the headland, passes two signed lookouts and a stretch of boardwalk over the reed beds that floods after heavy rain, and takes about 2 hours at an easy pace with stops for the views.\n6. Walk 6: Walk 6 on Gull Island runs 9 km from the lighthouse, climbs 135 metres over the headland, passes two signed lookouts and a stretch of boardwalk over the reed beds that floods after heavy rain, and takes about 3 hours at an easy pace with stops for the views.\n7. Walk 7: Walk 7 on Gull Island runs 10 km from the salt flats, climbs 150 metres over the headland, passes two signed lookouts and a stretch of boardwalk over the reed beds that floods after heavy rain, and takes about 1 hours at an easy pace with stops for the views.\n8. Walk 8: Walk 8 on Gull Island runs 11 km from the old school, climbs 165 metres over the headland, passes two signed lookouts and a stretch of boardwalk over the reed beds that floods after heavy rain, and takes about 2 hours at an easy pace with stops for the views.\n9. Walk 9: Walk 9 on Gull Island runs 12 km from the north pier, climbs 180 metres over the headland, passes two signed lookouts and a stretch of boardwalk over the reed beds that floods after heavy rain, and takes about 3 hours at an easy pace with stops for the views.\n10. Walk 10: Walk 10 on Gull Island runs 13 km from the lighthouse, climbs 195 metres over the headland, passes two signed lookouts and a stretch of boardwalk over the reed beds that floods after heavy rain, and takes about 1 hours at an easy pace with stops for the views.\n11. Walk 11: Walk 11 on Gull Island runs 14 km from the salt flats, climbs 210 metres over the headland, passes two signed lookouts and a stretch of boardwalk over the reed beds that floods after heavy rain, and takes about 2 hours at an easy pace with stops for the views.\n12. Walk 12: Walk 12 on Gull Island runs 15 km from the old school, climbs 225 metres over the headland, passes two signed lookouts and a stretch of boardwalk over the reed beds that floods after heavy rain, and takes about 3 hours at an easy pace with stops for the views.\nThe rest is on the page.\nSources: https://gullisland.example/walks/1 https://gullisland.example/walks/2 https://gullisland.example/walks/3 https://gullisland.example/walks/4 https://gullisland.example/walks/5 https://gullisland.example/walks/6",
+      "cutAt": null,
+      "offer": null,
+      "attempt": {
+        "at": "2026-12-01T23:00:00.000Z",
+        "cut": {
+          "full": true,
+          "chars": 3556,
+          "depth": true,
+          "bubbles": [
+            [
+              {
+                "to": 32,
+                "from": 0,
+                "kind": "body"
+              },
+              {
+                "to": 3313,
+                "from": 31,
+                "kind": "body"
+              },
+              {
+                "to": 3338,
+                "from": 3312,
+                "kind": "body"
+              },
+              {
+                "to": 3556,
+                "from": 3337,
+                "kind": "body"
+              }
+            ]
+          ],
+          "carried": false
+        },
+        "tries": 1,
+        "buttons": [
+          [
+            {
+              "kind": "url",
+              "label": "Gull Island walks",
+              "value": "https://example.com/files/<tok b64url43-1>",
+              "ownLink": true
+            }
+          ]
+        ],
+        "resends": 0
+      },
+      "providerMessageId": "<msg-1>",
+      "laterProviderMessageIds": null
+    }
+  ],
+  "offers": [],
+  "resultSets": [],
+  "made": [
+    {
+      "id": "<id-1>",
+      "kind": "page",
+      "name": "page.json",
+      "title": "Gull Island walks",
+      "mediaType": "application/vnd.agent-page+json",
+      "link": "/files/<tok b64url43-1>"
+    }
+  ],
+  "reactions": [
+    {
+      "to": "telegram",
+      "method": "POST",
+      "path": "/bot<token>/setMessageReaction",
+      "body": {
+        "chat_id": "<chat>",
+        "message_id": "<asked>",
+        "reaction": [
+          {
+            "type": "emoji",
+            "emoji": "👌"
+          }
+        ]
+      },
+      "files": []
+    }
+  ],
+  "ledger": [
+    {
+      "call": "require",
+      "type": "send.proactive",
+      "effectClass": "irreversible",
+      "reasonCode": "result",
+      "dedupeKey": "send.proactive:result:<root>"
+    }
+  ],
+  "asked": [
+    "complete system/fan-in-compose.full-opener"
+  ],
+  "secondLook": {
+    "notQueued": [
+      "second_look.skipped feature_off"
+    ]
+  },
+  "failures": [
+    {
+      "type": "page_picture",
+      "tag": "Error"
+    },
+    {
+      "type": "page_picture",
+      "tag": "Error"
+    },
+    {
+      "type": "page_picture",
+      "tag": "Error"
+    },
+    {
+      "type": "page_picture",
+      "tag": "Error"
+    },
+    {
+      "type": "page_picture",
+      "tag": "Error"
+    },
+    {
+      "type": "page_picture",
+      "tag": "Error"
+    },
+    {
+      "type": "page_picture",
+      "tag": "Error"
+    },
+    {
+      "type": "page_picture",
+      "tag": "Error"
+    },
+    {
+      "type": "page_picture",
+      "tag": "Error"
+    },
+    {
+      "type": "page_picture",
+      "tag": "Error"
+    },
+    {
+      "type": "page_picture",
+      "tag": "Error"
+    },
+    {
+      "type": "page_picture",
+      "tag": "Error"
+    }
+  ]
+}

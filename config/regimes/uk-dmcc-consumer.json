@@ -1,0 +1,128 @@
+{
+  "id": "uk-dmcc-consumer",
+  "name": "Digital Markets, Competition and Consumers Act 2024, Consumer Rights Act 2015, Consumer Contracts Regulations 2013, and CMA guidance on AI agents",
+  "jurisdictions": ["GB"],
+  "subnational": [],
+  "type": "consumer",
+  "status": "in_force",
+  "appliesWhen": "When we deal with UK consumers. The CMA says consumer law applies whether decisions are made by people or AI, and a business answers for what its agent does 'in the same way you are responsible for what an employee does'. That guidance addresses agents businesses deploy to serve their own customers. Its paper of 2026-10-30 also discusses agents that act for users.",
+  "applicabilityConfidence": "high",
+  "effectiveDates": [
+    {
+      "what": "CMA direct consumer enforcement powers",
+      "date": "2025-04-06",
+      "source": "https://www.gov.uk/government/news/cma-to-boost-consumer-and-business-confidence-as-new-consumer-protection-regime-comes-into-force"
+    },
+    {
+      "what": "CMA guidance on using AI agents",
+      "date": "2026-03-09",
+      "source": "https://www.gov.uk/government/publications/complying-with-consumer-law-when-using-ai-agents/complying-with-consumer-law-when-using-ai-agents"
+    }
+  ],
+  "obligations": [
+    {
+      "id": "label-and-capability",
+      "category": "disclosure",
+      "summary": "Consider labelling so customers are not misled into thinking a person is serving them, and do not overstate what the AI does.",
+      "requirement": "Disclosure engine. Capability claims in copy are checked against evals.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "disclosure.engine",
+      "blocksLive": true,
+      "source": "https://www.gov.uk/government/publications/complying-with-consumer-law-when-using-ai-agents/complying-with-consumer-law-when-using-ai-agents",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "unmet",
+        "supportedBy": "disclosure.engine",
+        "note": "The label is built. Nothing checks claims about capability in copy against evals."
+      }
+    },
+    {
+      "id": "human-in-the-loop",
+      "category": "sector",
+      "summary": "The CMA says make sure a human is in the loop, actively checking that the agent makes correct decisions, with quick fixes when many or vulnerable people are affected.",
+      "requirement": "Sampled operator review through telemetry tags (no content without consent). Approval gate on commitments. Incident route for mass errors.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "ops.review_sample",
+      "blocksLive": true,
+      "source": "https://www.gov.uk/government/publications/complying-with-consumer-law-when-using-ai-agents/complying-with-consumer-law-when-using-ai-agents",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "incentives-disclosed",
+      "category": "disclosure",
+      "summary": "'Hidden incentives or biased recommendations' are a named risk, and agents should disclose 'limitations, incentives and affiliations'.",
+      "requirement": "Commission or affiliate named at the point of recommendation. Recommendations not ranked by payment unless disclosed.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "promo.disclose_incentive",
+      "blocksLive": true,
+      "source": "https://www.gov.uk/government/publications/agentic-ai-and-consumers/agentic-ai-and-consumers",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "unmet"
+      }
+    },
+    {
+      "id": "confirm-high-impact",
+      "category": "sector",
+      "summary": "The paper recommends alerts before high-impact or irreversible decisions and mandatory confirmation for high-risk actions, and says businesses should be accountable, including if an agent acts outside instructions.",
+      "requirement": "Confirmation names price, payee and terms. Cost of acting outside instructions is ours by terms. Keep the approval row.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "approval.human_gate",
+      "blocksLive": true,
+      "source": "https://www.gov.uk/government/publications/agentic-ai-and-consumers/agentic-ai-and-consumers",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "cancellation-rights",
+      "category": "rights",
+      "summary": "Statutory rights, refunds and cancellation must be respected. Distance contracts carry a 14-day cancellation right (Consumer Contracts Regulations, general knowledge, not re-read).",
+      "requirement": "Billing flows with refund logic. Check the DMCCA subscription regime's start date, which was not verified here.",
+      "deadline": "14 days",
+      "kind": "automatable",
+      "suggestedControl": "billing.withdrawal",
+      "blocksLive": true,
+      "source": "https://www.gov.uk/government/publications/complying-with-consumer-law-when-using-ai-agents/complying-with-consumer-law-when-using-ai-agents",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    }
+  ],
+  "retention": {
+    "minimum": null,
+    "maximum": null,
+    "notes": ""
+  },
+  "penalties": "CMA can fine up to 10% of global turnover directly under the DMCCA.",
+  "notes": "The CMA guidance does not address consumer-side agents directly, and its paper is a policy paper, not law. Both were read directly."
+}

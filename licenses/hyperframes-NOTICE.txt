@@ -1,0 +1,37 @@
+HyperFrames
+Copyright HeyGen, Inc. and the HyperFrames contributors
+https://github.com/heygen-com/hyperframes (read at commit d42bbd6, 2026-11-16; npm `hyperframes` 0.9.56)
+
+Licensed under the Apache License, Version 2.0 (the "License"); you may not use this file except in
+compliance with the License. You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software distributed under the License is
+distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
+implied. See the License for the specific language governing permissions and limitations under the
+License. The HyperFrames repository carries no NOTICE file of its own.
+
+How we use it (decisions MMV4 and MMV5):
+
+1. The `hyperframes` npm packages, unmodified, installed with --ignore-scripts into the code
+   machine's optional read-only `video` bundle, and run as a separate program by our driver
+   `deploy/sandbox-image/python/sandbox_tools/hyperframes.py` (`sandbox-video render`).
+
+2. Changes in how it is run (Apache-2.0 section 4(b)): we never use its MP4 encoder path, which needs
+   libx264 (GPL), absent from our LGPL FFmpeg build. It renders only a PNG sequence or WebM with one
+   worker, and our own FFmpeg encodes H.264 through OpenH264 with a "Made with AI" label burned in.
+   Its telemetry, update checks, skill installs and auto-installs are switched off, and no hosted,
+   cloud, account, publish or feedback command can be run. Its default animation library (GSAP,
+   which is not under the Apache License) is not used.
+
+3. Our own composition `agent/subagents/code-agent/skills/media/templates/title-card/index.html`
+   is written to HyperFrames' documented composition contract (the root's data-width, data-height
+   and data-duration; `clip` elements with data-start and data-duration). It contains no
+   HyperFrames code.
+
+4. The headless shell in the bundle is Google's Chromium headless shell (BSD-3-Clause, with its
+   third-party notices shipped beside it in the bundle): from Chrome for Testing on amd64, and from
+   Playwright's pinned build on arm64, where Chrome for Testing publishes none. Node.js (MIT, with
+   its own third-party notices) runs it. Each is a separate program aggregated in the bundle and
+   listed in its SBOM.

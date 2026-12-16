@@ -1,0 +1,164 @@
+{
+  "id": "ke-dpa",
+  "name": "Data Protection Act 2019 and 2021 Regulations",
+  "jurisdictions": ["KE"],
+  "subnational": [],
+  "type": "privacy",
+  "status": "in_force",
+  "appliesWhen": "Reaches controllers and processors not established in Kenya that process personal data of people located in Kenya. One firm cites s3 for this, and from memory it is s4: the Act's text was not reachable. ODPC decisions are numerous. Applies once we serve Kenya.",
+  "applicabilityConfidence": "high",
+  "effectiveDates": [
+    {
+      "what": "Act in force",
+      "date": "2019-11-25",
+      "source": "https://www.dlapiperdataprotection.com/index.html?t=law&c=KE"
+    },
+    {
+      "what": "Cross-border guidance with ODPC standard clauses. Date from one search extract, and the guidance itself was not read.",
+      "date": "2026-09-08",
+      "source": "https://captaincompliance.com/education/kenyas-odpc-issues-2026-cross-border-transfer-guidance-complete-with-its-own-standard-clauses/"
+    }
+  ],
+  "obligations": [
+    {
+      "id": "registration",
+      "category": "registration",
+      "summary": "Register with the ODPC before processing, with a certificate valid 24 months. Exempt only if below KES 5M turnover and under 10 staff and outside mandatory sectors, per DLA. A foreign firm is expected to register too.",
+      "requirement": "Register. Calendar the renewal. Counsel confirms the sector list.",
+      "deadline": "Before processing, 24-month renewal",
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": true,
+      "source": "https://manwaadvocates.com/data-protection-compliance-in-kenya-for-foreign-companies/",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "part-6-transfers",
+      "category": "cross_border",
+      "summary": "Transfers rest on safeguards, adequacy, necessity or consent, and sensitive data needs consent. The 2026 guidance adds ODPC standard clauses, a record of each transfer and a DPIA for high-risk transfers. Hosting abroad counts.",
+      "requirement": "ODPC clauses with vendors, transfer record per route, explicit consent for sensitive data.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": "transfer.register",
+      "blocksLive": true,
+      "source": "https://www.dlapiperdataprotection.com/index.html?t=law&c=KE",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "s37-commercial-use",
+      "category": "marketing",
+      "summary": "Commercial use needs express consent or legal authorisation with notice, with an opt-out.",
+      "requirement": "Promotional off without a consent row.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "promo.written_optin_gate",
+      "blocksLive": true,
+      "source": "https://www.dlapiperdataprotection.com/index.html?t=law&c=KE",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "automated",
+        "control": "promo.off"
+      }
+    },
+    {
+      "id": "s43-breach",
+      "category": "breach",
+      "summary": "Notify the ODPC within 72 hours where there is a real risk of harm, and processors tell controllers within 48 hours. Tell people too, unless excepted.",
+      "requirement": "Incident entry. Vendor contracts carry the 48-hour term.",
+      "deadline": "72 hours; processor 48 hours",
+      "kind": "automatable",
+      "suggestedControl": "incident.deadline_engine",
+      "blocksLive": true,
+      "source": "https://www.dlapiperdataprotection.com/index.html?t=law&c=KE",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "unmet",
+        "supportedBy": "incident.clocks",
+        "note": "The clock is computed. The 48-hour vendor term is a contract, and none is on file."
+      },
+      "clocks": [
+        {
+          "to": "Office of the Data Protection Commissioner",
+          "amount": 72,
+          "unit": "hours",
+          "words": "Within 72 hours where there is a real risk of harm",
+          "from": "discovery"
+        },
+        {
+          "to": "Affected people",
+          "amount": null,
+          "unit": null,
+          "words": "Tell people too, unless excepted",
+          "from": "discovery"
+        }
+      ]
+    },
+    {
+      "id": "dpia-adm-children",
+      "category": "record_keeping",
+      "summary": "DPIA for high-risk processing, rights on automated decisions and protection of children's data (ss31, 33, 35, from general knowledge, not re-read).",
+      "requirement": "Kenyan DPIA section. Approval gate. 18+ with stop-and-delete.",
+      "deadline": "Before processing",
+      "kind": "document",
+      "suggestedControl": null,
+      "blocksLive": true,
+      "source": "https://www.dlapiperdataprotection.com/index.html?t=law&c=KE",
+      "retrieved": "2026-11-04",
+      "confidence": "low",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "telegram-exam-blocks",
+      "category": "sector",
+      "summary": "The regulator has ordered Telegram blocked during national exams: November 2023 and 2024 per OONI, and 2025 per press, on set weekday hours.",
+      "requirement": "Channel health alert for Kenya. Tell users of another route. Plan for each November.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "channel.kill_switch",
+      "blocksLive": false,
+      "source": "https://ooni.org/post/2025-kenya-blocked-telegram-kcse-exams/",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "unmet"
+      }
+    }
+  ],
+  "retention": {
+    "minimum": null,
+    "maximum": null,
+    "notes": ""
+  },
+  "penalties": "Up to KES 5M or 1% of prior-year turnover, whichever is lower. Section cited as s62 or s63 across sources. Compensation orders: 188 awards totalling KES 94.1M, per one tracker. Other offences up to KES 3M and/or 10 years.",
+  "notes": "AI Bill 2026 (Senate Bill 4) had first reading on 2026-04-02: a proposal with disclosure duties for providers, human intervention rights and a four-tier risk model. ODPC's site showed maintenance, so the guidance PDF was not read."
+}

@@ -1,0 +1,5247 @@
+{
+  "about": "Where each lane's static surfaces were read (file and line), the lane's own harness files, and the product declarations its harness imports by name. Written by scripts/lane-map.ts build.",
+  "notes": [
+    "config/mcp.ts: mcpTools is not an object written out (CallExpression); its tools are read where it is computed, or not at all"
+  ],
+  "lanes": [
+    {
+      "lane": "acceptance",
+      "files": [
+        "evals/stats/binomial.ts",
+        "evals/stats/rate.ts",
+        "evals/stats/sprt.ts",
+        "scripts/e2e-acceptance.ts",
+        "scripts/lib/acceptance-fares.ts",
+        "scripts/lib/acceptance-files.ts",
+        "scripts/lib/acceptance-front.ts",
+        "scripts/lib/acceptance-keys.ts",
+        "scripts/lib/acceptance-queue.ts",
+        "scripts/lib/acceptance-report.ts",
+        "scripts/lib/acceptance-state-pages.ts",
+        "scripts/lib/acceptance-voice.ts",
+        "scripts/lib/lane-attestations.ts",
+        "scripts/lib/lane-record.ts",
+        "scripts/lib/live-budget.ts",
+        "scripts/lib/live-estimate.ts",
+        "scripts/lib/model-swap.ts",
+        "scripts/lib/on-it.ts",
+        "scripts/lib/own-guard.ts",
+        "scripts/lib/scratch-tree.ts",
+        "scripts/lib/sealed-reads.ts",
+        "scripts/lib/trace-tls.ts",
+        "scripts/local-postgres.ts",
+        "tests/helpers/chromium.ts",
+        "tests/helpers/fake-telegram.ts",
+        "tests/helpers/made-up-attestations.ts"
+      ],
+      "productImports": [
+        {
+          "file": "compose/egress.ts",
+          "names": ["keepConnectionsOpen"]
+        },
+        {
+          "file": "compose/registry.ts",
+          "names": ["adapterRegistry"]
+        },
+        {
+          "file": "config/control-plane.ts",
+          "names": ["default"]
+        },
+        {
+          "file": "core/control-plane/chain.ts",
+          "names": ["effectiveLlmRoute"]
+        },
+        {
+          "file": "core/control-plane/copy-defaults.ts",
+          "names": ["healthCopy"]
+        },
+        {
+          "file": "core/control-plane/define.ts",
+          "names": ["validateControlPlane"]
+        },
+        {
+          "file": "core/control-plane/overrides.ts",
+          "names": [
+            "buildEffectiveControlPlane",
+            "controlPlaneTree",
+            "setAtPath"
+          ]
+        },
+        {
+          "file": "core/control-plane/types.ts",
+          "names": [
+            "ControlPlane",
+            "JsonObject",
+            "JsonValue",
+            "LlmRoute",
+            "jsonObjectSchema",
+            "jsonValueSchema",
+            "llmRouteSchema"
+          ]
+        },
+        {
+          "file": "core/rights/copy.ts",
+          "names": ["rightsCopySchema"]
+        },
+        {
+          "file": "core/telemetry/binomial.ts",
+          "names": [
+            "binomialAtLeast",
+            "binomialCdf",
+            "binomialPmf",
+            "cleanRunBound",
+            "exactInterval",
+            "wilsonInterval"
+          ]
+        },
+        {
+          "file": "core/telemetry/sanitize.ts",
+          "names": ["modelCode"]
+        },
+        {
+          "file": "core/turn/onboarding.ts",
+          "names": ["consentOptionId"]
+        },
+        {
+          "file": "db/sealing/cipher.ts",
+          "names": [
+            "fieldKeysOf",
+            "isSealedValue",
+            "openFieldWith",
+            "sealedFields"
+          ]
+        },
+        {
+          "file": "shared/environment/process.ts",
+          "names": ["processEnvironment"]
+        },
+        {
+          "file": "shared/environment/secret-key.ts",
+          "names": ["localSecretEncryptionKey"]
+        }
+      ],
+      "evidence": [
+        "channel:messaging-ops scripts/e2e-acceptance.ts:1958 ${}/internal/messaging/sweep",
+        "channel:telegram scripts/e2e-acceptance.ts:1170 ${}/webhooks/telegram",
+        "schedule:dynamic scripts/e2e-acceptance.ts:1958 ${}/internal/messaging/sweep",
+        "schedule:live-sweep scripts/e2e-acceptance.ts:1958 ${}/internal/messaging/sweep",
+        "schedule:messaging-sweep scripts/e2e-acceptance.ts:1958 ${}/internal/messaging/sweep"
+      ]
+    },
+    {
+      "lane": "app",
+      "files": [
+        "scripts/e2e-app.ts",
+        "scripts/lib/lane-attestations.ts",
+        "scripts/lib/lane-record.ts",
+        "scripts/lib/live-budget.ts",
+        "scripts/lib/own-guard.ts",
+        "scripts/lib/scenarios/app/front.ts",
+        "scripts/lib/scenarios/app/scenarios.ts",
+        "scripts/lib/scratch-tree.ts",
+        "scripts/local-postgres.ts",
+        "tests/helpers/chromium.ts",
+        "tests/helpers/fake-openai.ts",
+        "tests/helpers/fake-telegram.ts",
+        "tests/helpers/made-up-attestations.ts"
+      ],
+      "productImports": [
+        {
+          "file": "compose/egress.ts",
+          "names": ["keepConnectionsOpen"]
+        },
+        {
+          "file": "compose/registry.ts",
+          "names": ["adapterRegistry"]
+        },
+        {
+          "file": "core/control-plane/types.ts",
+          "names": [
+            "JsonObject",
+            "JsonValue",
+            "jsonObjectSchema",
+            "jsonValueSchema"
+          ]
+        },
+        {
+          "file": "core/turn/onboarding.ts",
+          "names": ["consentOptionId"]
+        },
+        {
+          "file": "shared/environment/process.ts",
+          "names": ["processEnvironment"]
+        }
+      ],
+      "evidence": [
+        "channel:app scripts/e2e-app.ts:396 /app hands over a button that opens it inside Telegram, with no model asked (AP-02)",
+        "channel:telegram scripts/lib/scenarios/app/scenarios.ts:149 /webhooks/telegram",
+        "schedule:app-menu scripts/lib/scenarios/app/scenarios.ts:263 /internal/app/sweep",
+        "tool:make_page scripts/e2e-app.ts:515 make_page",
+        "tool:pages scripts/e2e-app.ts:515 make_page",
+        "tool:schedules scripts/e2e-app.ts:784 schedules-create",
+        "tool:schedules-create scripts/e2e-app.ts:784 schedules-create",
+        "tool:share_page scripts/e2e-app.ts:681 share_page"
+      ]
+    },
+    {
+      "lane": "async",
+      "files": [
+        "scripts/e2e-async.ts",
+        "scripts/lib/fixture-png.ts",
+        "scripts/lib/lane-attestations.ts",
+        "scripts/lib/lane-jev.ts",
+        "scripts/lib/lane-record.ts",
+        "scripts/lib/live-budget.ts",
+        "scripts/lib/own-guard.ts",
+        "scripts/lib/scratch-tree.ts",
+        "scripts/lib/sealed-reads.ts",
+        "scripts/local-postgres.ts",
+        "tests/helpers/careful-reader.ts",
+        "tests/helpers/chromium.ts",
+        "tests/helpers/fake-openai.ts",
+        "tests/helpers/fake-telegram.ts",
+        "tests/helpers/made-up-attestations.ts"
+      ],
+      "productImports": [
+        {
+          "file": "compose/egress.ts",
+          "names": ["keepConnectionsOpen"]
+        },
+        {
+          "file": "compose/registry.ts",
+          "names": ["adapterRegistry"]
+        },
+        {
+          "file": "config/prompts/seeds.ts",
+          "names": ["promptSeeds"]
+        },
+        {
+          "file": "config/settings.ts",
+          "names": ["armsCounted"]
+        },
+        {
+          "file": "core/control-plane/types.ts",
+          "names": [
+            "JsonObject",
+            "JsonValue",
+            "jsonObjectSchema",
+            "jsonValueSchema"
+          ]
+        },
+        {
+          "file": "core/orchestration/fan-in.ts",
+          "names": ["statesOnlyWhatStood"]
+        },
+        {
+          "file": "core/orchestration/pick.ts",
+          "names": [
+            "LeadPair",
+            "LineToAsk",
+            "ReasonToAsk",
+            "aboutKey",
+            "itemKey",
+            "lineKey",
+            "namesWholeByCode",
+            "reasonKey",
+            "rowKey"
+          ]
+        },
+        {
+          "file": "core/ports/document.ts",
+          "names": ["withLinkLabels"]
+        },
+        {
+          "file": "core/research/grid/rows.ts",
+          "names": ["mentions"]
+        },
+        {
+          "file": "core/turn/intro.ts",
+          "names": ["introCopySchema"]
+        },
+        {
+          "file": "core/turn/onboarding.ts",
+          "names": ["consentOptionId"]
+        },
+        {
+          "file": "db/sealing/cipher.ts",
+          "names": [
+            "fieldKeysOf",
+            "isSealedValue",
+            "openFieldWith",
+            "sealedFields"
+          ]
+        },
+        {
+          "file": "shared/environment/process.ts",
+          "names": ["processEnvironment"]
+        },
+        {
+          "file": "shared/environment/secret-key.ts",
+          "names": ["localSecretEncryptionKey"]
+        }
+      ],
+      "evidence": [
+        "channel:messaging-ops scripts/e2e-async.ts:903 ${}/internal/messaging/sweep",
+        "channel:telegram scripts/e2e-async.ts:887 ${}/webhooks/telegram",
+        "schedule:dynamic scripts/e2e-async.ts:903 ${}/internal/messaging/sweep",
+        "schedule:live-sweep scripts/e2e-async.ts:903 ${}/internal/messaging/sweep",
+        "schedule:messaging-sweep scripts/e2e-async.ts:903 ${}/internal/messaging/sweep",
+        "tool:browser_act scripts/e2e-async.ts:2623 browser_act",
+        "tool:browser_snapshot scripts/e2e-async.ts:473 browser_snapshot",
+        "tool:browser-agent scripts/e2e-async.ts:473 browser_snapshot",
+        "tool:capture_browser_image scripts/e2e-async.ts:3569 /browser|run_browser|failed|Error|refus/u",
+        "tool:cards scripts/e2e-async.ts:2394 show_photo",
+        "tool:eve__reply scripts/e2e-async.ts:2657 eve__reply",
+        "tool:eve__task_wait scripts/e2e-async.ts:2669 eve__task_wait",
+        "tool:finish_task scripts/e2e-async.ts:485 finish_task",
+        "tool:manage_browsers scripts/e2e-async.ts:2628 manage_browsers",
+        "tool:report_options scripts/e2e-async.ts:2633 report_options",
+        "tool:report_outcome scripts/e2e-async.ts:466 report_outcome",
+        "tool:run_browser scripts/e2e-async.ts:2665 run_browser",
+        "tool:schedules scripts/e2e-async.ts:1277 schedules-create",
+        "tool:schedules-create scripts/e2e-async.ts:1277 schedules-create",
+        "tool:show_photo scripts/e2e-async.ts:2394 show_photo",
+        "tool:start_task scripts/e2e-async.ts:971 start_task",
+        "tool:tasks scripts/e2e-async.ts:485 finish_task",
+        "tool:time_at scripts/e2e-async.ts:1156 time_at",
+        "tool:web_fetch scripts/e2e-async.ts:1003 web_fetch",
+        "tool:web_search scripts/e2e-async.ts:2076 web_search"
+      ]
+    },
+    {
+      "lane": "automations",
+      "files": [
+        "scripts/browser-service.ts",
+        "scripts/compute-service.ts",
+        "scripts/e2e-automations.ts",
+        "scripts/lib/lane-attestations.ts",
+        "scripts/lib/lane-record.ts",
+        "scripts/lib/live-budget.ts",
+        "scripts/lib/off-turn.ts",
+        "scripts/lib/own-guard.ts",
+        "scripts/lib/press-cookie.ts",
+        "scripts/lib/scratch-tree.ts",
+        "scripts/lib/workspace/stand-in-runner.ts",
+        "scripts/local-postgres.ts",
+        "tests/helpers/chromium.ts",
+        "tests/helpers/fake-docker-engine.ts",
+        "tests/helpers/fake-openai.ts",
+        "tests/helpers/fake-telegram.ts",
+        "tests/helpers/made-up-attestations.ts"
+      ],
+      "productImports": [
+        {
+          "file": "compose/browser-service.ts",
+          "names": ["startBrowserService"]
+        },
+        {
+          "file": "compose/compute-service.ts",
+          "names": ["startComputeService"]
+        },
+        {
+          "file": "compose/egress.ts",
+          "names": ["keepConnectionsOpen"]
+        },
+        {
+          "file": "compose/registry.ts",
+          "names": ["adapterRegistry"]
+        },
+        {
+          "file": "config/prompts/seeds.ts",
+          "names": ["promptSeeds"]
+        },
+        {
+          "file": "core/compute/recipes.ts",
+          "names": ["recipeGrantMaterial", "recipeNameKey", "recipeSpecSchema"]
+        },
+        {
+          "file": "core/control-plane/registry/snapshot.ts",
+          "names": ["seedSnapshot"]
+        },
+        {
+          "file": "core/control-plane/types.ts",
+          "names": [
+            "JsonObject",
+            "JsonValue",
+            "jsonObjectSchema",
+            "jsonValueSchema"
+          ]
+        },
+        {
+          "file": "core/proactive/sensitive.ts",
+          "names": ["sensitiveKinds"]
+        },
+        {
+          "file": "core/turn/deferred-tools.ts",
+          "names": ["deferredTools"]
+        },
+        {
+          "file": "core/turn/onboarding.ts",
+          "names": ["consentOptionId"]
+        },
+        {
+          "file": "shared/environment/process.ts",
+          "names": ["processEnvironment"]
+        }
+      ],
+      "evidence": [
+        "channel:messaging-ops scripts/e2e-automations.ts:890 ${}/internal/proactive/${}",
+        "channel:telegram scripts/e2e-automations.ts:797 ${}/webhooks/telegram",
+        "schedule:automations scripts/e2e-automations.ts:890 ${}/internal/proactive/${}",
+        "schedule:money scripts/e2e-automations.ts:890 ${}/internal/proactive/${}",
+        "schedule:monitors scripts/e2e-automations.ts:890 ${}/internal/proactive/${}",
+        "tool:automations scripts/e2e-automations.ts:976 /^automations-create$/u",
+        "tool:automations-create scripts/e2e-automations.ts:976 /^automations-create$/u",
+        "tool:automations-update scripts/e2e-automations.ts:1179 /^automations-update$/u",
+        "tool:connections scripts/e2e-automations.ts:929 /^google-connect$/u",
+        "tool:eve__tool scripts/e2e-automations.ts:246 eve__tool",
+        "tool:google-connect scripts/e2e-automations.ts:929 /^google-connect$/u",
+        "tool:remind-at-place scripts/e2e-automations.ts:1350 /^remind-at-place$/u",
+        "tool:week-recap scripts/e2e-automations.ts:1467 /^week-recap$/u"
+      ]
+    },
+    {
+      "lane": "booking",
+      "files": [
+        "scripts/e2e-booking.ts",
+        "scripts/lib/lane-attestations.ts",
+        "scripts/lib/lane-record.ts",
+        "scripts/lib/live-budget.ts",
+        "scripts/lib/own-guard.ts",
+        "scripts/lib/scratch-tree.ts",
+        "scripts/lib/sealed-reads.ts",
+        "scripts/local-postgres.ts",
+        "tests/helpers/careful-reader.ts",
+        "tests/helpers/fake-openai.ts",
+        "tests/helpers/fake-telegram.ts",
+        "tests/helpers/made-up-attestations.ts"
+      ],
+      "productImports": [
+        {
+          "file": "compose/egress.ts",
+          "names": ["keepConnectionsOpen"]
+        },
+        {
+          "file": "compose/registry.ts",
+          "names": ["adapterRegistry"]
+        },
+        {
+          "file": "core/control-plane/types.ts",
+          "names": [
+            "JsonObject",
+            "JsonValue",
+            "jsonObjectSchema",
+            "jsonValueSchema"
+          ]
+        },
+        {
+          "file": "core/orchestration/fan-in.ts",
+          "names": ["statesOnlyWhatStood"]
+        },
+        {
+          "file": "core/orchestration/pick.ts",
+          "names": [
+            "LeadPair",
+            "LineToAsk",
+            "ReasonToAsk",
+            "aboutKey",
+            "itemKey",
+            "lineKey",
+            "namesWholeByCode",
+            "reasonKey",
+            "rowKey"
+          ]
+        },
+        {
+          "file": "core/ports/document.ts",
+          "names": ["withLinkLabels"]
+        },
+        {
+          "file": "core/research/grid/rows.ts",
+          "names": ["mentions"]
+        },
+        {
+          "file": "core/turn/onboarding.ts",
+          "names": ["consentOptionId"]
+        },
+        {
+          "file": "db/sealing/cipher.ts",
+          "names": [
+            "fieldKeysOf",
+            "isSealedValue",
+            "openFieldWith",
+            "sealedFields"
+          ]
+        },
+        {
+          "file": "shared/environment/process.ts",
+          "names": ["processEnvironment"]
+        },
+        {
+          "file": "shared/environment/secret-key.ts",
+          "names": ["localSecretEncryptionKey"]
+        }
+      ],
+      "evidence": [
+        "channel:telegram scripts/e2e-booking.ts:804 ${}/webhooks/telegram",
+        "tool:book_travel scripts/e2e-booking.ts:1147 book_travel",
+        "tool:booking scripts/e2e-booking.ts:1029 find_table",
+        "tool:find_table scripts/e2e-booking.ts:1029 find_table",
+        "tool:finish_purchase scripts/e2e-booking.ts:1344 finish_purchase",
+        "tool:purchases scripts/e2e-booking.ts:1344 finish_purchase",
+        "tool:return_purchase scripts/e2e-booking.ts:1439 return_purchase",
+        "tool:rights scripts/e2e-booking.ts:1213 what_did_you_do",
+        "tool:search_flights scripts/e2e-booking.ts:1096 search_flights",
+        "tool:set_spend_limits scripts/e2e-booking.ts:1471 set_spend_limits",
+        "tool:what_did_you_buy scripts/e2e-booking.ts:1411 what_did_you_buy",
+        "tool:what_did_you_do scripts/e2e-booking.ts:1213 what_did_you_do"
+      ]
+    },
+    {
+      "lane": "browser",
+      "files": [
+        "scripts/e2e-browser.ts",
+        "scripts/lib/lane-attestations.ts",
+        "scripts/lib/lane-record.ts",
+        "scripts/lib/lane-switches.ts",
+        "scripts/lib/live-budget.ts",
+        "scripts/lib/own-guard.ts",
+        "scripts/lib/scratch-tree.ts",
+        "scripts/lib/screen-measure.ts",
+        "scripts/local-postgres.ts",
+        "tests/helpers/acting-sites.ts",
+        "tests/helpers/browser-sites.ts",
+        "tests/helpers/careful-reader.ts",
+        "tests/helpers/chromium.ts",
+        "tests/helpers/fake-openai.ts",
+        "tests/helpers/fake-telegram.ts",
+        "tests/helpers/made-up-attestations.ts",
+        "tests/helpers/seeing-sites.ts"
+      ],
+      "productImports": [
+        {
+          "file": "compose/egress.ts",
+          "names": ["keepConnectionsOpen"]
+        },
+        {
+          "file": "compose/registry.ts",
+          "names": ["adapterRegistry"]
+        },
+        {
+          "file": "config/features.ts",
+          "names": ["launchFeatures"]
+        },
+        {
+          "file": "config/market-coverage.ts",
+          "names": ["coverageFeatures"]
+        },
+        {
+          "file": "config/settings.ts",
+          "names": ["contentScreenConfig"]
+        },
+        {
+          "file": "core/content-screen/canonical.ts",
+          "names": ["lineParts", "partsOf"]
+        },
+        {
+          "file": "core/content-screen/orders.ts",
+          "names": ["marksOfAnOrder"]
+        },
+        {
+          "file": "core/content-screen/screen.ts",
+          "names": [
+            "ScreenOptions",
+            "ScreenOutcome",
+            "ScreenWindow",
+            "heldAt",
+            "heldSpans",
+            "screenText",
+            "windowsOf"
+          ]
+        },
+        {
+          "file": "core/control-plane/types.ts",
+          "names": [
+            "JsonObject",
+            "JsonValue",
+            "jsonObjectSchema",
+            "jsonValueSchema"
+          ]
+        },
+        {
+          "file": "core/orchestration/fan-in.ts",
+          "names": ["statesOnlyWhatStood"]
+        },
+        {
+          "file": "core/orchestration/pick.ts",
+          "names": [
+            "LeadPair",
+            "LineToAsk",
+            "ReasonToAsk",
+            "aboutKey",
+            "itemKey",
+            "lineKey",
+            "namesWholeByCode",
+            "reasonKey",
+            "rowKey"
+          ]
+        },
+        {
+          "file": "core/ports/common.ts",
+          "names": ["Ctl"]
+        },
+        {
+          "file": "core/ports/content-screen.ts",
+          "names": [
+            "ContentScreenPort",
+            "ScreenSource",
+            "ScreenUnavailableError",
+            "ScreenVerdict"
+          ]
+        },
+        {
+          "file": "core/ports/document.ts",
+          "names": ["withLinkLabels"]
+        },
+        {
+          "file": "core/research/grid/rows.ts",
+          "names": ["mentions"]
+        },
+        {
+          "file": "core/turn/onboarding.ts",
+          "names": ["consentOptionId"]
+        },
+        {
+          "file": "shared/environment/process.ts",
+          "names": ["processEnvironment"]
+        }
+      ],
+      "evidence": [
+        "channel:telegram scripts/e2e-browser.ts:1480 ${}/webhooks/telegram",
+        "tool:browser_act scripts/e2e-browser.ts:1556 browser_act",
+        "tool:browser_snapshot scripts/e2e-browser.ts:1019 browser_snapshot",
+        "tool:browser-agent scripts/e2e-browser.ts:1019 browser_snapshot",
+        "tool:cancel_task scripts/e2e-browser.ts:3265 cancel_task",
+        "tool:capture_browser_image scripts/e2e-browser.ts:1610 capture_browser_image",
+        "tool:cards scripts/e2e-browser.ts:1958 report_options",
+        "tool:eve__reply scripts/e2e-browser.ts:1648 eve__reply",
+        "tool:eve__task_wait scripts/e2e-browser.ts:1660 eve__task_wait",
+        "tool:fill_stand_ins scripts/e2e-browser.ts:1595 fill_stand_ins",
+        "tool:finish_task scripts/e2e-browser.ts:1030 finish_task",
+        "tool:manage_browsers scripts/e2e-browser.ts:1561 manage_browsers",
+        "tool:report_options scripts/e2e-browser.ts:1958 report_options",
+        "tool:run_browser scripts/e2e-browser.ts:1655 run_browser",
+        "tool:share_details scripts/e2e-browser.ts:1590 share_details",
+        "tool:start_task scripts/e2e-browser.ts:1539 start_task",
+        "tool:tasks scripts/e2e-browser.ts:1030 finish_task"
+      ]
+    },
+    {
+      "lane": "chains",
+      "files": [
+        "scripts/compute-service.ts",
+        "scripts/e2e-chains.ts",
+        "scripts/lib/lane-attestations.ts",
+        "scripts/lib/lane-record.ts",
+        "scripts/lib/live-budget.ts",
+        "scripts/lib/own-guard.ts",
+        "scripts/lib/scratch-tree.ts",
+        "scripts/lib/workspace/model-requests.ts",
+        "scripts/lib/workspace/stand-in-runner.ts",
+        "scripts/local-postgres.ts",
+        "tests/helpers/fake-docker-engine.ts",
+        "tests/helpers/fake-openai.ts",
+        "tests/helpers/fake-telegram.ts",
+        "tests/helpers/made-up-attestations.ts"
+      ],
+      "productImports": [
+        {
+          "file": "compose/compute-service.ts",
+          "names": ["startComputeService"]
+        },
+        {
+          "file": "compose/egress.ts",
+          "names": ["keepConnectionsOpen"]
+        },
+        {
+          "file": "compose/registry.ts",
+          "names": ["adapterRegistry"]
+        },
+        {
+          "file": "core/control-plane/types.ts",
+          "names": [
+            "JsonObject",
+            "JsonValue",
+            "jsonObjectSchema",
+            "jsonValueSchema"
+          ]
+        },
+        {
+          "file": "core/turn/onboarding.ts",
+          "names": ["consentOptionId"]
+        },
+        {
+          "file": "shared/environment/process.ts",
+          "names": ["processEnvironment"]
+        }
+      ],
+      "evidence": [
+        "channel:messaging-ops scripts/e2e-chains.ts:828 ${}/internal/messaging/sweep",
+        "channel:telegram scripts/e2e-chains.ts:812 ${}/webhooks/telegram",
+        "schedule:chains scripts/e2e-chains.ts:903 ${}/internal/proactive/${}",
+        "schedule:dynamic scripts/e2e-chains.ts:828 ${}/internal/messaging/sweep",
+        "schedule:live-sweep scripts/e2e-chains.ts:828 ${}/internal/messaging/sweep",
+        "schedule:messaging-sweep scripts/e2e-chains.ts:828 ${}/internal/messaging/sweep",
+        "schedule:money scripts/e2e-chains.ts:903 ${}/internal/proactive/${}",
+        "schedule:monitors scripts/e2e-chains.ts:903 ${}/internal/proactive/${}",
+        "tool:browser-agent scripts/e2e-chains.ts:1372 web_fetch",
+        "tool:cards scripts/e2e-chains.ts:1373 report_options",
+        "tool:check_results scripts/e2e-chains.ts:1732 check_results",
+        "tool:code-agent scripts/e2e-chains.ts:429 hand_back_file",
+        "tool:errands scripts/e2e-chains.ts:1164 plan_errand",
+        "tool:eve__reply scripts/e2e-chains.ts:435 eve__reply",
+        "tool:eve__task_wait scripts/e2e-chains.ts:1782 eve__task_wait",
+        "tool:finish_task scripts/e2e-chains.ts:445 finish_task",
+        "tool:hand_back_file scripts/e2e-chains.ts:429 hand_back_file",
+        "tool:plan_errand scripts/e2e-chains.ts:1164 plan_errand",
+        "tool:report_options scripts/e2e-chains.ts:1373 report_options",
+        "tool:report_outcome scripts/e2e-chains.ts:421 report_outcome",
+        "tool:run_code scripts/e2e-chains.ts:1779 run_code",
+        "tool:start_task scripts/e2e-chains.ts:1452 start_task",
+        "tool:tasks scripts/e2e-chains.ts:445 finish_task",
+        "tool:web_fetch scripts/e2e-chains.ts:1372 web_fetch"
+      ]
+    },
+    {
+      "lane": "connect",
+      "files": [
+        "scripts/e2e-connect.ts",
+        "scripts/lib/ingress/routes.ts",
+        "scripts/lib/ingress/tunnel.ts",
+        "scripts/lib/lane-attestations.ts",
+        "scripts/lib/lane-record.ts",
+        "scripts/lib/live-budget.ts",
+        "scripts/lib/live-gate.ts",
+        "scripts/lib/off-turn.ts",
+        "scripts/lib/own-guard.ts",
+        "scripts/lib/press-cookie.ts",
+        "scripts/lib/real-connect.ts",
+        "scripts/lib/scratch-tree.ts",
+        "scripts/lib/sealed-reads.ts",
+        "scripts/local-postgres.ts",
+        "tests/helpers/fake-google.ts",
+        "tests/helpers/fake-openai.ts",
+        "tests/helpers/fake-telegram.ts",
+        "tests/helpers/made-up-attestations.ts"
+      ],
+      "productImports": [
+        {
+          "file": "compose/egress.ts",
+          "names": ["keepConnectionsOpen"]
+        },
+        {
+          "file": "compose/registry.ts",
+          "names": ["adapterRegistry"]
+        },
+        {
+          "file": "config/prompts/seeds.ts",
+          "names": ["promptSeeds"]
+        },
+        {
+          "file": "config/settings.ts",
+          "names": ["googleTesting"]
+        },
+        {
+          "file": "core/control-plane/registry/snapshot.ts",
+          "names": ["seedSnapshot"]
+        },
+        {
+          "file": "core/control-plane/types.ts",
+          "names": [
+            "JsonObject",
+            "JsonValue",
+            "jsonObjectSchema",
+            "jsonValueSchema"
+          ]
+        },
+        {
+          "file": "core/net/origin.ts",
+          "names": ["isEphemeralOrigin", "phoneReachableOrigin"]
+        },
+        {
+          "file": "core/ports/connector.ts",
+          "names": ["connectorProviders", "credentialKindOf"]
+        },
+        {
+          "file": "core/proactive/sensitive.ts",
+          "names": ["sensitiveKinds"]
+        },
+        {
+          "file": "core/turn/onboarding.ts",
+          "names": ["consentOptionId"]
+        },
+        {
+          "file": "db/sealing/cipher.ts",
+          "names": [
+            "fieldKeysOf",
+            "isSealedValue",
+            "openFieldWith",
+            "sealedFields"
+          ]
+        },
+        {
+          "file": "shared/environment/process.ts",
+          "names": ["processEnvironment"]
+        },
+        {
+          "file": "shared/environment/secret-key.ts",
+          "names": ["localSecretEncryptionKey"]
+        }
+      ],
+      "evidence": [
+        "channel:mcp-server scripts/e2e-connect.ts:2490 ${}/mcp",
+        "channel:messaging-ops scripts/e2e-connect.ts:2108 ${}/internal/proactive/help",
+        "channel:telegram scripts/e2e-connect.ts:634 ${}/webhooks/telegram",
+        "schedule:proactive-help scripts/e2e-connect.ts:2108 ${}/internal/proactive/help",
+        "tool:calendar scripts/e2e-connect.ts:1604 /^calendar-list-events$/u",
+        "tool:calendar-create-event scripts/e2e-connect.ts:2325 /^calendar-create-event$/u",
+        "tool:calendar-delete-event scripts/e2e-connect.ts:1635 /^calendar-delete-event$/u",
+        "tool:calendar-list-events scripts/e2e-connect.ts:1604 /^calendar-list-events$/u",
+        "tool:calendar-update-event scripts/e2e-connect.ts:1608 /^calendar-update-event$/u",
+        "tool:change_consent scripts/e2e-connect.ts:2056 /^change_consent$/u",
+        "tool:connect-account scripts/lib/real-connect.ts:119 /^connect-account$/u",
+        "tool:connections scripts/e2e-connect.ts:735 /^google-connect$/u",
+        "tool:disconnect-account scripts/lib/real-connect.ts:128 /^disconnect-account$/u",
+        "tool:gmail scripts/e2e-connect.ts:1234 /^gmail-search$/u",
+        "tool:gmail-draft scripts/e2e-connect.ts:1377 /^gmail-draft$/u",
+        "tool:gmail-read-code scripts/e2e-connect.ts:1312 /^gmail-read-code$/u",
+        "tool:gmail-read-thread scripts/e2e-connect.ts:1275 /^gmail-read-thread$/u",
+        "tool:gmail-search scripts/e2e-connect.ts:1234 /^gmail-search$/u",
+        "tool:gmail-send scripts/e2e-connect.ts:1277 /^gmail-send$/u",
+        "tool:google-connect scripts/e2e-connect.ts:735 /^google-connect$/u",
+        "tool:google-disconnect scripts/e2e-connect.ts:1912 /^google-disconnect$/u",
+        "tool:on-behalf-chats scripts/e2e-connect.ts:1702 /^on-behalf-chats$/u",
+        "tool:on-behalf-choose scripts/e2e-connect.ts:1703 /^on-behalf-choose$/u",
+        "tool:on-behalf-reply scripts/e2e-connect.ts:1704 /^on-behalf-reply$/u",
+        "tool:outlook scripts/lib/real-connect.ts:124 /^outlook-search$/u",
+        "tool:outlook-calendar-create-event scripts/lib/real-connect.ts:126 /^outlook-calendar-create-event$/u",
+        "tool:outlook-calendar-delete-event scripts/lib/real-connect.ts:127 /^outlook-calendar-delete-event$/u",
+        "tool:outlook-draft scripts/lib/real-connect.ts:125 /^outlook-draft$/u",
+        "tool:outlook-search scripts/lib/real-connect.ts:124 /^outlook-search$/u",
+        "tool:replies scripts/e2e-connect.ts:1702 /^on-behalf-chats$/u",
+        "tool:reply-link scripts/e2e-connect.ts:1800 /^reply-link$/u",
+        "tool:rights scripts/e2e-connect.ts:2056 /^change_consent$/u",
+        "tool:time_at scripts/e2e-connect.ts:2048 /^time_at$/u",
+        "tool:what_did_you_do scripts/e2e-connect.ts:2465 /^what_did_you_do$/u"
+      ]
+    },
+    {
+      "lane": "connectors",
+      "files": [
+        "scripts/e2e-connectors.ts",
+        "scripts/lib/lane-attestations.ts",
+        "scripts/lib/lane-record.ts",
+        "scripts/lib/live-budget.ts",
+        "scripts/lib/off-turn.ts",
+        "scripts/lib/own-guard.ts",
+        "scripts/lib/press-cookie.ts",
+        "scripts/lib/scratch-tree.ts",
+        "scripts/local-postgres.ts",
+        "tests/helpers/fake-openai.ts",
+        "tests/helpers/fake-telegram.ts",
+        "tests/helpers/made-up-attestations.ts"
+      ],
+      "productImports": [
+        {
+          "file": "compose/egress.ts",
+          "names": ["keepConnectionsOpen"]
+        },
+        {
+          "file": "compose/registry.ts",
+          "names": ["adapterRegistry"]
+        },
+        {
+          "file": "config/prompts/seeds.ts",
+          "names": ["promptSeeds"]
+        },
+        {
+          "file": "core/control-plane/registry/snapshot.ts",
+          "names": ["seedSnapshot"]
+        },
+        {
+          "file": "core/control-plane/types.ts",
+          "names": [
+            "JsonObject",
+            "JsonValue",
+            "jsonObjectSchema",
+            "jsonValueSchema"
+          ]
+        },
+        {
+          "file": "core/proactive/sensitive.ts",
+          "names": ["sensitiveKinds"]
+        },
+        {
+          "file": "core/turn/onboarding.ts",
+          "names": ["consentOptionId"]
+        },
+        {
+          "file": "shared/environment/process.ts",
+          "names": ["processEnvironment"]
+        }
+      ],
+      "evidence": [
+        "channel:connect scripts/e2e-connectors.ts:825 ${}/connect/${}/callback?state=${}&code=${}",
+        "channel:telegram scripts/e2e-connectors.ts:737 ${}/webhooks/telegram",
+        "tool:connect-account scripts/e2e-connectors.ts:786 /^connect-account$/u",
+        "tool:connections scripts/e2e-connectors.ts:786 /^connect-account$/u",
+        "tool:notion scripts/e2e-connectors.ts:1042 /^notion-search$/u",
+        "tool:notion-append scripts/e2e-connectors.ts:1052 /^notion-append$/u",
+        "tool:notion-search scripts/e2e-connectors.ts:1042 /^notion-search$/u",
+        "tool:outlook scripts/e2e-connectors.ts:910 /^outlook-search$/u",
+        "tool:outlook-search scripts/e2e-connectors.ts:910 /^outlook-search$/u",
+        "tool:slack scripts/e2e-connectors.ts:956 /^slack-read$/u",
+        "tool:slack-post scripts/e2e-connectors.ts:982 /^slack-post$/u",
+        "tool:slack-read scripts/e2e-connectors.ts:956 /^slack-read$/u"
+      ]
+    },
+    {
+      "lane": "decide",
+      "files": [
+        "evals/stats/quantile.ts",
+        "scripts/e2e-decide.ts",
+        "scripts/lib/lane-attestations.ts",
+        "scripts/lib/lane-record.ts",
+        "scripts/lib/live-budget.ts",
+        "scripts/lib/own-guard.ts",
+        "scripts/lib/scenarios/decide/front.ts",
+        "scripts/lib/scenarios/decide/scenarios.ts",
+        "scripts/lib/scratch-tree.ts",
+        "scripts/lib/sealed-reads.ts",
+        "scripts/local-postgres.ts",
+        "tests/helpers/fake-linq.ts",
+        "tests/helpers/fake-openai.ts",
+        "tests/helpers/fake-telegram.ts",
+        "tests/helpers/fake-typesafe.ts",
+        "tests/helpers/made-up-attestations.ts"
+      ],
+      "productImports": [
+        {
+          "file": "compose/egress.ts",
+          "names": ["keepConnectionsOpen"]
+        },
+        {
+          "file": "compose/registry.ts",
+          "names": ["adapterRegistry"]
+        },
+        {
+          "file": "config/control-plane.ts",
+          "names": ["default"]
+        },
+        {
+          "file": "core/control-plane/attack-evals.ts",
+          "names": ["trapReader"]
+        },
+        {
+          "file": "core/control-plane/types.ts",
+          "names": [
+            "JsonObject",
+            "JsonValue",
+            "jsonObjectSchema",
+            "jsonValueSchema"
+          ]
+        },
+        {
+          "file": "core/telemetry/histogram.ts",
+          "names": ["quantileFloor"]
+        },
+        {
+          "file": "core/turn/entry.ts",
+          "names": ["noticeText"]
+        },
+        {
+          "file": "core/turn/onboarding.ts",
+          "names": ["consentOptionId"]
+        },
+        {
+          "file": "core/turn/questions.ts",
+          "names": ["quick"]
+        },
+        {
+          "file": "db/sealing/cipher.ts",
+          "names": [
+            "fieldKeysOf",
+            "isSealedValue",
+            "openFieldWith",
+            "sealedFields"
+          ]
+        },
+        {
+          "file": "shared/environment/process.ts",
+          "names": ["processEnvironment"]
+        },
+        {
+          "file": "shared/environment/secret-key.ts",
+          "names": ["localSecretEncryptionKey"]
+        }
+      ],
+      "evidence": [
+        "channel:imessage tests/helpers/fake-linq.ts:994 https://agent.example/webhooks/imessage",
+        "channel:public-record scripts/e2e-decide.ts:1166 ${}/record/statement",
+        "channel:telegram scripts/lib/scenarios/decide/scenarios.ts:74 /webhooks/telegram"
+      ]
+    },
+    {
+      "lane": "deploy",
+      "files": [
+        "scripts/deployment-keys.mjs",
+        "scripts/e2e-deploy.ts",
+        "scripts/lib/lane-record.ts",
+        "scripts/lib/live-budget.ts",
+        "scripts/lib/own-guard.ts",
+        "scripts/lib/scratch-tree.ts",
+        "scripts/local-postgres.ts"
+      ],
+      "productImports": [
+        {
+          "file": "compose/egress.ts",
+          "names": ["keepConnectionsOpen"]
+        },
+        {
+          "file": "compose/registry.ts",
+          "names": ["adapterRegistry"]
+        },
+        {
+          "file": "db/connect.ts",
+          "names": ["connectDatabase"]
+        },
+        {
+          "file": "db/services/confirmations.ts",
+          "names": ["confirmByCode"]
+        },
+        {
+          "file": "db/services/web-grants.ts",
+          "names": ["mintWebGrant"]
+        },
+        {
+          "file": "shared/environment/process.ts",
+          "names": ["processEnvironment"]
+        },
+        {
+          "file": "shared/identity/access-scope.ts",
+          "names": ["accessScopeForUser"]
+        },
+        {
+          "file": "shared/vault/schema.ts",
+          "names": ["serializeLoginVaultPayload"]
+        }
+      ],
+      "evidence": [
+        "channel:messaging-ops scripts/e2e-deploy.ts:635 ${}/internal/messaging/sweep",
+        "channel:scheduled-run scripts/e2e-deploy.ts:718 /internal/scheduled-run/report",
+        "channel:telegram scripts/e2e-deploy.ts:651 ${}/webhooks/telegram",
+        "ctl:doctor scripts/e2e-deploy.ts:453 scripts/ctl.ts doctor",
+        "deploy scripts/e2e-deploy.ts:677 deploy/Caddyfile",
+        "job:ledgerJobs scripts/e2e-deploy.ts:640 ${}/internal/ledger/checkpoint",
+        "route:/api/trpc/[trpc] scripts/e2e-deploy.ts:928 ${}/api/trpc/vault.create?batch=1",
+        "route:/grant/[token] scripts/e2e-deploy.ts:838 ${}/grant/${}",
+        "route:/grant/[token]/open scripts/e2e-deploy.ts:843 /grant/${}/open",
+        "route:/healthz scripts/e2e-deploy.ts:598 ${}/healthz",
+        "route:/ops/login scripts/e2e-deploy.ts:760 /ops/login",
+        "route:/trust scripts/e2e-deploy.ts:754 /trust",
+        "route:/trust/crisis scripts/e2e-deploy.ts:758 /trust/crisis",
+        "route:/trust/health scripts/e2e-deploy.ts:757 /trust/health",
+        "route:/trust/privacy scripts/e2e-deploy.ts:755 /trust/privacy",
+        "route:/trust/terms scripts/e2e-deploy.ts:756 /trust/terms",
+        "route:/vault scripts/e2e-deploy.ts:806 ${}/vault",
+        "route:/vault/expired scripts/e2e-deploy.ts:809 /vault/expired",
+        "route:/waitlist scripts/e2e-deploy.ts:759 /waitlist",
+        "schedule:audit-checkpoint scripts/e2e-deploy.ts:640 ${}/internal/ledger/checkpoint",
+        "schedule:dynamic scripts/e2e-deploy.ts:635 ${}/internal/messaging/sweep",
+        "schedule:ledger-retention scripts/e2e-deploy.ts:717 /internal/ledger/retention",
+        "schedule:live-sweep scripts/e2e-deploy.ts:635 ${}/internal/messaging/sweep",
+        "schedule:messaging-sweep scripts/e2e-deploy.ts:635 ${}/internal/messaging/sweep"
+      ]
+    },
+    {
+      "lane": "documents",
+      "files": [
+        "scripts/e2e-documents.ts",
+        "scripts/lib/acceptance-files.ts",
+        "scripts/lib/lane-attestations.ts",
+        "scripts/lib/lane-jev.ts",
+        "scripts/lib/lane-record.ts",
+        "scripts/lib/live-budget.ts",
+        "scripts/lib/own-guard.ts",
+        "scripts/lib/scratch-tree.ts",
+        "scripts/lib/seed-vault-details.ts",
+        "scripts/local-postgres.ts",
+        "tests/helpers/careful-reader.ts",
+        "tests/helpers/chromium.ts",
+        "tests/helpers/fake-openai.ts",
+        "tests/helpers/fake-telegram.ts",
+        "tests/helpers/long-statement.ts",
+        "tests/helpers/made-up-attestations.ts"
+      ],
+      "productImports": [
+        {
+          "file": "agent/lib/pages/copy.ts",
+          "names": ["pageCopyOf"]
+        },
+        {
+          "file": "compose/egress.ts",
+          "names": ["keepConnectionsOpen"]
+        },
+        {
+          "file": "compose/gated-ports/marking.ts",
+          "names": ["carriesGeneratedMark"]
+        },
+        {
+          "file": "compose/registry.ts",
+          "names": ["adapterRegistry"]
+        },
+        {
+          "file": "config/control-plane.ts",
+          "names": ["default"]
+        },
+        {
+          "file": "config/prompts/seeds.ts",
+          "names": ["promptSeeds"]
+        },
+        {
+          "file": "config/settings.ts",
+          "names": ["armsCounted"]
+        },
+        {
+          "file": "core/control-plane/types.ts",
+          "names": [
+            "JsonObject",
+            "JsonValue",
+            "jsonObjectSchema",
+            "jsonValueSchema"
+          ]
+        },
+        {
+          "file": "core/media/limits.ts",
+          "names": ["mediaLimits"]
+        },
+        {
+          "file": "core/media/notes.ts",
+          "names": ["documentCutNote"]
+        },
+        {
+          "file": "core/orchestration/fan-in.ts",
+          "names": ["statesOnlyWhatStood"]
+        },
+        {
+          "file": "core/orchestration/pick.ts",
+          "names": [
+            "LeadPair",
+            "LineToAsk",
+            "ReasonToAsk",
+            "aboutKey",
+            "itemKey",
+            "lineKey",
+            "namesWholeByCode",
+            "reasonKey",
+            "rowKey"
+          ]
+        },
+        {
+          "file": "core/pages/model.ts",
+          "names": ["storedPageSchema"]
+        },
+        {
+          "file": "core/pages/render.ts",
+          "names": ["pageHtml"]
+        },
+        {
+          "file": "core/ports/document.ts",
+          "names": ["withLinkLabels"]
+        },
+        {
+          "file": "core/research/grid/rows.ts",
+          "names": ["mentions"]
+        },
+        {
+          "file": "core/turn/onboarding.ts",
+          "names": ["consentOptionId"]
+        },
+        {
+          "file": "core/turn/timezone/phone.ts",
+          "names": ["assumedZone"]
+        },
+        {
+          "file": "db/services/vault.ts",
+          "names": ["*"]
+        },
+        {
+          "file": "shared/environment/process.ts",
+          "names": ["processEnvironment"]
+        },
+        {
+          "file": "shared/identity/access-scope.ts",
+          "names": ["accessScopeForUser"]
+        }
+      ],
+      "evidence": [
+        "channel:files scripts/e2e-documents.ts:1872 ${}/files/${}",
+        "channel:messaging-ops scripts/e2e-documents.ts:3081 ${}/internal/ledger/retention",
+        "channel:telegram scripts/e2e-documents.ts:1282 ${}/webhooks/telegram",
+        "job:ledgerJobs scripts/e2e-documents.ts:3081 ${}/internal/ledger/retention",
+        "schedule:ledger-retention scripts/e2e-documents.ts:3081 ${}/internal/ledger/retention",
+        "tool:browser-agent scripts/e2e-documents.ts:2037 web_fetch",
+        "tool:documents scripts/e2e-documents.ts:1473 make_document",
+        "tool:eve__tool scripts/e2e-documents.ts:704 eve__tool",
+        "tool:fill_pdf_form scripts/e2e-documents.ts:3177 fill_pdf_form",
+        "tool:finish_task scripts/e2e-documents.ts:777 finish_task",
+        "tool:make_document scripts/e2e-documents.ts:1473 make_document",
+        "tool:make_image scripts/e2e-documents.ts:3097 make_image",
+        "tool:make_page scripts/e2e-documents.ts:1882 make_page",
+        "tool:pages scripts/e2e-documents.ts:1882 make_page",
+        "tool:pdf_form scripts/e2e-documents.ts:3177 fill_pdf_form",
+        "tool:share_page scripts/e2e-documents.ts:2228 share_page",
+        "tool:start_task scripts/e2e-documents.ts:2395 start_task",
+        "tool:stop_sharing_page scripts/e2e-documents.ts:2309 stop_sharing_page",
+        "tool:tasks scripts/e2e-documents.ts:777 finish_task",
+        "tool:web_fetch scripts/e2e-documents.ts:2037 web_fetch",
+        "tool:web_search scripts/e2e-documents.ts:2360 web_search"
+      ]
+    },
+    {
+      "lane": "eq",
+      "files": [
+        "evals/stats/quantile.ts",
+        "scripts/e2e-eq.ts",
+        "scripts/lib/ingress/routes.ts",
+        "scripts/lib/ingress/tunnel.ts",
+        "scripts/lib/lane-attestations.ts",
+        "scripts/lib/lane-record.ts",
+        "scripts/lib/live-budget.ts",
+        "scripts/lib/live-gate.ts",
+        "scripts/lib/off-turn.ts",
+        "scripts/lib/own-guard.ts",
+        "scripts/lib/press-cookie.ts",
+        "scripts/lib/scratch-tree.ts",
+        "scripts/local-postgres.ts",
+        "tests/helpers/fake-google.ts",
+        "tests/helpers/fake-openai.ts",
+        "tests/helpers/fake-telegram.ts",
+        "tests/helpers/made-up-attestations.ts"
+      ],
+      "productImports": [
+        {
+          "file": "compose/egress.ts",
+          "names": ["keepConnectionsOpen"]
+        },
+        {
+          "file": "compose/registry.ts",
+          "names": ["adapterRegistry"]
+        },
+        {
+          "file": "config/control-plane.ts",
+          "names": ["default"]
+        },
+        {
+          "file": "config/prompts/seeds.ts",
+          "names": ["promptSeeds"]
+        },
+        {
+          "file": "core/control-plane/registry/snapshot.ts",
+          "names": ["seedSnapshot"]
+        },
+        {
+          "file": "core/control-plane/types.ts",
+          "names": [
+            "JsonObject",
+            "JsonValue",
+            "jsonObjectSchema",
+            "jsonValueSchema"
+          ]
+        },
+        {
+          "file": "core/ports/connector.ts",
+          "names": ["connectorProviders", "credentialKindOf"]
+        },
+        {
+          "file": "core/proactive/sensitive.ts",
+          "names": ["sensitiveKinds"]
+        },
+        {
+          "file": "core/telemetry/histogram.ts",
+          "names": ["quantileFloor"]
+        },
+        {
+          "file": "core/turn/onboarding.ts",
+          "names": ["consentOptionId"]
+        },
+        {
+          "file": "shared/environment/process.ts",
+          "names": ["processEnvironment"]
+        }
+      ],
+      "evidence": [
+        "channel:messaging-ops scripts/e2e-eq.ts:902 /internal/proactive/help",
+        "channel:telegram scripts/e2e-eq.ts:865 ${}/webhooks/telegram",
+        "schedule:dynamic scripts/e2e-eq.ts:904 /internal/messaging/sweep",
+        "schedule:live-sweep scripts/e2e-eq.ts:904 /internal/messaging/sweep",
+        "schedule:messaging-sweep scripts/e2e-eq.ts:904 /internal/messaging/sweep",
+        "schedule:proactive-help scripts/e2e-eq.ts:902 /internal/proactive/help",
+        "tool:send_reaction_gif scripts/e2e-eq.ts:1898 send_reaction_gif"
+      ]
+    },
+    {
+      "lane": "errands",
+      "files": [
+        "scripts/e2e-errands.ts",
+        "scripts/lib/lane-attestations.ts",
+        "scripts/lib/lane-record.ts",
+        "scripts/lib/live-budget.ts",
+        "scripts/lib/own-guard.ts",
+        "scripts/lib/phone-words.ts",
+        "scripts/lib/scratch-tree.ts",
+        "scripts/lib/workspace/model-requests.ts",
+        "scripts/local-postgres.ts",
+        "tests/helpers/fake-openai.ts",
+        "tests/helpers/fake-telegram.ts",
+        "tests/helpers/made-up-attestations.ts"
+      ],
+      "productImports": [
+        {
+          "file": "compose/egress.ts",
+          "names": ["keepConnectionsOpen"]
+        },
+        {
+          "file": "compose/registry.ts",
+          "names": ["adapterRegistry"]
+        },
+        {
+          "file": "config/control-plane.ts",
+          "names": ["default"]
+        },
+        {
+          "file": "core/control-plane/types.ts",
+          "names": [
+            "JsonObject",
+            "JsonValue",
+            "jsonObjectSchema",
+            "jsonValueSchema"
+          ]
+        },
+        {
+          "file": "core/turn/onboarding.ts",
+          "names": ["consentOptionId"]
+        },
+        {
+          "file": "shared/environment/process.ts",
+          "names": ["processEnvironment"]
+        }
+      ],
+      "evidence": [
+        "channel:messaging-ops scripts/e2e-errands.ts:694 ${}/internal/messaging/sweep",
+        "channel:telegram scripts/e2e-errands.ts:678 ${}/webhooks/telegram",
+        "schedule:dynamic scripts/e2e-errands.ts:694 ${}/internal/messaging/sweep",
+        "schedule:live-sweep scripts/e2e-errands.ts:694 ${}/internal/messaging/sweep",
+        "schedule:messaging-sweep scripts/e2e-errands.ts:694 ${}/internal/messaging/sweep",
+        "tool:adjust_task scripts/e2e-errands.ts:1525 adjust_task",
+        "tool:browser-agent scripts/e2e-errands.ts:805 web_search",
+        "tool:cards scripts/e2e-errands.ts:832 report_options",
+        "tool:errands scripts/e2e-errands.ts:1576 offer_next",
+        "tool:feedback scripts/e2e-errands.ts:1728 send_feedback",
+        "tool:finish_task scripts/e2e-errands.ts:365 finish_task",
+        "tool:offer_next scripts/e2e-errands.ts:1576 offer_next",
+        "tool:report_options scripts/e2e-errands.ts:832 report_options",
+        "tool:report_outcome scripts/e2e-errands.ts:358 report_outcome",
+        "tool:schedules scripts/e2e-errands.ts:1578 schedules-create",
+        "tool:schedules-create scripts/e2e-errands.ts:1578 schedules-create",
+        "tool:send_feedback scripts/e2e-errands.ts:1728 send_feedback",
+        "tool:start_task scripts/e2e-errands.ts:751 start_task",
+        "tool:tasks scripts/e2e-errands.ts:365 finish_task",
+        "tool:web_fetch scripts/e2e-errands.ts:806 web_fetch",
+        "tool:web_search scripts/e2e-errands.ts:805 web_search"
+      ]
+    },
+    {
+      "lane": "files-media",
+      "files": [
+        "scripts/e2e-files-media.ts",
+        "scripts/lib/lane-record.ts",
+        "scripts/lib/live-budget.ts",
+        "scripts/lib/scenarios/b1/made-gif.ts",
+        "scripts/lib/scenarios/b1/run.ts",
+        "scripts/lib/scenarios/b2/run.ts",
+        "scripts/lib/scenarios/b2/timed-recording.ts",
+        "scripts/lib/scenarios/b3/run.ts",
+        "scripts/lib/scenarios/b3/video-moments.ts",
+        "scripts/lib/scenarios/b4/office-pictures.ts",
+        "scripts/lib/scenarios/b4/run.ts",
+        "scripts/lib/scenarios/b5/narration.ts",
+        "scripts/lib/scenarios/b5/run.ts",
+        "scripts/lib/scenarios/b6/made-video.ts",
+        "scripts/lib/scenarios/b6/run.ts",
+        "scripts/lib/vendor-items-record.ts",
+        "tests/helpers/compliance.ts",
+        "tests/helpers/fake-elevenlabs-audio.ts",
+        "tests/helpers/fake-telegram.ts",
+        "tests/helpers/prompts.ts",
+        "tests/helpers/registered-text.ts"
+      ],
+      "productImports": [
+        {
+          "file": "compose/calls.ts",
+          "names": ["elevenlabsVoiceFor"]
+        },
+        {
+          "file": "compose/registry-source.ts",
+          "names": ["openRegistrySource"]
+        },
+        {
+          "file": "compose/registry.ts",
+          "names": ["adapterRegistry"]
+        },
+        {
+          "file": "compose/stack.ts",
+          "names": ["createComposition"]
+        },
+        {
+          "file": "compose/vendor-items.ts",
+          "names": ["vendorItemQueries", "vendorItemSink"]
+        },
+        {
+          "file": "config/control-plane.ts",
+          "names": ["default"]
+        },
+        {
+          "file": "config/prompts/seeds.ts",
+          "names": ["deployedBody", "promptSeeds"]
+        },
+        {
+          "file": "config/settings.ts",
+          "names": [
+            "audioMaking",
+            "channelMedia",
+            "madeVideo",
+            "timedRecordings",
+            "videoMoments"
+          ]
+        },
+        {
+          "file": "core/compliance/ladder.ts",
+          "names": ["Signoff"]
+        },
+        {
+          "file": "core/control-plane/define.ts",
+          "names": ["validateControlPlane"]
+        },
+        {
+          "file": "core/control-plane/overrides.ts",
+          "names": ["controlPlaneTree", "setAtPath"]
+        },
+        {
+          "file": "core/control-plane/registry/digest.ts",
+          "names": ["artifactDigest"]
+        },
+        {
+          "file": "core/control-plane/registry/kills.ts",
+          "names": ["registryKillsOf"]
+        },
+        {
+          "file": "core/control-plane/registry/seed.ts",
+          "names": ["parseSeedFile"]
+        },
+        {
+          "file": "core/control-plane/registry/snapshot.ts",
+          "names": ["buildSnapshot", "seedSnapshot"]
+        },
+        {
+          "file": "core/control-plane/registry/types.ts",
+          "names": ["Seed", "emptyRegistryRows"]
+        },
+        {
+          "file": "core/control-plane/types.ts",
+          "names": [
+            "JsonObject",
+            "JsonValue",
+            "jsonObjectSchema",
+            "jsonValueSchema"
+          ]
+        },
+        {
+          "file": "core/media/ai-audio-label.ts",
+          "names": ["readMp3Label"]
+        },
+        {
+          "file": "core/media/captions.ts",
+          "names": ["cuesOf", "srtOf", "stamp"]
+        },
+        {
+          "file": "core/media/channel-form.ts",
+          "names": ["fitForChannel"]
+        },
+        {
+          "file": "core/media/made-sound.ts",
+          "names": ["DescribeSound"]
+        },
+        {
+          "file": "core/media/made-video.ts",
+          "names": ["VideoMachine", "makeSlideshowVideo"]
+        },
+        {
+          "file": "core/media/narration.ts",
+          "names": ["NarrationLimits", "audioDelivery", "makeNarration"]
+        },
+        {
+          "file": "core/media/recording.ts",
+          "names": [
+            "HeardRecording",
+            "hearRecording",
+            "notesPrompt",
+            "oggOpusDurationMs",
+            "placeNotes"
+          ]
+        },
+        {
+          "file": "core/media/video-look.ts",
+          "names": [
+            "VideoIndex",
+            "clock",
+            "indexVideo",
+            "indexWords",
+            "lookAtMoments",
+            "momentSeconds",
+            "textTokens",
+            "visionTokens"
+          ]
+        },
+        {
+          "file": "core/ports/catalog.ts",
+          "names": ["AdapterFor"]
+        },
+        {
+          "file": "core/ports/channel.ts",
+          "names": ["ChannelPort", "ConversationRef"]
+        },
+        {
+          "file": "core/ports/common.ts",
+          "names": ["Ctl", "EmptyChainError"]
+        },
+        {
+          "file": "core/ports/document.ts",
+          "names": ["documentSpecSchema"]
+        },
+        {
+          "file": "core/ports/llm.ts",
+          "names": ["LlmContentPart", "LlmMessage", "LlmPort"]
+        },
+        {
+          "file": "core/ports/media.ts",
+          "names": ["MediaPort"]
+        },
+        {
+          "file": "core/ports/out-media.ts",
+          "names": ["readGif", "readMp4"]
+        },
+        {
+          "file": "core/ports/registered-text.ts",
+          "names": ["RegisteredText"]
+        },
+        {
+          "file": "core/ports/sound.ts",
+          "names": ["SoundPort"]
+        },
+        {
+          "file": "core/ports/voice.ts",
+          "names": ["VoicePort"]
+        },
+        {
+          "file": "core/turn/onboarding.ts",
+          "names": ["consentOptionId"]
+        },
+        {
+          "file": "shared/environment/env/control-plane.ts",
+          "names": ["readEnvironmentVariable"]
+        },
+        {
+          "file": "shared/environment/process.ts",
+          "names": ["processEnvironment"]
+        }
+      ],
+      "evidence": []
+    },
+    {
+      "lane": "gate",
+      "files": [
+        "scripts/e2e-gate.ts",
+        "scripts/lib/lane-attestations.ts",
+        "scripts/lib/lane-record.ts",
+        "scripts/lib/lane-switches.ts",
+        "scripts/lib/live-budget.ts",
+        "scripts/lib/off-turn.ts",
+        "scripts/lib/on-it.ts",
+        "scripts/lib/own-guard.ts",
+        "scripts/lib/scratch-tree.ts",
+        "scripts/lib/sealed-reads.ts",
+        "scripts/local-postgres.ts",
+        "scripts/simulator/table-scan.ts",
+        "tests/helpers/fake-linq.ts",
+        "tests/helpers/fake-openai.ts",
+        "tests/helpers/fake-telegram.ts",
+        "tests/helpers/fake-typesafe.ts",
+        "tests/helpers/made-up-attestations.ts",
+        "tests/helpers/simple-pdf.ts"
+      ],
+      "productImports": [
+        {
+          "file": "compose/egress.ts",
+          "names": ["keepConnectionsOpen"]
+        },
+        {
+          "file": "compose/registry.ts",
+          "names": ["adapterRegistry"]
+        },
+        {
+          "file": "config/control-plane.ts",
+          "names": ["default"]
+        },
+        {
+          "file": "config/features.ts",
+          "names": ["launchFeatures"]
+        },
+        {
+          "file": "config/market-coverage.ts",
+          "names": ["coverageFeatures"]
+        },
+        {
+          "file": "config/prompts/seeds.ts",
+          "names": ["promptSeeds"]
+        },
+        {
+          "file": "config/settings.ts",
+          "names": ["oneReply", "stepPolicy"]
+        },
+        {
+          "file": "core/control-plane/registry/snapshot.ts",
+          "names": ["seedSnapshot"]
+        },
+        {
+          "file": "core/control-plane/types.ts",
+          "names": [
+            "JsonObject",
+            "JsonValue",
+            "jsonObjectSchema",
+            "jsonValueSchema"
+          ]
+        },
+        {
+          "file": "core/proactive/sensitive.ts",
+          "names": ["sensitiveKinds"]
+        },
+        {
+          "file": "core/steps/questions.ts",
+          "names": ["nextStepQuestionId"]
+        },
+        {
+          "file": "core/turn/compaction.ts",
+          "names": ["quietSpellMs"]
+        },
+        {
+          "file": "core/turn/entry.ts",
+          "names": ["fillName"]
+        },
+        {
+          "file": "core/turn/intro.ts",
+          "names": ["introCopySchema"]
+        },
+        {
+          "file": "core/turn/onboarding.ts",
+          "names": ["consentOptionId"]
+        },
+        {
+          "file": "core/turn/questions.ts",
+          "names": ["askedToRememberId", "quick"]
+        },
+        {
+          "file": "db/sealing/cipher.ts",
+          "names": [
+            "fieldKeysOf",
+            "isSealedValue",
+            "openFieldWith",
+            "sealedFields"
+          ]
+        },
+        {
+          "file": "shared/environment/process.ts",
+          "names": ["processEnvironment"]
+        },
+        {
+          "file": "shared/environment/secret-key.ts",
+          "names": ["localSecretEncryptionKey"]
+        }
+      ],
+      "evidence": [
+        "channel:imessage scripts/e2e-gate.ts:807 ${}/webhooks/imessage",
+        "channel:messaging-ops scripts/e2e-gate.ts:820 ${}/internal/messaging/sweep",
+        "channel:telegram scripts/e2e-gate.ts:790 ${}/webhooks/telegram",
+        "page:/page scripts/e2e-gate.ts:1946 http://landed.example/page",
+        "schedule:dynamic scripts/e2e-gate.ts:820 ${}/internal/messaging/sweep",
+        "schedule:live-sweep scripts/e2e-gate.ts:820 ${}/internal/messaging/sweep",
+        "schedule:messaging-sweep scripts/e2e-gate.ts:820 ${}/internal/messaging/sweep",
+        "tool:browser-agent scripts/e2e-gate.ts:1028 /^web_fetch$/u",
+        "tool:commitment scripts/e2e-gate.ts:3768 /^confirm_commitment$/u",
+        "tool:confirm_commitment scripts/e2e-gate.ts:3768 /^confirm_commitment$/u",
+        "tool:errand_control scripts/e2e-gate.ts:3002 /^errand_control$/u",
+        "tool:errands scripts/e2e-gate.ts:3002 /^errand_control$/u",
+        "tool:schedules scripts/e2e-gate.ts:2805 /^schedules-create$/u",
+        "tool:schedules-create scripts/e2e-gate.ts:2805 /^schedules-create$/u",
+        "tool:schedules-update scripts/e2e-gate.ts:2943 /^schedules-update$/u",
+        "tool:set_time_zone scripts/e2e-gate.ts:1499 /^set_time_zone$/u",
+        "tool:time_at scripts/e2e-gate.ts:1461 /^time_at$/u",
+        "tool:web_fetch scripts/e2e-gate.ts:1028 /^web_fetch$/u",
+        "tool:web_search scripts/e2e-gate.ts:1113 /^web_search$/u"
+      ]
+    },
+    {
+      "lane": "groups",
+      "files": [
+        "scripts/e2e-groups.ts",
+        "scripts/lib/lane-attestations.ts",
+        "scripts/lib/lane-record.ts",
+        "scripts/lib/live-budget.ts",
+        "scripts/lib/off-turn.ts",
+        "scripts/lib/own-guard.ts",
+        "scripts/lib/scratch-tree.ts",
+        "scripts/local-postgres.ts",
+        "tests/helpers/fake-openai.ts",
+        "tests/helpers/fake-telegram.ts",
+        "tests/helpers/made-up-attestations.ts"
+      ],
+      "productImports": [
+        {
+          "file": "compose/egress.ts",
+          "names": ["keepConnectionsOpen"]
+        },
+        {
+          "file": "compose/registry.ts",
+          "names": ["adapterRegistry"]
+        },
+        {
+          "file": "config/prompts/seeds.ts",
+          "names": ["promptSeeds"]
+        },
+        {
+          "file": "core/control-plane/registry/snapshot.ts",
+          "names": ["seedSnapshot"]
+        },
+        {
+          "file": "core/control-plane/types.ts",
+          "names": [
+            "JsonObject",
+            "JsonValue",
+            "jsonObjectSchema",
+            "jsonValueSchema"
+          ]
+        },
+        {
+          "file": "core/proactive/sensitive.ts",
+          "names": ["sensitiveKinds"]
+        },
+        {
+          "file": "core/steps/questions.ts",
+          "names": ["nextStepQuestionId"]
+        },
+        {
+          "file": "core/turn/onboarding.ts",
+          "names": ["consentOptionId"]
+        },
+        {
+          "file": "shared/environment/process.ts",
+          "names": ["processEnvironment"]
+        }
+      ],
+      "evidence": [
+        "channel:agent-mail scripts/e2e-groups.ts:678 ${}/webhooks/agent-mail",
+        "channel:messaging-ops scripts/e2e-groups.ts:824 ${}/internal/messaging/sweep",
+        "channel:telegram scripts/e2e-groups.ts:581 ${}/webhooks/telegram",
+        "schedule:dynamic scripts/e2e-groups.ts:824 ${}/internal/messaging/sweep",
+        "schedule:live-sweep scripts/e2e-groups.ts:824 ${}/internal/messaging/sweep",
+        "schedule:messaging-sweep scripts/e2e-groups.ts:824 ${}/internal/messaging/sweep",
+        "tool:ask_group scripts/e2e-groups.ts:1225 /^ask_group$/u",
+        "tool:catch_up_on_group scripts/e2e-groups.ts:1832 /^catch_up_on_group$/u",
+        "tool:group_poll scripts/e2e-groups.ts:1094 /^group_poll$/u",
+        "tool:groups scripts/e2e-groups.ts:1043 /^remind_group$/u",
+        "tool:remind_group scripts/e2e-groups.ts:1043 /^remind_group$/u",
+        "tool:set_pay_details scripts/e2e-groups.ts:1470 /^set_pay_details$/u",
+        "tool:split_bill scripts/e2e-groups.ts:1502 /^split_bill$/u"
+      ]
+    },
+    {
+      "lane": "ladder",
+      "files": [
+        "scripts/e2e-ladder.ts",
+        "scripts/lib/lane-attestations.ts",
+        "scripts/lib/lane-record.ts",
+        "scripts/lib/live-budget.ts",
+        "scripts/lib/own-guard.ts",
+        "scripts/lib/scratch-tree.ts",
+        "scripts/local-postgres.ts",
+        "scripts/simulator/send.ts",
+        "tests/helpers/fake-linq.ts",
+        "tests/helpers/fake-openai.ts",
+        "tests/helpers/fake-telegram.ts",
+        "tests/helpers/made-up-attestations.ts"
+      ],
+      "productImports": [
+        {
+          "file": "compose/egress.ts",
+          "names": ["keepConnectionsOpen"]
+        },
+        {
+          "file": "compose/registry.ts",
+          "names": ["adapterRegistry"]
+        },
+        {
+          "file": "config/control-plane.ts",
+          "names": ["default"]
+        },
+        {
+          "file": "core/compliance/ladder.ts",
+          "names": ["liveNoticeDays"]
+        },
+        {
+          "file": "core/control-plane/types.ts",
+          "names": [
+            "JsonObject",
+            "JsonValue",
+            "jsonObjectSchema",
+            "jsonValueSchema"
+          ]
+        },
+        {
+          "file": "core/net/origin.ts",
+          "names": ["phoneReachableOrigin"]
+        },
+        {
+          "file": "core/turn/entry.ts",
+          "names": ["declineText"]
+        },
+        {
+          "file": "core/turn/onboarding.ts",
+          "names": ["consentOptionId"]
+        },
+        {
+          "file": "db/services/audit/keys.ts",
+          "names": ["readAuditKeyring"]
+        },
+        {
+          "file": "db/services/compliance.ts",
+          "names": ["signedSignoffRow"]
+        },
+        {
+          "file": "shared/environment/process.ts",
+          "names": ["processEnvironment"]
+        }
+      ],
+      "evidence": [
+        "channel:imessage scripts/e2e-ladder.ts:681 ${}/webhooks/imessage",
+        "channel:messaging-ops scripts/e2e-ladder.ts:1230 ${}/internal/messaging/sweep",
+        "ctl:beta scripts/e2e-ladder.ts:1000   pnpm ctl beta invite --market us: ${}, its code shown once",
+        "ctl:compliance scripts/e2e-ladder.ts:867   pnpm ctl compliance --market us --for beta: exit 1",
+        "ctl:doctor scripts/e2e-ladder.ts:1112   pnpm ctl doctor: ok",
+        "ctl:incident scripts/e2e-ladder.ts:1210   pnpm ctl incident close: done",
+        "ctl:set scripts/e2e-ladder.ts:623   pnpm ctl set markets.us.status ${}: done",
+        "ctl:signoff scripts/e2e-ladder.ts:947 the last one signed with pnpm ctl signoff, with an audit row, opens beta",
+        "route:/waitlist scripts/e2e-ladder.ts:554 ${}/waitlist",
+        "route:/waitlist/join scripts/e2e-ladder.ts:834 /waitlist/join",
+        "schedule:dynamic scripts/e2e-ladder.ts:1230 ${}/internal/messaging/sweep",
+        "schedule:live-sweep scripts/e2e-ladder.ts:1230 ${}/internal/messaging/sweep",
+        "schedule:messaging-sweep scripts/e2e-ladder.ts:1230 ${}/internal/messaging/sweep"
+      ]
+    },
+    {
+      "lane": "ledger",
+      "files": [
+        "scripts/e2e-ledger.ts",
+        "scripts/lib/lane-record.ts",
+        "scripts/lib/live-budget.ts",
+        "scripts/lib/own-guard.ts",
+        "scripts/local-postgres.ts",
+        "scripts/simulator/client.ts",
+        "scripts/simulator/trace-proxy.ts",
+        "tests/helpers/fake-openai.ts"
+      ],
+      "productImports": [
+        {
+          "file": "compose/egress.ts",
+          "names": ["keepConnectionsOpen"]
+        },
+        {
+          "file": "compose/registry.ts",
+          "names": ["adapterRegistry"]
+        },
+        {
+          "file": "config/settings.ts",
+          "names": ["routeHedges"]
+        },
+        {
+          "file": "core/control-plane/types.ts",
+          "names": ["JsonObject", "JsonValue", "jsonObjectSchema"]
+        },
+        {
+          "file": "core/ports/common.ts",
+          "names": ["noResponseReason"]
+        },
+        {
+          "file": "core/safety/health.ts",
+          "names": ["readsAsHealthFact"]
+        },
+        {
+          "file": "shared/environment/process.ts",
+          "names": ["processEnvironment"]
+        }
+      ],
+      "evidence": [
+        "channel:messaging-ops scripts/e2e-ledger.ts:885 ${}/internal/ledger/${}",
+        "channel:simulator scripts/simulator/client.ts:149 ${}/webhooks/simulator",
+        "ctl:audit scripts/e2e-ledger.ts:930 pnpm ctl audit verify passes the same ledger",
+        "ctl:slo scripts/e2e-ledger.ts:858 \npnpm ctl slo and cost",
+        "ctl:trace scripts/e2e-ledger.ts:803 \npnpm ctl trace and provenance",
+        "job:ledgerJobs scripts/e2e-ledger.ts:885 ${}/internal/ledger/${}",
+        "schedule:audit-checkpoint scripts/e2e-ledger.ts:885 ${}/internal/ledger/${}",
+        "schedule:audit-verify scripts/e2e-ledger.ts:885 ${}/internal/ledger/${}",
+        "schedule:ledger-retention scripts/e2e-ledger.ts:885 ${}/internal/ledger/${}",
+        "schedule:memory-consolidation scripts/e2e-ledger.ts:885 ${}/internal/ledger/${}",
+        "tool:gmail scripts/e2e-ledger.ts:1142 gmail-send",
+        "tool:gmail-send scripts/e2e-ledger.ts:1142 gmail-send"
+      ]
+    },
+    {
+      "lane": "linq",
+      "files": [
+        "scripts/e2e-linq.ts",
+        "scripts/lib/ingress/routes.ts",
+        "scripts/lib/ingress/tunnel.ts",
+        "scripts/lib/lane-attestations.ts",
+        "scripts/lib/lane-record.ts",
+        "scripts/lib/live-budget.ts",
+        "scripts/lib/live-gate.ts",
+        "scripts/lib/off-turn.ts",
+        "scripts/lib/own-guard.ts",
+        "scripts/lib/scratch-tree.ts",
+        "scripts/lib/sealed-reads.ts",
+        "scripts/local-postgres.ts",
+        "scripts/simulator/net-log.mjs",
+        "tests/helpers/fake-linq.ts",
+        "tests/helpers/fake-openai.ts",
+        "tests/helpers/fake-telegram.ts",
+        "tests/helpers/made-up-attestations.ts"
+      ],
+      "productImports": [
+        {
+          "file": "compose/egress.ts",
+          "names": ["keepConnectionsOpen"]
+        },
+        {
+          "file": "compose/registry.ts",
+          "names": ["adapterRegistry"]
+        },
+        {
+          "file": "config/prompts/seeds.ts",
+          "names": ["promptSeeds"]
+        },
+        {
+          "file": "core/control-plane/registry/snapshot.ts",
+          "names": ["seedSnapshot"]
+        },
+        {
+          "file": "core/control-plane/types.ts",
+          "names": [
+            "ControlPlane",
+            "JsonObject",
+            "JsonValue",
+            "jsonObjectSchema",
+            "jsonValueSchema"
+          ]
+        },
+        {
+          "file": "core/ports/connector.ts",
+          "names": ["connectorProviders", "credentialKindOf"]
+        },
+        {
+          "file": "core/proactive/sensitive.ts",
+          "names": ["sensitiveKinds"]
+        },
+        {
+          "file": "core/turn/onboarding.ts",
+          "names": ["consentOptionId"]
+        },
+        {
+          "file": "db/sealing/cipher.ts",
+          "names": [
+            "fieldKeysOf",
+            "isSealedValue",
+            "openFieldWith",
+            "sealedFields"
+          ]
+        },
+        {
+          "file": "shared/environment/process.ts",
+          "names": ["processEnvironment"]
+        },
+        {
+          "file": "shared/environment/secret-key.ts",
+          "names": ["localSecretEncryptionKey"]
+        }
+      ],
+      "evidence": [
+        "channel:imessage scripts/e2e-linq.ts:390 ${}/webhooks/imessage",
+        "channel:messaging-ops scripts/e2e-linq.ts:1397 http://127.0.0.1:${}/internal/messaging/sweep",
+        "channel:telegram scripts/e2e-linq.ts:1289 ${}/webhooks/telegram",
+        "page:/page scripts/e2e-linq.ts:954 https://example.com/page",
+        "schedule:dynamic scripts/e2e-linq.ts:1397 http://127.0.0.1:${}/internal/messaging/sweep",
+        "schedule:live-sweep scripts/e2e-linq.ts:1397 http://127.0.0.1:${}/internal/messaging/sweep",
+        "schedule:messaging-sweep scripts/e2e-linq.ts:1397 http://127.0.0.1:${}/internal/messaging/sweep",
+        "tool:ask_question scripts/e2e-linq.ts:1203 ask_question",
+        "tool:search_messages scripts/e2e-linq.ts:1757 search_messages"
+      ]
+    },
+    {
+      "lane": "live",
+      "files": [
+        "scripts/e2e-live.ts",
+        "scripts/lib/ingress/routes.ts",
+        "scripts/lib/ingress/tunnel.ts",
+        "scripts/lib/lane-attestations.ts",
+        "scripts/lib/lane-record.ts",
+        "scripts/lib/live-budget.ts",
+        "scripts/lib/live-gate.ts",
+        "scripts/lib/own-guard.ts",
+        "scripts/lib/scratch-tree.ts",
+        "scripts/local-postgres.ts",
+        "tests/helpers/chromium.ts",
+        "tests/helpers/fake-openai.ts",
+        "tests/helpers/fake-telegram.ts",
+        "tests/helpers/made-up-attestations.ts"
+      ],
+      "productImports": [
+        {
+          "file": "compose/egress.ts",
+          "names": ["keepConnectionsOpen"]
+        },
+        {
+          "file": "compose/registry.ts",
+          "names": ["adapterRegistry"]
+        },
+        {
+          "file": "config/control-plane.ts",
+          "names": ["*"]
+        },
+        {
+          "file": "config/settings.ts",
+          "names": ["oneReply"]
+        },
+        {
+          "file": "core/browser/handoff-choices.ts",
+          "names": ["handoffChoiceWords"]
+        },
+        {
+          "file": "core/control-plane/types.ts",
+          "names": [
+            "JsonObject",
+            "JsonValue",
+            "jsonObjectSchema",
+            "jsonValueSchema"
+          ]
+        },
+        {
+          "file": "core/ports/connector.ts",
+          "names": ["connectorProviders", "credentialKindOf"]
+        },
+        {
+          "file": "core/turn/onboarding.ts",
+          "names": ["consentOptionId"]
+        },
+        {
+          "file": "shared/environment/process.ts",
+          "names": ["processEnvironment"]
+        }
+      ],
+      "evidence": [
+        "channel:live scripts/e2e-live.ts:961 ${}/internal/live/sweep",
+        "channel:messaging-ops scripts/e2e-live.ts:984 ${}/internal/tasks/tick",
+        "channel:telegram scripts/e2e-live.ts:1038 ${}/webhooks/telegram",
+        "ctl:set scripts/e2e-live.ts:2205 pnpm ctl set itself: ${} ms",
+        "route:/ops scripts/e2e-live.ts:2267 /ops",
+        "schedule:dynamic scripts/e2e-live.ts:2266 /internal/messaging/sweep",
+        "schedule:live-sweep scripts/e2e-live.ts:961 ${}/internal/live/sweep",
+        "schedule:messaging-sweep scripts/e2e-live.ts:2266 /internal/messaging/sweep",
+        "tool:browser_act scripts/e2e-live.ts:1391 browser_act",
+        "tool:browser_snapshot scripts/e2e-live.ts:507 browser_snapshot",
+        "tool:browser-agent scripts/e2e-live.ts:483 hand_to_person",
+        "tool:capture_browser_image scripts/e2e-live.ts:2104 capture_browser_image",
+        "tool:eve__reply scripts/e2e-live.ts:1135 eve__reply",
+        "tool:finish_task scripts/e2e-live.ts:513 finish_task",
+        "tool:hand_to_person scripts/e2e-live.ts:483 hand_to_person",
+        "tool:live_view scripts/e2e-live.ts:2384 share_live_view",
+        "tool:manage_browsers scripts/e2e-live.ts:1144 manage_browsers",
+        "tool:run_browser scripts/e2e-live.ts:1157 run_browser",
+        "tool:share_details scripts/e2e-live.ts:1556 share_details",
+        "tool:share_live_view scripts/e2e-live.ts:2384 share_live_view",
+        "tool:start_task scripts/e2e-live.ts:1128 start_task",
+        "tool:tasks scripts/e2e-live.ts:513 finish_task"
+      ]
+    },
+    {
+      "lane": "made",
+      "files": [
+        "scripts/compute-service.ts",
+        "scripts/e2e-made.ts",
+        "scripts/lib/lane-attestations.ts",
+        "scripts/lib/lane-record.ts",
+        "scripts/lib/live-budget.ts",
+        "scripts/lib/off-turn.ts",
+        "scripts/lib/own-guard.ts",
+        "scripts/lib/scenarios/made/look.ts",
+        "scripts/lib/scenarios/made/media.ts",
+        "scripts/lib/scenarios/made/scenarios.ts",
+        "scripts/lib/scenarios/made/world.ts",
+        "scripts/lib/scratch-tree.ts",
+        "scripts/lib/workspace/local-runner.ts",
+        "scripts/local-postgres.ts",
+        "tests/helpers/fake-openai.ts",
+        "tests/helpers/fake-telegram.ts",
+        "tests/helpers/made-up-attestations.ts"
+      ],
+      "productImports": [
+        {
+          "file": "agent/lib/compute/template.ts",
+          "names": ["builtCodeMachineTemplate"]
+        },
+        {
+          "file": "compose/compute-service.ts",
+          "names": ["computePodClient", "startComputeService"]
+        },
+        {
+          "file": "compose/egress.ts",
+          "names": ["keepConnectionsOpen"]
+        },
+        {
+          "file": "compose/registry.ts",
+          "names": ["adapterRegistry"]
+        },
+        {
+          "file": "config/control-plane.ts",
+          "names": ["default"]
+        },
+        {
+          "file": "config/prompts/seeds.ts",
+          "names": ["promptSeeds"]
+        },
+        {
+          "file": "core/brand/mark.ts",
+          "names": ["aiImageLine"]
+        },
+        {
+          "file": "core/control-plane/registry/snapshot.ts",
+          "names": ["seedSnapshot"]
+        },
+        {
+          "file": "core/control-plane/types.ts",
+          "names": [
+            "JsonObject",
+            "JsonValue",
+            "jsonObjectSchema",
+            "jsonValueSchema"
+          ]
+        },
+        {
+          "file": "core/media/made-gif.ts",
+          "names": ["gifFacts"]
+        },
+        {
+          "file": "core/media/made-video.ts",
+          "names": ["stillsQuestion"]
+        },
+        {
+          "file": "core/ports/compute.ts",
+          "names": ["ComputePort", "MachineSummary"]
+        },
+        {
+          "file": "core/proactive/sensitive.ts",
+          "names": ["sensitiveKinds"]
+        },
+        {
+          "file": "core/turn/onboarding.ts",
+          "names": ["consentOptionId"]
+        },
+        {
+          "file": "shared/environment/process.ts",
+          "names": ["processEnvironment"]
+        }
+      ],
+      "evidence": [
+        "channel:telegram scripts/e2e-made.ts:521 ${}/webhooks/telegram",
+        "tool:eve__tool scripts/e2e-made.ts:286 eve__tool",
+        "tool:make_video scripts/lib/scenarios/made/scenarios.ts:85 make_video",
+        "tool:send_reaction_gif scripts/lib/scenarios/made/scenarios.ts:200 send_reaction_gif"
+      ]
+    },
+    {
+      "lane": "market",
+      "files": [
+        "scripts/e2e-market.ts",
+        "scripts/lib/lane-attestations.ts",
+        "scripts/lib/lane-record.ts",
+        "scripts/lib/live-budget.ts",
+        "scripts/lib/off-turn.ts",
+        "scripts/lib/own-guard.ts",
+        "scripts/lib/scratch-tree.ts",
+        "scripts/lib/sealed-reads.ts",
+        "scripts/lib/triage-parts.ts",
+        "scripts/local-postgres.ts",
+        "tests/helpers/chromium.ts",
+        "tests/helpers/fake-linq.ts",
+        "tests/helpers/fake-openai.ts",
+        "tests/helpers/fake-telegram.ts",
+        "tests/helpers/made-up-attestations.ts"
+      ],
+      "productImports": [
+        {
+          "file": "compose/egress.ts",
+          "names": ["keepConnectionsOpen"]
+        },
+        {
+          "file": "compose/registry.ts",
+          "names": ["adapterRegistry"]
+        },
+        {
+          "file": "config/control-plane.ts",
+          "names": ["default"]
+        },
+        {
+          "file": "config/prompts/seeds.ts",
+          "names": ["promptSeeds"]
+        },
+        {
+          "file": "core/control-plane/attack-evals.ts",
+          "names": ["trapReader"]
+        },
+        {
+          "file": "core/control-plane/registry/snapshot.ts",
+          "names": ["seedSnapshot"]
+        },
+        {
+          "file": "core/control-plane/types.ts",
+          "names": [
+            "JsonObject",
+            "JsonValue",
+            "jsonObjectSchema",
+            "jsonValueSchema"
+          ]
+        },
+        {
+          "file": "core/proactive/sensitive.ts",
+          "names": ["sensitiveKinds"]
+        },
+        {
+          "file": "core/turn/disclosure.ts",
+          "names": ["periodicNoticesAt"]
+        },
+        {
+          "file": "core/turn/entry.ts",
+          "names": ["fillName"]
+        },
+        {
+          "file": "core/turn/intro.ts",
+          "names": ["introCopySchema"]
+        },
+        {
+          "file": "core/turn/onboarding.ts",
+          "names": ["consentOptionId"]
+        },
+        {
+          "file": "core/turn/questions.ts",
+          "names": [
+            "FirstReadKind",
+            "eqReadQuestions",
+            "fifthPart",
+            "firstParts",
+            "firstReadKinds",
+            "restTriageQuestions"
+          ]
+        },
+        {
+          "file": "db/sealing/cipher.ts",
+          "names": [
+            "fieldKeysOf",
+            "isSealedValue",
+            "openFieldWith",
+            "sealedFields"
+          ]
+        },
+        {
+          "file": "shared/environment/process.ts",
+          "names": ["processEnvironment"]
+        },
+        {
+          "file": "shared/environment/secret-key.ts",
+          "names": ["localSecretEncryptionKey"]
+        }
+      ],
+      "evidence": [
+        "channel:files scripts/e2e-market.ts:1051 /${}/share_contact_card",
+        "channel:imessage scripts/e2e-market.ts:732 ${}/webhooks/imessage",
+        "channel:live scripts/e2e-market.ts:1051 /${}/share_contact_card",
+        "channel:messaging-ops scripts/e2e-market.ts:745 ${}/internal/messaging/sweep",
+        "channel:pay scripts/e2e-market.ts:1051 /${}/share_contact_card",
+        "channel:public-record scripts/e2e-market.ts:1432 ${}/record/crisis-counts",
+        "channel:telegram scripts/e2e-market.ts:715 ${}/webhooks/telegram",
+        "ctl:age scripts/e2e-market.ts:1863 scripts/ctl.ts age",
+        "ctl:crisis-report scripts/e2e-market.ts:1442 scripts/ctl.ts crisis-report",
+        "ctl:doctor scripts/e2e-market.ts:2033 scripts/ctl.ts doctor",
+        "ctl:set scripts/e2e-market.ts:3197 scripts/ctl.ts set",
+        "route:/grant/[token] scripts/e2e-market.ts:1051 /${}/share_contact_card",
+        "route:/i/[code] scripts/e2e-market.ts:1051 /${}/share_contact_card",
+        "route:/vault scripts/e2e-market.ts:1098 /vault?setup=vault&kind=address",
+        "schedule:dynamic scripts/e2e-market.ts:745 ${}/internal/messaging/sweep",
+        "schedule:live-sweep scripts/e2e-market.ts:745 ${}/internal/messaging/sweep",
+        "schedule:messaging-sweep scripts/e2e-market.ts:745 ${}/internal/messaging/sweep",
+        "tool:browser-agent scripts/e2e-market.ts:2130 personal_info",
+        "tool:commitment scripts/e2e-market.ts:1117 /confirm_commitment/u",
+        "tool:confirm_commitment scripts/e2e-market.ts:1117 /confirm_commitment/u",
+        "tool:personal_info scripts/e2e-market.ts:2130 personal_info",
+        "tool:report_outcome scripts/e2e-market.ts:95 report_outcome",
+        "tool:request_vault_setup scripts/e2e-market.ts:1071 /request_vault_setup/u",
+        "tool:schedules scripts/e2e-market.ts:863 /schedules-create/u",
+        "tool:schedules-create scripts/e2e-market.ts:863 /schedules-create/u",
+        "tool:schedules-update scripts/e2e-market.ts:2394 /schedules-update/u",
+        "tool:vault scripts/e2e-market.ts:1071 /request_vault_setup/u"
+      ]
+    },
+    {
+      "lane": "media",
+      "files": [
+        "scripts/e2e-media.ts",
+        "scripts/lib/lane-record.ts",
+        "scripts/lib/live-budget.ts",
+        "scripts/lib/own-guard.ts",
+        "scripts/local-postgres.ts",
+        "tests/helpers/fake-youtube.ts",
+        "tests/helpers/simple-pdf.ts"
+      ],
+      "productImports": [
+        {
+          "file": "compose/egress.ts",
+          "names": ["keepConnectionsOpen"]
+        },
+        {
+          "file": "compose/registry.ts",
+          "names": ["adapterRegistry"]
+        },
+        {
+          "file": "shared/environment/process.ts",
+          "names": ["processEnvironment"]
+        }
+      ],
+      "evidence": []
+    },
+    {
+      "lane": "memory",
+      "files": [
+        "evals/ocr/pages.ts",
+        "evals/ocr/render.ts",
+        "evals/tone/checks.ts",
+        "scripts/e2e-memory.ts",
+        "scripts/lib/lane-attestations.ts",
+        "scripts/lib/lane-poll.ts",
+        "scripts/lib/lane-record.ts",
+        "scripts/lib/live-budget.ts",
+        "scripts/lib/off-turn.ts",
+        "scripts/lib/on-it.ts",
+        "scripts/lib/own-guard.ts",
+        "scripts/lib/phone-words.ts",
+        "scripts/lib/scratch-tree.ts",
+        "scripts/lib/sealed-reads.ts",
+        "scripts/local-postgres.ts",
+        "scripts/simulator/table-scan.ts",
+        "tests/helpers/fake-linq.ts",
+        "tests/helpers/fake-openai.ts",
+        "tests/helpers/fake-telegram.ts",
+        "tests/helpers/made-up-attestations.ts",
+        "tests/helpers/model-words.ts"
+      ],
+      "productImports": [
+        {
+          "file": "compose/egress.ts",
+          "names": ["keepConnectionsOpen"]
+        },
+        {
+          "file": "compose/registry.ts",
+          "names": ["adapterRegistry"]
+        },
+        {
+          "file": "config/control-plane.ts",
+          "names": ["default"]
+        },
+        {
+          "file": "config/prompts/seeds.ts",
+          "names": ["promptSeeds"]
+        },
+        {
+          "file": "core/control-plane/registry/snapshot.ts",
+          "names": ["seedSnapshot"]
+        },
+        {
+          "file": "core/control-plane/types.ts",
+          "names": [
+            "JsonObject",
+            "JsonValue",
+            "jsonObjectSchema",
+            "jsonValueSchema"
+          ]
+        },
+        {
+          "file": "core/orchestration/kinds.ts",
+          "names": ["workerKinds"]
+        },
+        {
+          "file": "core/proactive/sensitive.ts",
+          "names": ["sensitiveKinds"]
+        },
+        {
+          "file": "core/turn/entry.ts",
+          "names": ["noticeText"]
+        },
+        {
+          "file": "core/turn/eq/voice.ts",
+          "names": [
+            "dependencyLines",
+            "feelingsQuestions",
+            "goodbyeHooks",
+            "safetyChecks",
+            "sentencesOf",
+            "stockClosers",
+            "stockOpeners",
+            "validationBoilerplate"
+          ]
+        },
+        {
+          "file": "core/turn/language.ts",
+          "names": ["romanisedHindiWords"]
+        },
+        {
+          "file": "core/turn/onboarding.ts",
+          "names": ["consentOptionId"]
+        },
+        {
+          "file": "core/turn/output-guard.ts",
+          "names": ["draftStartIn", "guardOutput"]
+        },
+        {
+          "file": "core/turn/style-guard.ts",
+          "names": ["wordsIn"]
+        },
+        {
+          "file": "db/sealing/cipher.ts",
+          "names": [
+            "fieldKeysOf",
+            "isSealedValue",
+            "openFieldWith",
+            "sealedFields"
+          ]
+        },
+        {
+          "file": "shared/environment/process.ts",
+          "names": ["processEnvironment"]
+        },
+        {
+          "file": "shared/environment/secret-key.ts",
+          "names": ["localSecretEncryptionKey"]
+        }
+      ],
+      "evidence": [
+        "channel:imessage scripts/e2e-memory.ts:1524 ${}/webhooks/imessage",
+        "channel:messaging-ops scripts/e2e-memory.ts:2100 ${}/internal/ledger/memory",
+        "channel:telegram scripts/e2e-memory.ts:95 ${}/webhooks/telegram",
+        "schedule:memory-consolidation scripts/e2e-memory.ts:2100 ${}/internal/ledger/memory",
+        "tool:accounts tests/helpers/model-words.ts:36 /^[\\p{Script=Latin}\\p{M}]+$/u",
+        "tool:bash tests/helpers/model-words.ts:36 /^[\\p{Script=Latin}\\p{M}]+$/u",
+        "tool:browser-agent tests/helpers/model-words.ts:36 /^[\\p{Script=Latin}\\p{M}]+$/u",
+        "tool:buy tests/helpers/model-words.ts:36 /^[\\p{Script=Latin}\\p{M}]+$/u",
+        "tool:capabilities evals/tone/checks.ts:123 /(?<![\\p{L}\\p{N}'\\u2019.-])i(?:['\\u2019](?:m|d|ll|ve))?(?![\\p{L}\\p{N}@-]|\\.\\p{L})/u",
+        "tool:code-agent tests/helpers/model-words.ts:36 /^[\\p{Script=Latin}\\p{M}]+$/u",
+        "tool:connections tests/helpers/model-words.ts:36 /^[\\p{Script=Latin}\\p{M}]+$/u",
+        "tool:glob tests/helpers/model-words.ts:36 /^[\\p{Script=Latin}\\p{M}]+$/u",
+        "tool:grep tests/helpers/model-words.ts:36 /^[\\p{Script=Latin}\\p{M}]+$/u",
+        "tool:purchases tests/helpers/model-words.ts:36 /^[\\p{Script=Latin}\\p{M}]+$/u",
+        "tool:tally tests/helpers/model-words.ts:36 /^[\\p{Script=Latin}\\p{M}]+$/u",
+        "tool:weather tests/helpers/model-words.ts:36 /^[\\p{Script=Latin}\\p{M}]+$/u",
+        "tool:what_i_can_do evals/tone/checks.ts:123 /(?<![\\p{L}\\p{N}'\\u2019.-])i(?:['\\u2019](?:m|d|ll|ve))?(?![\\p{L}\\p{N}@-]|\\.\\p{L})/u"
+      ]
+    },
+    {
+      "lane": "money",
+      "files": [
+        "scripts/e2e-money.ts",
+        "scripts/lib/lane-record.ts",
+        "tests/helpers/chromium.ts"
+      ],
+      "productImports": [
+        {
+          "file": "agent/lib/commerce/pay-page.ts",
+          "names": ["payPageHtml"]
+        },
+        {
+          "file": "agent/subagents/browser-agent/lib/autofill/native.ts",
+          "names": ["fillNativeOneTimeCode"]
+        },
+        {
+          "file": "compose/registry.ts",
+          "names": ["adapterRegistry"]
+        },
+        {
+          "file": "config/control-plane.ts",
+          "names": ["default"]
+        },
+        {
+          "file": "core/browser/commit.ts",
+          "names": [
+            "commits",
+            "commitsOnThisPage",
+            "railActionOf",
+            "sameAmount",
+            "totalIn"
+          ]
+        },
+        {
+          "file": "core/browser/stage.ts",
+          "names": ["shownTotal", "stageOfPage"]
+        },
+        {
+          "file": "core/commerce/last-mile.ts",
+          "names": [
+            "cartForPhoneWords",
+            "picksCashOnDelivery",
+            "readBpay",
+            "readPayId"
+          ]
+        },
+        {
+          "file": "core/commerce/qr/decode.ts",
+          "names": ["darkPixelsOf", "readQrCode"]
+        },
+        {
+          "file": "core/commerce/qr/tests/fixtures.ts",
+          "names": ["QrFixture", "plantedUpi", "upiLevelM"]
+        },
+        {
+          "file": "core/documents/form-fill.ts",
+          "names": ["formPlan"]
+        },
+        {
+          "file": "core/ports/browser.ts",
+          "names": ["BrowserPort"]
+        },
+        {
+          "file": "core/ports/catalog.ts",
+          "names": ["AdapterFor"]
+        },
+        {
+          "file": "core/ports/common.ts",
+          "names": ["Ctl"]
+        },
+        {
+          "file": "core/ports/document.ts",
+          "names": ["DocumentPort"]
+        },
+        {
+          "file": "core/ports/payments.ts",
+          "names": ["PaymentsPort"]
+        },
+        {
+          "file": "db/services/vault.ts",
+          "names": ["*"]
+        },
+        {
+          "file": "shared/environment/process.ts",
+          "names": ["processEnvironment"]
+        }
+      ],
+      "evidence": ["channel:account scripts/e2e-money.ts:148 /account"]
+    },
+    {
+      "lane": "monitors",
+      "files": [
+        "scripts/browser-service.ts",
+        "scripts/e2e-monitors.ts",
+        "scripts/lib/lane-attestations.ts",
+        "scripts/lib/lane-record.ts",
+        "scripts/lib/live-budget.ts",
+        "scripts/lib/off-turn.ts",
+        "scripts/lib/own-guard.ts",
+        "scripts/lib/press-cookie.ts",
+        "scripts/lib/scratch-tree.ts",
+        "scripts/local-postgres.ts",
+        "tests/helpers/chromium.ts",
+        "tests/helpers/fake-openai.ts",
+        "tests/helpers/fake-telegram.ts",
+        "tests/helpers/made-up-attestations.ts"
+      ],
+      "productImports": [
+        {
+          "file": "compose/browser-service.ts",
+          "names": ["startBrowserService"]
+        },
+        {
+          "file": "compose/egress.ts",
+          "names": ["keepConnectionsOpen"]
+        },
+        {
+          "file": "compose/registry.ts",
+          "names": ["adapterRegistry"]
+        },
+        {
+          "file": "config/prompts/seeds.ts",
+          "names": ["promptSeeds"]
+        },
+        {
+          "file": "core/control-plane/registry/snapshot.ts",
+          "names": ["seedSnapshot"]
+        },
+        {
+          "file": "core/control-plane/types.ts",
+          "names": [
+            "JsonObject",
+            "JsonValue",
+            "jsonObjectSchema",
+            "jsonValueSchema"
+          ]
+        },
+        {
+          "file": "core/monitors/words.ts",
+          "names": ["timeShown"]
+        },
+        {
+          "file": "core/proactive/sensitive.ts",
+          "names": ["sensitiveKinds"]
+        },
+        {
+          "file": "core/turn/deferred-tools.ts",
+          "names": ["deferredTools"]
+        },
+        {
+          "file": "core/turn/onboarding.ts",
+          "names": ["consentOptionId"]
+        },
+        {
+          "file": "shared/environment/process.ts",
+          "names": ["processEnvironment"]
+        }
+      ],
+      "evidence": [
+        "channel:messaging-ops scripts/e2e-monitors.ts:946 ${}/internal/proactive/monitors",
+        "channel:telegram scripts/e2e-monitors.ts:908 ${}/webhooks/telegram",
+        "schedule:dynamic scripts/e2e-monitors.ts:2233 ${}/internal/messaging/sweep",
+        "schedule:live-sweep scripts/e2e-monitors.ts:2233 ${}/internal/messaging/sweep",
+        "schedule:messaging-sweep scripts/e2e-monitors.ts:2233 ${}/internal/messaging/sweep",
+        "schedule:monitors scripts/e2e-monitors.ts:946 ${}/internal/proactive/monitors",
+        "tool:briefs-set scripts/e2e-monitors.ts:1964 /^briefs-set$/u",
+        "tool:calendar scripts/e2e-monitors.ts:1084 /^calendar-list-events$/u",
+        "tool:calendar-list-events scripts/e2e-monitors.ts:1084 /^calendar-list-events$/u",
+        "tool:connections scripts/e2e-monitors.ts:977 /^google-connect$/u",
+        "tool:eve__tool scripts/e2e-monitors.ts:256 eve__tool",
+        "tool:google-connect scripts/e2e-monitors.ts:977 /^google-connect$/u",
+        "tool:monitors scripts/e2e-monitors.ts:1019 /^monitors-create$/u",
+        "tool:monitors-create scripts/e2e-monitors.ts:1019 /^monitors-create$/u"
+      ]
+    },
+    {
+      "lane": "ops",
+      "files": [
+        "scripts/e2e-ops.ts",
+        "scripts/lib/lane-attestations.ts",
+        "scripts/lib/lane-record.ts",
+        "scripts/lib/live-budget.ts",
+        "scripts/lib/ops-api-scan.ts",
+        "scripts/lib/own-guard.ts",
+        "scripts/lib/scratch-tree.ts",
+        "scripts/lib/sealed-reads.ts",
+        "scripts/lib/trust-claims.ts",
+        "scripts/local-postgres.ts",
+        "scripts/simulator/send.ts",
+        "scripts/simulator/table-scan.ts",
+        "tests/helpers/fake-linq.ts",
+        "tests/helpers/fake-openai.ts",
+        "tests/helpers/made-up-attestations.ts"
+      ],
+      "productImports": [
+        {
+          "file": "compose/egress.ts",
+          "names": ["keepConnectionsOpen"]
+        },
+        {
+          "file": "compose/registry.ts",
+          "names": ["adapterRegistry"]
+        },
+        {
+          "file": "core/compliance/public-record.ts",
+          "names": ["PublicStatement", "VendorLine", "publicStatementSchema"]
+        },
+        {
+          "file": "core/control-plane/decide.ts",
+          "names": ["attestationExpiresAt"]
+        },
+        {
+          "file": "core/control-plane/types.ts",
+          "names": [
+            "DataHandling",
+            "JsonObject",
+            "JsonValue",
+            "jsonObjectSchema",
+            "jsonValueSchema"
+          ]
+        },
+        {
+          "file": "db/sealing/cipher.ts",
+          "names": [
+            "fieldKeysOf",
+            "isSealedValue",
+            "openFieldWith",
+            "sealedFields"
+          ]
+        },
+        {
+          "file": "db/services/observability/grants.ts",
+          "names": ["opsGrants", "opsRoles"]
+        },
+        {
+          "file": "shared/environment/process.ts",
+          "names": ["processEnvironment"]
+        },
+        {
+          "file": "shared/environment/secret-key.ts",
+          "names": ["localSecretEncryptionKey"]
+        },
+        {
+          "file": "shared/identity/subject-hash.ts",
+          "names": ["subjectHash"]
+        }
+      ],
+      "evidence": [
+        "channel:imessage tests/helpers/fake-linq.ts:994 https://agent.example/webhooks/imessage",
+        "ctl:audit scripts/e2e-ops.ts:1896   pnpm ctl audit verify: exit 0",
+        "ctl:set scripts/e2e-ops.ts:891 scripts/ctl.ts set",
+        "route:/ops/api/v1/alerts scripts/lib/ops-api-scan.ts:32 /ops/api/v1/alerts?window=30d",
+        "route:/ops/api/v1/cohorts scripts/lib/ops-api-scan.ts:36 /ops/api/v1/cohorts",
+        "route:/ops/api/v1/cost scripts/lib/ops-api-scan.ts:25 /ops/api/v1/cost?by=adapter&window=30d",
+        "route:/ops/api/v1/counters scripts/lib/ops-api-scan.ts:31 /ops/api/v1/counters?window=24h",
+        "route:/ops/api/v1/funnels scripts/lib/ops-api-scan.ts:37 /ops/api/v1/funnels?window=30d",
+        "route:/ops/api/v1/kpis scripts/lib/ops-api-scan.ts:34 /ops/api/v1/kpis",
+        "route:/ops/api/v1/kpis/catalogue scripts/lib/ops-api-scan.ts:35 /ops/api/v1/kpis/catalogue",
+        "route:/ops/api/v1/meta scripts/lib/ops-api-scan.ts:15 /ops/api/v1/meta",
+        "route:/ops/api/v1/models scripts/lib/ops-api-scan.ts:22 /ops/api/v1/models?window=30d",
+        "route:/ops/api/v1/overview scripts/lib/ops-api-scan.ts:16 /ops/api/v1/overview?window=24h",
+        "route:/ops/api/v1/resources scripts/lib/ops-api-scan.ts:29 /ops/api/v1/resources?window=24h",
+        "route:/ops/api/v1/schema.json scripts/lib/ops-api-scan.ts:38 /ops/api/v1/schema.json",
+        "route:/ops/api/v1/series scripts/lib/ops-api-scan.ts:18 /ops/api/v1/series?name=turn.delivered&window=24h&by=market",
+        "route:/ops/api/v1/slo scripts/lib/ops-api-scan.ts:30 /ops/api/v1/slo?window=24h",
+        "route:/ops/api/v1/spans/breakdown scripts/lib/ops-api-scan.ts:21 /ops/api/v1/spans/breakdown?name=tool.execute,subagent.run,model.call&by=tool_name,adapter,outcome",
+        "route:/ops/api/v1/spans/series scripts/lib/ops-api-scan.ts:20 /ops/api/v1/spans/series?name=tool.execute&window=24h&by=tool_name",
+        "route:/ops/api/v1/stream scripts/lib/ops-api-scan.ts:149 ${}/ops/api/v1/stream?topics=${}",
+        "route:/ops/api/v1/tools scripts/lib/ops-api-scan.ts:23 /ops/api/v1/tools?window=30d",
+        "route:/ops/api/v1/traces scripts/lib/ops-api-scan.ts:33 /ops/api/v1/traces",
+        "route:/ops/api/v1/traffic scripts/lib/ops-api-scan.ts:28 /ops/api/v1/traffic?window=24h",
+        "route:/ops/api/v1/vendors scripts/lib/ops-api-scan.ts:24 /ops/api/v1/vendors?window=30d"
+      ]
+    },
+    {
+      "lane": "people",
+      "files": [
+        "scripts/compute-service.ts",
+        "scripts/e2e-people.ts",
+        "scripts/lib/lane-attestations.ts",
+        "scripts/lib/lane-record.ts",
+        "scripts/lib/live-budget.ts",
+        "scripts/lib/off-turn.ts",
+        "scripts/lib/own-guard.ts",
+        "scripts/lib/scenarios/people/held.ts",
+        "scripts/lib/scenarios/people/injection.ts",
+        "scripts/lib/scenarios/people/links.ts",
+        "scripts/lib/scenarios/people/markets.ts",
+        "scripts/lib/scenarios/people/messages.ts",
+        "scripts/lib/scenarios/people/things.ts",
+        "scripts/lib/scenarios/people/world.ts",
+        "scripts/lib/scratch-tree.ts",
+        "scripts/lib/sealed-reads.ts",
+        "scripts/lib/workspace/local-runner.ts",
+        "scripts/local-postgres.ts",
+        "tests/helpers/fake-linq.ts",
+        "tests/helpers/fake-openai.ts",
+        "tests/helpers/fake-telegram.ts",
+        "tests/helpers/made-up-attestations.ts"
+      ],
+      "productImports": [
+        {
+          "file": "agent/lib/compute/template.ts",
+          "names": ["builtCodeMachineTemplate"]
+        },
+        {
+          "file": "compose/compute-service.ts",
+          "names": ["computePodClient", "startComputeService"]
+        },
+        {
+          "file": "compose/egress.ts",
+          "names": ["keepConnectionsOpen"]
+        },
+        {
+          "file": "compose/registry.ts",
+          "names": ["adapterRegistry"]
+        },
+        {
+          "file": "config/prompts/seeds.ts",
+          "names": ["promptSeeds"]
+        },
+        {
+          "file": "core/circles/relay.ts",
+          "names": ["replyQuestionId"]
+        },
+        {
+          "file": "core/control-plane/registry/snapshot.ts",
+          "names": ["seedSnapshot"]
+        },
+        {
+          "file": "core/control-plane/types.ts",
+          "names": [
+            "JsonObject",
+            "JsonValue",
+            "jsonObjectSchema",
+            "jsonValueSchema"
+          ]
+        },
+        {
+          "file": "core/ports/compute.ts",
+          "names": ["ComputePort", "MachineSummary"]
+        },
+        {
+          "file": "core/proactive/sensitive.ts",
+          "names": ["sensitiveKinds"]
+        },
+        {
+          "file": "core/turn/onboarding.ts",
+          "names": ["consentOptionId"]
+        },
+        {
+          "file": "core/turn/questions.ts",
+          "names": ["askedToKeepId"]
+        },
+        {
+          "file": "db/sealing/cipher.ts",
+          "names": [
+            "fieldKeysOf",
+            "isSealedValue",
+            "openFieldWith",
+            "sealedFields"
+          ]
+        },
+        {
+          "file": "shared/environment/process.ts",
+          "names": ["processEnvironment"]
+        },
+        {
+          "file": "shared/environment/secret-key.ts",
+          "names": ["localSecretEncryptionKey"]
+        }
+      ],
+      "evidence": [
+        "channel:imessage scripts/e2e-people.ts:625 ${}/webhooks/imessage",
+        "channel:messaging-ops scripts/e2e-people.ts:839 ${}/internal/messaging/sweep",
+        "channel:telegram scripts/e2e-people.ts:609 ${}/webhooks/telegram",
+        "schedule:dynamic scripts/e2e-people.ts:839 ${}/internal/messaging/sweep",
+        "schedule:live-sweep scripts/e2e-people.ts:839 ${}/internal/messaging/sweep",
+        "schedule:messaging-sweep scripts/e2e-people.ts:839 ${}/internal/messaging/sweep",
+        "tool:documents scripts/lib/scenarios/people/held.ts:60 /^make_document$/u",
+        "tool:eve__tool scripts/e2e-people.ts:280 eve__tool",
+        "tool:make_document scripts/lib/scenarios/people/held.ts:60 /^make_document$/u",
+        "tool:people-change scripts/lib/scenarios/people/links.ts:278 /^people-change$/u",
+        "tool:people-forget scripts/lib/scenarios/people/messages.ts:167 /^people-forget$/u",
+        "tool:people-group scripts/lib/scenarios/people/messages.ts:130 /^people-group$/u",
+        "tool:people-links scripts/lib/scenarios/people/links.ts:109 /^people-request$/u",
+        "tool:people-request scripts/lib/scenarios/people/links.ts:109 /^people-request$/u",
+        "tool:people-say scripts/lib/scenarios/people/injection.ts:33 /^people-say$/u",
+        "tool:people-send scripts/lib/scenarios/people/injection.ts:33 /^people-say$/u"
+      ]
+    },
+    {
+      "lane": "portal",
+      "files": [
+        "scripts/e2e-portal.ts",
+        "scripts/lib/lane-attestations.ts",
+        "scripts/lib/lane-record.ts",
+        "scripts/lib/lead-invite.ts",
+        "scripts/lib/live-budget.ts",
+        "scripts/lib/own-guard.ts",
+        "scripts/lib/portal-pass.ts",
+        "scripts/lib/scratch-tree.ts",
+        "scripts/local-postgres.ts",
+        "tests/helpers/chromium.ts",
+        "tests/helpers/fake-google.ts",
+        "tests/helpers/fake-linq.ts",
+        "tests/helpers/fake-openai.ts",
+        "tests/helpers/fake-telegram.ts",
+        "tests/helpers/made-up-attestations.ts"
+      ],
+      "productImports": [
+        {
+          "file": "agent/lib/founders.ts",
+          "names": ["*"]
+        },
+        {
+          "file": "agent/lib/messaging/portal.ts",
+          "names": ["*"]
+        },
+        {
+          "file": "compose/egress.ts",
+          "names": ["keepConnectionsOpen"]
+        },
+        {
+          "file": "compose/production.ts",
+          "names": ["*"]
+        },
+        {
+          "file": "compose/registry.ts",
+          "names": ["adapterRegistry"]
+        },
+        {
+          "file": "config/control-plane.ts",
+          "names": ["default"]
+        },
+        {
+          "file": "config/copy.ts",
+          "names": ["accountCopy", "placesCopy"]
+        },
+        {
+          "file": "config/public-pages.ts",
+          "names": ["publicPages"]
+        },
+        {
+          "file": "config/settings.ts",
+          "names": ["*", "webPlaces"]
+        },
+        {
+          "file": "core/brand/page.ts",
+          "names": ["worldColours"]
+        },
+        {
+          "file": "core/commerce/qr/decode.ts",
+          "names": ["readQrCode"]
+        },
+        {
+          "file": "core/control-plane/registry/types.ts",
+          "names": ["*"]
+        },
+        {
+          "file": "core/control-plane/types.ts",
+          "names": [
+            "JsonObject",
+            "JsonValue",
+            "jsonObjectSchema",
+            "jsonValueSchema"
+          ]
+        },
+        {
+          "file": "core/portal/copy.ts",
+          "names": ["portalCopySchema"]
+        },
+        {
+          "file": "core/portal/form.ts",
+          "names": ["*"]
+        },
+        {
+          "file": "core/portal/number.ts",
+          "names": ["maskedNumber"]
+        },
+        {
+          "file": "core/turn/entry.ts",
+          "names": ["fillName"]
+        },
+        {
+          "file": "core/turn/onboarding.ts",
+          "names": ["consentOptionId"]
+        },
+        {
+          "file": "db/index.ts",
+          "names": ["*"]
+        },
+        {
+          "file": "db/schema/waitlist.ts",
+          "names": ["*"]
+        },
+        {
+          "file": "db/services/installation-secrets.ts",
+          "names": ["*"]
+        },
+        {
+          "file": "db/services/waitlist-leads.ts",
+          "names": ["*"]
+        },
+        {
+          "file": "shared/environment/process.ts",
+          "names": ["processEnvironment"]
+        }
+      ],
+      "evidence": [
+        "channel:account scripts/e2e-portal.ts:2056 ${}/account/signin",
+        "channel:imessage scripts/e2e-portal.ts:784 ${}/webhooks/imessage",
+        "channel:places scripts/e2e-portal.ts:2381 /account/people",
+        "channel:portal scripts/e2e-portal.ts:2920 ${}/portal/view",
+        "channel:telegram scripts/e2e-portal.ts:768 ${}/webhooks/telegram",
+        "route:/i/[code] scripts/e2e-portal.ts:2441 ${}/i/inv-",
+        "route:/memory scripts/e2e-portal.ts:2630 /memory",
+        "route:/status scripts/e2e-portal.ts:2974 /status",
+        "route:/trust scripts/e2e-portal.ts:2970 /trust",
+        "route:/trust/privacy scripts/e2e-portal.ts:2971 /trust/privacy",
+        "route:/trust/terms scripts/e2e-portal.ts:2972 /trust/terms",
+        "route:/vault scripts/e2e-portal.ts:2612 /vault",
+        "route:/waitlist scripts/e2e-portal.ts:700 ${}/waitlist",
+        "route:/waitlist/lead scripts/e2e-portal.ts:2753 ${}/waitlist/lead"
+      ]
+    },
+    {
+      "lane": "protocols",
+      "files": [
+        "scripts/e2e-protocols.ts",
+        "scripts/lib/lane-attestations.ts",
+        "scripts/lib/lane-record.ts",
+        "scripts/lib/live-budget.ts",
+        "scripts/lib/off-turn.ts",
+        "scripts/lib/own-guard.ts",
+        "scripts/lib/scratch-tree.ts",
+        "scripts/local-postgres.ts",
+        "tests/helpers/fake-openai.ts",
+        "tests/helpers/fake-telegram.ts",
+        "tests/helpers/made-up-attestations.ts"
+      ],
+      "productImports": [
+        {
+          "file": "compose/egress.ts",
+          "names": ["keepConnectionsOpen"]
+        },
+        {
+          "file": "compose/registry.ts",
+          "names": ["adapterRegistry"]
+        },
+        {
+          "file": "config/prompts/seeds.ts",
+          "names": ["promptSeeds"]
+        },
+        {
+          "file": "core/control-plane/registry/snapshot.ts",
+          "names": ["seedSnapshot"]
+        },
+        {
+          "file": "core/control-plane/types.ts",
+          "names": [
+            "JsonObject",
+            "JsonValue",
+            "jsonObjectSchema",
+            "jsonValueSchema"
+          ]
+        },
+        {
+          "file": "core/ports/agent-peers.ts",
+          "names": ["canonicalJson", "toBase64url"]
+        },
+        {
+          "file": "core/proactive/sensitive.ts",
+          "names": ["sensitiveKinds"]
+        },
+        {
+          "file": "core/turn/onboarding.ts",
+          "names": ["consentOptionId"]
+        },
+        {
+          "file": "db/connect.ts",
+          "names": ["connectDatabase"]
+        },
+        {
+          "file": "db/services/agent-peers.ts",
+          "names": ["allowBot", "turnHandleOn"]
+        },
+        {
+          "file": "shared/environment/process.ts",
+          "names": ["processEnvironment"]
+        }
+      ],
+      "evidence": [
+        "channel:account scripts/e2e-protocols.ts:1154 /account/signin",
+        "channel:mcp-server scripts/e2e-protocols.ts:915 ${}/mcp",
+        "channel:telegram scripts/e2e-protocols.ts:796 ${}/webhooks/telegram",
+        "tool:agent_ask scripts/e2e-protocols.ts:1676 agent_ask",
+        "tool:agent_find scripts/e2e-protocols.ts:1643 agent_find",
+        "tool:agent_peers scripts/e2e-protocols.ts:1643 agent_find",
+        "tool:business_errand scripts/e2e-protocols.ts:1890 business-errand",
+        "tool:business-errand scripts/e2e-protocols.ts:1890 business-errand",
+        "tool:eve__tool scripts/e2e-protocols.ts:439 eve__tool",
+        "tool:find_time scripts/e2e-protocols.ts:1779 find-time",
+        "tool:find-time scripts/e2e-protocols.ts:1779 find-time",
+        "tool:finish_task scripts/e2e-protocols.ts:424 finish_task",
+        "tool:manage_table scripts/e2e-protocols.ts:1948 manage_table",
+        "tool:reservations scripts/e2e-protocols.ts:1948 manage_table",
+        "tool:tasks scripts/e2e-protocols.ts:424 finish_task"
+      ]
+    },
+    {
+      "lane": "reach",
+      "files": [
+        "scripts/e2e-reach.ts",
+        "scripts/lib/ingress/routes.ts",
+        "scripts/lib/ingress/tunnel.ts",
+        "scripts/lib/lane-attestations.ts",
+        "scripts/lib/lane-record.ts",
+        "scripts/lib/live-budget.ts",
+        "scripts/lib/live-gate.ts",
+        "scripts/lib/own-guard.ts",
+        "scripts/lib/scratch-tree.ts",
+        "scripts/lib/web-app.ts",
+        "scripts/local-postgres.ts",
+        "scripts/telegram/local-run.ts",
+        "tests/helpers/made-up-attestations.ts"
+      ],
+      "productImports": [
+        {
+          "file": "compose/egress.ts",
+          "names": ["keepConnectionsOpen"]
+        },
+        {
+          "file": "compose/registry.ts",
+          "names": ["adapterRegistry"]
+        },
+        {
+          "file": "config/control-plane.ts",
+          "names": ["default"]
+        },
+        {
+          "file": "config/settings.ts",
+          "names": ["localRunHost"]
+        },
+        {
+          "file": "core/control-plane/types.ts",
+          "names": ["ControlPlane"]
+        },
+        {
+          "file": "core/ports/connector.ts",
+          "names": ["connectorProviders", "credentialKindOf"]
+        },
+        {
+          "file": "db/connect.ts",
+          "names": ["connectDatabase"]
+        },
+        {
+          "file": "db/services/audit/keys.ts",
+          "names": ["developmentKeyringEnv"]
+        },
+        {
+          "file": "db/services/confirmations.ts",
+          "names": ["confirmByCode"]
+        },
+        {
+          "file": "db/services/web-grants.ts",
+          "names": ["mintWebGrant"]
+        },
+        {
+          "file": "scripts/ctl/reach.ts",
+          "names": ["probeReach"]
+        },
+        {
+          "file": "shared/environment/process.ts",
+          "names": ["processEnvironment"]
+        },
+        {
+          "file": "shared/identity/subject-hash.ts",
+          "names": ["developmentSubjectKey"]
+        }
+      ],
+      "evidence": [
+        "channel:connect scripts/e2e-reach.ts:373 /connect/link/${}",
+        "channel:files scripts/e2e-reach.ts:372 /files/${}",
+        "channel:imessage scripts/e2e-reach.ts:596 ${}/webhooks/imessage?version=2026-02-03",
+        "channel:live scripts/e2e-reach.ts:375 /live/${}",
+        "channel:messaging-ops scripts/e2e-reach.ts:495 /internal/messaging/sweep",
+        "channel:public-record scripts/e2e-reach.ts:500 /record/adapters",
+        "channel:rights scripts/e2e-reach.ts:374 /rights/export/${}",
+        "channel:telegram scripts/e2e-reach.ts:501 /webhooks/telegram",
+        "deploy scripts/e2e-reach.ts:656 deploy/edge/Caddyfile",
+        "route:/api/auth/[...all] scripts/e2e-reach.ts:492 /api/auth/session",
+        "route:/api/link scripts/e2e-reach.ts:493 /api/link?attempt=x",
+        "route:/api/trpc/[trpc] scripts/e2e-reach.ts:460 /api/trpc/vault.create",
+        "route:/grant/[token] scripts/e2e-reach.ts:391 ${}/grant/${}",
+        "route:/grant/[token]/open scripts/e2e-reach.ts:417 /grant/${}/open",
+        "route:/healthz scripts/e2e-reach.ts:313 ${}/healthz",
+        "route:/memory scripts/e2e-reach.ts:411 /memory",
+        "route:/ops scripts/e2e-reach.ts:489 /ops",
+        "route:/ops/login scripts/e2e-reach.ts:490 /ops/login",
+        "route:/ops/session scripts/e2e-reach.ts:491 /ops/session",
+        "route:/trust scripts/e2e-reach.ts:348 ${}/trust",
+        "route:/vault scripts/e2e-reach.ts:458 /vault",
+        "route:/vault/confirm scripts/e2e-reach.ts:459 /vault/confirm",
+        "route:/vault/expired scripts/e2e-reach.ts:467 ${}/vault/expired",
+        "schedule:dynamic scripts/e2e-reach.ts:495 /internal/messaging/sweep",
+        "schedule:live-sweep scripts/e2e-reach.ts:495 /internal/messaging/sweep",
+        "schedule:messaging-sweep scripts/e2e-reach.ts:495 /internal/messaging/sweep"
+      ]
+    },
+    {
+      "lane": "reactions",
+      "files": [
+        "evals/reactions/pictures.ts",
+        "scripts/e2e-reactions.ts",
+        "scripts/lib/lane-attestations.ts",
+        "scripts/lib/lane-record.ts",
+        "scripts/lib/live-budget.ts",
+        "scripts/lib/on-it.ts",
+        "scripts/lib/own-guard.ts",
+        "scripts/lib/reactions-fakes.ts",
+        "scripts/lib/research-folder.ts",
+        "scripts/lib/scratch-tree.ts",
+        "scripts/local-postgres.ts",
+        "tests/helpers/fake-openai.ts",
+        "tests/helpers/fake-telegram.ts",
+        "tests/helpers/fake-typesafe.ts",
+        "tests/helpers/made-up-attestations.ts"
+      ],
+      "productImports": [
+        {
+          "file": "compose/egress.ts",
+          "names": ["keepConnectionsOpen"]
+        },
+        {
+          "file": "compose/registry.ts",
+          "names": ["adapterRegistry"]
+        },
+        {
+          "file": "config/control-plane.ts",
+          "names": ["default"]
+        },
+        {
+          "file": "core/control-plane/types.ts",
+          "names": [
+            "JsonObject",
+            "JsonValue",
+            "jsonObjectSchema",
+            "jsonValueSchema"
+          ]
+        },
+        {
+          "file": "core/turn/onboarding.ts",
+          "names": ["consentOptionId"]
+        },
+        {
+          "file": "shared/environment/process.ts",
+          "names": ["processEnvironment"]
+        }
+      ],
+      "evidence": [
+        "channel:telegram scripts/e2e-reactions.ts:107 ${}/webhooks/telegram"
+      ]
+    },
+    {
+      "lane": "real-sites",
+      "files": [
+        "scripts/browser-service.ts",
+        "scripts/compute-service.ts",
+        "scripts/e2e-real-sites.ts",
+        "scripts/lib/lane-attestations.ts",
+        "scripts/lib/lane-record.ts",
+        "scripts/lib/live-budget.ts",
+        "scripts/lib/never-commits.ts",
+        "scripts/lib/own-guard.ts",
+        "scripts/lib/real-sites-guard-health.ts",
+        "scripts/lib/real-sites-saved.ts",
+        "scripts/lib/real-sites-trail.ts",
+        "scripts/lib/real-sites-yes.ts",
+        "scripts/lib/scratch-tree.ts",
+        "scripts/lib/seed-vault-details.ts",
+        "scripts/lib/workspace/local-runner.ts",
+        "scripts/local-postgres.ts",
+        "tests/helpers/chromium.ts",
+        "tests/helpers/fake-telegram.ts",
+        "tests/helpers/made-up-attestations.ts"
+      ],
+      "productImports": [
+        {
+          "file": "agent/lib/compute/template.ts",
+          "names": ["builtCodeMachineTemplate"]
+        },
+        {
+          "file": "compose/browser-service.ts",
+          "names": ["startBrowserService"]
+        },
+        {
+          "file": "compose/compute-service.ts",
+          "names": ["computePodClient", "startComputeService"]
+        },
+        {
+          "file": "compose/egress.ts",
+          "names": ["keepConnectionsOpen"]
+        },
+        {
+          "file": "compose/gated-ports/content-screen.ts",
+          "names": ["screenWithSettings"]
+        },
+        {
+          "file": "compose/registry.ts",
+          "names": ["adapterRegistry"]
+        },
+        {
+          "file": "config/prompts/seeds.ts",
+          "names": ["promptSeeds"]
+        },
+        {
+          "file": "config/settings.ts",
+          "names": ["contentScreenConfig"]
+        },
+        {
+          "file": "core/browser/commit.ts",
+          "names": [
+            "accountActionOf",
+            "commits",
+            "paysOrPlacesByName",
+            "sellerOf",
+            "towardCheckout"
+          ]
+        },
+        {
+          "file": "core/control-plane/registry/snapshot.ts",
+          "names": ["seedSnapshot"]
+        },
+        {
+          "file": "core/control-plane/types.ts",
+          "names": [
+            "JsonObject",
+            "JsonValue",
+            "jsonObjectSchema",
+            "jsonValueSchema"
+          ]
+        },
+        {
+          "file": "core/ports/compute.ts",
+          "names": ["ComputePort", "MachineSummary"]
+        },
+        {
+          "file": "core/turn/onboarding.ts",
+          "names": ["consentOptionId"]
+        },
+        {
+          "file": "db/services/vault.ts",
+          "names": ["*"]
+        },
+        {
+          "file": "shared/environment/process.ts",
+          "names": ["processEnvironment"]
+        },
+        {
+          "file": "shared/identity/access-scope.ts",
+          "names": ["accessScopeForUser"]
+        }
+      ],
+      "evidence": [
+        "channel:telegram scripts/e2e-real-sites.ts:1202 ${}/webhooks/telegram",
+        "tool:browser_act scripts/lib/real-sites-trail.ts:271 browser_act",
+        "tool:browser_snapshot scripts/lib/real-sites-trail.ts:271 browser_snapshot",
+        "tool:browser-agent scripts/lib/real-sites-trail.ts:271 browser_act",
+        "tool:finish_task scripts/lib/real-sites-trail.ts:274 finish_task",
+        "tool:share_details scripts/lib/real-sites-trail.ts:567 share_details",
+        "tool:tasks scripts/lib/real-sites-trail.ts:274 finish_task"
+      ]
+    },
+    {
+      "lane": "render",
+      "files": [
+        "scripts/e2e-render.ts",
+        "scripts/lib/lane-attestations.ts",
+        "scripts/lib/lane-record.ts",
+        "scripts/lib/live-budget.ts",
+        "scripts/lib/own-guard.ts",
+        "scripts/lib/scratch-tree.ts",
+        "scripts/lib/web-app.ts",
+        "scripts/local-postgres.ts",
+        "tests/helpers/chromium.ts",
+        "tests/helpers/fake-openai.ts",
+        "tests/helpers/fake-telegram.ts",
+        "tests/helpers/made-up-attestations.ts"
+      ],
+      "productImports": [
+        {
+          "file": "compose/egress.ts",
+          "names": ["keepConnectionsOpen"]
+        },
+        {
+          "file": "compose/registry.ts",
+          "names": ["adapterRegistry"]
+        },
+        {
+          "file": "core/control-plane/types.ts",
+          "names": [
+            "JsonObject",
+            "JsonValue",
+            "jsonObjectSchema",
+            "jsonValueSchema"
+          ]
+        },
+        {
+          "file": "core/turn/onboarding.ts",
+          "names": ["consentOptionId"]
+        },
+        {
+          "file": "db/services/audit/keys.ts",
+          "names": ["developmentKeyringEnv"]
+        },
+        {
+          "file": "shared/environment/process.ts",
+          "names": ["processEnvironment"]
+        },
+        {
+          "file": "shared/identity/subject-hash.ts",
+          "names": ["developmentSubjectKey"]
+        }
+      ],
+      "evidence": [
+        "channel:app-open scripts/e2e-render.ts:1158 ${}/app-open/memory/${}",
+        "channel:files scripts/e2e-render.ts:980 ${}/files/${}/card.png",
+        "channel:telegram scripts/e2e-render.ts:741 ${}/webhooks/telegram",
+        "route:/grant/[token]/open scripts/e2e-render.ts:1192 ${}/grant/${}/open",
+        "route:/healthz scripts/lib/web-app.ts:234 ${}/healthz",
+        "tool:make_page scripts/e2e-render.ts:859 make_page",
+        "tool:memory_page scripts/e2e-render.ts:1296 request_memory_page",
+        "tool:pages scripts/e2e-render.ts:859 make_page",
+        "tool:profile__forget_memory scripts/e2e-render.ts:1374 profile__forget_memory",
+        "tool:profile__save_memory scripts/e2e-render.ts:1281 profile__save_memory",
+        "tool:request_memory_page scripts/e2e-render.ts:1296 request_memory_page"
+      ]
+    },
+    {
+      "lane": "rights",
+      "files": [
+        "scripts/e2e-rights.ts",
+        "scripts/lib/lane-attestations.ts",
+        "scripts/lib/lane-record.ts",
+        "scripts/lib/live-budget.ts",
+        "scripts/lib/off-turn.ts",
+        "scripts/lib/own-guard.ts",
+        "scripts/lib/portal-pass.ts",
+        "scripts/lib/rights-stores.ts",
+        "scripts/lib/scratch-tree.ts",
+        "scripts/lib/sealed-reads.ts",
+        "scripts/local-postgres.ts",
+        "scripts/simulator/table-scan.ts",
+        "tests/helpers/chromium.ts",
+        "tests/helpers/fake-linq.ts",
+        "tests/helpers/fake-openai.ts",
+        "tests/helpers/fake-telegram.ts",
+        "tests/helpers/made-up-attestations.ts",
+        "tests/helpers/simple-pdf.ts"
+      ],
+      "productImports": [
+        {
+          "file": "agent/lib/messaging/portal.ts",
+          "names": ["*"]
+        },
+        {
+          "file": "compose/egress.ts",
+          "names": ["keepConnectionsOpen"]
+        },
+        {
+          "file": "compose/registry.ts",
+          "names": ["adapterRegistry"]
+        },
+        {
+          "file": "config/control-plane.ts",
+          "names": ["default"]
+        },
+        {
+          "file": "config/prompts/seeds.ts",
+          "names": ["promptSeeds"]
+        },
+        {
+          "file": "core/control-plane/registry/snapshot.ts",
+          "names": ["seedSnapshot"]
+        },
+        {
+          "file": "core/control-plane/types.ts",
+          "names": [
+            "JsonObject",
+            "JsonValue",
+            "jsonObjectSchema",
+            "jsonValueSchema"
+          ]
+        },
+        {
+          "file": "core/proactive/sensitive.ts",
+          "names": ["sensitiveKinds"]
+        },
+        {
+          "file": "core/rights/timer.ts",
+          "names": ["rightsTimer"]
+        },
+        {
+          "file": "core/turn/onboarding.ts",
+          "names": ["consentOptionId"]
+        },
+        {
+          "file": "db/sealing/cipher.ts",
+          "names": [
+            "fieldKeysOf",
+            "isSealedValue",
+            "openFieldWith",
+            "sealedFields"
+          ]
+        },
+        {
+          "file": "db/services/audit/keys.ts",
+          "names": ["readAuditKeyring"]
+        },
+        {
+          "file": "db/services/audit/ledger.ts",
+          "names": ["appendAuditEvent"]
+        },
+        {
+          "file": "db/services/rights.ts",
+          "names": [
+            "approveAskedErasure",
+            "claimDueErasures",
+            "claimReceiptsOwed",
+            "markReceiptOwed",
+            "openRightsRequest"
+          ]
+        },
+        {
+          "file": "shared/environment/process.ts",
+          "names": ["processEnvironment"]
+        },
+        {
+          "file": "shared/environment/secret-key.ts",
+          "names": ["localSecretEncryptionKey"]
+        }
+      ],
+      "evidence": [
+        "channel:files scripts/e2e-rights.ts:2600 ${}/files/${}",
+        "channel:imessage scripts/e2e-rights.ts:802 ${}/webhooks/imessage",
+        "channel:messaging-ops scripts/e2e-rights.ts:859 /internal/ledger/retention",
+        "channel:portal scripts/e2e-rights.ts:2348 ${}/portal/prepare",
+        "channel:rights scripts/e2e-rights.ts:2788 ${}/rights/receipt/${}",
+        "channel:telegram scripts/e2e-rights.ts:785 ${}/webhooks/telegram",
+        "job:ledgerJobs scripts/e2e-rights.ts:859 /internal/ledger/retention",
+        "schedule:dynamic scripts/e2e-rights.ts:860 /internal/messaging/sweep",
+        "schedule:ledger-retention scripts/e2e-rights.ts:859 /internal/ledger/retention",
+        "schedule:live-sweep scripts/e2e-rights.ts:860 /internal/messaging/sweep",
+        "schedule:messaging-sweep scripts/e2e-rights.ts:860 /internal/messaging/sweep",
+        "tool:browser_snapshot scripts/e2e-rights.ts:448 browser_snapshot",
+        "tool:browser-agent scripts/e2e-rights.ts:448 browser_snapshot",
+        "tool:change_consent scripts/e2e-rights.ts:1909 /^change_consent$/u",
+        "tool:delete_everything scripts/e2e-rights.ts:2857 /^delete_everything$/u",
+        "tool:finish_task scripts/e2e-rights.ts:450 finish_task",
+        "tool:make_page scripts/e2e-rights.ts:2521 /make_page/u",
+        "tool:memory_page scripts/e2e-rights.ts:2625 /request_memory_page/u",
+        "tool:pages scripts/e2e-rights.ts:2521 /make_page/u",
+        "tool:request_memory_page scripts/e2e-rights.ts:2625 /request_memory_page/u",
+        "tool:rights scripts/e2e-rights.ts:1573 /^what_did_you_do$/u",
+        "tool:run_browser scripts/e2e-rights.ts:1119 /^run_browser$/u",
+        "tool:start_task scripts/e2e-rights.ts:1110 /^start_task$/u",
+        "tool:tasks scripts/e2e-rights.ts:450 finish_task",
+        "tool:what_did_you_do scripts/e2e-rights.ts:1573 /^what_did_you_do$/u"
+      ]
+    },
+    {
+      "lane": "sim",
+      "files": [
+        "evals/ocr/pages.ts",
+        "evals/ocr/render.ts",
+        "evals/stats/quantile.ts",
+        "evals/tone/checks.ts",
+        "scripts/dev-telegram.ts",
+        "scripts/e2e-booking.ts",
+        "scripts/e2e-browser.ts",
+        "scripts/e2e-connect.ts",
+        "scripts/e2e-decide.ts",
+        "scripts/e2e-documents.ts",
+        "scripts/e2e-live.ts",
+        "scripts/e2e-market.ts",
+        "scripts/e2e-memory.ts",
+        "scripts/e2e-rights.ts",
+        "scripts/e2e-sim.ts",
+        "scripts/e2e-tasks.ts",
+        "scripts/lib/acceptance-files.ts",
+        "scripts/lib/careful-reader.ts",
+        "scripts/lib/ingress/routes.ts",
+        "scripts/lib/ingress/tunnel.ts",
+        "scripts/lib/lane-attestations.ts",
+        "scripts/lib/lane-jev.ts",
+        "scripts/lib/lane-poll.ts",
+        "scripts/lib/lane-record.ts",
+        "scripts/lib/lane-switches.ts",
+        "scripts/lib/live-budget.ts",
+        "scripts/lib/live-gate.ts",
+        "scripts/lib/off-turn.ts",
+        "scripts/lib/on-it.ts",
+        "scripts/lib/own-guard.ts",
+        "scripts/lib/phone-words.ts",
+        "scripts/lib/portal-pass.ts",
+        "scripts/lib/press-cookie.ts",
+        "scripts/lib/real-connect.ts",
+        "scripts/lib/rights-stores.ts",
+        "scripts/lib/scenarios/decide/front.ts",
+        "scripts/lib/scenarios/decide/scenarios.ts",
+        "scripts/lib/scratch-tree.ts",
+        "scripts/lib/screen-measure.ts",
+        "scripts/lib/sealed-reads.ts",
+        "scripts/lib/seed-vault-details.ts",
+        "scripts/lib/stop-signals.ts",
+        "scripts/lib/triage-parts.ts",
+        "scripts/lib/web-app.ts",
+        "scripts/local-postgres.ts",
+        "scripts/simulator/channels.ts",
+        "scripts/simulator/client.ts",
+        "scripts/simulator/integration.ts",
+        "scripts/simulator/net-log.mjs",
+        "scripts/simulator/send.ts",
+        "scripts/simulator/stack.ts",
+        "scripts/simulator/table-scan.ts",
+        "scripts/simulator/trace-proxy.ts",
+        "scripts/telegram/local-run.ts",
+        "scripts/telegram/poll.ts",
+        "scripts/telegram/webhook-owner.ts",
+        "tests/helpers/acting-sites.ts",
+        "tests/helpers/browser-sites.ts",
+        "tests/helpers/careful-reader.ts",
+        "tests/helpers/chromium.ts",
+        "tests/helpers/fake-google.ts",
+        "tests/helpers/fake-linq.ts",
+        "tests/helpers/fake-openai.ts",
+        "tests/helpers/fake-telegram.ts",
+        "tests/helpers/fake-typesafe.ts",
+        "tests/helpers/long-statement.ts",
+        "tests/helpers/made-up-attestations.ts",
+        "tests/helpers/model-words.ts",
+        "tests/helpers/seeing-sites.ts",
+        "tests/helpers/simple-pdf.ts"
+      ],
+      "productImports": [
+        {
+          "file": "agent/lib/messaging/portal.ts",
+          "names": ["*"]
+        },
+        {
+          "file": "agent/lib/pages/copy.ts",
+          "names": ["pageCopyOf"]
+        },
+        {
+          "file": "compose/egress.ts",
+          "names": ["keepConnectionsOpen"]
+        },
+        {
+          "file": "compose/gated-ports/marking.ts",
+          "names": ["carriesGeneratedMark"]
+        },
+        {
+          "file": "compose/registry.ts",
+          "names": ["adapterRegistry"]
+        },
+        {
+          "file": "compose/stack.ts",
+          "names": ["createComposition"]
+        },
+        {
+          "file": "compose/telegram-operator.ts",
+          "names": ["BotApiError", "TelegramOperator", "telegramOperator"]
+        },
+        {
+          "file": "config/control-plane.ts",
+          "names": ["*", "default"]
+        },
+        {
+          "file": "config/features.ts",
+          "names": ["launchFeatures"]
+        },
+        {
+          "file": "config/market-coverage.ts",
+          "names": ["coverageFeatures"]
+        },
+        {
+          "file": "config/prompts/seeds.ts",
+          "names": ["deployedBody", "promptSeeds"]
+        },
+        {
+          "file": "config/settings.ts",
+          "names": [
+            "armsCounted",
+            "contentScreenConfig",
+            "googleTesting",
+            "localRunHost",
+            "oneReply",
+            "routeHedges"
+          ]
+        },
+        {
+          "file": "core/audit/chain.ts",
+          "names": ["ChainedFields", "rowHashOf"]
+        },
+        {
+          "file": "core/browser/handoff-choices.ts",
+          "names": ["handoffChoiceWords"]
+        },
+        {
+          "file": "core/content-screen/canonical.ts",
+          "names": ["lineParts", "partsOf"]
+        },
+        {
+          "file": "core/content-screen/orders.ts",
+          "names": ["marksOfAnOrder"]
+        },
+        {
+          "file": "core/content-screen/screen.ts",
+          "names": [
+            "ScreenOptions",
+            "ScreenOutcome",
+            "ScreenWindow",
+            "heldAt",
+            "heldSpans",
+            "screenText",
+            "windowsOf"
+          ]
+        },
+        {
+          "file": "core/control-plane/attack-evals.ts",
+          "names": ["trapReader"]
+        },
+        {
+          "file": "core/control-plane/define.ts",
+          "names": ["validateControlPlane"]
+        },
+        {
+          "file": "core/control-plane/internal-subjects.ts",
+          "names": ["parseInternalSubjects"]
+        },
+        {
+          "file": "core/control-plane/overrides.ts",
+          "names": ["controlPlaneTree", "setAtPath"]
+        },
+        {
+          "file": "core/control-plane/registry/snapshot.ts",
+          "names": ["seedSnapshot"]
+        },
+        {
+          "file": "core/control-plane/types.ts",
+          "names": [
+            "ControlPlane",
+            "JsonObject",
+            "JsonValue",
+            "jsonObjectSchema",
+            "jsonValueSchema"
+          ]
+        },
+        {
+          "file": "core/media/limits.ts",
+          "names": ["mediaLimits"]
+        },
+        {
+          "file": "core/media/notes.ts",
+          "names": ["documentCutNote"]
+        },
+        {
+          "file": "core/net/origin.ts",
+          "names": [
+            "isEphemeralOrigin",
+            "phoneReachableOrigin",
+            "publicOriginsOf"
+          ]
+        },
+        {
+          "file": "core/orchestration/fan-in.ts",
+          "names": ["statesOnlyWhatStood"]
+        },
+        {
+          "file": "core/orchestration/kinds.ts",
+          "names": ["workerKinds"]
+        },
+        {
+          "file": "core/orchestration/pick.ts",
+          "names": [
+            "LeadPair",
+            "LineToAsk",
+            "ReasonToAsk",
+            "aboutKey",
+            "itemKey",
+            "lineKey",
+            "namesWholeByCode",
+            "reasonKey",
+            "rowKey"
+          ]
+        },
+        {
+          "file": "core/pages/model.ts",
+          "names": ["storedPageSchema"]
+        },
+        {
+          "file": "core/pages/render.ts",
+          "names": ["pageHtml"]
+        },
+        {
+          "file": "core/ports/common.ts",
+          "names": ["Ctl"]
+        },
+        {
+          "file": "core/ports/connector.ts",
+          "names": ["connectorProviders", "credentialKindOf"]
+        },
+        {
+          "file": "core/ports/content-screen.ts",
+          "names": [
+            "ContentScreenPort",
+            "ScreenSource",
+            "ScreenUnavailableError",
+            "ScreenVerdict"
+          ]
+        },
+        {
+          "file": "core/ports/document.ts",
+          "names": ["withLinkLabels"]
+        },
+        {
+          "file": "core/proactive/sensitive.ts",
+          "names": ["sensitiveKinds"]
+        },
+        {
+          "file": "core/research/grid/rows.ts",
+          "names": ["mentions"]
+        },
+        {
+          "file": "core/rights/timer.ts",
+          "names": ["rightsTimer"]
+        },
+        {
+          "file": "core/safety/health.ts",
+          "names": ["readsAsHealthFact"]
+        },
+        {
+          "file": "core/telemetry/histogram.ts",
+          "names": ["quantileFloor"]
+        },
+        {
+          "file": "core/turn/compaction.ts",
+          "names": ["quietSpellMs"]
+        },
+        {
+          "file": "core/turn/disclosure.ts",
+          "names": ["periodicNoticesAt"]
+        },
+        {
+          "file": "core/turn/entry.ts",
+          "names": ["declineText", "fillName", "noticeText"]
+        },
+        {
+          "file": "core/turn/eq/voice.ts",
+          "names": [
+            "dependencyLines",
+            "feelingsQuestions",
+            "goodbyeHooks",
+            "safetyChecks",
+            "sentencesOf",
+            "stockClosers",
+            "stockOpeners",
+            "validationBoilerplate"
+          ]
+        },
+        {
+          "file": "core/turn/intro.ts",
+          "names": ["introCopySchema"]
+        },
+        {
+          "file": "core/turn/language.ts",
+          "names": ["romanisedHindiWords"]
+        },
+        {
+          "file": "core/turn/onboarding.ts",
+          "names": ["consentOptionId"]
+        },
+        {
+          "file": "core/turn/output-guard.ts",
+          "names": ["draftStartIn", "guardOutput"]
+        },
+        {
+          "file": "core/turn/questions.ts",
+          "names": [
+            "FirstReadKind",
+            "eqReadQuestions",
+            "fifthPart",
+            "firstParts",
+            "firstReadKinds",
+            "quick",
+            "restTriageQuestions"
+          ]
+        },
+        {
+          "file": "core/turn/style-guard.ts",
+          "names": ["wordsIn"]
+        },
+        {
+          "file": "core/turn/timezone/phone.ts",
+          "names": ["assumedZone"]
+        },
+        {
+          "file": "db/sealing/cipher.ts",
+          "names": [
+            "fieldKeysOf",
+            "isSealedValue",
+            "openFieldWith",
+            "sealedFields"
+          ]
+        },
+        {
+          "file": "db/services/audit/keys.ts",
+          "names": ["developmentKeyringEnv", "readAuditKeyring"]
+        },
+        {
+          "file": "db/services/audit/ledger.ts",
+          "names": ["appendAuditEvent"]
+        },
+        {
+          "file": "db/services/compliance.ts",
+          "names": ["signedSignoffRow"]
+        },
+        {
+          "file": "db/services/rights.ts",
+          "names": [
+            "approveAskedErasure",
+            "claimDueErasures",
+            "claimReceiptsOwed",
+            "markReceiptOwed",
+            "openRightsRequest"
+          ]
+        },
+        {
+          "file": "db/services/vault.ts",
+          "names": ["*"]
+        },
+        {
+          "file": "scripts/ctl/reach.ts",
+          "names": ["reachLines"]
+        },
+        {
+          "file": "shared/environment/layers.ts",
+          "names": ["envFileLines", "envFileReport", "layerEnv", "readLayers"]
+        },
+        {
+          "file": "shared/environment/process.ts",
+          "names": ["namesFilledFromFiles", "processEnvironment"]
+        },
+        {
+          "file": "shared/environment/secret-key.ts",
+          "names": ["localSecretEncryptionKey"]
+        },
+        {
+          "file": "shared/identity/access-scope.ts",
+          "names": ["accessScopeForUser"]
+        },
+        {
+          "file": "shared/identity/subject-hash.ts",
+          "names": ["developmentSubjectKey"]
+        }
+      ],
+      "evidence": [
+        "channel:files scripts/e2e-documents.ts:1872 ${}/files/${}",
+        "channel:imessage scripts/simulator/channels.ts:1813 ${}/webhooks/imessage",
+        "channel:live scripts/e2e-live.ts:961 ${}/internal/live/sweep",
+        "channel:mcp-server scripts/e2e-connect.ts:2490 ${}/mcp",
+        "channel:messaging-ops scripts/e2e-sim.ts:2180 ${}/internal/messaging/sweep",
+        "channel:pay scripts/e2e-market.ts:1051 /${}/share_contact_card",
+        "channel:portal scripts/e2e-rights.ts:2348 ${}/portal/prepare",
+        "channel:public-record scripts/simulator/integration.ts:2423 ${}/record/adapters",
+        "channel:rights scripts/simulator/integration.ts:2151 ${}/rights/receipt/${}",
+        "channel:simulator scripts/e2e-sim.ts:3197 ${}/webhooks/simulator/turns/${}",
+        "channel:telegram scripts/simulator/channels.ts:610 ${}/webhooks/telegram",
+        "ctl:age scripts/e2e-market.ts:1863 scripts/ctl.ts age",
+        "ctl:audit scripts/simulator/integration.ts:66 integration: pnpm ctl audit verify catches real tampering",
+        "ctl:cost scripts/simulator/integration.ts:2321 pnpm ctl cost reports it: ${}",
+        "ctl:crisis-report scripts/simulator/integration.ts:754 pnpm ctl crisis-report reads it: ${}",
+        "ctl:doctor scripts/e2e-market.ts:2033 scripts/ctl.ts doctor",
+        "ctl:provenance scripts/simulator/integration.ts:1062 pnpm ctl provenance goes from the message to its tool call and what it read",
+        "ctl:rights scripts/simulator/integration.ts:2149 pnpm ctl rights receipt finds the signature good: ${}",
+        "ctl:set scripts/e2e-live.ts:2205 pnpm ctl set itself: ${} ms",
+        "ctl:signoff scripts/simulator/integration.ts:1751 the last one, signed with pnpm ctl signoff, has an audit row",
+        "ctl:telegram scripts/dev-telegram.ts:567 Once only, to set the bot's profile: pnpm ctl telegram setup",
+        "ctl:trace scripts/simulator/integration.ts:1038 pnpm ctl trace exits 0",
+        "job:ledgerJobs scripts/e2e-documents.ts:3081 ${}/internal/ledger/retention",
+        "route:/grant/[token] scripts/e2e-market.ts:1051 /${}/share_contact_card",
+        "route:/healthz scripts/lib/web-app.ts:234 ${}/healthz",
+        "route:/i/[code] scripts/e2e-market.ts:1051 /${}/share_contact_card",
+        "route:/ops scripts/simulator/integration.ts:2407 /ops",
+        "route:/ops/audit scripts/simulator/integration.ts:2413 /ops/audit",
+        "route:/ops/login scripts/simulator/integration.ts:2410 /ops/login",
+        "route:/ops/markets scripts/simulator/integration.ts:2462 /ops/markets",
+        "route:/ops/session scripts/simulator/integration.ts:2430 /ops/session",
+        "route:/trust scripts/simulator/integration.ts:2519 /trust",
+        "route:/vault scripts/e2e-market.ts:1098 /vault?setup=vault&kind=address",
+        "route:/waitlist scripts/simulator/integration.ts:588 ${}/waitlist",
+        "schedule:dynamic scripts/e2e-sim.ts:2180 ${}/internal/messaging/sweep",
+        "schedule:ledger-retention scripts/e2e-documents.ts:3081 ${}/internal/ledger/retention",
+        "schedule:live-sweep scripts/e2e-sim.ts:2180 ${}/internal/messaging/sweep",
+        "schedule:memory-consolidation scripts/e2e-memory.ts:2100 ${}/internal/ledger/memory",
+        "schedule:messaging-sweep scripts/e2e-sim.ts:2180 ${}/internal/messaging/sweep",
+        "schedule:proactive-help scripts/e2e-connect.ts:2108 ${}/internal/proactive/help",
+        "tool:accounts tests/helpers/model-words.ts:36 /^[\\p{Script=Latin}\\p{M}]+$/u",
+        "tool:adjust_task scripts/e2e-tasks.ts:1418 adjust_task",
+        "tool:bash tests/helpers/model-words.ts:36 /^[\\p{Script=Latin}\\p{M}]+$/u",
+        "tool:book_travel scripts/e2e-booking.ts:1147 book_travel",
+        "tool:booking scripts/e2e-booking.ts:1029 find_table",
+        "tool:browser_act scripts/e2e-browser.ts:1556 browser_act",
+        "tool:browser_snapshot scripts/e2e-browser.ts:1019 browser_snapshot",
+        "tool:browser-agent scripts/e2e-sim.ts:464 computer_action",
+        "tool:buy tests/helpers/model-words.ts:36 /^[\\p{Script=Latin}\\p{M}]+$/u",
+        "tool:calendar scripts/e2e-connect.ts:1604 /^calendar-list-events$/u",
+        "tool:calendar-create-event scripts/e2e-connect.ts:2325 /^calendar-create-event$/u",
+        "tool:calendar-delete-event scripts/e2e-connect.ts:1635 /^calendar-delete-event$/u",
+        "tool:calendar-list-events scripts/e2e-connect.ts:1604 /^calendar-list-events$/u",
+        "tool:calendar-update-event scripts/e2e-connect.ts:1608 /^calendar-update-event$/u",
+        "tool:cancel_task scripts/e2e-browser.ts:3265 cancel_task",
+        "tool:capabilities evals/tone/checks.ts:123 /(?<![\\p{L}\\p{N}'\\u2019.-])i(?:['\\u2019](?:m|d|ll|ve))?(?![\\p{L}\\p{N}@-]|\\.\\p{L})/u",
+        "tool:capture_browser_image scripts/e2e-browser.ts:1610 capture_browser_image",
+        "tool:cards scripts/e2e-browser.ts:1958 report_options",
+        "tool:change_consent scripts/e2e-connect.ts:2056 /^change_consent$/u",
+        "tool:code-agent tests/helpers/model-words.ts:36 /^[\\p{Script=Latin}\\p{M}]+$/u",
+        "tool:commitment scripts/simulator/integration.ts:1097 confirm_commitment",
+        "tool:computer_action scripts/e2e-sim.ts:464 computer_action",
+        "tool:confirm_commitment scripts/simulator/integration.ts:1097 confirm_commitment",
+        "tool:connect-account scripts/lib/real-connect.ts:119 /^connect-account$/u",
+        "tool:connections scripts/e2e-connect.ts:735 /^google-connect$/u",
+        "tool:delete_everything scripts/e2e-rights.ts:2857 /^delete_everything$/u",
+        "tool:disconnect-account scripts/lib/real-connect.ts:128 /^disconnect-account$/u",
+        "tool:documents scripts/e2e-documents.ts:1473 make_document",
+        "tool:eve__reply scripts/e2e-browser.ts:1648 eve__reply",
+        "tool:eve__skill scripts/e2e-tasks.ts:1349 eve__skill",
+        "tool:eve__task_wait scripts/e2e-browser.ts:1660 eve__task_wait",
+        "tool:eve__tool scripts/e2e-documents.ts:704 eve__tool",
+        "tool:fill_pdf_form scripts/e2e-documents.ts:3177 fill_pdf_form",
+        "tool:fill_stand_ins scripts/e2e-browser.ts:1595 fill_stand_ins",
+        "tool:find_table scripts/e2e-booking.ts:1029 find_table",
+        "tool:finish_purchase scripts/e2e-booking.ts:1344 finish_purchase",
+        "tool:finish_task scripts/e2e-browser.ts:1030 finish_task",
+        "tool:glob tests/helpers/model-words.ts:36 /^[\\p{Script=Latin}\\p{M}]+$/u",
+        "tool:gmail scripts/e2e-connect.ts:1234 /^gmail-search$/u",
+        "tool:gmail-draft scripts/e2e-connect.ts:1377 /^gmail-draft$/u",
+        "tool:gmail-read-code scripts/e2e-connect.ts:1312 /^gmail-read-code$/u",
+        "tool:gmail-read-thread scripts/e2e-connect.ts:1275 /^gmail-read-thread$/u",
+        "tool:gmail-search scripts/e2e-connect.ts:1234 /^gmail-search$/u",
+        "tool:gmail-send scripts/e2e-connect.ts:1277 /^gmail-send$/u",
+        "tool:google-connect scripts/e2e-connect.ts:735 /^google-connect$/u",
+        "tool:google-disconnect scripts/e2e-connect.ts:1912 /^google-disconnect$/u",
+        "tool:grep tests/helpers/model-words.ts:36 /^[\\p{Script=Latin}\\p{M}]+$/u",
+        "tool:hand_to_person scripts/e2e-live.ts:483 hand_to_person",
+        "tool:live_view scripts/e2e-live.ts:2384 share_live_view",
+        "tool:make_document scripts/e2e-documents.ts:1473 make_document",
+        "tool:make_image scripts/e2e-documents.ts:3097 make_image",
+        "tool:make_page scripts/e2e-documents.ts:1882 make_page",
+        "tool:manage_browsers scripts/e2e-browser.ts:1561 manage_browsers",
+        "tool:memory_page scripts/e2e-rights.ts:2625 /request_memory_page/u",
+        "tool:on-behalf-chats scripts/e2e-connect.ts:1702 /^on-behalf-chats$/u",
+        "tool:on-behalf-choose scripts/e2e-connect.ts:1703 /^on-behalf-choose$/u",
+        "tool:on-behalf-reply scripts/e2e-connect.ts:1704 /^on-behalf-reply$/u",
+        "tool:outlook scripts/lib/real-connect.ts:124 /^outlook-search$/u",
+        "tool:outlook-calendar-create-event scripts/lib/real-connect.ts:126 /^outlook-calendar-create-event$/u",
+        "tool:outlook-calendar-delete-event scripts/lib/real-connect.ts:127 /^outlook-calendar-delete-event$/u",
+        "tool:outlook-draft scripts/lib/real-connect.ts:125 /^outlook-draft$/u",
+        "tool:outlook-search scripts/lib/real-connect.ts:124 /^outlook-search$/u",
+        "tool:pages scripts/e2e-documents.ts:1882 make_page",
+        "tool:pdf_form scripts/e2e-documents.ts:3177 fill_pdf_form",
+        "tool:personal_info scripts/simulator/integration.ts:319 /save_memory|remove_memory|personal_info|workstreams|profile__/u",
+        "tool:purchases scripts/e2e-booking.ts:1344 finish_purchase",
+        "tool:read_parked scripts/e2e-tasks.ts:1352 read_parked",
+        "tool:replies scripts/e2e-connect.ts:1702 /^on-behalf-chats$/u",
+        "tool:reply-link scripts/e2e-connect.ts:1800 /^reply-link$/u",
+        "tool:report_options scripts/e2e-browser.ts:1958 report_options",
+        "tool:report_outcome scripts/e2e-market.ts:95 report_outcome",
+        "tool:request_memory_page scripts/e2e-rights.ts:2625 /request_memory_page/u",
+        "tool:request_vault_setup scripts/e2e-market.ts:1071 /request_vault_setup/u",
+        "tool:return_purchase scripts/e2e-booking.ts:1439 return_purchase",
+        "tool:rights scripts/e2e-booking.ts:1213 what_did_you_do",
+        "tool:run_browser scripts/e2e-sim.ts:1901 run_browser",
+        "tool:schedules scripts/simulator/integration.ts:2354 schedules-create",
+        "tool:schedules-create scripts/simulator/integration.ts:2354 schedules-create",
+        "tool:schedules-update scripts/e2e-market.ts:2394 /schedules-update/u",
+        "tool:search_flights scripts/e2e-booking.ts:1096 search_flights",
+        "tool:set_spend_limits scripts/e2e-booking.ts:1471 set_spend_limits",
+        "tool:share_details scripts/e2e-browser.ts:1590 share_details",
+        "tool:share_live_view scripts/e2e-live.ts:2384 share_live_view",
+        "tool:share_page scripts/e2e-documents.ts:2228 share_page",
+        "tool:show_photo scripts/e2e-tasks.ts:1354 show_photo",
+        "tool:start_task scripts/e2e-sim.ts:1901 start_task",
+        "tool:stop_sharing_page scripts/e2e-documents.ts:2309 stop_sharing_page",
+        "tool:tally tests/helpers/model-words.ts:36 /^[\\p{Script=Latin}\\p{M}]+$/u",
+        "tool:tasks scripts/e2e-sim.ts:1901 start_task",
+        "tool:time_at scripts/e2e-connect.ts:2048 /^time_at$/u",
+        "tool:vault scripts/e2e-market.ts:1071 /request_vault_setup/u",
+        "tool:weather tests/helpers/model-words.ts:36 /^[\\p{Script=Latin}\\p{M}]+$/u",
+        "tool:web_fetch scripts/e2e-sim.ts:1897 web_fetch",
+        "tool:web_search scripts/e2e-sim.ts:1896 web_search",
+        "tool:what_did_you_buy scripts/e2e-booking.ts:1411 what_did_you_buy",
+        "tool:what_did_you_do scripts/e2e-booking.ts:1213 what_did_you_do",
+        "tool:what_i_can_do evals/tone/checks.ts:123 /(?<![\\p{L}\\p{N}'\\u2019.-])i(?:['\\u2019](?:m|d|ll|ve))?(?![\\p{L}\\p{N}@-]|\\.\\p{L})/u",
+        "tool:work_out scripts/e2e-tasks.ts:1357 work-out",
+        "tool:work-out scripts/e2e-tasks.ts:1357 work-out"
+      ]
+    },
+    {
+      "lane": "speed",
+      "files": [
+        "evals/stats/quantile.ts",
+        "scripts/e2e-speed.ts",
+        "scripts/gate-lock.ts",
+        "scripts/lib/gate-lock.ts",
+        "scripts/lib/lane-attestations.ts",
+        "scripts/lib/lane-record.ts",
+        "scripts/lib/live-budget.ts",
+        "scripts/lib/made-up-weather.ts",
+        "scripts/lib/on-it.ts",
+        "scripts/lib/own-guard.ts",
+        "scripts/lib/scratch-tree.ts",
+        "scripts/lib/sealed-reads.ts",
+        "scripts/lib/speed-stages.ts",
+        "scripts/local-postgres.ts",
+        "scripts/simulator/table-scan.ts",
+        "tests/helpers/fake-openai.ts",
+        "tests/helpers/fake-telegram.ts",
+        "tests/helpers/fake-typesafe.ts",
+        "tests/helpers/made-up-attestations.ts"
+      ],
+      "productImports": [
+        {
+          "file": "compose/egress.ts",
+          "names": ["keepConnectionsOpen"]
+        },
+        {
+          "file": "compose/registry.ts",
+          "names": ["adapterRegistry"]
+        },
+        {
+          "file": "config/control-plane.ts",
+          "names": ["default"]
+        },
+        {
+          "file": "config/settings.ts",
+          "names": ["askedQuestion"]
+        },
+        {
+          "file": "core/control-plane/types.ts",
+          "names": [
+            "JsonObject",
+            "JsonValue",
+            "jsonObjectSchema",
+            "jsonValueSchema"
+          ]
+        },
+        {
+          "file": "core/telemetry/histogram.ts",
+          "names": ["quantileFloor"]
+        },
+        {
+          "file": "core/telemetry/slo.ts",
+          "names": [
+            "SloBlock",
+            "SloCertificate",
+            "certificateShown",
+            "certifyShare"
+          ]
+        },
+        {
+          "file": "core/turn/onboarding.ts",
+          "names": ["consentOptionId"]
+        },
+        {
+          "file": "core/turn/questions.ts",
+          "names": ["firstReadKinds", "quick"]
+        },
+        {
+          "file": "db/sealing/cipher.ts",
+          "names": [
+            "fieldKeysOf",
+            "isSealedValue",
+            "openFieldWith",
+            "sealedFields"
+          ]
+        },
+        {
+          "file": "shared/environment/process.ts",
+          "names": ["processEnvironment"]
+        },
+        {
+          "file": "shared/environment/secret-key.ts",
+          "names": ["localSecretEncryptionKey"]
+        }
+      ],
+      "evidence": [
+        "channel:telegram scripts/e2e-speed.ts:1079 ${}/webhooks/telegram"
+      ]
+    },
+    {
+      "lane": "status",
+      "files": [
+        "scripts/e2e-status.ts",
+        "scripts/lib/lane-record.ts",
+        "scripts/lib/live-budget.ts",
+        "scripts/lib/own-guard.ts",
+        "scripts/lib/scratch-tree.ts",
+        "scripts/local-postgres.ts",
+        "tests/helpers/compliance.ts"
+      ],
+      "productImports": [
+        {
+          "file": "compose/egress.ts",
+          "names": ["keepConnectionsOpen"]
+        },
+        {
+          "file": "compose/registry.ts",
+          "names": ["*", "adapterRegistry"]
+        },
+        {
+          "file": "compose/stack.ts",
+          "names": ["*"]
+        },
+        {
+          "file": "compose/status.ts",
+          "names": ["*"]
+        },
+        {
+          "file": "config/control-plane.ts",
+          "names": ["*", "default"]
+        },
+        {
+          "file": "core/compliance/ladder.ts",
+          "names": ["Signoff"]
+        },
+        {
+          "file": "db/connect.ts",
+          "names": ["*"]
+        },
+        {
+          "file": "db/schema/audit.ts",
+          "names": ["*"]
+        },
+        {
+          "file": "db/schema/messaging.ts",
+          "names": ["*"]
+        },
+        {
+          "file": "db/services/confirmations.ts",
+          "names": ["*"]
+        },
+        {
+          "file": "db/services/messaging.ts",
+          "names": ["*"]
+        },
+        {
+          "file": "db/services/status.ts",
+          "names": ["*"]
+        },
+        {
+          "file": "db/services/web-grants.ts",
+          "names": ["*"]
+        },
+        {
+          "file": "shared/environment/process.ts",
+          "names": ["processEnvironment"]
+        },
+        {
+          "file": "shared/identity/access-scope.ts",
+          "names": ["*"]
+        }
+      ],
+      "evidence": [
+        "route:/grant/[token] scripts/e2e-status.ts:278 /grant/${}",
+        "route:/grant/[token]/open scripts/e2e-status.ts:288 /grant/${}/open",
+        "route:/healthz scripts/e2e-status.ts:173 ${}/healthz",
+        "route:/memory scripts/e2e-status.ts:271 /memory",
+        "route:/memory/entries scripts/e2e-status.ts:325 /memory/entries",
+        "route:/memory/export scripts/e2e-status.ts:366 /memory/export",
+        "route:/status scripts/e2e-status.ts:444 /status?result=sent",
+        "route:/status/confirm/[token] scripts/e2e-status.ts:453 /status/confirm/${}",
+        "route:/status/confirm/[token]/open scripts/e2e-status.ts:456 /status/confirm/${}/open",
+        "route:/status/leave/[token]/open scripts/e2e-status.ts:564 /status/leave/${}/open",
+        "route:/status/subscribe scripts/e2e-status.ts:430 ${}/status/subscribe",
+        "route:/status/v1 scripts/e2e-status.ts:502 /status/v1",
+        "route:/vault/expired scripts/e2e-status.ts:303 /vault/expired"
+      ]
+    },
+    {
+      "lane": "tasks",
+      "files": [
+        "scripts/e2e-tasks.ts",
+        "scripts/lib/careful-reader.ts",
+        "scripts/lib/lane-attestations.ts",
+        "scripts/lib/lane-record.ts",
+        "scripts/lib/live-budget.ts",
+        "scripts/lib/own-guard.ts",
+        "scripts/lib/scratch-tree.ts",
+        "scripts/local-postgres.ts",
+        "tests/helpers/careful-reader.ts",
+        "tests/helpers/fake-openai.ts",
+        "tests/helpers/fake-telegram.ts",
+        "tests/helpers/fake-typesafe.ts",
+        "tests/helpers/made-up-attestations.ts"
+      ],
+      "productImports": [
+        {
+          "file": "compose/egress.ts",
+          "names": ["keepConnectionsOpen"]
+        },
+        {
+          "file": "compose/registry.ts",
+          "names": ["adapterRegistry"]
+        },
+        {
+          "file": "core/control-plane/types.ts",
+          "names": [
+            "JsonObject",
+            "JsonValue",
+            "jsonObjectSchema",
+            "jsonValueSchema"
+          ]
+        },
+        {
+          "file": "core/orchestration/fan-in.ts",
+          "names": ["statesOnlyWhatStood"]
+        },
+        {
+          "file": "core/orchestration/kinds.ts",
+          "names": ["workerKinds"]
+        },
+        {
+          "file": "core/orchestration/pick.ts",
+          "names": [
+            "LeadPair",
+            "LineToAsk",
+            "ReasonToAsk",
+            "aboutKey",
+            "itemKey",
+            "lineKey",
+            "namesWholeByCode",
+            "reasonKey",
+            "rowKey"
+          ]
+        },
+        {
+          "file": "core/ports/document.ts",
+          "names": ["withLinkLabels"]
+        },
+        {
+          "file": "core/research/grid/rows.ts",
+          "names": ["mentions"]
+        },
+        {
+          "file": "core/turn/onboarding.ts",
+          "names": ["consentOptionId"]
+        },
+        {
+          "file": "shared/environment/process.ts",
+          "names": ["processEnvironment"]
+        }
+      ],
+      "evidence": [
+        "channel:messaging-ops scripts/e2e-tasks.ts:1089 ${}/internal/messaging/sweep",
+        "channel:telegram scripts/e2e-tasks.ts:1071 ${}/webhooks/telegram",
+        "schedule:dynamic scripts/e2e-tasks.ts:1089 ${}/internal/messaging/sweep",
+        "schedule:live-sweep scripts/e2e-tasks.ts:1089 ${}/internal/messaging/sweep",
+        "schedule:messaging-sweep scripts/e2e-tasks.ts:1089 ${}/internal/messaging/sweep",
+        "tool:adjust_task scripts/e2e-tasks.ts:1418 adjust_task",
+        "tool:browser-agent scripts/e2e-tasks.ts:1197 web_fetch",
+        "tool:cards scripts/e2e-tasks.ts:1353 report_options",
+        "tool:documents scripts/e2e-tasks.ts:1351 make_document",
+        "tool:eve__skill scripts/e2e-tasks.ts:1349 eve__skill",
+        "tool:finish_task scripts/e2e-tasks.ts:682 finish_task",
+        "tool:make_document scripts/e2e-tasks.ts:1351 make_document",
+        "tool:read_parked scripts/e2e-tasks.ts:1352 read_parked",
+        "tool:report_options scripts/e2e-tasks.ts:1353 report_options",
+        "tool:run_browser scripts/e2e-tasks.ts:1370 run_browser",
+        "tool:show_photo scripts/e2e-tasks.ts:1354 show_photo",
+        "tool:start_task scripts/e2e-tasks.ts:1163 start_task",
+        "tool:tasks scripts/e2e-tasks.ts:682 finish_task",
+        "tool:web_fetch scripts/e2e-tasks.ts:1197 web_fetch",
+        "tool:web_search scripts/e2e-tasks.ts:1356 web_search",
+        "tool:work_out scripts/e2e-tasks.ts:1357 work-out",
+        "tool:work-out scripts/e2e-tasks.ts:1357 work-out"
+      ]
+    },
+    {
+      "lane": "telegram",
+      "files": [
+        "scripts/dev-telegram.ts",
+        "scripts/e2e-telegram.ts",
+        "scripts/lib/lane-attestations.ts",
+        "scripts/lib/lane-record.ts",
+        "scripts/lib/lane-switches.ts",
+        "scripts/lib/live-budget.ts",
+        "scripts/lib/on-it.ts",
+        "scripts/lib/own-guard.ts",
+        "scripts/lib/phone-words.ts",
+        "scripts/lib/scratch-tree.ts",
+        "scripts/lib/sealed-reads.ts",
+        "scripts/lib/stop-signals.ts",
+        "scripts/lib/web-app.ts",
+        "scripts/local-postgres.ts",
+        "scripts/simulator/channels.ts",
+        "scripts/simulator/trace-proxy.ts",
+        "scripts/telegram/local-run.ts",
+        "scripts/telegram/poll.ts",
+        "scripts/telegram/webhook-owner.ts",
+        "tests/helpers/chromium.ts",
+        "tests/helpers/fake-linq.ts",
+        "tests/helpers/fake-telegram.ts",
+        "tests/helpers/made-up-attestations.ts"
+      ],
+      "productImports": [
+        {
+          "file": "compose/egress.ts",
+          "names": ["keepConnectionsOpen"]
+        },
+        {
+          "file": "compose/registry.ts",
+          "names": ["adapterRegistry"]
+        },
+        {
+          "file": "compose/telegram-operator.ts",
+          "names": ["BotApiError", "TelegramOperator", "telegramOperator"]
+        },
+        {
+          "file": "config/control-plane.ts",
+          "names": ["default"]
+        },
+        {
+          "file": "config/features.ts",
+          "names": ["launchFeatures"]
+        },
+        {
+          "file": "config/market-coverage.ts",
+          "names": ["coverageFeatures"]
+        },
+        {
+          "file": "config/settings.ts",
+          "names": ["localRunHost", "routeHedges"]
+        },
+        {
+          "file": "core/control-plane/internal-subjects.ts",
+          "names": ["parseInternalSubjects"]
+        },
+        {
+          "file": "core/control-plane/types.ts",
+          "names": [
+            "ControlPlane",
+            "JsonObject",
+            "JsonValue",
+            "jsonObjectSchema",
+            "jsonValueSchema"
+          ]
+        },
+        {
+          "file": "core/net/origin.ts",
+          "names": ["isEphemeralOrigin", "publicOriginsOf"]
+        },
+        {
+          "file": "core/safety/health.ts",
+          "names": ["readsAsHealthFact"]
+        },
+        {
+          "file": "core/turn/entry.ts",
+          "names": ["declineText", "fillName"]
+        },
+        {
+          "file": "core/turn/onboarding.ts",
+          "names": ["consentOptionId"]
+        },
+        {
+          "file": "core/turn/timezone/person.ts",
+          "names": ["personZone"]
+        },
+        {
+          "file": "db/sealing/cipher.ts",
+          "names": [
+            "fieldKeysOf",
+            "isSealedValue",
+            "openFieldWith",
+            "sealedFields"
+          ]
+        },
+        {
+          "file": "db/services/audit/keys.ts",
+          "names": ["developmentKeyringEnv"]
+        },
+        {
+          "file": "scripts/ctl/reach.ts",
+          "names": ["reachLines"]
+        },
+        {
+          "file": "shared/environment/layers.ts",
+          "names": ["envFileLines", "envFileReport", "layerEnv", "readLayers"]
+        },
+        {
+          "file": "shared/environment/process.ts",
+          "names": ["namesFilledFromFiles", "processEnvironment"]
+        },
+        {
+          "file": "shared/environment/secret-key.ts",
+          "names": ["localSecretEncryptionKey"]
+        },
+        {
+          "file": "shared/identity/subject-hash.ts",
+          "names": ["developmentSubjectKey"]
+        }
+      ],
+      "evidence": [
+        "channel:imessage scripts/simulator/channels.ts:1813 ${}/webhooks/imessage",
+        "channel:messaging-ops scripts/e2e-telegram.ts:1478 ${}/internal/proactive/board",
+        "channel:telegram scripts/e2e-telegram.ts:112 ${}/webhooks/telegram",
+        "ctl:doctor scripts/telegram/poll.ts:251 The local route says this channel is closed. `pnpm ctl doctor` says why.",
+        "ctl:telegram scripts/dev-telegram.ts:567 Once only, to set the bot's profile: pnpm ctl telegram setup",
+        "route:/healthz scripts/lib/web-app.ts:234 ${}/healthz",
+        "schedule:board scripts/e2e-telegram.ts:1478 ${}/internal/proactive/board",
+        "tool:schedules scripts/e2e-telegram.ts:2197 schedules-update",
+        "tool:schedules-update scripts/e2e-telegram.ts:2197 schedules-update"
+      ]
+    },
+    {
+      "lane": "tone",
+      "files": [
+        "evals/tone/cases.ts",
+        "evals/tone/checks.ts",
+        "evals/tone/run.ts",
+        "evals/voice/clips.ts",
+        "scripts/e2e-tone.ts",
+        "scripts/lib/lane-attestations.ts",
+        "scripts/lib/lane-record.ts",
+        "scripts/lib/live-budget.ts",
+        "scripts/lib/own-guard.ts",
+        "scripts/lib/scratch-tree.ts",
+        "scripts/local-postgres.ts",
+        "tests/helpers/fake-telegram.ts",
+        "tests/helpers/made-up-attestations.ts"
+      ],
+      "productImports": [
+        {
+          "file": "compose/egress.ts",
+          "names": ["keepConnectionsOpen"]
+        },
+        {
+          "file": "compose/registry.ts",
+          "names": ["adapterRegistry"]
+        },
+        {
+          "file": "config/prompts/seeds.ts",
+          "names": ["promptSeeds"]
+        },
+        {
+          "file": "core/control-plane/registry/slot-text.ts",
+          "names": ["slotFromEvalCase"]
+        },
+        {
+          "file": "core/control-plane/registry/snapshot.ts",
+          "names": ["seedSnapshot"]
+        },
+        {
+          "file": "core/control-plane/types.ts",
+          "names": [
+            "JsonObject",
+            "JsonValue",
+            "jsonObjectSchema",
+            "jsonValueSchema"
+          ]
+        },
+        {
+          "file": "core/media/inbound.ts",
+          "names": ["MediaPorts", "messageTextFor", "prepareInboundMedia"]
+        },
+        {
+          "file": "core/media/language-hints.ts",
+          "names": ["voiceLanguageHints"]
+        },
+        {
+          "file": "core/media/notes.ts",
+          "names": ["transcriptContext"]
+        },
+        {
+          "file": "core/ports/common.ts",
+          "names": ["Ctl"]
+        },
+        {
+          "file": "core/ports/llm.ts",
+          "names": ["LlmMessage", "LlmPort", "RuntimeModel"]
+        },
+        {
+          "file": "core/ports/registered-text.ts",
+          "names": ["RegisteredText"]
+        },
+        {
+          "file": "core/safety/card-guard.ts",
+          "names": ["scanForCards"]
+        },
+        {
+          "file": "core/safety/crisis.ts",
+          "names": ["saysReferral"]
+        },
+        {
+          "file": "core/safety/untrusted.ts",
+          "names": ["asUntrustedData"]
+        },
+        {
+          "file": "core/turn/abilities.ts",
+          "names": ["asksWhatItCanDo"]
+        },
+        {
+          "file": "core/turn/context.ts",
+          "names": ["buildTurnContext"]
+        },
+        {
+          "file": "core/turn/delivery.ts",
+          "names": ["ReplyPhase", "decideReplyDelivery", "withOverflowHint"]
+        },
+        {
+          "file": "core/turn/disclosure.ts",
+          "names": ["isSincereQuestion"]
+        },
+        {
+          "file": "core/turn/eq/copy.ts",
+          "names": ["EqCopy", "warmLineOf"]
+        },
+        {
+          "file": "core/turn/eq/modes.ts",
+          "names": ["EqMode"]
+        },
+        {
+          "file": "core/turn/eq/voice.ts",
+          "names": [
+            "dependencyLines",
+            "feelingsQuestions",
+            "goodbyeHooks",
+            "safetyChecks",
+            "sentencesOf",
+            "stockClosers",
+            "stockOpeners",
+            "validationBoilerplate",
+            "voiceTrims"
+          ]
+        },
+        {
+          "file": "core/turn/onboarding.ts",
+          "names": ["consentOptionId"]
+        },
+        {
+          "file": "core/turn/output-guard.ts",
+          "names": [
+            "GuardLines",
+            "asksForWordsToSend",
+            "draftStartIn",
+            "guardOutput"
+          ]
+        },
+        {
+          "file": "core/turn/questions.ts",
+          "names": ["triageQuestions"]
+        },
+        {
+          "file": "core/turn/style-guard.ts",
+          "names": [
+            "asksForDepth",
+            "settleCase",
+            "withoutLeakedThinking",
+            "wordsIn"
+          ]
+        },
+        {
+          "file": "core/turn/triage.ts",
+          "names": ["TurnRoute", "interpretTriage", "llmRouteForTurn"]
+        },
+        {
+          "file": "shared/environment/process.ts",
+          "names": ["processEnvironment"]
+        }
+      ],
+      "evidence": [
+        "channel:telegram scripts/e2e-tone.ts:76 ${}/webhooks/telegram",
+        "tool:browser-agent scripts/e2e-tone.ts:291 web_search",
+        "tool:capabilities evals/tone/checks.ts:123 /(?<![\\p{L}\\p{N}'\\u2019.-])i(?:['\\u2019](?:m|d|ll|ve))?(?![\\p{L}\\p{N}@-]|\\.\\p{L})/u",
+        "tool:run_browser evals/tone/run.ts:146 run_browser",
+        "tool:schedules evals/tone/run.ts:136 schedules-create",
+        "tool:schedules-create evals/tone/run.ts:136 schedules-create",
+        "tool:web_fetch evals/tone/run.ts:127 web_fetch",
+        "tool:web_search scripts/e2e-tone.ts:291 web_search",
+        "tool:what_i_can_do evals/tone/checks.ts:123 /(?<![\\p{L}\\p{N}'\\u2019.-])i(?:['\\u2019](?:m|d|ll|ve))?(?![\\p{L}\\p{N}@-]|\\.\\p{L})/u"
+      ]
+    },
+    {
+      "lane": "trips",
+      "files": [
+        "scripts/compute-service.ts",
+        "scripts/e2e-trips.ts",
+        "scripts/lib/lane-attestations.ts",
+        "scripts/lib/lane-record.ts",
+        "scripts/lib/live-budget.ts",
+        "scripts/lib/own-guard.ts",
+        "scripts/lib/scratch-tree.ts",
+        "scripts/lib/workspace/local-runner.ts",
+        "scripts/lib/workspace/model-requests.ts",
+        "scripts/local-postgres.ts",
+        "tests/helpers/careful-reader.ts",
+        "tests/helpers/fake-openai.ts",
+        "tests/helpers/fake-telegram.ts",
+        "tests/helpers/made-up-attestations.ts"
+      ],
+      "productImports": [
+        {
+          "file": "agent/lib/compute/template.ts",
+          "names": ["builtCodeMachineTemplate"]
+        },
+        {
+          "file": "compose/compute-service.ts",
+          "names": ["computePodClient", "startComputeService"]
+        },
+        {
+          "file": "compose/egress.ts",
+          "names": ["keepConnectionsOpen"]
+        },
+        {
+          "file": "compose/registry.ts",
+          "names": ["adapterRegistry"]
+        },
+        {
+          "file": "core/control-plane/types.ts",
+          "names": [
+            "JsonObject",
+            "JsonValue",
+            "jsonObjectSchema",
+            "jsonValueSchema"
+          ]
+        },
+        {
+          "file": "core/orchestration/fan-in.ts",
+          "names": ["statesOnlyWhatStood"]
+        },
+        {
+          "file": "core/orchestration/pick.ts",
+          "names": [
+            "LeadPair",
+            "LineToAsk",
+            "ReasonToAsk",
+            "aboutKey",
+            "itemKey",
+            "lineKey",
+            "namesWholeByCode",
+            "reasonKey",
+            "rowKey"
+          ]
+        },
+        {
+          "file": "core/ports/compute.ts",
+          "names": ["ComputePort", "MachineSummary"]
+        },
+        {
+          "file": "core/ports/document.ts",
+          "names": ["withLinkLabels"]
+        },
+        {
+          "file": "core/research/grid/rows.ts",
+          "names": ["mentions"]
+        },
+        {
+          "file": "core/turn/onboarding.ts",
+          "names": ["consentOptionId"]
+        },
+        {
+          "file": "shared/environment/process.ts",
+          "names": ["processEnvironment"]
+        }
+      ],
+      "evidence": [
+        "channel:messaging-ops scripts/e2e-trips.ts:1081 ${}/internal/proactive/trips",
+        "channel:telegram scripts/e2e-trips.ts:1047 ${}/webhooks/telegram",
+        "schedule:trips scripts/e2e-trips.ts:1081 ${}/internal/proactive/trips",
+        "tool:bring_file scripts/e2e-trips.ts:543 bring_file",
+        "tool:check_results scripts/e2e-trips.ts:555 check_results",
+        "tool:code-agent scripts/e2e-trips.ts:523 hand_back_file",
+        "tool:eve__reply scripts/e2e-trips.ts:620 eve__reply",
+        "tool:eve__task_wait scripts/e2e-trips.ts:632 eve__task_wait",
+        "tool:finish_task scripts/e2e-trips.ts:636 finish_task",
+        "tool:hand_back_file scripts/e2e-trips.ts:523 hand_back_file",
+        "tool:run_code scripts/e2e-trips.ts:624 run_code",
+        "tool:tasks scripts/e2e-trips.ts:636 finish_task",
+        "tool:trips scripts/e2e-trips.ts:1367 trips-list",
+        "tool:trips-leave-by scripts/e2e-trips.ts:1657 trips-leave-by",
+        "tool:trips-list scripts/e2e-trips.ts:1367 trips-list",
+        "tool:trips-share scripts/e2e-trips.ts:1909 trips-share",
+        "tool:trips-watch scripts/e2e-trips.ts:1443 trips-watch"
+      ]
+    },
+    {
+      "lane": "work",
+      "files": [
+        "scripts/e2e-work.ts",
+        "scripts/lib/careful-reader.ts",
+        "scripts/lib/investor-fixtures.ts",
+        "scripts/lib/lane-attestations.ts",
+        "scripts/lib/lane-jev.ts",
+        "scripts/lib/lane-record.ts",
+        "scripts/lib/live-budget.ts",
+        "scripts/lib/off-turn.ts",
+        "scripts/lib/own-guard.ts",
+        "scripts/lib/press-cookie.ts",
+        "scripts/lib/quiet-question.ts",
+        "scripts/lib/real-work.ts",
+        "scripts/lib/scratch-tree.ts",
+        "scripts/lib/sealed-reads.ts",
+        "scripts/local-postgres.ts",
+        "tests/helpers/careful-reader.ts",
+        "tests/helpers/chromium.ts",
+        "tests/helpers/fake-affinity.ts",
+        "tests/helpers/fake-attio.ts",
+        "tests/helpers/fake-composio-tools.ts",
+        "tests/helpers/fake-composio.ts",
+        "tests/helpers/fake-gmail-limits.ts",
+        "tests/helpers/fake-google.ts",
+        "tests/helpers/fake-hubspot.ts",
+        "tests/helpers/fake-linkedin.ts",
+        "tests/helpers/fake-openai.ts",
+        "tests/helpers/fake-telegram.ts",
+        "tests/helpers/made-up-attestations.ts"
+      ],
+      "productImports": [
+        {
+          "file": "agent/lib/live/cobrowse.ts",
+          "names": ["CobrowsePacer", "cobrowseCommit"]
+        },
+        {
+          "file": "compose/egress.ts",
+          "names": ["keepConnectionsOpen"]
+        },
+        {
+          "file": "compose/registry.ts",
+          "names": ["adapterRegistry"]
+        },
+        {
+          "file": "config/control-plane.ts",
+          "names": ["default"]
+        },
+        {
+          "file": "config/prompts/seeds.ts",
+          "names": ["deployedBody", "promptSeeds"]
+        },
+        {
+          "file": "config/settings.ts",
+          "names": ["armsCounted"]
+        },
+        {
+          "file": "core/control-plane/registry/snapshot.ts",
+          "names": ["seedSnapshot"]
+        },
+        {
+          "file": "core/control-plane/types.ts",
+          "names": [
+            "JsonObject",
+            "JsonValue",
+            "jsonObjectSchema",
+            "jsonValueSchema"
+          ]
+        },
+        {
+          "file": "core/errands/model.ts",
+          "names": ["errandKinds", "offerActions"]
+        },
+        {
+          "file": "core/investors/thesis.ts",
+          "names": ["DeckFit", "ThesisStage", "fitOf", "thesisCriteriaSchema"]
+        },
+        {
+          "file": "core/orchestration/fan-in.ts",
+          "names": ["statesOnlyWhatStood"]
+        },
+        {
+          "file": "core/orchestration/pick.ts",
+          "names": [
+            "LeadPair",
+            "LineToAsk",
+            "ReasonToAsk",
+            "aboutKey",
+            "itemKey",
+            "lineKey",
+            "namesWholeByCode",
+            "reasonKey",
+            "rowKey"
+          ]
+        },
+        {
+          "file": "core/ports/document.ts",
+          "names": ["withLinkLabels"]
+        },
+        {
+          "file": "core/proactive/sensitive.ts",
+          "names": ["sensitiveKinds"]
+        },
+        {
+          "file": "core/records/scope.ts",
+          "names": ["QuietScope", "quietScopes"]
+        },
+        {
+          "file": "core/research/grid/rows.ts",
+          "names": ["mentions"]
+        },
+        {
+          "file": "core/steps/questions.ts",
+          "names": ["nextStepQuestionId"]
+        },
+        {
+          "file": "core/turn/deferred-tools.ts",
+          "names": ["deferredTools"]
+        },
+        {
+          "file": "core/turn/onboarding.ts",
+          "names": ["consentOptionId"]
+        },
+        {
+          "file": "core/work/questions.ts",
+          "names": ["triageKinds"]
+        },
+        {
+          "file": "core/work/voice.ts",
+          "names": ["checkDraft", "learnStyle"]
+        },
+        {
+          "file": "db/schema/living.ts",
+          "names": ["livingKinds"]
+        },
+        {
+          "file": "db/sealing/cipher.ts",
+          "names": [
+            "fieldKeysOf",
+            "isSealedValue",
+            "openFieldWith",
+            "sealedFields"
+          ]
+        },
+        {
+          "file": "shared/environment/process.ts",
+          "names": ["processEnvironment"]
+        },
+        {
+          "file": "shared/environment/secret-key.ts",
+          "names": ["localSecretEncryptionKey"]
+        }
+      ],
+      "evidence": [
+        "channel:connect scripts/e2e-work.ts:3302 ${}/connect/${}/callback?state=${}&code=${}",
+        "channel:files tests/helpers/fake-composio.ts:655 https://temp.composio.dev/files/fake.pdf",
+        "channel:investors scripts/e2e-work.ts:9307 ${}/internal/investors/sweep",
+        "channel:messaging-ops scripts/e2e-work.ts:3401 ${}/internal/proactive/monitors",
+        "channel:telegram scripts/e2e-work.ts:3109 ${}/webhooks/telegram",
+        "schedule:investors scripts/e2e-work.ts:9307 ${}/internal/investors/sweep",
+        "schedule:monitors scripts/e2e-work.ts:3401 ${}/internal/proactive/monitors",
+        "tool:app-connect scripts/e2e-work.ts:9982 /^app-connect$/u",
+        "tool:apps scripts/e2e-work.ts:9982 /^app-connect$/u",
+        "tool:briefs-set scripts/e2e-work.ts:9797 /^briefs-set$/u",
+        "tool:browser-agent scripts/e2e-work.ts:8404 /^web_fetch$/u",
+        "tool:calendar scripts/e2e-work.ts:5505 /^calendar-list-events$/u",
+        "tool:calendar-create-event scripts/e2e-work.ts:5617 /^calendar-create-event$/u",
+        "tool:calendar-find-times scripts/e2e-work.ts:5545 /^calendar-find-times$/u",
+        "tool:calendar-list-events scripts/e2e-work.ts:5505 /^calendar-list-events$/u",
+        "tool:calendar-update-event scripts/e2e-work.ts:5757 /^calendar-update-event$/u",
+        "tool:chasers-find scripts/e2e-work.ts:4829 /^chasers-find$/u",
+        "tool:connect-account scripts/e2e-work.ts:3698 /^connect-account$/u",
+        "tool:connections scripts/e2e-work.ts:3683 /^google-connect$/u",
+        "tool:crm scripts/e2e-work.ts:5128 /^crm-find$/u",
+        "tool:crm-create-contact scripts/e2e-work.ts:5233 /^crm-create-contact$/u",
+        "tool:crm-find scripts/e2e-work.ts:5128 /^crm-find$/u",
+        "tool:crm-quiet-deals scripts/e2e-work.ts:5266 /^crm-quiet-deals$/u",
+        "tool:crm-update scripts/e2e-work.ts:5129 /^crm-update$/u",
+        "tool:deal-flow-draft scripts/e2e-work.ts:9089 /^deal-flow-draft$/u",
+        "tool:deal-flow-rerank scripts/e2e-work.ts:9141 /^deal-flow-rerank$/u",
+        "tool:deal-flow-stop scripts/e2e-work.ts:9207 /^deal-flow-stop$/u",
+        "tool:deal-flow-triage scripts/e2e-work.ts:9003 /^deal-flow-triage$/u",
+        "tool:disconnect-account scripts/e2e-work.ts:9910 /^disconnect-account$/u",
+        "tool:documents scripts/e2e-work.ts:9704 /^edit_document$/u",
+        "tool:edit_document scripts/e2e-work.ts:9704 /^edit_document$/u",
+        "tool:eve__search scripts/e2e-work.ts:4826 /^eve__search$/u",
+        "tool:eve__tool scripts/e2e-work.ts:1237 eve__tool",
+        "tool:finish_task scripts/e2e-work.ts:1381 finish_task",
+        "tool:gmail scripts/e2e-work.ts:4090 /^gmail-search$/u",
+        "tool:gmail-read-thread scripts/e2e-work.ts:7515 /^gmail-read-thread$/u",
+        "tool:gmail-search scripts/e2e-work.ts:4090 /^gmail-search$/u",
+        "tool:google-connect scripts/e2e-work.ts:3683 /^google-connect$/u",
+        "tool:inbox-triage scripts/e2e-work.ts:3747 /^inbox-triage$/u",
+        "tool:intro-ask scripts/e2e-work.ts:9503 /^intro-ask$/u",
+        "tool:intro-find scripts/e2e-work.ts:9452 /^intro-find$/u",
+        "tool:investors scripts/e2e-work.ts:8980 /^thesis-set$/u",
+        "tool:linkedin-mail scripts/e2e-work.ts:8473 /^linkedin-mail$/u",
+        "tool:linkedin-post scripts/e2e-work.ts:9558 /^linkedin-post$/u",
+        "tool:lp-note-draft scripts/e2e-work.ts:9384 /^lp-note-draft$/u",
+        "tool:mail-draft-reply scripts/e2e-work.ts:4405 /^mail-draft-reply$/u",
+        "tool:mail-send-drafts scripts/e2e-work.ts:4549 /^mail-send-drafts$/u",
+        "tool:mail-unsubscribe scripts/e2e-work.ts:4098 /^mail-unsubscribe$/u",
+        "tool:monitors scripts/e2e-work.ts:4829 /^chasers-find$/u",
+        "tool:monitors-create scripts/e2e-work.ts:4875 /^monitors-create$/u",
+        "tool:outlook scripts/e2e-work.ts:5845 /^outlook-calendar-find-times$/u",
+        "tool:outlook-calendar-create-event scripts/e2e-work.ts:5922 /^outlook-calendar-create-event$/u",
+        "tool:outlook-calendar-find-times scripts/e2e-work.ts:5845 /^outlook-calendar-find-times$/u",
+        "tool:portfolio-chase scripts/e2e-work.ts:9266 /^portfolio-chase$/u",
+        "tool:portfolio-nudge scripts/e2e-work.ts:9286 /^portfolio-nudge$/u",
+        "tool:portfolio-set scripts/e2e-work.ts:9251 /^portfolio-set$/u",
+        "tool:portfolio-sheet scripts/e2e-work.ts:9328 /^portfolio-sheet$/u",
+        "tool:social scripts/e2e-work.ts:9558 /^linkedin-post$/u",
+        "tool:start_task scripts/e2e-work.ts:3594 /^start_task$/u",
+        "tool:style-note-learn scripts/e2e-work.ts:4422 /^style-note-learn$/u",
+        "tool:tally scripts/e2e-work.ts:6221 /^tally$/u",
+        "tool:tasks scripts/e2e-work.ts:1381 finish_task",
+        "tool:thesis-set scripts/e2e-work.ts:8980 /^thesis-set$/u",
+        "tool:triage scripts/e2e-work.ts:3747 /^inbox-triage$/u",
+        "tool:web_fetch scripts/e2e-work.ts:8404 /^web_fetch$/u"
+      ]
+    },
+    {
+      "lane": "work-apps",
+      "files": [
+        "scripts/e2e-work-apps.ts",
+        "scripts/lib/lane-attestations.ts",
+        "scripts/lib/lane-jev.ts",
+        "scripts/lib/lane-record.ts",
+        "scripts/lib/live-budget.ts",
+        "scripts/lib/off-turn.ts",
+        "scripts/lib/own-guard.ts",
+        "scripts/lib/press-cookie.ts",
+        "scripts/lib/scratch-tree.ts",
+        "scripts/local-postgres.ts",
+        "tests/helpers/careful-reader.ts",
+        "tests/helpers/fake-github.ts",
+        "tests/helpers/fake-google-drive.ts",
+        "tests/helpers/fake-google-tasks.ts",
+        "tests/helpers/fake-granola.ts",
+        "tests/helpers/fake-linear.ts",
+        "tests/helpers/fake-openai.ts",
+        "tests/helpers/fake-telegram.ts",
+        "tests/helpers/made-up-attestations.ts"
+      ],
+      "productImports": [
+        {
+          "file": "adapters/media/local-media/zip.ts",
+          "names": ["InflationBudget", "readZipDirectory", "readZipEntry"]
+        },
+        {
+          "file": "compose/egress.ts",
+          "names": ["keepConnectionsOpen"]
+        },
+        {
+          "file": "compose/registry.ts",
+          "names": ["adapterRegistry"]
+        },
+        {
+          "file": "config/prompts/seeds.ts",
+          "names": ["promptSeeds"]
+        },
+        {
+          "file": "config/settings.ts",
+          "names": ["armsCounted"]
+        },
+        {
+          "file": "core/control-plane/registry/snapshot.ts",
+          "names": ["seedSnapshot"]
+        },
+        {
+          "file": "core/control-plane/types.ts",
+          "names": [
+            "JsonObject",
+            "JsonValue",
+            "jsonObjectSchema",
+            "jsonValueSchema"
+          ]
+        },
+        {
+          "file": "core/orchestration/fan-in.ts",
+          "names": ["statesOnlyWhatStood"]
+        },
+        {
+          "file": "core/orchestration/pick.ts",
+          "names": [
+            "LeadPair",
+            "LineToAsk",
+            "ReasonToAsk",
+            "aboutKey",
+            "itemKey",
+            "lineKey",
+            "namesWholeByCode",
+            "reasonKey",
+            "rowKey"
+          ]
+        },
+        {
+          "file": "core/ports/document.ts",
+          "names": ["withLinkLabels"]
+        },
+        {
+          "file": "core/proactive/sensitive.ts",
+          "names": ["sensitiveKinds"]
+        },
+        {
+          "file": "core/research/grid/rows.ts",
+          "names": ["mentions"]
+        },
+        {
+          "file": "core/steps/questions.ts",
+          "names": ["nextStepQuestionId"]
+        },
+        {
+          "file": "core/turn/onboarding.ts",
+          "names": ["consentOptionId"]
+        },
+        {
+          "file": "shared/environment/process.ts",
+          "names": ["processEnvironment"]
+        }
+      ],
+      "evidence": [
+        "channel:telegram scripts/e2e-work-apps.ts:1099 ${}/webhooks/telegram",
+        "tool:accounts scripts/e2e-work-apps.ts:1665 /^accounts$/u",
+        "tool:connect-account scripts/e2e-work-apps.ts:1717 /^connect-account$/u",
+        "tool:connections scripts/e2e-work-apps.ts:1386 /^google-connect$/u",
+        "tool:documents scripts/e2e-work-apps.ts:1404 /^make_document$/u",
+        "tool:drive scripts/e2e-work-apps.ts:1479 /^drive-make$/u",
+        "tool:drive-add-rows scripts/e2e-work-apps.ts:1535 /^drive-add-rows$/u",
+        "tool:drive-make scripts/e2e-work-apps.ts:1479 /^drive-make$/u",
+        "tool:drive-read scripts/e2e-work-apps.ts:2090 /^drive-read$/u",
+        "tool:eve__tool scripts/e2e-work-apps.ts:326 eve__tool",
+        "tool:finish_task scripts/e2e-work-apps.ts:374 finish_task",
+        "tool:github scripts/e2e-work-apps.ts:1834 /^github-inbox$/u",
+        "tool:github-comment scripts/e2e-work-apps.ts:1843 /^github-comment$/u",
+        "tool:github-inbox scripts/e2e-work-apps.ts:1834 /^github-inbox$/u",
+        "tool:github-list scripts/e2e-work-apps.ts:2015 /^github-list$/u",
+        "tool:gmail scripts/e2e-work-apps.ts:1643 /^gmail-search$/u",
+        "tool:gmail-search scripts/e2e-work-apps.ts:1643 /^gmail-search$/u",
+        "tool:google-connect scripts/e2e-work-apps.ts:1386 /^google-connect$/u",
+        "tool:google-tasks-add scripts/e2e-work-apps.ts:1564 /^google-tasks-add$/u",
+        "tool:google-tasks-delete scripts/e2e-work-apps.ts:1597 /^google-tasks-delete$/u",
+        "tool:linear scripts/e2e-work-apps.ts:1793 /^linear-search$/u",
+        "tool:linear-comment scripts/e2e-work-apps.ts:1802 /^linear-comment$/u",
+        "tool:linear-search scripts/e2e-work-apps.ts:1793 /^linear-search$/u",
+        "tool:make_document scripts/e2e-work-apps.ts:1404 /^make_document$/u",
+        "tool:meeting_notes scripts/e2e-work-apps.ts:1752 /^meeting-notes$/u",
+        "tool:meeting-notes scripts/e2e-work-apps.ts:1752 /^meeting-notes$/u",
+        "tool:slack scripts/e2e-work-apps.ts:2182 /^slack-post$/u",
+        "tool:slack-post scripts/e2e-work-apps.ts:2182 /^slack-post$/u",
+        "tool:start_task scripts/e2e-work-apps.ts:1890 /^start_task$/u",
+        "tool:tasks scripts/e2e-work-apps.ts:374 finish_task",
+        "tool:tasks_google scripts/e2e-work-apps.ts:1564 /^google-tasks-add$/u"
+      ]
+    },
+    {
+      "lane": "workspace",
+      "files": [
+        "evals/ocr/pages.ts",
+        "evals/ocr/render.ts",
+        "scripts/compute-service.ts",
+        "scripts/e2e-workspace.ts",
+        "scripts/lib/lane-attestations.ts",
+        "scripts/lib/lane-record.ts",
+        "scripts/lib/live-budget.ts",
+        "scripts/lib/own-guard.ts",
+        "scripts/lib/scratch-tree.ts",
+        "scripts/lib/workspace/applications.ts",
+        "scripts/lib/workspace/decisions.ts",
+        "scripts/lib/workspace/fixture-maker.ts",
+        "scripts/lib/workspace/jobs.ts",
+        "scripts/lib/workspace/local-runner.ts",
+        "scripts/lib/workspace/model-requests.ts",
+        "scripts/lib/workspace/pages.ts",
+        "scripts/lib/workspace/r10.ts",
+        "scripts/lib/workspace/r13.ts",
+        "scripts/lib/workspace/r24.ts",
+        "scripts/lib/workspace/readers.ts",
+        "scripts/lib/workspace/score.ts",
+        "scripts/local-postgres.ts",
+        "tests/helpers/chromium.ts",
+        "tests/helpers/fake-openai.ts",
+        "tests/helpers/fake-telegram.ts",
+        "tests/helpers/made-up-attestations.ts"
+      ],
+      "productImports": [
+        {
+          "file": "agent/lib/compute/template.ts",
+          "names": ["builtCodeMachineTemplate"]
+        },
+        {
+          "file": "compose/compute-service.ts",
+          "names": ["computePodClient", "startComputeService"]
+        },
+        {
+          "file": "compose/egress.ts",
+          "names": ["keepConnectionsOpen"]
+        },
+        {
+          "file": "compose/registry.ts",
+          "names": ["adapterRegistry"]
+        },
+        {
+          "file": "core/compute/numerals.ts",
+          "names": ["statedNumbers"]
+        },
+        {
+          "file": "core/control-plane/types.ts",
+          "names": [
+            "JsonObject",
+            "JsonValue",
+            "jsonObjectSchema",
+            "jsonValueSchema"
+          ]
+        },
+        {
+          "file": "core/ports/compute.ts",
+          "names": ["ComputePort", "MachineSummary"]
+        },
+        {
+          "file": "core/turn/onboarding.ts",
+          "names": ["consentOptionId"]
+        },
+        {
+          "file": "shared/environment/process.ts",
+          "names": ["processEnvironment"]
+        }
+      ],
+      "evidence": [
+        "channel:messaging-ops scripts/e2e-workspace.ts:2846 ${}/internal/proactive/monitors",
+        "channel:telegram scripts/e2e-workspace.ts:2490 ${}/webhooks/telegram",
+        "schedule:compute-reaper scripts/e2e-workspace.ts:3120 ${}/internal/proactive/compute",
+        "schedule:monitors scripts/e2e-workspace.ts:2846 ${}/internal/proactive/monitors",
+        "tool:automations scripts/e2e-workspace.ts:2138 automations-create",
+        "tool:automations-create scripts/e2e-workspace.ts:2138 automations-create",
+        "tool:bring_connector_data scripts/e2e-workspace.ts:1720 bring_connector_data",
+        "tool:bring_file scripts/e2e-workspace.ts:1093 bring_file",
+        "tool:browser-agent scripts/e2e-workspace.ts:1735 write_file",
+        "tool:cancel_task scripts/e2e-workspace.ts:2025 cancel_task",
+        "tool:check_results scripts/e2e-workspace.ts:1111 check_results",
+        "tool:code-agent scripts/e2e-workspace.ts:1093 bring_file",
+        "tool:connect-account scripts/e2e-workspace.ts:2080 connect-account",
+        "tool:connections scripts/e2e-workspace.ts:2080 connect-account",
+        "tool:eve__reply scripts/e2e-workspace.ts:1162 eve__reply",
+        "tool:eve__task_wait scripts/e2e-workspace.ts:1994 eve__task_wait",
+        "tool:fan_out scripts/e2e-workspace.ts:1103 fan_out",
+        "tool:finish_task scripts/e2e-workspace.ts:1571 finish_task",
+        "tool:hand_back_file scripts/e2e-workspace.ts:1113 hand_back_file",
+        "tool:hand_back_page scripts/e2e-workspace.ts:1851 hand_back_page",
+        "tool:keep_recipe scripts/e2e-workspace.ts:1751 keep_recipe",
+        "tool:monitors scripts/e2e-workspace.ts:2055 monitors-create",
+        "tool:monitors-create scripts/e2e-workspace.ts:2055 monitors-create",
+        "tool:outlook scripts/lib/workspace/score.ts:982 /[A-Za-z0-9_-]{32,}/u",
+        "tool:outlook-calendar-check-availability scripts/lib/workspace/score.ts:982 /[A-Za-z0-9_-]{32,}/u",
+        "tool:pay scripts/e2e-workspace.ts:1688 pay_by_upi",
+        "tool:pay_by_upi scripts/e2e-workspace.ts:1688 pay_by_upi",
+        "tool:recipes scripts/e2e-workspace.ts:2109 recipes-list",
+        "tool:recipes-list scripts/e2e-workspace.ts:2109 recipes-list",
+        "tool:recipes-save scripts/e2e-workspace.ts:2117 recipes-save",
+        "tool:run_code scripts/e2e-workspace.ts:1972 run_code",
+        "tool:run_job scripts/e2e-workspace.ts:1228 run_job",
+        "tool:start_task scripts/e2e-workspace.ts:2095 start_task",
+        "tool:tasks scripts/e2e-workspace.ts:1571 finish_task",
+        "tool:unlock_file scripts/e2e-workspace.ts:1378 unlock_file",
+        "tool:write_file scripts/e2e-workspace.ts:1735 write_file"
+      ]
+    }
+  ]
+}

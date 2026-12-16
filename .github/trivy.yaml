@@ -1,0 +1,27 @@
+# The vulnerability and misconfiguration scan (decision CI8), as `trivy fs --config .github/trivy.yaml .`
+# runs it from the repository root, here and in security.yml. It reads the lockfiles (what ships,
+# not the development packages) and the Dockerfiles, and fails on a high or critical finding that
+# has a fix. Secrets are gitleaks' job (decision CI6), so Trivy's own secret scan is off.
+exit-code: 1
+severity:
+  - HIGH
+  - CRITICAL
+ignorefile: .github/trivyignore.yaml
+scan:
+  scanners:
+    - vuln
+    - misconfig
+  skip-dirs:
+    - node_modules
+    - .next
+    - .output
+    - .eve
+    - .turbo
+  # Nothing about this repository leaves the machine but the database download.
+  disable-telemetry: true
+  skip-version-check: true
+vulnerability:
+  ignore-unfixed: true
+misconfiguration:
+  scanners:
+    - dockerfile

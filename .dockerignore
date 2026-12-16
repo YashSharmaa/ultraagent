@@ -1,0 +1,25 @@
+# Nothing secret reaches an image, and no build output from the machine that sent it. At any depth:
+# a nested env file or a package's own modules stay out too (cold audit 164).
+.env
+.env.*
+**/.env
+**/.env.*
+!.env.example
+# A template with nothing real in it, which a test reads in the image's `check` stage.
+!.env.production.example
+.git
+.next
+.output
+.eve
+.turbo
+.vercel
+.DS_Store
+node_modules
+**/node_modules
+tsconfig.tsbuildinfo
+# Git worktrees kept inside a checkout: whole copies of the tree, never part of an image.
+.worktrees
+# A run's own output, kept per machine.
+.runs
+# `.github`, `compose.yaml` and the `Dockerfile` do come in: the `check` stage runs the tests that
+# read them. The `build` stage deletes them before anything ships.

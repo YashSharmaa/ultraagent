@@ -1,0 +1,66 @@
+{
+  "id": "in-trai-tcccpr",
+  "name": "TRAI Telecom Commercial Communications Customer Preference Regulations, Third Amendment 2026",
+  "jurisdictions": ["IN"],
+  "subnational": [],
+  "type": "telecom",
+  "status": "in_force",
+  "appliesWhen": "Covers commercial communication through a telecommunications network: SMS and voice. TRAI says it does not seek to regulate internet-based applications generally, so Telegram and iMessage messages are not caught. SMS to +91 and any application-initiated voice call are.",
+  "applicabilityConfidence": "medium",
+  "effectiveDates": [
+    {
+      "what": "Regulation No. 05 of 2026 issued, in force 30 days after gazette, some parts 60 and 90",
+      "date": "2026-09-18",
+      "source": "https://www.trai.gov.in/sites/default/files/2026-09/Regulation_18092026.pdf"
+    }
+  ],
+  "obligations": [
+    {
+      "id": "no-sms-without-dlt",
+      "category": "marketing",
+      "summary": "Domestic commercial SMS needs a registered entity, header and template on DLT. The international route needs no DLT but gives a random sender at about $0.0832 a segment.",
+      "requirement": "SMS off for +91.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "sms.off.in",
+      "blocksLive": true,
+      "source": "https://www.trai.gov.in/sites/default/files/2026-09/Regulation_18092026.pdf",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "automated",
+        "control": "sms.ignored"
+      }
+    },
+    {
+      "id": "no-agent-calls",
+      "category": "marketing",
+      "summary": "A call initiated by an application or automated platform, including artificial voice, is an A2P call. Numbers must be pre-declared on DLT, otherwise it is treated as unsolicited commercial communication.",
+      "requirement": "Agent phone calls off for +91. Counsel on calls placed from abroad.",
+      "deadline": "About 2026-11-17, gazette date unverified",
+      "kind": "automatable",
+      "suggestedControl": "voice_calls.off.in",
+      "blocksLive": true,
+      "source": "https://www.trai.gov.in/sites/default/files/2026-09/Regulation_18092026.pdf",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": "2026-11-17",
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel",
+        "supportedBy": "tools.no_voice_calls"
+      }
+    }
+  ],
+  "retention": {
+    "minimum": null,
+    "maximum": null,
+    "notes": ""
+  },
+  "penalties": "Applies through telecom access providers. Not re-read in this run.",
+  "notes": "Text not re-read here. Whether OTT could be pulled in later is speculation."
+}

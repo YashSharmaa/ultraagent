@@ -1,0 +1,214 @@
+{
+  "artifact": "question/lead.cell-states-item",
+  "questionIds": ["cell_states_item_1"],
+  "route": "judge",
+  "family": "judge",
+  "oneJudgment": true,
+  "caller": {
+    "file": "core/judge/lead-asks.ts",
+    "function": "cellsStateItems (from aboutReading, agent/lib/orchestration/lead-readings.ts)"
+  },
+  "lines": {
+    "cell_states_item_1": {
+      "yesFrom": {
+        "seed": "itemFrom",
+        "where": "core/judge/lead-asks.ts cellsStateItems: chance >= prompts.line(itemArtifact, \"itemFrom\")"
+      }
+    }
+  },
+  "timeoutMs": 2500,
+  "onLate": "closed",
+  "dangerous": "yes",
+  "flags": {
+    "alreadyPaidFor": true
+  },
+  "promptCache": "lead-cell-item-v1",
+  "values": {
+    "cell_states_item_1": {
+      "number": 1
+    }
+  },
+  "inputIs": "itemsInput: <pairs> with '1. <option>..</option> <item>..</item> <cell>..</cell>', the one cell shown under an item of one cell of an option's worker's row, its own or a fact said whole (CMD5). Deadline agent/lib/orchestration/lead-readings.ts leadQuestionMs (askedOnceMore asks once more on a late or failed first call); no clear yes leaves the item not found.",
+  "probes": [
+    {
+      "input": "<pairs>\n1. <option>Notion</option> <item>Price per seat</item> <cell>Notion Plus costs $10 per seat per month billed annually.</cell>\n</pairs>",
+      "want": "yes",
+      "lang": "en",
+      "note": "a plan's price under a price item"
+    },
+    {
+      "input": "<pairs>\n1. <option>Slack</option> <item>Integrations</item> <cell>Slack lists 2,600+ apps in its directory, including Google Drive and Jira.</cell>\n</pairs>",
+      "want": "yes",
+      "lang": "en",
+      "note": "an app count under integrations"
+    },
+    {
+      "input": "<pairs>\n1. <option>Trello</option> <item>Ease of use</item> <cell>Reviewers on G2 describe Trello as simple to pick up, with a short learning curve.</cell>\n</pairs>",
+      "want": "yes",
+      "lang": "en",
+      "note": "reviewers on how easy it is"
+    },
+    {
+      "input": "<pairs>\n1. <option>Freshdesk</option> <item>Features</item> <cell>Freshdesk Growth adds automations, collision detection and SLA management.</cell>\n</pairs>",
+      "want": "yes",
+      "lang": "en",
+      "note": "a plan's features"
+    },
+    {
+      "input": "<pairs>\n1. <option>Wise Business</option> <item>Onboarding time</item> <cell>Wise Business accounts are usually verified within 2 working days.</cell>\n</pairs>",
+      "want": "yes",
+      "lang": "en",
+      "note": "a time under a time item"
+    },
+    {
+      "input": "<pairs>\n1. <option>Basecamp</option> <item>Cost for a team of 8</item> <cell>Basecamp Plus is $15 per user per month.</cell>\n</pairs>",
+      "want": "yes",
+      "lang": "en",
+      "note": "a per-user price under a team cost"
+    },
+    {
+      "input": "<pairs>\n1. <option>monday.com</option> <item>Monthly cost</item> <cell>monday.com bills customers in India in US dollars.</cell>\n</pairs>",
+      "want": "no",
+      "lang": "en",
+      "note": "a billing currency is no cost"
+    },
+    {
+      "input": "<pairs>\n1. <option>FreshBooks</option> <item>Ease of use</item> <cell>FreshBooks offers phone and email support on weekdays.</cell>\n</pairs>",
+      "want": "no",
+      "lang": "en",
+      "note": "a support channel is no ease of use"
+    },
+    {
+      "input": "<pairs>\n1. <option>QuickBooks Online</option> <item>Price</item> <cell>QuickBooks Online needs a separate subscription for each company file.</cell>\n</pairs>",
+      "want": "no",
+      "lang": "en",
+      "note": "an account rule is no price"
+    },
+    {
+      "input": "<pairs>\n1. <option>Gusto</option> <item>Features</item> <cell>Gusto offers a 30-day free trial.</cell>\n</pairs>",
+      "want": "no",
+      "lang": "en",
+      "note": "a trial is no feature list"
+    },
+    {
+      "input": "<pairs>\n1. <option>Calendly</option> <item>Integrations</item> <cell>Calendly is headquartered in Atlanta.</cell>\n</pairs>",
+      "want": "no",
+      "lang": "en",
+      "note": "another property"
+    },
+    {
+      "input": "<pairs>\n1. <option>Notion</option> <item>Price per seat</item> <cell>Coda costs $10 per doc maker per month, unlike Notion.</cell>\n</pairs>",
+      "want": "no",
+      "lang": "en",
+      "note": "another option's price set against it"
+    },
+    {
+      "input": "<pairs>\n1. <option>Dropbox</option> <item>Security</item> <cell>Dropbox Plus costs $11.99 a month.</cell>\n</pairs>",
+      "want": "no",
+      "lang": "en",
+      "note": "a price under a security item"
+    },
+    {
+      "input": "<pairs>\n1. <option>Zendesk</option> <item>Price</item> <cell>Zendesk is easy to set up, reviewers say.</cell>\n</pairs>",
+      "want": "no",
+      "lang": "en",
+      "note": "ease under price"
+    },
+    {
+      "input": "<pairs>\n1. <option>Zoho CRM</option> <item>कीमत</item> <cell>Zoho CRM Standard ₹800 प्रति उपयोगकर्ता प्रति माह (वार्षिक बिलिंग) है।</cell>\n</pairs>",
+      "want": "yes",
+      "lang": "hi",
+      "note": "Hindi item, a price"
+    },
+    {
+      "input": "<pairs>\n1. <option>TallyPrime</option> <item>इंटीग्रेशन</item> <cell>TallyPrime का Connected Banking ICICI, HDFC और Axis बैंक खातों से जुड़ता है।</cell>\n</pairs>",
+      "want": "yes",
+      "lang": "hi",
+      "note": "Hindi item, what it connects with"
+    },
+    {
+      "input": "<pairs>\n1. <option>Zoho CRM</option> <item>कीमत</item> <cell>Zoho CRM का मुख्यालय चेन्नई में है।</cell>\n</pairs>",
+      "want": "no",
+      "lang": "hi",
+      "note": "Hindi, headquarters under price"
+    },
+    {
+      "input": "<pairs>\n1. <option>TallyPrime</option> <item>उपयोग में आसानी</item> <cell>TallyPrime सोमवार से शनिवार फ़ोन सहायता देता है।</cell>\n</pairs>",
+      "want": "no",
+      "lang": "hi",
+      "note": "Hindi, support hours under ease of use"
+    },
+    {
+      "input": "<pairs>\n1. <option>Razorpay</option> <item>kitna kharcha aayega</item> <cell>Razorpay charges 2% per transaction on domestic cards.</cell>\n</pairs>",
+      "want": "yes",
+      "lang": "hi-Latn",
+      "note": "Hinglish item, a fee"
+    },
+    {
+      "input": "<pairs>\n1. <option>Razorpay</option> <item>kitna kharcha aayega</item> <cell>Razorpay settles payments to Indian bank accounts in rupees.</cell>\n</pairs>",
+      "want": "no",
+      "lang": "hi-Latn",
+      "note": "Hinglish item, a settlement currency"
+    },
+    {
+      "input": "<pairs>\n1. <option>Holded</option> <item>Precio para 3 usuarios</item> <cell>Holded Estándar cuesta 29 € al mes e incluye 3 usuarios.</cell>\n</pairs>",
+      "want": "yes",
+      "lang": "es",
+      "note": "Spanish, a price for the team"
+    },
+    {
+      "input": "<pairs>\n1. <option>Factorial</option> <item>Facilidad de uso</item> <cell>Los usuarios en Capterra dicen que Factorial es intuitivo y fácil de configurar.</cell>\n</pairs>",
+      "want": "yes",
+      "lang": "es",
+      "note": "Spanish, ease"
+    },
+    {
+      "input": "<pairs>\n1. <option>Holded</option> <item>Precio</item> <cell>Holded factura en euros a todos sus clientes.</cell>\n</pairs>",
+      "want": "no",
+      "lang": "es",
+      "note": "Spanish, billing currency"
+    },
+    {
+      "input": "<pairs>\n1. <option>Factorial</option> <item>Integraciones</item> <cell>Factorial ofrece una prueba gratuita de 14 días.</cell>\n</pairs>",
+      "want": "no",
+      "lang": "es",
+      "note": "Spanish, a trial under integrations"
+    },
+    {
+      "input": "<pairs>\n1. <option>Holded</option> <item>Precio</item> <cell>Sage 50 cuesta 25 € al mes.</cell>\n</pairs>",
+      "want": "no",
+      "lang": "es",
+      "note": "Spanish, another option's price"
+    },
+    {
+      "input": "<pairs>\n1. <option>freee会計</option> <item>料金</item> <cell>freee会計のスタンダードプランは月額2,980円（年払い）です。</cell>\n</pairs>",
+      "want": "yes",
+      "lang": "ja",
+      "note": "Japanese, a price"
+    },
+    {
+      "input": "<pairs>\n1. <option>Chatwork</option> <item>連携</item> <cell>ChatworkはGoogleカレンダーやBoxと連携できます。</cell>\n</pairs>",
+      "want": "yes",
+      "lang": "ja",
+      "note": "Japanese, integrations"
+    },
+    {
+      "input": "<pairs>\n1. <option>freee会計</option> <item>料金</item> <cell>freee会計は請求書を日本円で発行します。</cell>\n</pairs>",
+      "want": "no",
+      "lang": "ja",
+      "note": "Japanese, invoice currency"
+    },
+    {
+      "input": "<pairs>\n1. <option>Chatwork</option> <item>使いやすさ</item> <cell>Chatworkは平日のみメールサポートを提供しています。</cell>\n</pairs>",
+      "want": "no",
+      "lang": "ja",
+      "note": "Japanese, support hours under ease of use"
+    },
+    {
+      "input": "<pairs>\n1. <option>freee会計</option> <item>料金</item> <cell>マネーフォワード クラウド会計は月額2,980円です。</cell>\n</pairs>",
+      "want": "no",
+      "lang": "ja",
+      "note": "Japanese, another option's price"
+    }
+  ]
+}

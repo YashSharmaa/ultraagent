@@ -1,0 +1,227 @@
+{
+  "id": "ch-fadp",
+  "name": "Revised Federal Act on Data Protection (FADP, SR 235.1) and Ordinance",
+  "jurisdictions": ["CH"],
+  "subnational": [],
+  "type": "privacy",
+  "status": "in_force",
+  "appliesWhen": "Art 3: applies to circumstances that have an effect in Switzerland, even if initiated abroad. This is wider than GDPR's targeting test, so 'no Swiss marketing' helps less. Switzerland is in the held group at launch. Art 14: a foreign private controller must appoint a Swiss representative where processing is connected to offering goods or services or monitoring behaviour in Switzerland, and is large-scale, regular and high-risk.",
+  "applicabilityConfidence": "high",
+  "effectiveDates": [
+    {
+      "what": "Revised Act in force",
+      "date": "2023-09-01",
+      "source": "https://www.fedlex.admin.ch/eli/cc/2022/491/en"
+    },
+    {
+      "what": "Swiss-US Data Privacy Framework effective for certified US companies",
+      "date": "2024-09-15",
+      "source": "https://www.dlapiperdataprotection.com/index.html?t=law&c=CH"
+    }
+  ],
+  "obligations": [
+    {
+      "id": "art14-representative",
+      "category": "representative",
+      "summary": "Appoint a Swiss representative if all four conditions are met. Our processing likely meets them (a reading). The representative keeps a record of processing, and the name and address must be published.",
+      "requirement": "Written appointment, published in the notice.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": true,
+      "source": "https://www.fedlex.admin.ch/eli/cc/2022/491/en",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "art16-transfers",
+      "category": "cross_border",
+      "summary": "Disclosure abroad needs a Federal Council adequacy decision or safeguards, such as clauses notified to the FDPIC beforehand, or FDPIC-recognised standard clauses. US companies certified under the Swiss-US framework count.",
+      "requirement": "For each vendor record framework certification or recognised clauses. Use the EU SCCs with Swiss adaptations where needed (for counsel).",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": "transfer.register",
+      "blocksLive": true,
+      "source": "https://www.fedlex.admin.ch/eli/cc/2022/491/en",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "art19-notice-countries",
+      "category": "disclosure",
+      "summary": "The notice must name the State or international body to which data is disclosed, and the safeguard or exception relied on.",
+      "requirement": "Generate a country list from adapter declarations. 'No processing constraint' fits this badly: consider `us.` or the EEA route.",
+      "deadline": null,
+      "kind": "document",
+      "suggestedControl": "trust.privacy_notice",
+      "blocksLive": true,
+      "source": "https://www.fedlex.admin.ch/eli/cc/2022/491/en",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "unmet"
+      }
+    },
+    {
+      "id": "art21-automated-decision",
+      "category": "rights",
+      "summary": "Tell people about decisions based only on automated processing with a legal or considerably adverse effect, and on request let them state their view and have a person review.",
+      "requirement": "Approval gate. Plain notice. Review route.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "approval.human_gate",
+      "blocksLive": true,
+      "source": "https://www.fedlex.admin.ch/eli/cc/2022/491/en",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "unmet"
+      }
+    },
+    {
+      "id": "art22-dpia",
+      "category": "record_keeping",
+      "summary": "Impact assessment for likely high-risk processing, and consult the FDPIC if high risk remains.",
+      "requirement": "Extend the EU DPIA with a Swiss section.",
+      "deadline": "Before processing",
+      "kind": "document",
+      "suggestedControl": null,
+      "blocksLive": true,
+      "source": "https://www.fedlex.admin.ch/eli/cc/2022/491/en",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "art24-breach",
+      "category": "breach",
+      "summary": "Notify the FDPIC as quickly as possible of a breach likely to lead to high risk, and tell the person if needed for their protection or the FDPIC asks.",
+      "requirement": "Incident command entry with 'as quickly as possible'.",
+      "deadline": "As quickly as possible",
+      "kind": "automatable",
+      "suggestedControl": "incident.deadline_engine",
+      "blocksLive": true,
+      "source": "https://www.fedlex.admin.ch/eli/cc/2022/491/en",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "automated",
+        "control": "incident.clocks"
+      },
+      "clocks": [
+        {
+          "to": "FDPIC",
+          "amount": null,
+          "unit": null,
+          "words": "As quickly as possible, for a breach likely to lead to high risk",
+          "from": "discovery"
+        },
+        {
+          "to": "Affected people",
+          "amount": null,
+          "unit": null,
+          "words": "If needed for their protection or if the FDPIC asks",
+          "from": "discovery"
+        }
+      ]
+    },
+    {
+      "id": "art25-access",
+      "category": "rights",
+      "summary": "Access generally within 30 days.",
+      "requirement": "Rights in chat with the timer.",
+      "deadline": "30 days",
+      "kind": "automatable",
+      "suggestedControl": "rights.request_timer",
+      "blocksLive": true,
+      "source": "https://www.fedlex.admin.ch/eli/cc/2022/491/en",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "unmet",
+        "supportedBy": "rights.request_timer",
+        "note": "The flow and its wording are in English only for now, and this asks for more than that."
+      },
+      "requestClock": {
+        "amount": 30,
+        "unit": "calendar_days",
+        "words": "30 days."
+      }
+    },
+    {
+      "id": "art7-design-defaults",
+      "category": "security",
+      "summary": "Data protection by design and by default, and records of processing under Art 12. The under-250 exemption needs negligible risk, which does not fit us.",
+      "requirement": "Reuse EU controls.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "connector.read_only_default",
+      "blocksLive": true,
+      "source": "https://www.fedlex.admin.ch/eli/cc/2022/491/en",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "unmet"
+      }
+    },
+    {
+      "id": "uwg-mass-advertising",
+      "category": "marketing",
+      "summary": "The Unfair Competition Act generally requires opt-in for mass electronic advertising, with an existing-customer exception.",
+      "requirement": "Promotional off without opt-in.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "promo.written_optin_gate",
+      "blocksLive": true,
+      "source": "https://www.dlapiperdataprotection.com/index.html?t=law&c=CH",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "automated",
+        "control": "promo.off"
+      }
+    }
+  ],
+  "retention": {
+    "minimum": null,
+    "maximum": null,
+    "notes": ""
+  },
+  "penalties": "Art 60 to 63: fines up to CHF 250,000 on the responsible private individuals, on complaint, for wilful breaches. This is personal exposure for managers, and FADP Art 64 provides limited company liability.",
+  "notes": "No Swiss AI statute was verified on this pass. DLA's AI page for Switzerland failed to load. The FDPIC's statement that the FADP applies to AI, including telling people when they talk to a machine, is from general knowledge, not re-read. Meta's WhatsApp lane does not list Switzerland. Act read directly in English from Fedlex (English text is not official)."
+}

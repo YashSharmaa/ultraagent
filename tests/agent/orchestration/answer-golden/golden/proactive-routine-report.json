@@ -1,0 +1,48 @@
+{
+  "wire": [
+    {
+      "to": "telegram",
+      "method": "POST",
+      "path": "/bot<token>/sendMessage",
+      "body": {
+        "chat_id": "<chat>",
+        "link_preview_options": {
+          "is_disabled": true
+        },
+        "text": "Your Monday check of the Kestrel Quay ferry page: the 7:40am Sunday sailing moves to 8:10am from 14 December, and the last return stays at 6:15pm.\n\nNothing else on the timetable changed since last week."
+      },
+      "files": []
+    }
+  ],
+  "messages": [
+    {
+      "direction": "out",
+      "status": "sent",
+      "idempotencyKey": "proactive:schedule:golden-routine:run-1",
+      "body": "Your Monday check of the Kestrel Quay ferry page: the 7:40am Sunday sailing moves to 8:10am from 14 December, and the last return stays at 6:15pm. Nothing else on the timetable changed since last week.",
+      "cutAt": null,
+      "offer": null,
+      "attempt": null,
+      "providerMessageId": "<msg-1>",
+      "laterProviderMessageIds": null
+    }
+  ],
+  "offers": [],
+  "resultSets": [],
+  "made": [],
+  "reactions": [],
+  "ledger": [
+    {
+      "call": "require",
+      "type": "send.proactive",
+      "effectClass": "irreversible",
+      "reasonCode": "report",
+      "dedupeKey": "send.proactive:schedule:golden-routine:run-1"
+    }
+  ],
+  "asked": [],
+  "returned": {
+    "outcome": "sent"
+  },
+  "failures": []
+}

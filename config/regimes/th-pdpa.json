@@ -1,0 +1,133 @@
+{
+  "id": "th-pdpa",
+  "name": "Personal Data Protection Act B.E. 2562 (2019)",
+  "jurisdictions": ["TH"],
+  "subnational": [],
+  "type": "privacy",
+  "status": "in_force",
+  "appliesWhen": "Section 5 reaches controllers and processors outside Thailand that offer goods or services to people in Thailand, paid or free, or monitor their behaviour there.",
+  "applicabilityConfidence": "high",
+  "effectiveDates": [],
+  "obligations": [
+    {
+      "id": "local-representative",
+      "category": "representative",
+      "summary": "A foreign controller or processor caught by s5 must designate a representative in Thailand in writing (s37(5)).",
+      "requirement": "Appoint through a Thai firm before launch.",
+      "deadline": "Before launch",
+      "kind": "legal_action",
+      "suggestedControl": "th.representative",
+      "blocksLive": true,
+      "source": "https://lexbangkok.com/pdpa-local-representative-thailand/",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "consent-or-basis-and-notice",
+      "category": "consent",
+      "summary": "Lawful basis and notice. Consent where no other basis applies, and direct marketing needs a standing opt-out.",
+      "requirement": "Thai-language notice and consent ledger. Promotional off by default.",
+      "deadline": "At or before collection",
+      "kind": "automatable",
+      "suggestedControl": "consent.ledger",
+      "blocksLive": true,
+      "source": "https://www.dlapiperdataprotection.com/index.html?t=law&c=TH",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "unmet",
+        "supportedBy": "consent.ledger",
+        "note": "The flow and its wording are in English only for now, and this asks for more than that."
+      }
+    },
+    {
+      "id": "transfer-basis",
+      "category": "cross_border",
+      "summary": "Transfers need an adequate destination or appropriate binding measures: contract, certification, or a listed exemption including consent with notice or contract performance.",
+      "requirement": "DPA with each vendor. Consent step as backup.",
+      "deadline": null,
+      "kind": "document",
+      "suggestedControl": "vendor.dpa_on_file",
+      "blocksLive": true,
+      "source": "https://www.dlapiperdataprotection.com/index.html?t=transfer&c=TH",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "breach-72-hours",
+      "category": "breach",
+      "summary": "Report to the regulator without undue delay and within 72 hours if feasible. Tell people if risk is high.",
+      "requirement": "Incident clock for TH.",
+      "deadline": "72 hours",
+      "kind": "automatable",
+      "suggestedControl": "incident.clock.th",
+      "blocksLive": true,
+      "source": "https://www.dlapiperdataprotection.com/index.html?t=law&c=TH",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      },
+      "clocks": [
+        {
+          "to": "Personal Data Protection Committee",
+          "amount": 72,
+          "unit": "hours",
+          "words": "Without undue delay and within 72 hours if feasible",
+          "from": "discovery"
+        },
+        {
+          "to": "Affected people",
+          "amount": null,
+          "unit": null,
+          "words": "If risk is high",
+          "from": "discovery"
+        }
+      ]
+    },
+    {
+      "id": "dpo-if-monitoring",
+      "category": "representative",
+      "summary": "DPO where core activities are large-scale regular monitoring or sensitive data, contact given to the regulator.",
+      "requirement": "Assume yes.",
+      "deadline": null,
+      "kind": "document",
+      "suggestedControl": "trust.dpo_contact",
+      "blocksLive": true,
+      "source": "https://www.dlapiperdataprotection.com/index.html?t=law&c=TH",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    }
+  ],
+  "retention": {
+    "minimum": null,
+    "maximum": null,
+    "notes": ""
+  },
+  "penalties": "Administrative fine up to THB 5M, and up to THB 3M for late breach notice. Punitive damages up to twice actual. Criminal liability for directors in some cases. A figure of THB 1M for the representative breach is 'commonly cited' per one firm.",
+  "notes": "Statute text not read: a direct mirror returned 403. Section numbering conflict: one source cites s36(5) and s37. Emergency Decree on Digital Platform Services and any AI draft not read: search budget ran out."
+}

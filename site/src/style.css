@@ -1,0 +1,1021 @@
+/* The landing site (OSS7, the founder, 2026-12-16): one hero screen in a light, neutral system.
+   Near-white ground, near-black ink, hairlines, sharp corners, a lot of air and one amber accent,
+   used twice: the arrow in the one button and the dot of the mark. Light only, whatever the
+   system says. The site carries its own faces and tokens; DESIGN.md, "The landing site", is the
+   record. */
+
+@font-face {
+  font-family: "Ultra Display";
+  src: url("/fonts/ultra-display.woff2") format("woff2");
+  font-weight: 500 800;
+  font-stretch: 100% 125%;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Ultra Text";
+  src: url("/fonts/ultra-text.woff2") format("woff2");
+  font-weight: 380 620;
+  font-style: normal;
+  font-display: swap;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+:root {
+  color-scheme: light;
+  --ground: #f6f6f6;
+  --sheet: #ffffff;
+  --ink: #111111;
+  --ink-2: #3b3b3b;
+  --muted: #6f6f6f;
+  --line: #dddddd;
+  --amber: #ffb81c;
+  --press: #2b2b2b;
+  /* The display voice as three values, so a condensed face can take its place without touching
+     the layout. */
+  --display-face: "Ultra Display", ui-sans-serif, system-ui, sans-serif;
+  --display-weight: 500;
+  --display-stretch: 100%;
+  --text-face: "Ultra Text", ui-sans-serif, system-ui, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --gutter: clamp(1rem, 0.4rem + 2.6vw, 3rem);
+  --radius: 4px;
+  --settle: cubic-bezier(0.16, 1, 0.3, 1);
+  --state: cubic-bezier(0.2, 0, 0, 1);
+  /* How far an arrival travels: none under reduced motion, where it only fades. */
+  --travel: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --travel: 0;
+  }
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  background: var(--ground);
+}
+
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--ink);
+  font-family: var(--text-face);
+  font-weight: 420;
+  font-size: 1rem;
+  line-height: 1.5;
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+  -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+  background: #ffe2a1;
+  color: var(--ink);
+}
+
+p,
+h1,
+h2,
+ul,
+ol,
+figure {
+  margin: 0;
+}
+
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* One screen: the header, the hero, and the one line at the foot. */
+.page {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  min-height: 100svh;
+  padding: env(safe-area-inset-top) var(--gutter) 0;
+}
+
+/* The header: the mark and the name, then exactly two plain links, over one hairline. */
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 4rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  min-height: 2.75rem;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.mark svg {
+  width: 1.5rem;
+  height: 1.5rem;
+  flex: none;
+  overflow: visible;
+}
+
+.mark path,
+.face path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3.6;
+  stroke-linecap: round;
+}
+
+/* The mark's lifted dot: the one place the accent marks the brand. */
+.mark circle {
+  fill: var(--amber);
+}
+
+.wordmark {
+  font-family: var(--display-face);
+  font-weight: 700;
+  font-size: 0.9375rem;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.name-half + .name-half {
+  margin-left: 0.25em;
+}
+
+/* Each link's words end on the gutter, and its tap area runs half a step past them. */
+.links {
+  display: flex;
+  flex: none;
+  align-items: center;
+  margin-right: -0.5rem;
+}
+
+.links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0 0.5rem;
+  color: var(--ink);
+  font-size: 0.9375rem;
+  text-decoration: none;
+}
+
+.links a:hover span {
+  text-decoration: underline;
+}
+
+.links svg {
+  width: 1rem;
+  height: 1rem;
+  flex: none;
+  fill: currentColor;
+}
+
+.links .short {
+  display: none;
+}
+
+/* The hero: the words, the one button and three plain facts; the example chat beside them. */
+.hero {
+  display: grid;
+  align-content: center;
+  gap: 3rem;
+  padding-block: clamp(2rem, 7svh, 5rem);
+}
+
+/* The words' column is a container, so the facts read as one ruled line wherever it has room and
+   as a short ruled list where it has not, never as a line that wraps with a rule at its start. */
+.intro {
+  container: intro / inline-size;
+  animation: rise 900ms var(--settle) 60ms both;
+}
+
+.headline {
+  font-family: var(--display-face);
+  font-weight: var(--display-weight);
+  font-stretch: var(--display-stretch);
+  /* Sized from its own column (the intro is a container), so each of its two sentences fits one
+     line at every width: balanced over two lines, it breaks between them and never mid-sentence. */
+  font-size: clamp(1.875rem, 11.6cqi, 7rem);
+  line-height: 0.98;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+
+.lede {
+  max-width: 34rem;
+  margin-top: 1.75rem;
+  color: var(--ink-2);
+  font-size: clamp(1.0625rem, 0.95rem + 0.45vw, 1.3125rem);
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+/* The one action: black, square-shouldered, its arrow in the accent. */
+.act {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  height: 3.25rem;
+  margin-top: 2rem;
+  padding: 0 1.25rem 0 1.5rem;
+  border-radius: var(--radius);
+  background: var(--ink);
+  color: #ffffff;
+  font-size: 1rem;
+  font-weight: 560;
+  text-decoration: none;
+  transition: background-color 160ms var(--state);
+  touch-action: manipulation;
+}
+
+.act svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  fill: none;
+  stroke: var(--amber);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: translate 220ms var(--state);
+}
+
+@media (hover: hover) {
+  .act:hover {
+    background: var(--press);
+  }
+
+  .act:hover svg {
+    translate: 3px 0;
+  }
+}
+
+.act:active {
+  scale: 0.98;
+}
+
+/* Three plain facts, in the small monospace voice, thin rules between them. */
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  row-gap: 0.5rem;
+  margin-top: 1.5rem;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  line-height: 1.4;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.facts li + li {
+  margin-left: 0.875rem;
+  padding-left: 0.875rem;
+  border-left: 1px solid var(--line);
+}
+
+@container intro (max-width: 36rem) {
+  .facts {
+    display: grid;
+    row-gap: 0;
+  }
+
+  .facts li {
+    padding-block: 0.4375rem;
+  }
+
+  .facts li + li {
+    margin-left: 0;
+    padding-left: 0;
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+}
+
+/* The example chat: the product doing one piece of work, drawn flat. One box of a fixed height;
+   every part of the story is in it from the start and only fades and slides inside it, so nothing
+   on the page moves as it plays. Without a script, and under reduced motion, it stands at its last
+   frame. */
+.demo {
+  --demo-height: 29rem;
+  width: 100%;
+  max-width: 26rem;
+  animation: rise 900ms var(--settle) 220ms both;
+}
+
+.phone {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: var(--demo-height);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--sheet);
+}
+
+.chat-head {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--line);
+}
+
+/* Where a chat app shows a contact's picture: the mark, in ink. */
+.face {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  flex: none;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--ground);
+  color: var(--ink);
+}
+
+.face svg {
+  width: 1.125rem;
+  height: 1.125rem;
+  overflow: visible;
+}
+
+.face circle {
+  fill: currentColor;
+}
+
+.who {
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.thread {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  align-items: start;
+  gap: 0.5rem;
+  padding: 1rem;
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+.say {
+  max-width: 86%;
+  padding: 0.5625rem 0.75rem;
+  border-radius: 6px;
+  text-wrap: pretty;
+}
+
+/* What you sent, in ink, as a chat app sets your own side; the agent's side is the ground. */
+.say.you {
+  grid-area: 1 / 1;
+  justify-self: end;
+  background: var(--ink);
+  color: #ffffff;
+}
+
+.say.agent {
+  justify-self: start;
+  background: var(--ground);
+}
+
+/* While it works, three dots in the answer's own place. */
+.typing {
+  grid-area: 2 / 1;
+  justify-self: start;
+  display: flex;
+  gap: 0.25rem;
+  padding: 0.75rem 0.875rem;
+  border-radius: 6px;
+  background: var(--ground);
+  opacity: 0;
+}
+
+.typing i {
+  width: 0.375rem;
+  height: 0.375rem;
+  border-radius: 50%;
+  background: var(--muted);
+}
+
+.thread > .say.agent:not(.card) {
+  grid-area: 2 / 1;
+}
+
+/* The answer's link: the page it made, before it opens. Once the page is open the card has become
+   it, so the last frame (and the still) shows the page and not the card under it. */
+.say.card {
+  display: grid;
+  gap: 0.125rem;
+  min-width: 62%;
+  border: 1px solid var(--line);
+  background: var(--sheet);
+  opacity: 0;
+}
+
+.card-title {
+  font-weight: 600;
+}
+
+.card-note {
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+/* The page it made, opening in the card's own place: the two share one cell of the thread, which
+   is as tall as the page from the start, so nothing moves as it opens. */
+.thread > .card,
+.made {
+  grid-area: 3 / 1;
+}
+
+.made {
+  align-self: start;
+  padding: 0.875rem 1rem 0.625rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--sheet);
+  transform-origin: 20% 0%;
+}
+
+.made-title {
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.made table {
+  width: 100%;
+  margin-top: 0.625rem;
+  border-collapse: collapse;
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.made th,
+.made td {
+  padding: 0.4375rem 0.25rem;
+  border-top: 1px solid var(--line);
+  text-align: left;
+}
+
+.made thead th,
+.made thead td {
+  border-top: 0;
+  font-weight: 600;
+}
+
+.made tbody th {
+  color: var(--ink-2);
+  font-weight: 420;
+}
+
+.demo figcaption {
+  margin-top: 0.75rem;
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
+/* The story, 12 seconds a turn, calm: the ask, the work, the answer, its link, a tap, the page
+   opening, a long hold, and a quiet fade before the next turn. It starts at the hold, so the first
+   frame a script shows is the last frame without one. */
+.demo.playing :is(.you, .typing, .say.agent, .made, .made tr) {
+  animation-duration: 12s;
+  animation-iteration-count: infinite;
+  animation-fill-mode: both;
+  animation-delay: -7.8s;
+  animation-timing-function: linear;
+}
+
+.demo.playing .you {
+  animation-name: demo-ask;
+}
+
+.demo.playing .typing {
+  animation-name: demo-typing;
+}
+
+.demo.playing .typing i {
+  animation: demo-dot 900ms ease-in-out infinite both;
+}
+
+.demo.playing .typing i:nth-child(2) {
+  animation-delay: 150ms;
+}
+
+.demo.playing .typing i:nth-child(3) {
+  animation-delay: 300ms;
+}
+
+.demo.playing .say.agent:not(.card) {
+  animation-name: demo-reply;
+}
+
+.demo.playing .card {
+  animation-name: demo-card;
+}
+
+.demo.playing .made {
+  animation-name: demo-page;
+}
+
+.demo.playing .made tbody tr:nth-child(1) {
+  animation-name: demo-row-1;
+}
+
+.demo.playing .made tbody tr:nth-child(2) {
+  animation-name: demo-row-2;
+}
+
+.demo.playing .made tbody tr:nth-child(3) {
+  animation-name: demo-row-3;
+}
+
+.demo.paused *,
+.demo.held * {
+  animation-play-state: paused !important;
+}
+
+@keyframes demo-ask {
+  0%,
+  4% {
+    opacity: 0;
+    transform: translate3d(0, 0.5rem, 0);
+    animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  9%,
+  93% {
+    opacity: 1;
+    transform: none;
+    animation-timing-function: cubic-bezier(0.4, 0, 1, 1);
+  }
+  98%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes demo-typing {
+  0%,
+  12% {
+    opacity: 0;
+  }
+  14%,
+  35% {
+    opacity: 1;
+  }
+  37%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes demo-dot {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes demo-reply {
+  0%,
+  36% {
+    opacity: 0;
+    transform: translate3d(0, 0.375rem, 0);
+    animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  40%,
+  93% {
+    opacity: 1;
+    transform: none;
+    animation-timing-function: cubic-bezier(0.4, 0, 1, 1);
+  }
+  98%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes demo-card {
+  0%,
+  42% {
+    opacity: 0;
+    transform: translate3d(0, 0.375rem, 0);
+    animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  46%,
+  50% {
+    opacity: 1;
+    transform: none;
+    background: #ffffff;
+  }
+  52% {
+    transform: scale(0.98);
+    background: #f6f6f6;
+  }
+  55% {
+    opacity: 1;
+    transform: none;
+    background: #ffffff;
+  }
+  60%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes demo-page {
+  0%,
+  54% {
+    opacity: 0;
+    transform: scale(0.96);
+    animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  60%,
+  93% {
+    opacity: 1;
+    transform: none;
+    animation-timing-function: cubic-bezier(0.4, 0, 1, 1);
+  }
+  98%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* A phone on its side, where the page opens over the thread (LND15): the ask and the answer
+   leave once the page covers them, and come back with the next turn. */
+@keyframes demo-ask-under {
+  0%,
+  4% {
+    opacity: 0;
+    transform: translate3d(0, 0.5rem, 0);
+    animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  9%,
+  60% {
+    opacity: 1;
+    transform: none;
+  }
+  62%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes demo-reply-under {
+  0%,
+  36% {
+    opacity: 0;
+    transform: translate3d(0, 0.375rem, 0);
+    animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  40%,
+  60% {
+    opacity: 1;
+    transform: none;
+  }
+  62%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes demo-row-1 {
+  0%,
+  58% {
+    opacity: 0;
+  }
+  61%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes demo-row-2 {
+  0%,
+  60% {
+    opacity: 0;
+  }
+  63%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes demo-row-3 {
+  0%,
+  62% {
+    opacity: 0;
+  }
+  65%,
+  100% {
+    opacity: 1;
+  }
+}
+
+/* The one line at the foot of the screen: who made it, the licence and Privacy. */
+.colophon {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 1.5rem;
+  padding: 0.25rem 0 max(0.25rem, env(safe-area-inset-bottom));
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
+.colophon nav {
+  display: flex;
+  gap: 1.25rem;
+}
+
+.colophon a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  text-decoration: none;
+}
+
+.colophon a:hover {
+  color: var(--ink);
+  text-decoration: underline;
+}
+
+.colophon a[aria-current="page"] {
+  color: var(--ink);
+}
+
+/* A computer: the words on the left, the chat on the right, in one screen. */
+@media (min-width: 56rem) and (min-height: 30.01rem) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr) minmax(20rem, 24rem);
+    align-items: center;
+    column-gap: clamp(2rem, 4vw, 4.5rem);
+  }
+
+  .demo {
+    --demo-height: clamp(24rem, 100svh - 15rem, 28rem);
+    justify-self: end;
+  }
+}
+
+/* A short computer window: the headline a step smaller, so all of it stays in the one screen. */
+@media (min-width: 56rem) and (min-height: 30.01rem) and (max-height: 47.99rem) {
+  .headline {
+    font-size: clamp(1.875rem, min(11.6cqi, 1rem + 4.6vw), 5.25rem);
+  }
+
+  .lede {
+    margin-top: 1.25rem;
+  }
+
+  .act {
+    margin-top: 1.5rem;
+  }
+}
+
+/* A phone or a tablet held upright: one column, the chat under the words. */
+@media (max-width: 55.99rem) and (min-height: 30.01rem) {
+  .hero {
+    align-content: start;
+    gap: 2.5rem;
+  }
+}
+
+/* A phone: the second link in its short form. */
+@media (max-width: 35.99rem) {
+  .links .long {
+    display: none;
+  }
+
+  .links .short {
+    display: inline;
+  }
+}
+
+/* The smallest phones: the mark alone keeps the name, so both links fit beside it. */
+@media (max-width: 23.43rem) {
+  .wordmark {
+    display: none;
+  }
+}
+
+/* A phone on its side: two columns of its own. The words and the action on the left, inside the
+   first screen; the chat on the right, the page it made opening over the thread. */
+@media (max-height: 30rem) and (orientation: landscape) {
+  .top {
+    min-height: 3rem;
+  }
+
+  .hero {
+    grid-template-columns: minmax(0, 1fr) minmax(16rem, 21rem);
+    align-content: start;
+    align-items: start;
+    gap: 1.5rem;
+    padding-block: 1rem 1.5rem;
+  }
+
+  .headline {
+    font-size: clamp(1.75rem, 0.6rem + 3.6vw, 2.75rem);
+  }
+
+  .lede {
+    margin-top: 0.75rem;
+    font-size: 0.875rem;
+    line-height: 1.4;
+  }
+
+  .act {
+    height: 2.75rem;
+    margin-top: 1rem;
+  }
+
+  .facts {
+    margin-top: 0.75rem;
+  }
+
+  .demo {
+    --demo-height: clamp(15.5rem, 100svh - 5.5rem, 24rem);
+    justify-self: end;
+  }
+
+  .chat-head {
+    padding-block: 0.5rem;
+  }
+
+  .thread {
+    gap: 0.375rem;
+    padding: 0.625rem 0.75rem;
+    font-size: 0.8125rem;
+  }
+
+  .say {
+    padding: 0.4375rem 0.6875rem;
+  }
+
+  .demo.playing .you {
+    animation-name: demo-ask-under;
+  }
+
+  .demo.playing .say.agent:not(.card) {
+    animation-name: demo-reply-under;
+  }
+
+  .made {
+    grid-row: 1 / 4;
+    padding: 0.75rem 0.875rem 0.5rem;
+    transform-origin: 20% 100%;
+  }
+
+  .made th,
+  .made td {
+    padding-block: 0.3125rem;
+  }
+}
+
+/* The smallest phone on its side (667 by 331): the words a step smaller again. */
+@media (max-height: 22rem) and (orientation: landscape) {
+  .headline {
+    font-size: 1.5rem;
+  }
+
+  .lede {
+    font-size: 0.8125rem;
+  }
+
+  .act {
+    margin-top: 0.75rem;
+  }
+}
+
+/* Privacy and the page an unknown address answers with: one reading column of plain prose. */
+.doc {
+  width: 100%;
+  max-width: 40rem;
+  padding-block: clamp(2.5rem, 8svh, 5rem);
+  animation: rise 900ms var(--settle) 60ms both;
+}
+
+.doc h1 {
+  font-family: var(--display-face);
+  font-weight: var(--display-weight);
+  font-stretch: var(--display-stretch);
+  font-size: clamp(2.5rem, 1.6rem + 3.6vw, 4.5rem);
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.updated {
+  margin-top: 1rem;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.doc section {
+  margin-top: 2.5rem;
+}
+
+.doc h2 {
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.doc h2 + p {
+  margin-top: 0.5rem;
+}
+
+.doc p {
+  color: var(--ink-2);
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+.doc p + p {
+  margin-top: 0.75rem;
+}
+
+/* A sentence with an address that cannot break wraps plainly. */
+.doc p:has(a[href^="mailto:"]) {
+  text-wrap: wrap;
+}
+
+.doc p a {
+  color: var(--ink);
+  text-decoration-color: var(--line);
+  transition: text-decoration-color 160ms var(--state);
+}
+
+.doc p a:hover {
+  text-decoration-color: currentColor;
+}
+
+.doc .opening {
+  margin-top: 1.25rem;
+  font-size: 1.125rem;
+}
+
+/* An unknown address: the headline and the way home, in the middle of the screen. */
+.lost {
+  align-self: center;
+}
+
+/* Every entrance starts at 0.001, never 0: Chrome leaves an element painted at opacity 0 out of
+   Largest Contentful Paint (FCV11). 0.001 cannot be seen. */
+@keyframes rise {
+  from {
+    opacity: 0.001;
+    transform: translate3d(0, calc(var(--travel) * 0.5rem), 0);
+  }
+}

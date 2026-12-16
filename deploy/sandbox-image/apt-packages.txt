@@ -1,0 +1,64 @@
+# Debian packages in the code machine's image, from the dated snapshot in
+# image.json (decision HX50). One per line; a line starting with # is a comment.
+# tools/policy.ts fails on any name in licence/allowlist.json's never-list,
+# such as ghostscript, poppler-utils, pandoc, libreoffice or Debian's ffmpeg
+# (built with --enable-gpl; the image carries an LGPL build instead, HX11).
+
+# Python 3.13, the interpreter the venv was built against
+python3.13
+libpython3.13
+
+# Node, for the Office skills' pptxgenjs and docx (the npm set in node/)
+nodejs
+
+# OCR: Tesseract 5 with the fast models for English and the Indian scripts
+tesseract-ocr
+tesseract-ocr-eng
+tesseract-ocr-osd
+tesseract-ocr-hin
+tesseract-ocr-mar
+tesseract-ocr-ben
+tesseract-ocr-tam
+tesseract-ocr-tel
+tesseract-ocr-kan
+tesseract-ocr-guj
+tesseract-ocr-mal
+tesseract-ocr-pan
+tesseract-ocr-ori
+
+# PDFs: qpdf splits, merges, repairs and encrypts (Apache-2.0)
+qpdf
+
+# WeasyPrint's text stack (HTML and Word to PDF without LibreOffice)
+libpango-1.0-0
+libpangoft2-1.0-0
+libharfbuzz-subset0
+fontconfig
+
+# Fonts: Noto for Latin and the Indian scripts, and metric matches for the
+# fonts Office files name (Arial, Times, Courier, Calibri, Cambria)
+fonts-noto-core
+fonts-noto-mono
+fonts-liberation
+fonts-crosextra-carlito
+fonts-crosextra-caladea
+fonts-dejavu-core
+# Colour emoji for memes and stickers (MOF8), OFL-1.1
+fonts-noto-color-emoji
+
+# HEIC photos decode through libheif with the libde265 decoder only: no x265
+# encoder plugin, so nothing GPL comes in (HX56)
+libheif-examples
+libheif-plugin-libde265
+
+# The shell's working set; ripgrep makes eve's grep tool fast
+ripgrep
+file
+unzip
+zip
+xz-utils
+zstd
+jq
+procps
+less
+sqlite3

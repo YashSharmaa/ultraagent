@@ -1,0 +1,224 @@
+# Postgres's backup (decision DK6): every night at 04:41 UTC, an hour after the nightly purge
+# starts (`ledger-retention`, 03:41), so a copy holds as little as the schedule allows. `pg_dump`
+# writes the whole database in its own format, then rclone seals it with its `crypt` format
+# (XSalsa20-Poly1305, under BACKUP_PASSPHRASE) and copies it to the cell's own bucket in the cell's
+# own region. The bucket's lifecycle rule deletes each copy after 7 days, the restore window the
+# privacy policy states. After any restore,
+# `pnpm ctl rights replay-erasures` deletes again whoever came back, from the list of deletions kept
+# in the write-once store outside the database (decision RBA1).
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: postgres-backup
+  namespace: agent
+  labels:
+    app.kubernetes.io/name: backup
+    app.kubernetes.io/part-of: agent
+    deploy-phase: base
+spec:
+  schedule: "41 4 * * *"
+  timeZone: Etc/UTC
+  concurrencyPolicy: Forbid
+  startingDeadlineSeconds: 3600
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    metadata:
+      labels:
+        app.kubernetes.io/name: backup
+        app.kubernetes.io/part-of: agent
+    spec:
+      backoffLimit: 2
+      activeDeadlineSeconds: 3600
+      ttlSecondsAfterFinished: 604800
+      template:
+        metadata:
+          labels:
+            app.kubernetes.io/name: backup
+            app.kubernetes.io/part-of: agent
+            uses-database: "true"
+            egress-store: "true"
+        spec:
+          restartPolicy: Never
+          serviceAccountName: app
+          automountServiceAccountToken: false
+          enableServiceLinks: false
+          imagePullSecrets:
+            - name: registry-agent
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 70
+            runAsGroup: 70
+            fsGroup: 70
+            seccompProfile:
+              type: RuntimeDefault
+          initContainers:
+            # The roles first (the operator API's two, OV21, and their grants live outside the
+            # database), then the database, then the list of deletions. The same commands as deploy/backup/backup.sh on a
+            # droplet, rehearsed by deploy/backup/drill.sh. `$$` is a plain `$` once Kubernetes has
+            # read the line.
+            - name: dump
+              image: postgres:17-alpine
+              command: ["/bin/sh", "-c"]
+              args:
+                - >-
+                  ulimit -c 0 && stamp=$$(date -u +%Y%m%dT%H%M%SZ) &&
+                  pg_dumpall --host=postgres --username=agent --database=agent --roles-only
+                  --file="/work/roles-$$stamp.sql" &&
+                  pg_dump --host=postgres --username=agent --dbname=agent
+                  --format=custom --compress=6 --no-owner
+                  --file="/work/agent-$$stamp.dump"
+              env:
+                - name: PGPASSWORD
+                  valueFrom:
+                    secretKeyRef:
+                      name: agent-env
+                      key: POSTGRES_PASSWORD
+              resources:
+                requests:
+                  cpu: 250m
+                  memory: 128Mi
+                limits:
+                  cpu: "2"
+                  memory: 512Mi
+              securityContext:
+                allowPrivilegeEscalation: false
+                readOnlyRootFilesystem: true
+                capabilities:
+                  drop: [ALL]
+              volumeMounts:
+                - name: work
+                  mountPath: /work
+                - name: tmp
+                  mountPath: /tmp
+            # The list of deletions kept outside the database (RBA3, RBA5): brought up to date, then a
+            # copy sealed by its own signature, beside the dump and never inside it, as backup.sh does
+            # on a droplet (cold audit 330). A night it cannot ship says so, and the dump still goes;
+            # `rights replay-erasures` refuses until the list is shipped.
+            - name: erasures
+              image: agent:local
+              command: ["/bin/sh", "-c"]
+              args:
+                - >-
+                  ulimit -c 0 && stamp=$$(date -u +%Y%m%dT%H%M%SZ) &&
+                  { node_modules/.bin/tsx scripts/ctl.ts rights erasure-list ship &&
+                  node_modules/.bin/tsx scripts/ctl.ts rights erasure-list export --out "/work/erasures-$$stamp.jsonl"; } ||
+                  echo "backup: the list of deletions was not shipped tonight; rights replay-erasures will refuse until it is" >&2
+              envFrom:
+                - configMapRef:
+                    name: app-environment
+                - secretRef:
+                    name: agent-env
+              env:
+                - name: HOME
+                  value: /tmp
+                - name: POSTGRES_PASSWORD
+                  valueFrom:
+                    secretKeyRef:
+                      name: agent-env
+                      key: POSTGRES_PASSWORD
+                - name: DATABASE_URL
+                  value: postgresql://agent:$(POSTGRES_PASSWORD)@postgres:5432/agent
+                - name: DATABASE_URL_UNPOOLED
+                  value: postgresql://agent:$(POSTGRES_PASSWORD)@postgres:5432/agent
+                - name: CONTROL_PLANE_OVERRIDES
+                  valueFrom:
+                    configMapKeyRef:
+                      name: cell-environment
+                      key: CONTROL_PLANE_OVERRIDES
+              resources:
+                requests:
+                  cpu: 100m
+                  memory: 256Mi
+                limits:
+                  cpu: "1"
+                  memory: 512Mi
+              securityContext:
+                runAsUser: 1000
+                runAsGroup: 1000
+                allowPrivilegeEscalation: false
+                readOnlyRootFilesystem: true
+                capabilities:
+                  drop: [ALL]
+              volumeMounts:
+                - name: work
+                  mountPath: /work
+                - name: tmp
+                  mountPath: /tmp
+          containers:
+            - name: upload
+              image: rclone/rclone:1.75.2
+              command: ["/bin/sh", "-c"]
+              # The passphrase reaches rclone on its standard input, never on a command line.
+              args:
+                - >-
+                  ulimit -c 0 && : > /tmp/rclone.conf &&
+                  RCLONE_CONFIG_SEALED_PASSWORD="$$(printf '%s' "$BACKUP_PASSPHRASE" | rclone obscure -)" &&
+                  export RCLONE_CONFIG_SEALED_PASSWORD &&
+                  exec rclone copy /work sealed: --immutable --stats-one-line --stats=0
+              env:
+                - name: RCLONE_CONFIG
+                  value: /tmp/rclone.conf
+                - name: XDG_CACHE_HOME
+                  value: /tmp
+                - name: RCLONE_CONFIG_SPACES_TYPE
+                  value: s3
+                - name: RCLONE_CONFIG_SPACES_PROVIDER
+                  value: DigitalOcean
+                # Each cell's overlay puts its own region's endpoint and bucket here.
+                - name: RCLONE_CONFIG_SPACES_ENDPOINT
+                  value: cell.digitaloceanspaces.com
+                - name: RCLONE_CONFIG_SPACES_ACL
+                  value: private
+                # The key reaches this one bucket only, so nothing here can make a bucket.
+                - name: RCLONE_CONFIG_SPACES_NO_CHECK_BUCKET
+                  value: "true"
+                - name: RCLONE_CONFIG_SPACES_ACCESS_KEY_ID
+                  valueFrom:
+                    secretKeyRef:
+                      name: backup-store
+                      key: BACKUP_S3_ACCESS_KEY_ID
+                - name: RCLONE_CONFIG_SPACES_SECRET_ACCESS_KEY
+                  valueFrom:
+                    secretKeyRef:
+                      name: backup-store
+                      key: BACKUP_S3_SECRET_ACCESS_KEY
+                - name: RCLONE_CONFIG_SEALED_TYPE
+                  value: crypt
+                - name: RCLONE_CONFIG_SEALED_REMOTE
+                  value: spaces:agent-cell-backups/postgres
+                # A copy's name is its time, which says nothing about anyone; its contents are sealed.
+                - name: RCLONE_CONFIG_SEALED_FILENAME_ENCRYPTION
+                  value: "off"
+                - name: RCLONE_CONFIG_SEALED_DIRECTORY_NAME_ENCRYPTION
+                  value: "false"
+                - name: BACKUP_PASSPHRASE
+                  valueFrom:
+                    secretKeyRef:
+                      name: backup-store
+                      key: BACKUP_PASSPHRASE
+              resources:
+                requests:
+                  cpu: 100m
+                  memory: 64Mi
+                limits:
+                  cpu: "1"
+                  memory: 256Mi
+              securityContext:
+                allowPrivilegeEscalation: false
+                readOnlyRootFilesystem: true
+                capabilities:
+                  drop: [ALL]
+              volumeMounts:
+                - name: work
+                  mountPath: /work
+                  readOnly: true
+                - name: tmp
+                  mountPath: /tmp
+          volumes:
+            - name: work
+              emptyDir:
+                sizeLimit: 8Gi
+            - name: tmp
+              emptyDir:
+                sizeLimit: 256Mi

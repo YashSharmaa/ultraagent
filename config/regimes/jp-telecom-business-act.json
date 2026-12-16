@@ -1,0 +1,102 @@
+{
+  "id": "jp-telecom-business-act",
+  "name": "Telecommunications Business Act",
+  "jurisdictions": ["JP"],
+  "subnational": [],
+  "type": "telecom",
+  "status": "in_force",
+  "appliesWhen": "Applies to foreign operators providing telecommunications services from abroad to people in Japan, with Japanese-language service, yen pricing or Japan advertising as signs of intent. MIC's manual: a service between the operator and its user is not mediation, and running it without own line facilities is exempt from registration and notification (Art 164(1)(iii)). Passing a user's message unedited to a recipient they name is mediation. An agent that composes replies probably edits content, and one that sends the user's exact words probably mediates (a reading).",
+  "applicabilityConfidence": "medium",
+  "effectiveDates": [
+    {
+      "what": "Foreign operator enforcement amendment in force",
+      "date": "2021-04-01",
+      "source": "https://www.soumu.go.jp/main_content/000733074.pdf"
+    }
+  ],
+  "obligations": [
+    {
+      "id": "mediation-classification",
+      "category": "registration",
+      "summary": "MIC's test for online services: mediation exists when content is not processed or edited and the sender names the recipient. Decided case by case on the whole system.",
+      "requirement": "Counsel or the regional bureau confirms the classification of 'reply as user' and 'send this exact text' before Japanese launch. Design choice: agent-authored messages only in JP until confirmed.",
+      "deadline": "Before Japanese launch",
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": true,
+      "source": "https://www.soumu.go.jp/main_content/000477428.pdf",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "notification-and-domestic-representative",
+      "category": "registration",
+      "summary": "If mediating without own line facilities in Japan: notify under Art 16 before starting and designate a domestic representative or agent. Free services that are effectively profitable count. Google, Apple's iTunes, Meta, WhatsApp, Discord and others have filed.",
+      "requirement": "If classification requires it: file Form 8 with the regional bureau of the representative's address.",
+      "deadline": "Before service starts",
+      "kind": "legal_action",
+      "suggestedControl": "jp.telecom_notification",
+      "blocksLive": false,
+      "source": "https://www.soumu.go.jp/main_content/000733074.pdf",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "secrecy-of-communications",
+      "category": "security",
+      "summary": "Art 3 (no censorship) and Art 4 (secrecy) apply even to exempt operators. Secrecy also covers communications in transit that we handle.",
+      "requirement": "No reading or using relay content beyond the task. Output guard is automated handling, for counsel to confirm against secrecy doctrine and consent. Staff access logged.",
+      "deadline": null,
+      "kind": "document",
+      "suggestedControl": "security.staff_access_log",
+      "blocksLive": true,
+      "source": "https://www.soumu.go.jp/main_content/000477428.pdf",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "external-transmission-watch",
+      "category": "disclosure",
+      "summary": "Art 27-12 external transmission notice applies to some Art 164(1)(iii) operators. No app or web SDK means little here today (a reading).",
+      "requirement": "Re-check if /trust or any web handoff adds third-party scripts.",
+      "deadline": null,
+      "kind": "document",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "https://www.soumu.go.jp/main_content/000477428.pdf",
+      "retrieved": "2026-11-04",
+      "confidence": "low",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    }
+  ],
+  "retention": {
+    "minimum": null,
+    "maximum": null,
+    "notes": ""
+  },
+  "penalties": "Business improvement orders, name publication under Art 167-2. Other penalties not re-read.",
+  "notes": "Manual read in Japanese, revised 2023-01-30. MIC's English guideline is dated 2021-02-12. Manual also describes user-count thresholds of 10M for designated search and mediation-equivalent services, not relevant at our size. Act on Regulation of Transmission of Specified Electronic Mail was not read: search budget ran out."
+}

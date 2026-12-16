@@ -1,0 +1,75 @@
+{
+  "wire": [
+    {
+      "to": "telegram",
+      "method": "POST",
+      "path": "/bot<token>/sendDocument",
+      "body": {
+        "chat_id": "<chat>",
+        "caption": "Gull Island packing list: 18 things, sorted by day.\r\n\r\nWant files like this in your Google Drive instead? Say yes and I'll send you a link to allow it."
+      },
+      "files": [
+        {
+          "field": "document",
+          "name": "gull-island-packing-list.csv",
+          "type": "text/csv",
+          "bytes": 78,
+          "sha256": "7d403305be7fb3d7d20a1bbb9b4b150c155bec86db1c6b9342d42645c80c6ec5"
+        }
+      ]
+    }
+  ],
+  "messages": [
+    {
+      "direction": "in",
+      "status": "received",
+      "idempotencyKey": null,
+      "body": "make me a packing list for the gull island trip as a document",
+      "cutAt": null,
+      "offer": null,
+      "attempt": null,
+      "providerMessageId": "<asked>",
+      "laterProviderMessageIds": null
+    }
+  ],
+  "offers": [
+    {
+      "source": "help",
+      "action": "tool",
+      "label": "Google Drive",
+      "line": "Want files like this in your Google Drive instead? Say yes and I'll send you a link to allow it.",
+      "tool": "google-connect",
+      "slots": {
+        "abilities": "files.write"
+      },
+      "picks": [],
+      "pick": null,
+      "messageKey": "<turn>:file:call-1",
+      "state": "open",
+      "expiresAt": "2026-12-02T11:00:00.000Z"
+    }
+  ],
+  "resultSets": [],
+  "made": [
+    {
+      "id": "<id-1>",
+      "kind": "document",
+      "name": "gull-island-packing-list.csv",
+      "title": "Gull Island packing list",
+      "mediaType": "text/csv",
+      "link": null
+    }
+  ],
+  "reactions": [],
+  "ledger": [],
+  "asked": [
+    "decide question/own-message.adds"
+  ],
+  "turn": {
+    "own_message": "make_document",
+    "reply_dropped": "own_message_restates",
+    "own_message_how": "{\"as\":\"sent\",\"text\":\"Gull Island packing list: 18 things, sorted by day.\\ngull-island-packing-list.csv\"}",
+    "reply_dropped_chars": "91"
+  },
+  "failures": []
+}

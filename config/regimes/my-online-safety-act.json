@@ -1,0 +1,50 @@
+{
+  "id": "my-online-safety-act",
+  "name": "Online Safety Act 2025 and Child Protection Code",
+  "jurisdictions": ["MY"],
+  "subnational": [],
+  "type": "child_safety",
+  "status": "in_force",
+  "appliesWhen": "Reaches licensed application service providers such as large social media and messaging services. A vendor reports the Child Protection Code applies to licensed social media providers with at least 8M Malaysian users. A small agent is outside it, on the sources read.",
+  "applicabilityConfidence": "low",
+  "effectiveDates": [
+    {
+      "what": "Act in force, per secondary sources",
+      "date": "2026-01-01",
+      "source": "https://www.mayerbrown.com/en/insights/publications/2025/12/malaysias-proposed-social-media-ban-for-children-how-it-compares-with-australia-and-singapore"
+    },
+    {
+      "what": "Child Protection Code reported in force",
+      "date": "2026-06-01",
+      "source": "https://xident.io/blog/malaysia-under-16-social-media-ban-child-protection-code-compliance-2026/"
+    }
+  ],
+  "obligations": [
+    {
+      "id": "threshold-watch",
+      "category": "age",
+      "summary": "Under-16 account bar and eKYC apply to licensed social media platforms.",
+      "requirement": "Watch list. Keep 18+. Telegram itself may need to change sign-up, which could affect our channel.",
+      "deadline": null,
+      "kind": "document",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "https://xident.io/blog/malaysia-under-16-social-media-ban-child-protection-code-compliance-2026/",
+      "retrieved": "2026-11-04",
+      "confidence": "low",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "unmet"
+      }
+    }
+  ],
+  "retention": {
+    "minimum": null,
+    "maximum": null,
+    "notes": ""
+  },
+  "penalties": "",
+  "notes": "Code read only as a vendor search extract. MCMC text not read."
+}

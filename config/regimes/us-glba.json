@@ -1,0 +1,105 @@
+{
+  "id": "us-glba",
+  "name": "Gramm-Leach-Bliley Act, FTC Safeguards Rule and Regulation P",
+  "jurisdictions": ["US"],
+  "subnational": [],
+  "type": "sector",
+  "status": "in_force",
+  "appliesWhen": "Only if we are a financial institution: significantly engaged in activities financial in nature under section 4(k). Reading a user's bank data through a connector does not obviously do that alone (a reading). But the Safeguards Rule's examples include a company acting as a finder bringing buyers and sellers together, and a travel agency operated in connection with financial services. A take rate on bookings raises the finder question.",
+  "applicabilityConfidence": "low",
+  "effectiveDates": [],
+  "obligations": [
+    {
+      "id": "determine-fi-status",
+      "category": "sector",
+      "summary": "The finder example covers bringing together buyers and sellers of any product or service for transactions the parties themselves negotiate and complete.",
+      "requirement": "Counsel decides before any take rate or finance connector goes live. Record the answer as a sign-off.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": true,
+      "source": "https://www.law.cornell.edu/cfr/text/16/314.2",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "finance-read-first",
+      "category": "sector",
+      "summary": "Banks bar credential sharing with agents. The CFPB's 1033 data rights rule is enjoined and under reconsideration, so there is no federal right to rely on.",
+      "requirement": "No stored bank credentials. Reads only through a regulated data provider. Money moves only through the user's own bank or wallet authentication.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "finance-connector-policy",
+      "blocksLive": true,
+      "source": "https://www.mvalaw.com/data-points/cfpb-enjoined-from-enforcing-personal-financial-data-rights-rule-1033",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "safeguards-program",
+      "category": "security",
+      "summary": "A financial institution needs a written program: a qualified individual, risk assessment, encryption, MFA, disposal within two years of last use with exceptions, testing and an incident plan. Those under 5,000 consumers are exempt from some parts.",
+      "requirement": "Applies only if counsel says we are one. The audit and vault design already meets much of it. Document the gap.",
+      "deadline": "Dispose within 2 years of last use",
+      "kind": "document",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "https://www.law.cornell.edu/cfr/text/16/314.4",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "ftc-notice-30-days",
+      "category": "breach",
+      "summary": "A notification event involving at least 500 consumers' unencrypted customer information must go to the FTC within 30 days of discovery.",
+      "requirement": "Add to the incident engine behind the same switch.",
+      "deadline": "30 days",
+      "kind": "automatable",
+      "suggestedControl": "incident.register",
+      "blocksLive": false,
+      "source": "https://www.law.cornell.edu/cfr/text/16/314.4",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      },
+      "clocks": [
+        {
+          "to": "FTC",
+          "amount": 30,
+          "unit": "calendar_days",
+          "words": "Within 30 days of discovery, for at least 500 consumers' unencrypted customer information",
+          "from": "discovery"
+        }
+      ]
+    }
+  ],
+  "retention": {
+    "minimum": null,
+    "maximum": "2 years after last use, with exceptions, if a financial institution",
+    "notes": "Conflicts with longer records only if we are in scope."
+  },
+  "penalties": "FTC enforcement under the FTC Act. Amount for Safeguards violations not checked.",
+  "notes": "Section 314.6 exempts those with under 5,000 consumers from 314.4(b)(1), (d)(2), (h) and (i). Regulation P (12 CFR 1016) notice duties were not read. FCRA was not researched. CFPB's 1033 proposal status rests on a search extract: sent to OIRA in August 2026 per one source, unconfirmed."
+}

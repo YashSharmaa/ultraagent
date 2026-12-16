@@ -1,0 +1,90 @@
+{
+  "id": "ca-bill-c34",
+  "name": "Bill C-34, Safe Social Media Act (proposed Digital Safety Act)",
+  "jurisdictions": ["CA"],
+  "subnational": [],
+  "type": "child_safety",
+  "status": "proposed",
+  "appliesWhen": "Would apply to AI chatbot services above a user threshold set later by regulation. Chatbots are not age-gated like social media but would owe duties to act responsibly. Passed second reading in the House on 2026-10-29 and is in committee.",
+  "applicabilityConfidence": "medium",
+  "effectiveDates": [
+    {
+      "what": "First reading",
+      "date": "2026-06-10",
+      "source": "https://www.parl.ca/legisinfo/en/bill/45-1/c-34"
+    },
+    {
+      "what": "Second reading passed, now at committee",
+      "date": "2026-10-29",
+      "source": "https://www.parl.ca/legisinfo/en/bill/45-1/c-34"
+    }
+  ],
+  "obligations": [
+    {
+      "id": "c34-no-posing-as-human",
+      "category": "ai_transparency",
+      "summary": "Harmful behaviour would include posing as a human or a licensed professional, manipulative engagement, and encouraging self-harm or suicide.",
+      "requirement": "Already met by the disclosure engine and output guard. Track wording at committee.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "output-guard-identity",
+      "blocksLive": false,
+      "source": "https://www.parl.ca/DocumentViewer/en/45-1/bill/C-34/first-reading",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "automated",
+        "control": "output_guard.identity"
+      }
+    },
+    {
+      "id": "c34-crisis-human-link",
+      "category": "content_safety",
+      "summary": "[corrected] Would require emergency measures in crises. s51, now read: direct a user expressing suicidal ideation, intent to self-harm or intent to cause death or serious harm towards crisis services that are appropriate, available at that moment, and let the user interact with a human being. A referral must therefore reach a staffed service, and we need not staff one ourselves (a reading).",
+      "requirement": "Track. A live-human handoff has cost, so plan for a referral partner if it stays in.",
+      "deadline": null,
+      "kind": "document",
+      "suggestedControl": "crisis-protocol",
+      "blocksLive": false,
+      "source": "https://www.parl.ca/DocumentViewer/en/45-1/bill/C-34/first-reading",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel",
+        "supportedBy": "crisis.protocol"
+      }
+    },
+    {
+      "id": "c34-safety-plan",
+      "category": "disclosure",
+      "summary": "Would require a published digital safety plan and records showing compliance.",
+      "requirement": "Track. /trust can host it.",
+      "deadline": null,
+      "kind": "document",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "https://www.torys.com/our-latest-thinking/publications/2026/06/bill-c-34",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "unmet"
+      }
+    }
+  ],
+  "retention": {
+    "minimum": null,
+    "maximum": null,
+    "notes": ""
+  },
+  "penalties": "[corrected] Read in the first-reading text. s88: administrative penalty up to the greater of C$10M and 3% of gross global revenue. Offences on indictment: up to the greater of 5% and C$20M. DLA's 6%, 8% and C$25M figures do not appear in that text. Not law, and the committee may amend it.",
+  "notes": "Status read from Parliament's own record: not pending from June. 'May not pose as humans' stands as a proposal. [corrected] Bill text read at first reading on 2026-11-04. Who is a regulated chatbot service is left to regulations, with no user number in the bill."
+}

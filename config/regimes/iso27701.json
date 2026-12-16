@@ -1,0 +1,143 @@
+{
+  "id": "iso27701",
+  "name": "ISO/IEC 27701:2025 privacy information management",
+  "jurisdictions": ["GLOBAL"],
+  "subnational": [],
+  "type": "privacy",
+  "status": "in_force",
+  "appliesWhen": "Not a law. It reaches us only if a buyer asks. The 2025 edition can be certified alone or with ISO 27001, and certification bodies audit against ISO/IEC 27706:2025. It would be useful as a single map of privacy duties across markets, though not worth certifying early. Nothing here blocks a market.",
+  "applicabilityConfidence": "high",
+  "effectiveDates": [
+    {
+      "what": "End of transition from the 2019 edition. A-LIGN says October 2028 with no day stated, so the last day is used. Vanta said IAF timelines were not yet published when written",
+      "date": "2028-10-31",
+      "source": "https://www.a-lign.com/articles/iso-27701-updates-what-you-need-to-know"
+    }
+  ],
+  "obligations": [
+    {
+      "id": "pims-scope-and-role",
+      "category": "record_keeping",
+      "summary": "A privacy management system states its scope and whether the organisation acts as controller or processor for each activity.",
+      "requirement": "Record in the DPIA and RoPA that we are controller for the consumer product and processor for any B2B workspace. Generate from market and adapter config.",
+      "deadline": null,
+      "kind": "document",
+      "suggestedControl": "doc.ropa-generated",
+      "blocksLive": false,
+      "source": "https://help.vanta.com/en/articles/12886339-iso-iec-27701-2025-what-s-changing-and-how-to-prepare",
+      "retrieved": "2026-11-04",
+      "confidence": "low",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "unmet"
+      }
+    },
+    {
+      "id": "records-of-processing",
+      "category": "record_keeping",
+      "summary": "Keep records of processing activities. Clause numbers unread, because the standard is paywalled.",
+      "requirement": "pnpm ctl ropa generates the record from declarations and the retention schedule.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "doc.ropa-generated",
+      "blocksLive": false,
+      "source": "https://www.a-lign.com/articles/iso-27701-updates-what-you-need-to-know",
+      "retrieved": "2026-11-04",
+      "confidence": "low",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "unmet"
+      }
+    },
+    {
+      "id": "rights-handling",
+      "category": "rights",
+      "summary": "Provide a way to handle access, correction, erasure and objection, with records. Clause numbers unread.",
+      "requirement": "Rights in chat with a regime timer and a request log kept 24 months.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "rights.chat-intents",
+      "blocksLive": false,
+      "source": "https://www.a-lign.com/articles/iso-27701-updates-what-you-need-to-know",
+      "retrieved": "2026-11-04",
+      "confidence": "low",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "automated",
+        "control": "rights.chat_intents"
+      }
+    },
+    {
+      "id": "retention-and-disposal",
+      "category": "retention",
+      "summary": "Limit retention and dispose of personal data, with evidence. Clause numbers unread.",
+      "requirement": "Schedule per class and market, purge job, signed erasure receipt.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "retention.schedule",
+      "blocksLive": false,
+      "source": "https://www.a-lign.com/articles/iso-27701-updates-what-you-need-to-know",
+      "retrieved": "2026-11-04",
+      "confidence": "low",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "automated",
+        "control": "retention.schedule"
+      }
+    },
+    {
+      "id": "subprocessors-and-transfers",
+      "category": "cross_border",
+      "summary": "Identify sub-processors and countries of transfer, and keep customers informed. Clause numbers unread.",
+      "requirement": "Sub-processor and country list generated from adapter declarations, published at /trust, with subprocessor.changed on each change.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "vendor.declarations",
+      "blocksLive": false,
+      "source": "https://www.a-lign.com/articles/iso-27701-updates-what-you-need-to-know",
+      "retrieved": "2026-11-04",
+      "confidence": "low",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "unmet"
+      }
+    },
+    {
+      "id": "breach-records",
+      "category": "breach",
+      "summary": "Keep records of privacy incidents and determine who must be told. Clause numbers unread.",
+      "requirement": "Incident register with per-regime deadlines.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "incident.register",
+      "blocksLive": false,
+      "source": "https://www.a-lign.com/articles/iso-27701-updates-what-you-need-to-know",
+      "retrieved": "2026-11-04",
+      "confidence": "low",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "automated",
+        "control": "incident.clocks"
+      }
+    }
+  ],
+  "retention": {
+    "minimum": null,
+    "maximum": null,
+    "notes": "No period in the text available. Follows the law of each market and the published schedule."
+  },
+  "penalties": "None at law. Consequence is a nonconformity or a lost deal.",
+  "notes": "Paywalled, and the ISO page returned 403. Obligation wording is a general description of what a privacy management standard asks for, not quoted control text, so all are low confidence. Sources disagree on transition detail: A-LIGN gives October 2028, Vanta says IAF timelines were unpublished when it wrote, and DNV's page was 403. One search extract says there are no net-new control concepts in the 2025 edition. Do not certify before a buyer requires it."
+}

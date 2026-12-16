@@ -1,0 +1,60 @@
+minimumReleaseAgeStrict: true
+minimumReleaseAge: 1440
+minimumReleaseAgeExclude:
+  # Eve 1.0.0-rc.8 and the AI SDK cohort it resolves are released together. Eve is pinned exactly
+  # and moved by hand with its own decision row (decisions 4 and HX13; Dependabot ignores it); the
+  # cohort's updates wait out Dependabot's cooldown.
+  - "@ai-sdk/*"
+  - ai
+  - "@vercel/*"
+  - "@onkernel/*"
+  - eve
+  # These browser and rendering transitive releases are locked by the current Eve UI scaffold.
+  - baseline-browser-mapping
+  - caniuse-lite
+  - electron-to-chromium
+  - mermaid
+  - picomatch
+  - systeminformation
+allowBuilds:
+  "@google/genai": false
+  cbor-extract: false
+  esbuild: true
+  protobufjs: false
+  sharp: true
+# Each override forces a version a parent's own range refuses, so it names the parent's exact
+# release and lapses when that moves. Transitive fixes the parent's range already allows are held in
+# pnpm-lock.yaml instead (decision DU1).
+overrides:
+  # image-size 1.2.1 has two high advisories and no fixed 1.x: the fix is 2.0.3 (decision DU3).
+  # pptxgenjs 4.0.1, its only dependent and the latest release, declares image-size ^1.2.1 but never
+  # imports it, so the new major reaches no code.
+  "pptxgenjs@4.0.1>image-size": "2.0.3"
+  # cross-spawn 7.0.6 has a critical advisory (CVE-2026-137199: command injection on Windows when
+  # spawning batch files), fixed from 7.1.0. Nothing of ours runs on Windows; the bump ends the dated
+  # scan exception CI13. 7.1.2 was read against 7.0.6 before it was taken: the same nine files, no
+  # new dependency or install script, changes only in the Windows escaping (decision CI14). Each of
+  # its four dependents asks for ^7.0.x, so 7.1.2 is inside every range; one line per dependent.
+  "@modelcontextprotocol/sdk@1.32.0>cross-spawn": "7.1.2"
+  # The same fix, for eslint (CI14).
+  "eslint@10.9.1>cross-spawn": "7.1.2"
+  # The same fix, for execa 5 (CI14).
+  "execa@5.1.1>cross-spawn": "7.1.2"
+  # The same fix, for execa 9 (CI14).
+  "execa@9.6.1>cross-spawn": "7.1.2"
+  # undici's batch of 4 December 2026 (13 advisories; for us GHSA-w33r-f3gw-3gch, an HTTP/2 server
+  # trapping the client in a reconnect loop) is fixed in 8.14.1, the app's own direct pin. eve pins
+  # its copy exactly at 8.12.3, and eve stays where its decision holds it, so its copy is moved here
+  # to the same release (decision CI17).
+  "eve@1.0.0-rc.8>undici": "8.14.1"
+  # The same batch on the 7.x line (GHSA-w33r-f3gw-3gch, GHSA-h5rf-4xrf-76mc among them): the
+  # workflow world's local package pins 7.30.2 exactly; 7.30.5 is 7.30.4's fixes and one RISC-V
+  # build change (CI17).
+  "@workflow/world-local@5.4.1>undici": "7.30.5"
+  # zod below 4.6.6 can be made to exhaust memory (GHSA-mrhx-c7xc-m3w5). The Vercel CLI config
+  # package pins 4.1.11 exactly, at both releases installed; moved to 4.6.7, the app's own copy (CI17).
+  "@vercel/cli-config@0.2.4>zod": "4.6.7"
+  # The same fix, for the other release (CI17).
+  "@vercel/cli-config@0.3.5>zod": "4.6.7"
+patchedDependencies:
+  eve@1.0.0-rc.8: patches/eve@1.0.0-rc.8.patch

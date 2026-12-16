@@ -1,0 +1,153 @@
+{
+  "id": "iso42001",
+  "name": "ISO/IEC 42001:2023 AI management systems",
+  "jurisdictions": ["GLOBAL"],
+  "subnational": [],
+  "type": "ai",
+  "status": "in_force",
+  "appliesWhen": "Not a law. It reaches us only if a buyer asks. Evidence that buyers require it is thin so far. It offers a useful checklist for logging, monitoring, impact assessment and incident communication. Nothing here blocks a market.",
+  "applicabilityConfidence": "high",
+  "effectiveDates": [],
+  "obligations": [
+    {
+      "id": "a-6-2-8-event-logs",
+      "category": "record_keeping",
+      "summary": "A.6.2.8, as quoted by ISMS.online: 'The organisation shall determine at which phases of the AI system life cycle event log recording is enabled.' It does not set a content logging duty on that wording.",
+      "requirement": "Document the decision: event logging on in operation through trace spans and audit rows, with no content. Keep eval logs for development phases.",
+      "deadline": null,
+      "kind": "document",
+      "suggestedControl": "trace.propagation",
+      "blocksLive": false,
+      "source": "https://www.isms.online/iso-42001/annex-a-controls/a-6-ai-system-life-cycle/a-6-2-8-ai-system-recording-of-event-logs/",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "unmet"
+      }
+    },
+    {
+      "id": "a-6-2-6-operation-monitoring",
+      "category": "security",
+      "summary": "A.6.2.6 is titled AI-System Operation and Monitoring. Text unread.",
+      "requirement": "Production monitoring of behaviour and errors against stated thresholds, with weekly review.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "ai.production-monitoring",
+      "blocksLive": false,
+      "source": "https://www.isms.online/iso-42001/annex-a-controls/a-6-ai-system-life-cycle/a-6-2-8-ai-system-recording-of-event-logs/",
+      "retrieved": "2026-11-04",
+      "confidence": "low",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "unmet"
+      }
+    },
+    {
+      "id": "a-5-impact-assessment",
+      "category": "record_keeping",
+      "summary": "A.5.2 to A.5.5 cover an AI system impact assessment process, its documentation, and impacts on individuals and society. Text unread.",
+      "requirement": "One DPIA covers this with an AI annex, re-run when a data source, vendor or market changes.",
+      "deadline": null,
+      "kind": "document",
+      "suggestedControl": "doc.dpia",
+      "blocksLive": false,
+      "source": "https://www.isms.online/iso-42001/annex-a-controls/a-6-ai-system-life-cycle/a-6-2-8-ai-system-recording-of-event-logs/",
+      "retrieved": "2026-11-04",
+      "confidence": "low",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "unmet"
+      }
+    },
+    {
+      "id": "a-8-4-incident-communication",
+      "category": "breach",
+      "summary": "A.8.4 is titled Communication of Incidents, and A.8.3 External Reporting. Text unread.",
+      "requirement": "AI incident register with kinds, severity, who was told and the eval added before closing.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "incident.ai-register",
+      "blocksLive": false,
+      "source": "https://www.isms.online/iso-42001/annex-a-controls/a-6-ai-system-life-cycle/a-6-2-8-ai-system-recording-of-event-logs/",
+      "retrieved": "2026-11-04",
+      "confidence": "low",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "unmet"
+      }
+    },
+    {
+      "id": "a-8-2-information-for-users",
+      "category": "ai_transparency",
+      "summary": "A.8.2 is titled System Documentation and Information for Users. Text unread.",
+      "requirement": "/trust page and chat disclosure generated from config.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "doc.trust-page",
+      "blocksLive": false,
+      "source": "https://www.isms.online/iso-42001/annex-a-controls/a-6-ai-system-life-cycle/a-6-2-8-ai-system-recording-of-event-logs/",
+      "retrieved": "2026-11-04",
+      "confidence": "low",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "unmet"
+      }
+    },
+    {
+      "id": "a-4-resource-documentation",
+      "category": "record_keeping",
+      "summary": "A.4.2 to A.4.6 cover documenting resources: data, tooling, computing and people. Text unread.",
+      "requirement": "Generated inventory of models, tools, adapters and data classes.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "ai.inventory",
+      "blocksLive": false,
+      "source": "https://www.isms.online/iso-42001/annex-a-controls/a-6-ai-system-life-cycle/a-6-2-8-ai-system-recording-of-event-logs/",
+      "retrieved": "2026-11-04",
+      "confidence": "low",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "unmet"
+      }
+    },
+    {
+      "id": "a-10-suppliers",
+      "category": "security",
+      "summary": "A.10.2 to A.10.4 cover allocating responsibilities with suppliers and customers. Text unread.",
+      "requirement": "Adapter declarations state each vendor's role, and the vendor review records gaps.",
+      "deadline": "At least annually",
+      "kind": "document",
+      "suggestedControl": "vendor.assurance-review",
+      "blocksLive": false,
+      "source": "https://www.isms.online/iso-42001/annex-a-controls/a-6-ai-system-life-cycle/a-6-2-8-ai-system-recording-of-event-logs/",
+      "retrieved": "2026-11-04",
+      "confidence": "low",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "unmet"
+      }
+    }
+  ],
+  "retention": {
+    "minimum": null,
+    "maximum": null,
+    "notes": "No period found. The organisation decides and documents it."
+  },
+  "penalties": "None at law. Consequence is a nonconformity or a lost deal.",
+  "notes": "Paywalled. Control names come from ISMS.online's Annex A list, which is vendor commentary with a marketing tone. That page's claims of tamper-evident logs and legal peril go beyond the quoted control sentence, so do not rely on them. The control may add 'at the minimum when the AI system is in use'; not confirmed. Do not certify until a buyer requires it."
+}

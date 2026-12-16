@@ -1,0 +1,180 @@
+# The way in: compose's Caddy with compose's own Caddyfile, behind DigitalOcean's network load
+# balancer, which passes TCP 80 and 443 straight through (decision DK7). Caddy holds TLS and gets
+# its own certificate, so no other company ends TLS in front of a message, as on the droplet path;
+# the DNS record stays DNS only. Plain TCP keeps each client's own address, and the Caddyfile masks
+# it in the one log it keeps. No HTTP/3: a network load balancer cannot carry UDP and TCP on one
+# port, so 443 is TCP only and a browser that tries QUIC falls back.
+apiVersion: v1
+kind: Service
+metadata:
+  name: ingress
+  namespace: agent
+  labels:
+    app.kubernetes.io/name: ingress
+    app.kubernetes.io/part-of: agent
+    # With the base, so the load balancer's address is known before anything serves, and the DNS
+    # record can point at it while the rest starts.
+    deploy-phase: base
+  annotations:
+    service.beta.kubernetes.io/do-loadbalancer-type: REGIONAL_NETWORK
+    # Each cell's overlay names its own: agent-<cell>.
+    service.beta.kubernetes.io/do-loadbalancer-name: agent-cell
+    service.beta.kubernetes.io/do-loadbalancer-size-unit: "1"
+    service.beta.kubernetes.io/do-loadbalancer-protocol: tcp
+spec:
+  type: LoadBalancer
+  # Only nodes with Caddy on them pass the load balancer's check, so a node being drained stops
+  # taking connections before its pod goes.
+  externalTrafficPolicy: Local
+  selector:
+    app.kubernetes.io/name: ingress
+  ports:
+    - name: http
+      port: 80
+      targetPort: http
+      protocol: TCP
+    - name: https
+      port: 443
+      targetPort: https
+      protocol: TCP
+---
+# Caddy's certificates and account, kept across restarts, so a restart never asks Let's Encrypt
+# for a new certificate (its limits are per week).
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: caddy-data
+  namespace: agent
+  labels:
+    app.kubernetes.io/name: ingress
+    app.kubernetes.io/part-of: agent
+    deploy-phase: base
+spec:
+  accessModes: [ReadWriteOnce]
+  storageClassName: do-block-storage
+  resources:
+    requests:
+      storage: 1Gi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ingress
+  namespace: agent
+  labels:
+    app.kubernetes.io/name: ingress
+    app.kubernetes.io/part-of: agent
+    deploy-phase: serve
+spec:
+  replicas: 1
+  # The certificate volume attaches to one node at a time.
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: ingress
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: ingress
+        app.kubernetes.io/part-of: agent
+        egress-public: https
+    spec:
+      serviceAccountName: app
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      terminationGracePeriodSeconds: 30
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+        fsGroup: 1000
+        fsGroupChangePolicy: OnRootMismatch
+        seccompProfile:
+          type: RuntimeDefault
+        # Ports 80 and 443 for a process that is not root, with no capability to hold.
+        sysctls:
+          - name: net.ipv4.ip_unprivileged_port_start
+            value: "0"
+      containers:
+        - name: caddy
+          image: caddy:2-alpine
+          command: ["/bin/sh", "-c"]
+          args:
+            - ulimit -c 0 && exec caddy run --config /etc/caddy/Caddyfile --adapter caddyfile
+          env:
+            - name: PUBLIC_HOST
+              valueFrom:
+                configMapKeyRef:
+                  name: cell-environment
+                  key: PUBLIC_HOST
+            - name: PUBLIC_FILES_HOST
+              valueFrom:
+                configMapKeyRef:
+                  name: cell-environment
+                  key: PUBLIC_FILES_HOST
+          ports:
+            - name: http
+              containerPort: 80
+              protocol: TCP
+            - name: https
+              containerPort: 443
+              protocol: TCP
+          # The 16 GB plan's 176 MB (ST1); compose's 4 GB plan ran it in 64, and the beta gate's soak
+          # on Linux held 48 at most (HS15).
+          resources:
+            requests:
+              cpu: 500m
+              memory: 64Mi
+            limits:
+              cpu: 7200m
+              memory: 176Mi
+          # The Caddyfile turns Caddy's admin endpoint off, so the probes ask both ports, as
+          # compose.yaml's health check does (decision HS10).
+          startupProbe:
+            tcpSocket:
+              port: https
+            periodSeconds: 5
+            failureThreshold: 24
+          readinessProbe:
+            tcpSocket:
+              port: https
+            periodSeconds: 10
+            failureThreshold: 3
+          livenessProbe:
+            tcpSocket:
+              port: http
+            periodSeconds: 10
+            failureThreshold: 6
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            # The image marks its binary with this capability, and the kernel refuses to start a
+            # binary so marked when the capability is not in the set at all. It is never held:
+            # the process is not root and gains nothing on exec.
+            capabilities:
+              drop: [ALL]
+              add: [NET_BIND_SERVICE]
+          volumeMounts:
+            - name: caddyfile
+              mountPath: /etc/caddy
+              readOnly: true
+            - name: data
+              mountPath: /data
+            - name: config
+              mountPath: /config
+            - name: tmp
+              mountPath: /tmp
+      volumes:
+        - name: caddyfile
+          configMap:
+            name: caddyfile
+        - name: data
+          persistentVolumeClaim:
+            claimName: caddy-data
+        - name: config
+          emptyDir:
+            sizeLimit: 16Mi
+        - name: tmp
+          emptyDir:
+            sizeLimit: 64Mi

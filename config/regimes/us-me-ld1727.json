@@ -1,0 +1,46 @@
+{
+  "id": "us-me-ld1727",
+  "name": "Maine chatbot disclosure law (10 MRSA 1500-Y, LD 1727)",
+  "jurisdictions": ["US"],
+  "subnational": ["US-ME"],
+  "type": "ai",
+  "status": "in_force",
+  "appliesWhen": "Any person using a chatbot or other technology in a commercial transaction or trade practice with a consumer, in a way that may mislead a reasonable consumer into believing it is human. No exclusion for commerce assistants: commerce is what it targets. Clear notice is the way out.",
+  "applicabilityConfidence": "high",
+  "effectiveDates": [
+    {
+      "what": "In force, reported as 2025-09-23 or 2025-09-24",
+      "date": "2025-09-24",
+      "source": "https://intelligence.dlapiper.com/artificial-intelligence/?t=01-law&c=US"
+    }
+  ],
+  "obligations": [
+    {
+      "id": "clear-notice",
+      "category": "ai_transparency",
+      "summary": "Do not mislead unless the consumer is told clearly and conspicuously that they are not engaging with a human. A consumer's reasonable belief can still be a problem.",
+      "requirement": "Disclosure engine, including first messages to third parties and before any commerce step.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "disclosure.engine",
+      "blocksLive": true,
+      "source": "https://legislature.maine.gov/legis/bills/getPDF.asp?paper=HP1154&item=1&snum=132",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "automated",
+        "control": "disclosure.engine"
+      }
+    }
+  ],
+  "retention": {
+    "minimum": null,
+    "maximum": null,
+    "notes": ""
+  },
+  "penalties": "Maine Unfair Trade Practices Act.",
+  "notes": "Text read is the bill as printed, not the enacted chapter (P.L. 2025, ch. 294). The statute's page 404ed at the expected URL."
+}

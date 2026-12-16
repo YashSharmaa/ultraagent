@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "description": "Heavy optional assets kept out of the image (SR19, decision HX53): each is fetched once, checked against these sha256 sums, packed into a tar with fixed dates and owners (./build.sh bundle <name>), and mounted read-only at mountAt from the runner's node cache, pinned by the tar's sha256 in image.lock.json. A machine without a bundle still works; the tool that needs it says so.",
+  "bundles": {
+    "models": {
+      "status": "ready",
+      "description": "Cut-out weights for rembg (HX54). rembg finds <U2NET_HOME>/<session name>.onnx and then neither downloads nor writes. IS-Net (DIS) is the default: it fits a 4 GiB machine. BiRefNet is the quality option and needs about 7 GiB at its fixed 1,024 by 1,024 input (measured under gVisor on the local runner, HX54), so only a large machine runs it.",
+      "mountAt": "/opt/sandbox/bundles/models",
+      "files": [
+        {
+          "path": "isnet-general-use.onnx",
+          "url": "https://github.com/danielgatis/rembg/releases/download/v0.0.0/isnet-general-use.onnx",
+          "sha256": "60920e99c45464f2ba57bee2ad08c919a52bbf852739e96947fbb4358c0d964a",
+          "bytes": 178648008,
+          "licence": "Apache-2.0",
+          "evidence": "IS-Net (DIS) by its authors, repository xuebinqin/DIS: Apache-2.0 (GitHub API, 2026-11-10); the file's md5 is rembg 2.0.87's own pin, fc16ebd8b0c10d971d3513d564d01e29"
+        },
+        {
+          "path": "birefnet-general-lite.onnx",
+          "url": "https://github.com/danielgatis/rembg/releases/download/v0.0.0/BiRefNet-general-bb_swin_v1_tiny-epoch_232.onnx",
+          "sha256": "5600024376f572a557870a5eb0afb1e5961636bef4e1e22132025467d0f03333",
+          "bytes": 224005088,
+          "licence": "MIT",
+          "evidence": "BiRefNet's model card on Hugging Face (ZhengPeng7/BiRefNet) says MIT, not gated (verified 2026-11-10); the file's md5 is rembg 2.0.87's own pin, 4fab47adc4ff364be1713e97b7e66334"
+        },
+        {
+          "path": "birefnet-general.onnx",
+          "url": "https://github.com/danielgatis/rembg/releases/download/v0.0.0/BiRefNet-general-epoch_244.onnx",
+          "sha256": "58f621f00f5d756097615970a88a791584600dcf7c45b18a0a6267535a1ebd3c",
+          "bytes": 972666916,
+          "licence": "MIT",
+          "evidence": "As above; md5 7a35a0141cbbc80de11d9c9a28f52697, rembg 2.0.87's own pin"
+        }
+      ]
+    },
+    "office": {
+      "status": "held",
+      "description": "LibreOffice, headless and unmodified, for full-fidelity Office rendering and the functions IronCalc does not evaluate.",
+      "reason": "MPL-2.0 with LGPL-3.0 and GPL-3.0 files in its tree: waits on counsel. IronCalc recalculates (HX52), WeasyPrint renders Word and HTML, and a deck gets our own approximate preview (HX57) until then."
+    }
+  }
+}

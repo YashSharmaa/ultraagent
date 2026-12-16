@@ -1,0 +1,126 @@
+# The only way into a deployment from outside. Caddy gets and renews the certificate for
+# PUBLIC_HOST by itself, which needs that name pointing straight here, with ports 80 and 443 open:
+# on Cloudflare that is DNS only. Proxying it would put another company in the middle of every
+# message, with no declaration saying so. See docs/deployment.md.
+#
+# No access log. An address can hold a one-time link or an export token. The runtime log, which
+# Caddy still writes for a handler's error, keeps no header (Telegram's webhook secret travels in
+# one), no path past its first part, no query and no whole address (observability plan 3.11, A3).
+{
+	admin off
+	log {
+		format filter {
+			wrap json
+			fields {
+				request>headers delete
+				request>uri regexp ^(/[^/?]*)[^?]*([?].*)?$ ${1}
+				request>remote_ip ip_mask 16 32
+				request>client_ip ip_mask 16 32
+			}
+		}
+	}
+}
+
+{$PUBLIC_HOST} {
+	request_body {
+		max_size 32MB
+	}
+
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		-Server
+	}
+
+	# Nothing between us and a browser may rewrite what we send (the site audit of 2026-11-28,
+	# LND11): a network edge in front adds its analytics script and rewrites e-mail addresses unless
+	# a page says no-transform. So every answer says it exactly once (LND13): alone where the app
+	# sent no Cache-Control; added to the app's words where they lack it, as the framework's own 404
+	# does; and not again where the app already says it (OPH45's pages, the proxy's headers). The two
+	# replacements run in the order written: the first adds the word, and the second takes that
+	# addition back off when the word was already there. tests/deploy/no-transform.test.ts runs this
+	# file's lines on every Cache-Control the app sends, and in Caddy itself where one is installed.
+	header ?Cache-Control "no-transform"
+	header {
+		>Cache-Control "(.+)" "$1, no-transform"
+		>Cache-Control "(?i)(\bno-transform\b.*), no-transform$" "$1"
+	}
+
+	route {
+		# The workflow queue route runs whatever it is handed, with no credential. The server
+		# refuses it too, and `pnpm ctl doctor --public-url` asks from outside.
+		respond /.well-known/workflow/* 404
+
+		# Replicas call these on each other, on the network behind this. Nobody out here does.
+		respond /internal/* 404
+
+		# The operator console's door, which the web app asks on the network behind this (AF10, O1),
+		# and anything under it: the agent's router drops a trailing slash (routes-6).
+		respond /record/adapters* 404
+
+		# What the agent's server answers for anyone. The live view's page and socket are on any
+		# agent copy, which reaches the browser service inside (decision BWC2), so the browser
+		# service itself is never exposed here. No access log: a live address carries a link.
+		# Discovery for other agents and MCP clients is the agent's too (AGP1, P2), and so are our
+		# MCP server and its sign-in (P3), and A2A's per-person addresses (P4).
+		@agent path /webhooks/* /rights/* /connect/* /record/* /files/* /live/* /pay/* /portal/* /app-open/* /app /app/* /account /account/* /.well-known/agent-card.json /.well-known/jwks.json /.well-known/http-message-signatures-directory /.well-known/oauth-protected-resource/* /.well-known/oauth-authorization-server /oauth/* /mcp /a2a/* /eve/v1/health /eve/v1/callback/* /eve/v1/connections/*
+		reverse_proxy @agent {
+			dynamic a agent 3100 {
+				refresh 5s
+			}
+			lb_policy round_robin
+			lb_try_duration 10s
+			# The address Caddy resolved, in place of any a client wrote: every limit per network
+			# keys on it (SMS5).
+			header_up X-Forwarded-For {client_ip}
+		}
+
+		# The rest of the framework's own routes are for an operator on this host.
+		respond /eve/* 404
+
+		# Everything else is a page, or does not exist.
+		reverse_proxy web:3000 {
+			header_up X-Forwarded-For {client_ip}
+		}
+	}
+}
+
+# Pages and files made for someone, on a host of their own with no cookie on it (decision RH3), so
+# made things stay apart from the app. Set PUBLIC_FILES_HOST and PUBLIC_FILES_ORIGIN
+# in .env to use it. Unset, this block takes an address inside the container that no port reaches,
+# so it serves nobody. Everything but a made file is a 404 here.
+{$PUBLIC_FILES_HOST:http://files.localhost:8099} {
+	# An upload link's parts are 8 MiB each (decision HX19); everything else here is a button press.
+	@uploadPart path /files/upload/*
+	request_body @uploadPart {
+		max_size 9MB
+	}
+	@notUploadPart not path /files/upload/*
+	request_body @notUploadPart {
+		max_size 1MB
+	}
+
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Robots-Tag "noindex, nofollow"
+		-Server
+		-Set-Cookie
+	}
+
+	route {
+		@files path /files/*
+		reverse_proxy @files {
+			dynamic a agent 3100 {
+				refresh 5s
+			}
+			lb_policy round_robin
+			lb_try_duration 10s
+			header_up X-Forwarded-For {client_ip}
+		}
+
+		respond /robots.txt `User-agent: *
+Disallow: /
+` 200
+
+		respond 404
+	}
+}

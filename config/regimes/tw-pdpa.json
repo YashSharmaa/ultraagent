@@ -1,0 +1,94 @@
+{
+  "id": "tw-pdpa",
+  "name": "Personal Data Protection Act",
+  "jurisdictions": ["TW"],
+  "subnational": [],
+  "type": "privacy",
+  "status": "in_force",
+  "appliesWhen": "Chambers: applies to entities collecting, processing or using personal data of Taiwanese nationals outside Taiwan. Amendments passed 2025-11-11 with no effective date, which make the PDPC sole authority. PDPC not formally established as of March 2026.",
+  "applicabilityConfidence": "medium",
+  "effectiveDates": [
+    {
+      "what": "Further amendments passed, effective date not set",
+      "date": "2025-11-11",
+      "source": "https://practiceguides.chambers.com/practice-guides/data-protection-privacy-2026/taiwan/trends-and-developments"
+    }
+  ],
+  "obligations": [
+    {
+      "id": "notice-and-consent",
+      "category": "consent",
+      "summary": "Notice and a lawful basis for collection and use, with consent as the common basis (text not read).",
+      "requirement": "Traditional Chinese notice and consent ledger.",
+      "deadline": "At collection",
+      "kind": "automatable",
+      "suggestedControl": "consent.ledger",
+      "blocksLive": true,
+      "source": "https://practiceguides.chambers.com/practice-guides/data-protection-privacy-2026/taiwan/trends-and-developments",
+      "retrieved": "2026-11-04",
+      "confidence": "low",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "unmet",
+        "supportedBy": "consent.ledger",
+        "note": "The flow and its wording are in English only for now, and this asks for more than that."
+      }
+    },
+    {
+      "id": "transfer-watch",
+      "category": "cross_border",
+      "summary": "Transfers are generally allowed unless an authority restricts them for national interest, treaty or inadequate protection. Sector orders bar some transfers to mainland China, not relevant to a US route.",
+      "requirement": "DPA with each vendor. Do not route through mainland China.",
+      "deadline": null,
+      "kind": "document",
+      "suggestedControl": "vendor.dpa_on_file",
+      "blocksLive": true,
+      "source": "https://practiceguides.chambers.com/practice-guides/data-protection-privacy-2026/taiwan/trends-and-developments",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "breach-notify",
+      "category": "breach",
+      "summary": "Notify affected people. Thresholds and timelines set by sector authority. The amendments add breach-handling duties once in force.",
+      "requirement": "Incident clock for TW set to 72 hours as a working assumption, with no statutory figure found (a working judgment).",
+      "deadline": "No fixed figure found",
+      "kind": "automatable",
+      "suggestedControl": "incident.clock.tw",
+      "blocksLive": true,
+      "source": "https://practiceguides.chambers.com/practice-guides/data-protection-privacy-2026/taiwan/trends-and-developments",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      },
+      "clocks": [
+        {
+          "to": "Affected people",
+          "amount": 72,
+          "unit": "hours",
+          "words": "72 hours is a working assumption. No statutory figure was found",
+          "from": "discovery"
+        }
+      ]
+    }
+  ],
+  "retention": {
+    "minimum": null,
+    "maximum": null,
+    "notes": ""
+  },
+  "penalties": "Administrative fines NT$20,000 to NT$15M per violation. Civil NT$500 to NT$20,000 per person with a class cap of NT$200M. Criminal up to 5 years.",
+  "notes": "law.moj.gov.tw refused the connection, so Art 51 and the text were not read. DLA's page contains a misplaced 'BWP' section, so treat with care."
+}

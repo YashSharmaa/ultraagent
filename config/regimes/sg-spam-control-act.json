@@ -1,0 +1,45 @@
+{
+  "id": "sg-spam-control-act",
+  "name": "Spam Control Act 2007",
+  "jurisdictions": ["SG"],
+  "subnational": [],
+  "type": "marketing",
+  "status": "in_force",
+  "appliesWhen": "Applies to electronic messages with a Singapore link, including a recipient physically in Singapore. Electronic address includes an email address, an instant messaging account and a mobile number. Duties bite on unsolicited commercial messages sent in bulk: more than 100 similar in 24 hours, 1,000 in 30 days, or 10,000 in a year (s6). We do not plan bulk promotion at launch.",
+  "applicabilityConfidence": "medium",
+  "effectiveDates": [
+    {
+      "what": "Instant messaging amendment in force",
+      "date": "2021-02-01",
+      "source": "https://digitalpolicyalert.org/event/2265-amended-singapore-spam-control-act"
+    }
+  ],
+  "obligations": [
+    {
+      "id": "bulk-promo-guard",
+      "category": "marketing",
+      "summary": "Unsolicited commercial messages in bulk must comply with the Second Schedule. An unsubscribe request ends deemed consent for messages sent more than 10 business days later (ss5, 11). Second Schedule text unread: an <ADV> label and unsubscribe are from search summaries.",
+      "requirement": "Send caps so promotional volume can never cross s6 thresholds without counsel review. Promotional off by default.",
+      "deadline": "10 business days",
+      "kind": "automatable",
+      "suggestedControl": "promo.written_optin",
+      "blocksLive": false,
+      "source": "https://lawplayer.com/sg/act/SCA2007",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    }
+  ],
+  "retention": {
+    "minimum": null,
+    "maximum": null,
+    "notes": ""
+  },
+  "penalties": "Statutory damages up to S$25 per message and S$1M in aggregate unless actual loss is higher (s14).",
+  "notes": "Read through the lawplayer.com mirror because sso.agc.gov.sg returned 403. Section 4A means a message to an instant messaging account named by a number is not a message to that number for this Act, which pushes number-addressed marketing toward sg-dnc (a reading)."
+}

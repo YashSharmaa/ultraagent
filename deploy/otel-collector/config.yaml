@@ -1,0 +1,68 @@
+# The OpenTelemetry Collector, contrib 0.165.0 (Apache-2.0), with the controls observability plan
+# 3.12 (OV16) asks for from the start: OTLP over HTTP on 4318 behind a bearer token, the memory
+# limiter and the redaction processor on every pipeline, no `debug` exporter, no Docker socket and
+# no `docker_stats`, and a network of its own with no published port (deploy/local-host).
+#
+# In v1 nothing exports to it: the `otlp` adapter is in no market's policy and eve's own exporter
+# path stays shut (3.12). The rehearsal runs it to show it starts inside its limits on the host's
+# kernel and receives nothing. Its stores (VictoriaMetrics, vmalert and Alertmanager on an
+# observability droplet) are `[next]`, so its one exporter discards, and redaction keeps no
+# attribute at all until the export allow-list (the closed lists minus every identifier, D5) is
+# built with its drift test (decision HS9).
+extensions:
+  health_check:
+    endpoint: 0.0.0.0:13133
+  bearertokenauth:
+    token: ${env:OTEL_COLLECTOR_TOKEN}
+
+receivers:
+  otlp:
+    protocols:
+      http:
+        endpoint: 0.0.0.0:4318
+        auth:
+          authenticator: bearertokenauth
+
+processors:
+  memory_limiter:
+    check_interval: 1s
+    limit_mib: 96
+    spike_limit_mib: 24
+  # `silent`: its summary names what it removed, so never `debug` (A8).
+  redaction:
+    allow_all_keys: false
+    allowed_keys: []
+    summary: silent
+  batch: {}
+
+exporters:
+  nop: {}
+
+service:
+  extensions: [health_check, bearertokenauth]
+  telemetry:
+    logs:
+      level: warn
+    # Its own counts (what it took, refused and dropped), on its own network only, so a peer can
+    # show it received nothing.
+    metrics:
+      level: basic
+      readers:
+        - pull:
+            exporter:
+              prometheus:
+                host: 0.0.0.0
+                port: 8888
+  pipelines:
+    traces:
+      receivers: [otlp]
+      processors: [memory_limiter, redaction, batch]
+      exporters: [nop]
+    metrics:
+      receivers: [otlp]
+      processors: [memory_limiter, redaction, batch]
+      exporters: [nop]
+    logs:
+      receivers: [otlp]
+      processors: [memory_limiter, redaction, batch]
+      exporters: [nop]

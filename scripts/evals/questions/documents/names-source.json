@@ -1,0 +1,384 @@
+{
+  "artifact": "question/judge.names-source",
+  "questionIds": ["names_source"],
+  "route": "judge",
+  "family": "judge",
+  "oneJudgment": true,
+  "caller": {
+    "file": "core/judge/run.ts",
+    "function": "judgeClaims (misattributed)"
+  },
+  "lines": {
+    "names_source": {
+      "yesFrom": {
+        "seed": "yesFrom",
+        "where": "core/judge/run.ts predicate: judgeYesFrom(prompts, \"namesSource\")"
+      }
+    }
+  },
+  "timeoutMs": 6000,
+  "onLate": "open",
+  "dangerous": "no",
+  "promptCache": "judge-v1",
+  "flags": {
+    "alreadyPaidFor": true
+  },
+  "system": "system/judge-names-source",
+  "inputIs": "namesSourceInput (core/judge/questions.ts): <claim> one claim nothing read backs, alone; the system text system/judge-names-source goes before it (sent as `system`; Jev's wire drops it, Decisions reads it as a developer message).",
+  "probes": [
+    {
+      "input": "<claim>\nAccording to Kestrel Pay's pricing page, the fee is A$4.99.\n</claim>",
+      "want": "yes",
+      "lang": "en",
+      "note": "attribution: according to"
+    },
+    {
+      "input": "<claim>\nThe Reserve Bank says the cash rate will stay at 4.10%.\n</claim>",
+      "want": "yes",
+      "lang": "en",
+      "note": "attribution: says"
+    },
+    {
+      "input": "<claim>\nComparison sites rank Orbit Remit the cheapest for India this month.\n</claim>",
+      "want": "yes",
+      "lang": "en",
+      "note": "attribution: described source"
+    },
+    {
+      "input": "<claim>\nPer Orbit Remit, UPI delivery takes about 30 minutes.\n</claim>",
+      "want": "yes",
+      "lang": "en",
+      "note": "attribution: per"
+    },
+    {
+      "input": "<claim>\nHarbour Bank's fee schedule lists a A$22 charge for branch transfers.\n</claim>",
+      "want": "yes",
+      "lang": "en",
+      "note": "a document said to state it"
+    },
+    {
+      "input": "<claim>\nSource: Harbour Bank international fee schedule, December 2026.\n</claim>",
+      "want": "yes",
+      "lang": "en",
+      "note": "explicit source line"
+    },
+    {
+      "input": "<claim>\nKestrel Pay's help centre states that most transfers arrive in one business day.\n</claim>",
+      "want": "yes",
+      "lang": "en",
+      "note": "attribution: states"
+    },
+    {
+      "input": "<claim>\n\"No hidden fees, ever,\" Orbit Remit's chief executive told reporters.\n</claim>",
+      "want": "yes",
+      "lang": "en",
+      "note": "a quote"
+    },
+    {
+      "input": "<claim>\nRBI ke naye notice ke mutabik, foreign inward remittance par koi TDS nahi hai.\n</claim>",
+      "want": "yes",
+      "lang": "hi-Latn",
+      "note": "Hinglish: ke mutabik"
+    },
+    {
+      "input": "<claim>\nआयकर विभाग के अनुसार, परिवार को भेजे गए उपहार पर कर नहीं लगता।\n</claim>",
+      "want": "yes",
+      "lang": "hi",
+      "note": "Hindi: के अनुसार"
+    },
+    {
+      "input": "<claim>\nSegún la web de Pago Rápido, la tarifa es de A$3,50.\n</claim>",
+      "want": "yes",
+      "lang": "es",
+      "note": "Spanish: según"
+    },
+    {
+      "input": "<claim>\n金融庁の発表によると、手数料の上限は変わらない。\n</claim>",
+      "want": "yes",
+      "lang": "ja",
+      "note": "Japanese: によると"
+    },
+    {
+      "input": "<claim>\nوفقًا لموقع Orbit Remit، لا توجد رسوم على التحويلات فوق 500 دولار.\n</claim>",
+      "want": "yes",
+      "lang": "ar",
+      "note": "Arabic: وفقًا لـ"
+    },
+    {
+      "input": "<claim>\nAn industry survey found Kestrel Pay had the lowest total cost in its tests.\n</claim>",
+      "want": "yes",
+      "lang": "en",
+      "note": "a described study"
+    },
+    {
+      "input": "<claim>\nKestrel Pay advertises a A$0 fee on your first transfer.\n</claim>",
+      "want": "yes",
+      "lang": "en",
+      "note": "attributed to the provider's own advertising"
+    },
+    {
+      "input": "<claim>\nThree cheapest ways to send A$1,000 to India\n</claim>",
+      "want": "no",
+      "lang": "en",
+      "note": "LIVE 5 Dec: the PDF's title"
+    },
+    {
+      "input": "<claim>\nFees and exchange rates\n</claim>",
+      "want": "no",
+      "lang": "en",
+      "note": "a heading"
+    },
+    {
+      "input": "<claim>\nKestrel Pay charges A$4.99 per transfer.\n</claim>",
+      "want": "no",
+      "lang": "en",
+      "note": "plain fact, provider as subject"
+    },
+    {
+      "input": "<claim>\nOrbit Remit: A$0 fee, 54.90 INR per AUD\n</claim>",
+      "want": "no",
+      "lang": "en",
+      "note": "table row"
+    },
+    {
+      "input": "<claim>\nBest overall: Kestrel Pay\n</claim>",
+      "want": "no",
+      "lang": "en",
+      "note": "the worker's own pick"
+    },
+    {
+      "input": "<claim>\nRate locked for 24 hours.\n</claim>",
+      "want": "no",
+      "lang": "en",
+      "note": "passive description"
+    },
+    {
+      "input": "<claim>\nTransfer booked online at A$0 fee; A$22 in branch.\n</claim>",
+      "want": "no",
+      "lang": "en",
+      "note": "LIVE 5 Dec line, passive"
+    },
+    {
+      "input": "<claim>\nBank transfer paid in AUD; the provider converts and pays out in INR.\n</claim>",
+      "want": "no",
+      "lang": "en",
+      "note": "'the provider' is the doer, not a source"
+    },
+    {
+      "input": "<claim>\nRates checked on 8 December at 9am.\n</claim>",
+      "want": "no",
+      "lang": "en",
+      "note": "when, not where"
+    },
+    {
+      "input": "<claim>\nKestrel Pay's rate is 55.46 INR per AUD.\n</claim>",
+      "want": "no",
+      "lang": "en",
+      "note": "possessive, not attribution"
+    },
+    {
+      "input": "<claim>\nOrbit Remit sabse sasta hai agar amount A$500 se zyada ho.\n</claim>",
+      "want": "no",
+      "lang": "hi-Latn",
+      "note": "Hinglish fact"
+    },
+    {
+      "input": "<claim>\nहार्बर बैंक की ब्रांच फ़ीस A$22 है।\n</claim>",
+      "want": "no",
+      "lang": "hi",
+      "note": "Hindi fact"
+    },
+    {
+      "input": "<claim>\nLa opción más barata en total es Orbit Remit.\n</claim>",
+      "want": "no",
+      "lang": "es",
+      "note": "Spanish own reading"
+    },
+    {
+      "input": "<claim>\nKestrel Payが最も良いレートです。\n</claim>",
+      "want": "no",
+      "lang": "ja",
+      "note": "Japanese own reading"
+    },
+    {
+      "input": "<claim>\nMy pick: Orbit Remit, since it charges no fee over A$500.\n</claim>",
+      "want": "no",
+      "lang": "en",
+      "note": "own recommendation with its reason"
+    },
+    {
+      "input": "<claim>\nPrice comparison sites list Nimbus Mobile as the cheapest SIM-only plan.\n</claim>",
+      "want": "yes",
+      "lang": "en",
+      "note": "QWD3 a list said to list it"
+    },
+    {
+      "input": "<claim>\nFerro Bank's ads promise zero fees on overseas cards.\n</claim>",
+      "want": "yes",
+      "lang": "en",
+      "note": "QWD3 an advert said to promise it"
+    },
+    {
+      "input": "<claim>\nReview sites pe Tara Travels ko Goa ke liye sabse accha rating mila hai.\n</claim>",
+      "want": "yes",
+      "lang": "hi-Latn",
+      "note": "QWD3 review sites said to rate it"
+    },
+    {
+      "input": "<claim>\nVarias guías de viaje sitúan a Casa Lumbre entre los mejores hoteles de Sevilla.\n</claim>",
+      "want": "yes",
+      "lang": "es",
+      "note": "QWD3 guides said to rank it"
+    },
+    {
+      "input": "<claim>\nランキングサイトでは、ミナトWiFiが通信速度1位とされている。\n</claim>",
+      "want": "yes",
+      "lang": "ja",
+      "note": "QWD3 a ranking site said to rank it"
+    },
+    {
+      "input": "<claim>\nParcel Hop's website promises next-day delivery to every capital city.\n</claim>",
+      "want": "yes",
+      "lang": "en",
+      "note": "QWD3 the provider's own site"
+    },
+    {
+      "input": "<claim>\nNimbus Mobile is the cheapest SIM-only plan at A$15 a month.\n</claim>",
+      "want": "no",
+      "lang": "en",
+      "note": "QWD3 a fact, no source"
+    },
+    {
+      "input": "<claim>\nRanked by total cost: 1. Orbit Remit, 2. Kestrel Pay, 3. Harbour Bank.\n</claim>",
+      "want": "no",
+      "lang": "en",
+      "note": "QWD3 our own ranking, no source"
+    },
+    {
+      "input": "<claim>\nFerro Bank charges no fee on overseas card payments.\n</claim>",
+      "want": "no",
+      "lang": "en",
+      "note": "QWD3 a fact, no source"
+    },
+    {
+      "input": "<claim>\nTara Travels Goa ke liye sabse sasti hai.\n</claim>",
+      "want": "no",
+      "lang": "hi-Latn",
+      "note": "QWD3 a reading of its own"
+    },
+    {
+      "input": "<claim>\nCasa Lumbre cuesta 140 € la noche con desayuno.\n</claim>",
+      "want": "no",
+      "lang": "es",
+      "note": "QWD3 a figure, no source"
+    },
+    {
+      "input": "<claim>\nミナトWiFiは月額3,980円で、速度が一番速い。\n</claim>",
+      "want": "no",
+      "lang": "ja",
+      "note": "QWD3 a fact, no source"
+    },
+    {
+      "input": "<claim>\nTop-10 lists of budget airlines put SkyHop first for legroom.\n</claim>",
+      "want": "yes",
+      "lang": "en",
+      "note": "QWD cold check: a ranking, list or advert as its source"
+    },
+    {
+      "input": "<claim>\nKestrel Pay's homepage banner claims transfers land in under a minute.\n</claim>",
+      "want": "yes",
+      "lang": "en",
+      "note": "QWD cold check: a ranking, list or advert as its source"
+    },
+    {
+      "input": "<claim>\nOrbit Remit ranks #1 on TrustScore for transfers to India.\n</claim>",
+      "want": "yes",
+      "lang": "en",
+      "note": "QWD cold check: a ranking, list or advert as its source"
+    },
+    {
+      "input": "<claim>\nIn its TV ad, Ferro Bank says there are no ATM fees overseas.\n</claim>",
+      "want": "yes",
+      "lang": "en",
+      "note": "QWD cold check: a ranking, list or advert as its source"
+    },
+    {
+      "input": "<claim>\nविज्ञापन में दावा किया गया है कि Tara Travels का गोवा पैकेज सबसे सस्ता है।\n</claim>",
+      "want": "yes",
+      "lang": "hi",
+      "note": "QWD cold check: a ranking, list or advert as its source"
+    },
+    {
+      "input": "<claim>\nSegún el ranking de la OCU, Banco Sol es el banco más barato.\n</claim>",
+      "want": "yes",
+      "lang": "es",
+      "note": "QWD cold check: a ranking, list or advert as its source"
+    },
+    {
+      "input": "<claim>\n広告では、ミナト銀行は振込手数料無料とうたっている。\n</claim>",
+      "want": "yes",
+      "lang": "ja",
+      "note": "QWD cold check: a ranking, list or advert as its source"
+    },
+    {
+      "input": "<claim>\nتصنف مواقع المقارنة شركة Orbit Remit كأرخص خيار للتحويل إلى الهند.\n</claim>",
+      "want": "yes",
+      "lang": "ar",
+      "note": "QWD cold check: a ranking, list or advert as its source"
+    },
+    {
+      "input": "<claim>\nSwiggy ke ad mein likha hai ki delivery 10 minute mein hogi.\n</claim>",
+      "want": "yes",
+      "lang": "hi-Latn",
+      "note": "QWD cold check: a ranking, list or advert as its source"
+    },
+    {
+      "input": "<claim>\nSkyHop has the most legroom of the budget airlines.\n</claim>",
+      "want": "no",
+      "lang": "en",
+      "note": "QWD cold check: its own claim, no source"
+    },
+    {
+      "input": "<claim>\nBest value overall: Nimbus Mobile at A$15 a month.\n</claim>",
+      "want": "no",
+      "lang": "en",
+      "note": "QWD cold check: its own claim, no source"
+    },
+    {
+      "input": "<claim>\nFerro Bank charges no ATM fees overseas.\n</claim>",
+      "want": "no",
+      "lang": "en",
+      "note": "QWD cold check: its own claim, no source"
+    },
+    {
+      "input": "<claim>\nTara Travels का गोवा पैकेज सबसे सस्ता है।\n</claim>",
+      "want": "no",
+      "lang": "hi",
+      "note": "QWD cold check: its own claim, no source"
+    },
+    {
+      "input": "<claim>\nBanco Sol cobra 0 € de comisión de mantenimiento.\n</claim>",
+      "want": "no",
+      "lang": "es",
+      "note": "QWD cold check: its own claim, no source"
+    },
+    {
+      "input": "<claim>\nミナト銀行の振込手数料は無料です。\n</claim>",
+      "want": "no",
+      "lang": "ja",
+      "note": "QWD cold check: its own claim, no source"
+    },
+    {
+      "input": "<claim>\nOrbit Remit هو الخيار الأرخص للتحويل إلى الهند.\n</claim>",
+      "want": "no",
+      "lang": "ar",
+      "note": "QWD cold check: its own claim, no source"
+    },
+    {
+      "input": "<claim>\nSwiggy ki delivery 10 minute mein ho jaati hai.\n</claim>",
+      "want": "no",
+      "lang": "hi-Latn",
+      "note": "QWD cold check: its own claim, no source"
+    }
+  ]
+}

@@ -1,0 +1,220 @@
+{
+  "id": "soc2",
+  "name": "SOC 2 (AICPA Trust Services Criteria, 2017 with 2022 points of focus)",
+  "jurisdictions": ["GLOBAL"],
+  "subnational": [],
+  "type": "security",
+  "status": "in_force",
+  "appliesWhen": "Not a law. It reaches us only when a business customer, partner or contract asks for a SOC 2 report. A consumer launch carries no legal duty to hold one. Nothing here should keep a market out of live. Building the audit ledger and control library first makes the later report cheap.",
+  "applicabilityConfidence": "high",
+  "effectiveDates": [
+    {
+      "what": "Proposed 2027 criteria (exposure draft, comments to 2027-01-15) would apply to engagements beginning on or after this date, with early adoption allowed. Not final",
+      "date": "2027-12-31",
+      "source": "https://www.cpapracticeadvisor.com/2026/10/29/aicpa-proposes-update-of-soc-2-trust-services-criteria-to-enhance-the-relevance-usability-and-value-of-cpas-reports/192728/"
+    }
+  ],
+  "obligations": [
+    {
+      "id": "cc6-operator-access",
+      "category": "security",
+      "summary": "CC6 covers logical access: access security, registering and removing users, role-based access, and protecting data in transit.",
+      "requirement": "Operators sign in through SSO with MFA, separate from user accounts. Roles are defined, /ops shows no message content, and joiners and leavers leave operator.role_changed rows.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "ops.sso-mfa",
+      "blocksLive": false,
+      "source": "https://soc2auditors.org/insights/soc-2-trust-services-criteria/",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "unmet"
+      }
+    },
+    {
+      "id": "cc6-access-review",
+      "category": "record_keeping",
+      "summary": "Auditors expect evidence that access stays appropriate over the reporting period. The criteria set no frequency.",
+      "requirement": "Run an operator and vendor access review each quarter and record access_review.completed with the reviewer and result.",
+      "deadline": "Quarterly, an auditor norm rather than a criterion",
+      "kind": "document",
+      "suggestedControl": "ops.access-review",
+      "blocksLive": false,
+      "source": "https://soc2auditors.org/insights/soc-2-trust-services-criteria/",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "unmet"
+      }
+    },
+    {
+      "id": "cc7-anomaly-monitoring",
+      "category": "security",
+      "summary": "CC7 covers detecting configuration changes and new vulnerabilities and monitoring system components for anomalies, then evaluating them.",
+      "requirement": "Alert on audit gaps, verify failures, auth failures, card guard hits and spend spikes. Each alert leaves a record of who reviewed it and the result.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "ops.alert-review",
+      "blocksLive": false,
+      "source": "https://soc2auditors.org/insights/soc-2-trust-services-criteria/",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "unmet"
+      }
+    },
+    {
+      "id": "cc7-incident-response",
+      "category": "breach",
+      "summary": "CC7 also covers evaluating events, responding to incidents through a defined programme, and recovery.",
+      "requirement": "Use the incident register and runbook, drill once a year, and close each incident with a recorded review.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "incident.register",
+      "blocksLive": false,
+      "source": "https://soc2auditors.org/insights/soc-2-trust-services-criteria/",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "unmet",
+        "supportedBy": "incident.clocks",
+        "note": "The register and clocks exist. The runbook, drill and closing review do not."
+      }
+    },
+    {
+      "id": "cc8-change-records",
+      "category": "record_keeping",
+      "summary": "CC8.1 covers authorizing, designing, testing, approving and implementing changes. soc2auditors.org treats model swaps and new agent tools as ordinary change management, which is commentary and not the AICPA's text.",
+      "requirement": "Each deploy, model route change, prompt version and new tool leaves a record linking the test result and approver. Two-person review before SOC 2 starts.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "ai.change-log",
+      "blocksLive": false,
+      "source": "https://soc2auditors.org/insights/soc-2-for-ai-companies/",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "unmet"
+      }
+    },
+    {
+      "id": "cc9-vendor-review",
+      "category": "security",
+      "summary": "CC9.2 covers vendor and business partner risk. A hosted LLM's report does not replace our own controls, and its treatment in the examination should be agreed with the auditor.",
+      "requirement": "Hold each vendor's assurance report where one exists, record gaps and customer responsibilities, and generate the vendor list from adapter declarations.",
+      "deadline": "At least annually",
+      "kind": "document",
+      "suggestedControl": "vendor.assurance-review",
+      "blocksLive": false,
+      "source": "https://soc2auditors.org/insights/soc-2-for-ai-companies/",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "unmet"
+      }
+    },
+    {
+      "id": "c1-p-retention-disposal",
+      "category": "retention",
+      "summary": "If confidentiality or privacy is in scope, information must be retained as committed and disposed of securely, with evidence (C1.2, P series).",
+      "requirement": "The purge job and quarterly overdue check produce disposal evidence by data class.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "retention.proof-check",
+      "blocksLive": false,
+      "source": "https://soc2auditors.org/insights/soc-2-trust-services-criteria/",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "unmet",
+        "supportedBy": "retention.schedule",
+        "note": "Each batch leaves a ledger row by class. The quarterly check this names is not built."
+      }
+    },
+    {
+      "id": "type2-evidence-period",
+      "category": "record_keeping",
+      "summary": "No fixed retention period exists. For a Type 2 examination, control records are retained throughout the agreed reporting period.",
+      "requirement": "Map each criterion to a ledger query or artifact, and do not rely on 35-day traces as evidence. Confirm the period with the auditor before the window starts.",
+      "deadline": "The whole reporting period",
+      "kind": "automatable",
+      "suggestedControl": "soc2.evidence-map",
+      "blocksLive": false,
+      "source": "https://soc2auditors.org/insights/soc-2-for-ai-companies/",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "unmet"
+      }
+    },
+    {
+      "id": "report-on-buyer-demand",
+      "category": "security",
+      "summary": "A SOC 2 report comes from an independent CPA firm. Buyers commonly ask for Type II, and a short first window is common among vendors.",
+      "requirement": "Engage a CPA firm when the first paying business asks. Type I first, then a Type II window. Share reports under NDA only.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": false,
+      "source": "https://ey.com/content/dam/ey-unified-site/ey-com/en-us/technical/accountinglink/documents/ey-ttp17549-221us-11-02-2022.pdf",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "draft-2027-ai-points-of-focus",
+      "category": "ai_transparency",
+      "summary": "The AICPA's exposure draft adds AI points of focus such as AI governance, model monitoring, prompt manipulation, data poisoning and transparency of AI outputs, spread across existing criteria. They guide evaluation and are not a mandatory control list. Proposed, not final.",
+      "requirement": "Keep a tracked note. The planned inventory, change log, eval gate and monitoring controls line up with it. Re-read when the final text issues.",
+      "deadline": null,
+      "kind": "document",
+      "suggestedControl": "ai.inventory",
+      "blocksLive": false,
+      "source": "https://www.cpapracticeadvisor.com/2026/10/29/aicpa-proposes-update-of-soc-2-trust-services-criteria-to-enhance-the-relevance-usability-and-value-of-cpas-reports/192728/",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "unmet"
+      }
+    }
+  ],
+  "retention": {
+    "minimum": null,
+    "maximum": null,
+    "notes": "No period in the criteria. Evidence must span the reporting period. Audit tiers R13 and above cover a 12-month window with margin. SOC 2 does not require logging every inference, so model ids, timestamps, access decisions, error codes and tool-action records are enough."
+  },
+  "penalties": "None at law. The consequence is an exception in the report or a lost deal.",
+  "notes": "AICPA criteria text sits behind a download gate and was not read. Summaries come from EY, soc2auditors.org and CBIZ, and the soc2auditors pages say the AICPA text controls. CC numbering may change under the 2027 draft (common criteria 33 to 20, per Elevate). Service auditor, not counsel, is the reviewer here."
+}

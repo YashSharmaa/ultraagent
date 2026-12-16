@@ -1,0 +1,278 @@
+{
+  "id": "us-hipaa",
+  "name": "HIPAA Privacy, Security and Breach Rules (hipaa profile)",
+  "jurisdictions": ["HIPAA_PROFILE"],
+  "subnational": [],
+  "type": "sector",
+  "status": "in_force",
+  "appliesWhen": "US federal law, attached to the hipaa profile only and not the US market, which is why jurisdictions holds a profile marker instead of US. Every obligation blocks that profile. Applies when we create, receive, maintain or transmit protected health information on behalf of a covered entity (provider, health plan, clearinghouse) or another business associate, for example a clinic using the agent with patients, or a self-insured employer health plan using it with plan data. Subcontractors holding it for us are business associates too.",
+  "applicabilityConfidence": "high",
+  "effectiveDates": [],
+  "obligations": [
+    {
+      "id": "baa-with-customer",
+      "category": "sector",
+      "summary": "A covered entity needs a written contract with its business associate setting permitted uses, safeguards, breach reporting and return or destruction.",
+      "requirement": "No PHI until a signed BAA is recorded for the workspace, with who signed and when.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": "workspace-baa-required",
+      "blocksLive": true,
+      "source": "https://www.law.cornell.edu/cfr/text/45/164.504",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "baa-chain-vendors",
+      "category": "sector",
+      "summary": "Subcontractors that handle PHI must agree to the same restrictions. A conduit is excluded only for mere transmission with transient storage. Anyone maintaining PHI is a business associate even if they do not view it.",
+      "requirement": "The profile allows only adapters declaring a signed BAA. Today that excludes Linq (none found), Telegram, WhatsApp and Brave. Confirm Vercel Blob and Workflows coverage before using them.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "adapter-requires-baa",
+      "blocksLive": true,
+      "source": "https://www.law.cornell.edu/cfr/text/45/164.504",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "phi-free-channels",
+      "category": "sector",
+      "summary": "Apple's iCloud terms bar covered entities and business associates from using the service with PHI and from making Apple a business associate. Meta states it is not a business associate and the WhatsApp Business Platform is not HIPAA compliant. Telegram's terms offer no BAA path.",
+      "requirement": "iMessage, Telegram and WhatsApp carry only PHI-free notifications with a link to an authenticated page we host. A guard blocks PHI patterns on those channels in this profile.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "phi-free-channel-guard",
+      "blocksLive": true,
+      "source": "https://www.apple.com/legal/internet-services/icloud/",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "openai-config",
+      "category": "sector",
+      "summary": "OpenAI requires a BAA and an org provisioned with Modified Retention before PHI, and only eligible endpoints. Live web search is not eligible, and offline search needs a ZDR project.",
+      "requirement": "In this profile: use BAA-eligible endpoints, turn live web search off, no PHI in support tickets, and do not maintain a designated record set at OpenAI.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "hipaa-llm-config",
+      "blocksLive": true,
+      "source": "https://cdn.openai.com/osa/baa-hipaa-guide.pdf",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "unmet"
+      }
+    },
+    {
+      "id": "openai-healthcare-limits",
+      "category": "sector",
+      "summary": "OpenAI's Healthcare Addendum requires that only licensed people use outputs for healthcare activities such as practising medicine, billing or coding, and bars presenting output as human-generated.",
+      "requirement": "Limit the profile to administrative tasks unless counsel clears more. A direct-to-patient clinical agent does not fit this clause as written.",
+      "deadline": null,
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": true,
+      "source": "https://cdn.openai.com/osa/healthcare-addendum.pdf",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "security-risk-analysis",
+      "category": "security",
+      "summary": "Conduct an accurate and thorough risk analysis of ePHI, and manage what it finds.",
+      "requirement": "Written risk analysis before the first workspace, reviewed yearly and on material change.",
+      "deadline": null,
+      "kind": "document",
+      "suggestedControl": null,
+      "blocksLive": true,
+      "source": "https://www.law.cornell.edu/cfr/text/45/164.308",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "unmet"
+      }
+    },
+    {
+      "id": "audit-controls",
+      "category": "record_keeping",
+      "summary": "164.312(b) requires mechanisms that record and examine activity in systems that contain or use ePHI. 164.308(a)(1)(ii)(D) requires regularly reviewing audit logs, access reports and incident reports.",
+      "requirement": "The audit ledger must also cover operator reads and vendor calls for these workspaces. Add a scheduled review with a recorded reviewer. Recording alone does not meet 'examine'.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "ops.alert-review",
+      "blocksLive": true,
+      "source": "https://www.law.cornell.edu/cfr/text/45/164.312",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "unmet"
+      }
+    },
+    {
+      "id": "documentation-6-years",
+      "category": "retention",
+      "summary": "Keep required documentation for 6 years from creation or when last in effect, whichever is later. The rule names policies and required actions, activities and assessments, not logs by name.",
+      "requirement": "Set a 6-year class for policies, risk analyses, BAAs, incident files and audit ledger rows for hipaa workspaces. Whether raw logs need 6 years is for counsel; the safe default is yes.",
+      "deadline": "6 years",
+      "kind": "automatable",
+      "suggestedControl": "retention.schedule",
+      "blocksLive": true,
+      "source": "https://www.law.cornell.edu/cfr/text/45/164.316",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "accounting-of-disclosures",
+      "category": "rights",
+      "summary": "An individual can get an accounting of certain disclosures for the prior 6 years. A business associate must supply what the covered entity needs.",
+      "requirement": "The ledger can list disclosures by keyed person within a workspace on request.",
+      "deadline": "6-year look-back",
+      "kind": "automatable",
+      "suggestedControl": "audit.verify-job",
+      "blocksLive": true,
+      "source": "https://www.law.cornell.edu/cfr/text/45/164.528",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "unmet"
+      }
+    },
+    {
+      "id": "breach-to-covered-entity",
+      "category": "breach",
+      "summary": "A business associate must notify the covered entity without unreasonable delay and no later than 60 calendar days after discovery. Discovery includes what reasonable diligence would have found.",
+      "requirement": "Incident engine computes this per workspace. BAAs usually shorten it. Neon's own notice to us is 5 business days, so chain timing matters.",
+      "deadline": "60 calendar days at most",
+      "kind": "automatable",
+      "suggestedControl": "incident.register",
+      "blocksLive": true,
+      "source": "https://www.law.cornell.edu/cfr/text/45/164.410",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      },
+      "clocks": [
+        {
+          "to": "The covered entity",
+          "amount": 60,
+          "unit": "calendar_days",
+          "words": "Without unreasonable delay and no later than 60 calendar days after discovery",
+          "from": "discovery"
+        }
+      ]
+    },
+    {
+      "id": "minimum-necessary",
+      "category": "security",
+      "summary": "A business associate must make reasonable efforts to limit PHI to the minimum necessary for the purpose. Treatment disclosures to a provider are excepted.",
+      "requirement": "Per-task scoping: long-term memory off, connectors read only what the task names, and model calls receive only the fields needed.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "phi-minimum-scope",
+      "blocksLive": true,
+      "source": "https://www.law.cornell.edu/cfr/text/45/164.502",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "access-and-authentication",
+      "category": "security",
+      "summary": "Security Rule requires unique user identification and person or entity authentication.",
+      "requirement": "Workforce and operators use SSO and MFA. Phone possession alone is not enough to reach PHI, so the hosted page authenticates separately.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "ops.sso-mfa",
+      "blocksLive": true,
+      "source": "https://www.law.cornell.edu/cfr/text/45/164.312",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "unmet"
+      }
+    },
+    {
+      "id": "return-or-destroy",
+      "category": "retention",
+      "summary": "At termination a business associate returns or destroys PHI if feasible, and otherwise extends protections.",
+      "requirement": "Workspace offboarding runs the purge across stores and vendors and produces a certificate. Eve run rows are included.",
+      "deadline": "At contract end",
+      "kind": "automatable",
+      "suggestedControl": "rights.chat-intents",
+      "blocksLive": true,
+      "source": "https://www.law.cornell.edu/cfr/text/45/164.504",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "unmet",
+        "supportedBy": "rights.chat_intents",
+        "note": "This profile is off. A person's deletion covers this for one person, with no workspace offboarding and no fan-out to vendors."
+      }
+    }
+  ],
+  "retention": {
+    "minimum": "6 years for required documentation (45 CFR 164.316(b)(2)(i)). 6-year accounting look-back (45 CFR 164.528).",
+    "maximum": null,
+    "notes": "HIPAA sets no fixed retention for medical content in the rule. Return or destroy at contract end. Zero retention is not a HIPAA requirement, it is our product choice for vendors."
+  },
+  "penalties": "Civil money penalties for 2025 (45 CFR 102.3): $145 to $73,011 per violation by tier, or $73,011 to $2,190,294 for uncorrected willful neglect, with a calendar-year cap of $2,190,294. Criminal penalties also exist.",
+  "notes": "Kept as reference for a separate future business product (decision 25); no profile is built, so it blocks nothing today. jurisdictions is HIPAA_PROFILE on purpose: countries.json attaches regimes by jurisdiction, and US would block the consumer launch on BAAs it does not need. A vendor's BAA may require a retention mode other than zero retention, and a database necessarily retains data, so a profile built later would require a signed BAA and no training for every PHI adapter, with zero retention for model, search and browser adapters as a product choice. The Security Rule proposal of January 2025 is pending, reported target July 2027 from vendor blogs only; it would make encryption and MFA required. Colorado's chatbot law excludes systems used by or for covered entities and business associates."
+}

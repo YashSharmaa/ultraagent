@@ -1,0 +1,194 @@
+{
+  "id": "br-eca-digital",
+  "name": "ECA Digital (Law 15,211/2025) and Decree 12,880/2026",
+  "jurisdictions": ["BR"],
+  "subnational": [],
+  "type": "child_safety",
+  "status": "in_force",
+  "appliesWhen": "[corrected] Law 15,211 Art 1: any IT product or service directed at children in Brazil or likely to be accessed by them, wherever it is located, developed or operated. Likely access means sufficient probability of use and attractiveness, considerable ease of access, and a significant degree of risk. The list ends in 'e' (and), which points to all three, though Mayer Brown calls that unclear. Whether an 18+ errands agent is in scope is a counsel question, and ANPD's scope guide was not found in final form.",
+  "applicabilityConfidence": "medium",
+  "effectiveDates": [
+    {
+      "what": "In force, fixed by Art 41-A as added by Law 15,352 of 2026",
+      "date": "2026-03-17",
+      "source": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/lei/L15211.htm"
+    },
+    {
+      "what": "Decree 12,880/2026 published",
+      "date": "2026-03-18",
+      "source": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/D12880.htm"
+    },
+    {
+      "what": "ANPD adaptation window ends and sanctions rules are due",
+      "date": "2026-11-30",
+      "source": "https://www.gov.br/anpd/pt-br/assuntos/eca-digital"
+    },
+    {
+      "what": "ANPD Stage III enforcement begins, especially age assurance",
+      "date": "2027-01-01",
+      "source": "https://www.gov.br/anpd/pt-br/assuntos/eca-digital"
+    }
+  ],
+  "obligations": [
+    {
+      "id": "reliable-age-verification",
+      "category": "age",
+      "summary": "[corrected] Art 9 sec 1 bars self-declaration and requires reliable verification at each access, but only for providers of content, products or services that are improper, inadequate or prohibited for under-18s. Art 9 sec 2 names pornographic material and anything else legally barred. Decree 12,880 Art 2(I) defines improper or inadequate by risk, following the rating system where it applies, and Art 15 lists prohibited items. Art 10 asks other likely-accessed services for age-appropriate mechanisms and does not mention self-declaration. So this is not a general ban for every service.",
+      "requirement": "Before BR leaves waitlist, counsel decides whether an 18+ errands agent sits under Art 9 or only Art 10. Plan on the age port with a non-self-declared method until then, because labelling the service 18+ invites the Art 9 reading (a reading). If counsel clears Art 10, use a proportionate method from ANPD's guide.",
+      "deadline": "Before launch; enforcement from January 2027",
+      "kind": "automatable",
+      "suggestedControl": "age-assurance-port",
+      "blocksLive": true,
+      "source": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/lei/L15211.htm",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "legal-representative",
+      "category": "representative",
+      "summary": "[corrected] Art 40, now read: suppliers of Art 1 products or services must keep a legal representative in Brazil with powers to receive service and answer courts, regulators and prosecutors.",
+      "requirement": "Appoint before launch. Share with LGPD.",
+      "deadline": "Before launch",
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": true,
+      "source": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/lei/L15211.htm",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "genai-transparency-decree",
+      "category": "ai_transparency",
+      "summary": "[corrected] Decree 12,880 Art 11, now read: likely-accessed services that generate content from natural-language instructions, including language models and conversational agents, must be transparent with children about their synthetic and automated nature, prevent behavioural manipulation, assess algorithmic risk, and add safeguards. ANPD regulates and enforces it.",
+      "requirement": "Disclosure engine and output guard cover the first two. Write an algorithmic risk assessment before BR leaves waitlist. Watch for ANPD's regulation under the article's sole paragraph.",
+      "deadline": "Before launch",
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": true,
+      "source": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/D12880.htm",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "scope-opinion",
+      "category": "age",
+      "summary": "ANPD ran consultations on who counts as a covered technology provider (to 2026-06-15) and on age assurance (to 2026-07-09). Final guidance was due from August 2026. [unverified] No final version was found on 2026-11-04, and ANPD's page was last updated 2026-06-10.",
+      "requirement": "Get a written view on scope against the final guides before BR leaves waitlist.",
+      "deadline": "Before launch",
+      "kind": "legal_action",
+      "suggestedControl": null,
+      "blocksLive": true,
+      "source": "https://www.gov.br/anpd/pt-br/assuntos/eca-digital",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "age-data-purpose-limit",
+      "category": "age",
+      "summary": "Art 13, now read: age verification data may be used only for that purpose.",
+      "requirement": "Purpose lock on age data.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "age-data-purpose-lock",
+      "blocksLive": true,
+      "source": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/lei/L15211.htm",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "unmet"
+      }
+    },
+    {
+      "id": "under-16-guardian-link",
+      "category": "age",
+      "summary": "Art 24, now read: on services directed at or likely to be accessed by minors, accounts of users up to 16 must be linked to a legal guardian's account.",
+      "requirement": "We exclude minors, so a signal ends the session.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "age.gate_18_stop_on_signal",
+      "blocksLive": true,
+      "source": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/lei/L15211.htm",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "automated",
+        "control": "age.stop_on_signal"
+      }
+    },
+    {
+      "id": "restricted-purchases-gate",
+      "category": "age",
+      "summary": "[corrected] Added. Decree 12,880 Art 18: anyone who offers or intermediates the sale of Art 15 items I to VII (weapons, alcohol, tobacco, addictive products, fireworks, betting, loot boxes) must verify age at registration, with no unlock by self-declaration, or at purchase. A shopping agent fits 'intermediates' on one reading.",
+      "requirement": "In BR, browser and booking tools refuse these categories unless the age port holds a verified result. Test with an eval per category. Counsel confirms the reading.",
+      "deadline": "ANPD enforcement focus from January 2027",
+      "kind": "automatable",
+      "suggestedControl": "age.restricted_purchase_gate",
+      "blocksLive": true,
+      "source": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/D12880.htm",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": true,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "counsel"
+      }
+    },
+    {
+      "id": "sexual-dialogue-counts-as-porn",
+      "category": "content_safety",
+      "summary": "[corrected] Added. Decree 12,880 Art 16 sec 4: interaction with systems that allow sexually explicit dialogue or images, produced artificially or automatically, is treated as pornographic content. That pulls in Art 9 and bars self-declaration.",
+      "requirement": "Output guard blocks sexual content in every language, with eval evidence kept for BR.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "output.guard_prohibited_content",
+      "blocksLive": true,
+      "source": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/D12880.htm",
+      "retrieved": "2026-11-04",
+      "confidence": "high",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "unmet"
+      }
+    }
+  ],
+  "retention": {
+    "minimum": null,
+    "maximum": null,
+    "notes": "Age-check data limited to purpose."
+  },
+  "penalties": "[corrected] Art 35, now read: warning with up to 30 days to correct; fine up to 10% of the economic group's revenue in Brazil, or with no revenue R$10 to R$1,000 per registered user, capped at R$50M per infraction; temporary suspension; ban. A foreign company's Brazilian branch or office is jointly liable for the fine.",
+  "notes": "planalto.gov.br refuses automated fetches. The Law and Decree were read through Internet Archive copies of 2026-10-27 and 2026-10-17, so re-check the live text before contract use. ANPD says it can act at any time on complaints or serious risk. The 2026-11-30 date stands for 'November 2026'; the day is a placeholder. Reading ECA Digital as barring self-declared age outright overstates Art 9."
+}

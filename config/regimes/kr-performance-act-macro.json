@@ -1,0 +1,50 @@
+{
+  "id": "kr-performance-act-macro",
+  "name": "Performance Act and National Sports Promotion Act, macro ticket rules",
+  "jurisdictions": ["KR"],
+  "subnational": [],
+  "type": "access",
+  "status": "in_force",
+  "appliesWhen": "Reaches agent ticket buying only if tickets bought by macro are resold at a markup. Buying alone is not what the 2024 text bans, on the ministry notice read. A 2026 amendment reported as effective 2026-08-11 widens it to habitual resale with or without a macro.",
+  "applicabilityConfidence": "medium",
+  "effectiveDates": [
+    {
+      "what": "Performance Act macro resale ban in force",
+      "date": "2024-03-22",
+      "source": "https://newsseoul.co.kr/news/view/1065571820313881"
+    },
+    {
+      "what": "Wider resale ban reported in force",
+      "date": "2026-08-11",
+      "source": "https://sports.khan.co.kr/article/202605281529003/amp"
+    }
+  ],
+  "obligations": [
+    {
+      "id": "no-macro-ticketing",
+      "category": "sector",
+      "summary": "Selling tickets bought with a macro program at a markup is banned, with up to 1 year in prison or a KRW 10 million fine.",
+      "requirement": "Ticketing domains are deep link only in Korea, as in the US. The agent never helps a resale.",
+      "deadline": null,
+      "kind": "automatable",
+      "suggestedControl": "domain-policy-table",
+      "blocksLive": true,
+      "source": "https://newsseoul.co.kr/news/view/1065571820313881",
+      "retrieved": "2026-11-04",
+      "confidence": "medium",
+      "needsCounsel": false,
+      "inForceFrom": null,
+      "reviewBy": "2027-02-02",
+      "met": {
+        "how": "unmet"
+      }
+    }
+  ],
+  "retention": {
+    "minimum": null,
+    "maximum": null,
+    "notes": ""
+  },
+  "penalties": "Up to 1 year in prison or KRW 10 million. The 2026 amendment reportedly adds surcharges of up to 50 times the sale price.",
+  "notes": "Press only. Statute text not read."
+}
