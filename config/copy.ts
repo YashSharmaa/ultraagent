@@ -552,7 +552,7 @@ export const siteCopy = {
           {
             id: "approve",
             caption: "A drafted reply waits for one word from you.",
-            alt: "A phone in a hand by a window at dusk, showing a chat with {{name}}. It says a reply to Dana is drafted with the revised quote, $18,400, and that nothing is sent until the person says so. The person says to send it, and it answers that it is sent.",
+            alt: "A phone in a hand by a window at dusk, showing a chat with {{name}}. It says a reply is drafted with the revised quote, $18,400, and that nothing is sent until the person says so. The person says to send it, and it answers that it is sent.",
           },
         ],
       },
@@ -618,9 +618,10 @@ export const siteCopy = {
   // The one quiet line at the foot of the screen: who made it (LND8; OSS7). Names alone, no photos,
   // no links, no bios (the founder, 2026-11-30).
   madeBy: "Made by Yash Sharma and Dhruv Oberoi",
-  // What the share picture shows, for a reader that cannot see it (the site audit's nit).
+  // What the share picture shows, for a reader that cannot see it (the site audit's nit). Since
+  // OSS16 it is the site's own card: the headline beside one of the page's photographs.
   shareAlt:
-    "{{name}}'s name beside its mascot, a soft white and orange U with its dot floating above.",
+    "{{name}}'s name and the words Text it your work. Consider it done., beside a photograph of a hand holding a phone that shows a chat with {{name}}.",
   // The header's two links (OSS7): the code on GitHub, and a word with the founders for a business
   // licence, a mail to the hello address with its subject filled in; on a phone, the short form.
   navLabel: "Site",

@@ -500,6 +500,40 @@ describe("the site's build, for search and agents", () => {
       expect(existsSync(join(out, address.split("?")[0] ?? ""))).toBe(true);
   });
 
+  // OSS16: a link to the site shows the site as it is now, its headline beside one of its
+  // photographs, and no longer the app's mascot card.
+  it("names its own share picture, 1200 by 630, and says in words what it shows (OSS16)", () => {
+    const html = read("index.html");
+    const address = `${landingSite.siteOrigin}/brand/card.jpg`;
+    expect(html).toContain(`<meta property="og:image" content="${address}" />`);
+    expect(html).toContain(
+      `<meta property="og:image:alt" content="${asBuilt(siteCopy.shareAlt)}" />`
+    );
+    expect(siteCopy.shareAlt).toMatch(/photograph/u);
+    const picture = readFileSync(join(out, "brand/card.jpg"));
+    // A JPEG's own size, from its start-of-frame marker: what the page tells a preview is true.
+    const size = (() => {
+      let at = 2;
+      while (at + 9 < picture.length && picture[at] === 0xff) {
+        const marker = picture[at + 1] ?? 0;
+        if (
+          marker >= 0xc0 &&
+          marker <= 0xcf &&
+          ![0xc4, 0xc8, 0xcc].includes(marker)
+        )
+          return [picture.readUInt16BE(at + 7), picture.readUInt16BE(at + 5)];
+        at += 2 + picture.readUInt16BE(at + 2);
+      }
+      return [];
+    })();
+    expect(size).toEqual([1200, 630]);
+    expect(html).toContain('<meta property="og:image:width" content="1200" />');
+    expect(html).toContain('<meta property="og:image:height" content="630" />');
+    expect(picture.length).toBeLessThan(200 * 1024);
+    // The app's own card is not shipped with the site any more.
+    expect(existsSync(join(out, "brand/share.jpg"))).toBe(false);
+  });
+
   it("writes the same home-screen manifest the web app serves (cold audit copy-public-13)", async () => {
     // `app/manifest.ts` and this build each type the manifest; this holds them to one another.
     const { default: manifest } = await import("@app/manifest");

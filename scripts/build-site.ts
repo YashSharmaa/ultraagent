@@ -361,7 +361,9 @@ const shared = {
   name: escaped(name),
   ground,
   metaCsp: escaped(metaCsp),
-  shareUrl: escaped(canonical("/brand/share.jpg")),
+  // The site's own share picture since OSS16: its headline beside one of its photographs, drawn
+  // once into site/src/card.jpg. The app's pages keep the brand kit's (`public/brand/share.jpg`).
+  shareUrl: escaped(canonical("/brand/card.jpg")),
   shareAlt: escaped(fillName(controlPlane, siteCopy.shareAlt)),
   markSvg,
   arrowSvg,
@@ -520,7 +522,7 @@ for (const [from, to] of [
   ["public/brand/icon-192.png", "brand/icon-192.png"],
   ["public/brand/icon-512.png", "brand/icon-512.png"],
   ["public/brand/icon-maskable-512.png", "brand/icon-maskable-512.png"],
-  ["public/brand/share.jpg", "brand/share.jpg"],
+  ["site/src/card.jpg", "brand/card.jpg"],
 ] as const) {
   copyFileSync(join(root, from), join(out, to));
 }

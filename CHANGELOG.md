@@ -17,3 +17,6 @@
 - Security: vite moves from 8.3.5 to 8.3.7 in the lockfile, the release that fixes a critical advisory for
   its development server (GHSA-p4f5-76q4-ffq7), with the fixed bundler under it. If you run a copy, pull
   and run `pnpm install`.
+- A link to the site now shows the site: its share picture is the page's own headline beside one of its
+  photographs (`site/src/card.jpg`). The first photograph was remade too, so all five carry the product's
+  own screen placed onto the picture.

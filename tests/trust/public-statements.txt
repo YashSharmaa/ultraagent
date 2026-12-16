@@ -835,7 +835,7 @@ siteCopy.pages.privacy.title	{{name}} privacy
 siteCopy.privacy	Privacy
 siteCopy.robotsNote.0	{{name}}'s public pages. Search engines, AI search and assistants fetching a page for someone are welcome.
 siteCopy.robotsNote.1	These pages are our own words, so AI crawlers may learn from them. What people tell {{name}} is never used for training, and none of it is here.
-siteCopy.shareAlt	{{name}}'s name beside its mascot, a soft white and orange U with its dot floating above.
+siteCopy.shareAlt	{{name}}'s name and the words Text it your work. Consider it done., beside a photograph of a hand holding a phone that shows a chat with {{name}}.
 siteCopy.startNote	Opens the code on GitHub.
 siteCopy.story.chapters.0.body	Research that would eat your afternoon runs in the background while you get on. A second model checks every claim against what was read before the answer reaches you.
 siteCopy.story.chapters.0.id	long-work
@@ -862,7 +862,7 @@ siteCopy.story.chapters.2.shots.0.id	week
 siteCopy.story.chapters.2.title	It runs your inbox and your week.
 siteCopy.story.chapters.3.body	An email, a booking and a payment each stop and ask first, with the recipient and the amount in front of you. What it did goes on a ledger you can read.
 siteCopy.story.chapters.3.id	yes
-siteCopy.story.chapters.3.shots.0.alt	A phone in a hand by a window at dusk, showing a chat with {{name}}. It says a reply to Dana is drafted with the revised quote, $18,400, and that nothing is sent until the person says so. The person says to send it, and it answers that it is sent.
+siteCopy.story.chapters.3.shots.0.alt	A phone in a hand by a window at dusk, showing a chat with {{name}}. It says a reply is drafted with the revised quote, $18,400, and that nothing is sent until the person says so. The person says to send it, and it answers that it is sent.
 siteCopy.story.chapters.3.shots.0.caption	A drafted reply waits for one word from you.
 siteCopy.story.chapters.3.shots.0.id	approve
 siteCopy.story.chapters.3.title	It asks before anything it can't undo.

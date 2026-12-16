@@ -1,10 +1,10 @@
 {
-  "made": "2026-12-16",
-  "how": "Each photograph is an illustration made with AI: a candid picture of a hand holding a phone with a blank screen, made by an OpenAI image model of its quality tier from a written description alone. Nobody in them exists. The chat on each phone is the product's own screen, drawn from this site's styles, typefaces and mark and then placed onto the photograph in code, keeping the photograph's own light across the glass, so the model drew neither the words nor the mark. The one exception is research, where the model redrew that screen into its photograph and every word and the mark were checked against it. Every name and figure in the chats is made up.",
+  "made": "2026-12-17",
+  "how": "Each photograph is an illustration made with AI: a candid picture of a hand holding a phone with a blank screen, made by an OpenAI image model of its quality tier from a written description alone. Nobody in them exists. The chat on each phone is the product's own screen, drawn from this site's styles, typefaces and mark and then placed onto the photograph in code, keeping the photograph's own light across the glass, so the model drew neither the words nor the mark in any of the five. Every name and figure in the chats is made up.",
   "model": "gpt-image-2.6-sunburst (research, deck-video, approve) and gpt-image-2.5-sunburst (data, week); the poster gpt-image-2.6-flare",
   "size": "1024x1536, each cropped to three by four around its phone and saved as AVIF and as WebP at 480, 640, 828 and 1024 wide, with a stand-in of 24 by 32 in WebP; the poster cropped and saved at 200 by 356 in both formats",
   "pictures": {
-    "research": "A hand with a navy knit cuff holds a phone at a wooden desk by a window, a glass of water and a laptop beside it: a chat that compares three CRMs and links a page made for the person.",
+    "research": "A young hand with an ink mark on the thumb and a grey cuff holds a phone at a desk by a window, a kraft notebook and pencil and a paper cup on a closed laptop beside it: a chat that compares three CRMs and links a page made for the person.",
     "data": "A work-worn hand with a plaster on one finger holds a phone in a stockroom, shelves of boxes behind: a chat that reads an orders file and answers with a small bar chart.",
     "deck-video": "A grimy hand with a hi-vis cuff holds a phone on a building site in low sun, scaffolding and a hard hat behind: a chat that turns site photos and a voice note into a deck and a short video.",
     "week": "An older hand in a cream sleeve holds a phone over a kitchen counter in early light, beside a mug of black coffee: a chat that sorts the morning's mail, finds an hour and sets a reminder.",

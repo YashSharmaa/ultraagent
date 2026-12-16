@@ -2425,6 +2425,7 @@ cpus
 cr
 crack
 craft
+crane
 crash
 crawlers
 crawling
@@ -2523,6 +2524,7 @@ cusum
 cut
 cutoff
 cutout
+cuts
 cutting
 cuz
 cuándo
@@ -3232,6 +3234,7 @@ duration
 durations
 during
 dushanbe
+dusk
 duties
 duty
 dx
@@ -4337,6 +4340,7 @@ glace
 glad
 glance
 glass
+glazing
 gli
 glitch
 glm
@@ -5015,6 +5019,7 @@ illegal
 illinois
 illness
 illustration
+illustrations
 illustrative
 ils
 im
@@ -7031,6 +7036,7 @@ nominal
 non
 noname
 nonce
+noncommercial
 none
 nonlocal
 nonstop
@@ -7816,7 +7822,9 @@ phone
 phonepe
 phones
 photo
+photograph
 photographed
+photographs
 photos
 php
 phrase
@@ -8843,6 +8851,7 @@ rescheduled
 resdiary
 resdiarys
 research
+researches
 resend
 reserv
 reservable
@@ -9020,6 +9029,7 @@ risposta
 rite
 rival
 river
+riverside config/copy.ts
 riyadh
 rk
 rm
@@ -9268,6 +9278,7 @@ sbi
 sbmd
 sc
 sca
+scaffolding
 scalable
 scalar
 scale
@@ -13364,9 +13375,7 @@ sxsy config/prompts/manifest.ts
 brokers
 dhruv config/copy.ts
 fieldnote config/copy.ts
-floating
 hiring
-mascot
 oberoi config/copy.ts
 pipeway config/copy.ts
 provides
