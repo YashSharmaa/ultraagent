@@ -147,13 +147,14 @@ describe("the site's build, for search and agents", () => {
         expect(blocks.get(path)?.join()).toMatch(
           /Cache-Control: .*no-transform/u
         );
-        // A page is always asked about again, never kept as immutable (OSS13).
+        // A page is always asked about again, never kept as immutable.
         expect(blocks.get(path)?.join()).not.toMatch(/immutable/u);
       }
     }
-    // Every address the page names with a stamp is kept for a year and never asked about again,
-    // since a changed file gets a new stamp (OSS13); nothing else is.
-    const stampedCache = "Cache-Control: public, max-age=31536000, immutable";
+    // No file is told to be kept without asking (OSS15, which took back OSS13's year for stamped
+    // addresses: while a deployment rolls out, a server still on the one before can answer a new
+    // stamped address with the old file, and a browser would then keep that for a year). So no
+    // path has a rule of its own for these, and nothing anywhere says immutable or names a year.
     for (const path of [
       "/shots/*",
       "/demo/*",
@@ -163,14 +164,9 @@ describe("the site's build, for search and agents", () => {
     ])
       expect({ path, headers: blocks.get(path) }).toEqual({
         path,
-        headers: [stampedCache],
+        headers: undefined,
       });
-    expect(
-      [...blocks]
-        .filter(([, headers]) => headers.includes(stampedCache))
-        .map(([path]) => path)
-        .toSorted()
-    ).toEqual(["/demo/*", "/fonts/*", "/shots/*", "/site.js", "/style.css"]);
+    expect(read("_headers")).not.toMatch(/immutable|max-age=31536000/u);
     expect(everything.join()).not.toMatch(/Cache-Control/u);
     // And each of those kinds is named by the home page only with its stamp.
     const home = read("index.html");
@@ -490,7 +486,7 @@ describe("the site's build, for search and agents", () => {
         file,
         strangers: preloaded.filter((address) => !inCss.includes(address)),
       }).toEqual({ file, strangers: [] });
-      // And none is named without its stamp, which the year-long rule would then keep.
+      // And none is named without its stamp.
       expect(read(file)).not.toMatch(/\/fonts\/[\w-]+\.woff2"/u);
     }
     expect(

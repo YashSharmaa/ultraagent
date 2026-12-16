@@ -9,7 +9,8 @@
   opens with the same plain definition and answers four questions; `CITATION.cff` names the licence.
 - The landing page's photographs load faster: each comes in four widths as AVIF with WebP beside it, a
   blurred stand-in holds its place until it arrives, the page's script brings them in ahead of the scroll
-  (never for a reader who saves data), and every stamped file is kept for a year.
+  (never for a reader who saves data). No file is told to be kept without asking: a deployment in progress
+  could hand a browser an old picture to keep, so every file is asked about again.
 - The landing page's five photographs were remade to read as real: candid snapshots, with the chat on
   each phone the product's own screen and mark placed onto the picture. `site/src/shots/provenance.json`
   says how each was made, and the page still says they are illustrations made with AI.

@@ -171,6 +171,10 @@ if (missingPictures.length > 0)
     `site/src: the page names pictures that are not there: ${missingPictures.join(", ")}`
   );
 const pictureStampHash = createHash("sha256");
+// A turn of the stamp that is not the pictures' bytes: "2" since OSS15, so every address named
+// while stamped files were kept for a year changed once, and no browser is left holding a file it
+// was sent during a deployment's roll-out.
+pictureStampHash.update("2");
 for (const picture of [
   ...pictureFiles.map((file) => `shots/${file}`),
   ...posterFiles,
@@ -643,18 +647,12 @@ writeFileSync(join(out, indexNowFile), landingSite.indexNowKey);
 // script the policy would block.
 const pageCache =
   "Cache-Control: public, max-age=0, must-revalidate, no-transform";
-// Every address the page names with a stamp (the photographs, the poster, the two faces, the style
-// sheet and the script) is kept by a browser for a year and never asked about again (OSS13): a changed file gets
-// a new stamp, so a new address, and the page, which always revalidates, names the new one. A
-// returning reader then fetches none of them, and no stalled check can hold a photograph back.
-const stampedCache = "Cache-Control: public, max-age=31536000, immutable";
-const stampedPaths = [
-  "/shots/*",
-  "/demo/*",
-  "/fonts/*",
-  "/style.css",
-  "/site.js",
-];
+// No file is told to be kept without asking (OSS15). For an evening every stamped address was sent
+// as immutable for a year (OSS13), and the first deployment after it showed why not: for about a
+// minute while a deployment rolls out, some of Pages' servers still answer with the one before, so
+// a reader could be sent the old photograph under the new stamped address and keep it for a year.
+// Pages' own default stands instead: every file is asked about again, and answered with a short
+// "not changed" when it has not. The stamps stay, so no browser guesses.
 const noindex = "X-Robots-Tag: noindex";
 // Until the site is opened by hand, every path says noindex; after, only the copies below do.
 function siteWideRobots(indexable: boolean) {
@@ -677,7 +675,6 @@ const headerBlocks: [string, string[]][] = [
       : [page.path, `/${page.file}`]
     ).map((path) => [path, [pageCache]])
   ),
-  ...stampedPaths.map((path): [string, string[]] => [path, [stampedCache]]),
   ["/llms.txt", [noindex]],
   [`/${indexNowFile}`, [noindex]],
   ["https://:project.pages.dev/*", [noindex]],
