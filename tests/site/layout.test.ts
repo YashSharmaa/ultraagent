@@ -4,9 +4,10 @@
  * it. Checked at each size: nothing scrolls sideways; both header links are shown, and the last one
  * ends on the gutter with its tap area inside the screen; on a phone held sideways and on a small
  * phone, "Get the code" is on the first screen; on an upright phone the example chat follows the
- * words (OSS7); on a computer the hero is the one screen; and on a phone held sideways, each beat
- * of the example chat (the ask, the answer with its link, the page it made) is seen inside the
- * chat's box at its own moment.
+ * words; on a computer the hero is the first screen, the whole example chat on it, with the story
+ * showing under it (OSS8). The example chat stands at its last frame without motion and plays its
+ * parts in order with it; a chapter's words stay put while its photographs pass; and the action
+ * waits at the foot of the screen between the hero's and the closing's.
  */
 import { execFileSync } from "node:child_process";
 import { randomUUID } from "node:crypto";
@@ -82,10 +83,17 @@ const measured = z.object({
   lastText: z.number(),
   lastBox: z.number(),
   actBottom: z.number(),
+  askTop: z.number(),
   askBottom: z.number(),
   replyBottom: z.number(),
+  madeBottom: z.number(),
+  phoneBottom: z.number(),
+  headBottom: z.number(),
   factsBottom: z.number(),
   demoTop: z.number(),
+  storyTop: z.number(),
+  passing: z.array(z.string()),
+  live: z.boolean(),
 });
 
 /** The page at one size, settled, with its header and its action measured. */
@@ -120,13 +128,31 @@ async function at(width: number, height: number) {
         actBottom:
           document.querySelector(".act")?.getBoundingClientRect().bottom ??
           Infinity,
+        askTop:
+          document.querySelector(".say.you")?.getBoundingClientRect().top ??
+          -Infinity,
         askBottom:
           document.querySelector(".say.you")?.getBoundingClientRect().bottom ??
           Infinity,
         replyBottom:
-          document
-            .querySelector(".thread > .say.agent:not(.card)")
-            ?.getBoundingClientRect().bottom ?? Infinity,
+          document.querySelector(".say.answer")?.getBoundingClientRect()
+            .bottom ?? Infinity,
+        madeBottom:
+          document.querySelector(".made")?.getBoundingClientRect().bottom ??
+          Infinity,
+        phoneBottom:
+          document.querySelector(".phone")?.getBoundingClientRect().bottom ?? 0,
+        headBottom:
+          document.querySelector(".chat-head")?.getBoundingClientRect()
+            .bottom ?? Infinity,
+        storyTop:
+          document.querySelector(".chapter")?.getBoundingClientRect().top ??
+          Infinity,
+        passing: [...document.querySelectorAll(".passing")].map(
+          (part) => getComputedStyle(part).display
+        ),
+        live:
+          document.querySelector(".demo")?.classList.contains("live") ?? false,
         factsBottom:
           document.querySelector(".facts")?.getBoundingClientRect().bottom ??
           Infinity,
@@ -207,11 +233,11 @@ describe("the landing page's layout", () => {
     120_000
   );
 
-  // The hero alone (OSS7): on an upright phone the action is on the first screen and the example
-  // chat follows the words and their three facts, one column; on a computer the whole page is the
-  // one screen, the chat's ask and answer on it beside the words.
+  // On an upright phone the action is on the first screen and the example chat follows the words
+  // and their three facts, one column; on a computer the hero is the first screen, the whole
+  // example chat on it beside the words, and the story's first chapter shows under it (OSS8).
   it.skipIf(!haveChromium)(
-    "puts the example chat under the words on an upright phone, and keeps a computer's page to one screen",
+    "puts the example chat under the words on an upright phone, and on a computer keeps the hero to the first screen with the story showing under it",
     async () => {
       for (const [width, height] of [
         [320, 568],
@@ -244,15 +270,23 @@ describe("the landing page's layout", () => {
         expect({
           width,
           height,
-          oneScreen: facts.scrollHeight <= height,
-          ask: facts.askBottom <= height,
+          action: facts.actBottom <= height,
+          ask: facts.askTop >= facts.headBottom - 0.5,
           answer: facts.replyBottom <= height,
+          made: facts.madeBottom <= facts.phoneBottom + 0.5,
+          chat: facts.phoneBottom <= height,
+          storyShows: facts.storyTop < height,
+          pageGoesOn: facts.scrollHeight > height * 3,
         }).toEqual({
           width,
           height,
-          oneScreen: true,
+          action: true,
           ask: true,
           answer: true,
+          made: true,
+          chat: true,
+          storyShows: true,
+          pageGoesOn: true,
         });
         /* oxlint-disable-next-line eslint/no-await-in-loop -- One size at a time. */
         await context.close();
@@ -262,114 +296,184 @@ describe("the landing page's layout", () => {
   );
 
   it.skipIf(!haveChromium)(
-    "shows each beat of the example chat inside its box on a phone held sideways",
+    "stands the example chat at its last frame without motion: the answer and what it made, and nothing that only passes through",
     async () => {
       for (const [width, height] of [
-        [667, 331],
-        [915, 412],
+        [390, 844],
         [932, 430],
-        [1000, 450],
+        [1440, 900],
       ] as const) {
-        if (!browser) throw new Error("No Chromium.");
         /* oxlint-disable-next-line eslint/no-await-in-loop -- One size at a time. */
-        const context = await browser.newContext({
-          viewport: { width, height },
-          isMobile: true,
-          hasTouch: true,
-        });
-        /* oxlint-disable-next-line eslint/no-await-in-loop -- One size at a time. */
-        const page = await context.newPage();
-        /* oxlint-disable-next-line eslint/no-await-in-loop -- One size at a time. */
-        await page.goto(`${origin}/`, { waitUntil: "load" });
-        /* oxlint-disable-next-line eslint/no-await-in-loop -- One size at a time. */
-        await page.waitForFunction(() =>
-          document.querySelector(".demo")?.classList.contains("playing")
-        );
-        // A moment of the turn (seconds from its start), each beat's opacity and whether it sits
-        // inside the chat under its header. The loop starts 7.8 s in, so a moment T is 4.2 s on.
-        for (const [moment, beats] of [
-          [1.2, [".say.you"]],
-          [5.6, [".say.you", ".thread > .say.agent:not(.card)", ".card"]],
-          [9, [".made"]],
-        ] as const) {
-          /* oxlint-disable-next-line eslint/no-await-in-loop -- One moment at a time. */
-          const seen = await page.evaluate(
-            ({ moment: when, beats: wanted }) => {
-              for (const animation of document.getAnimations()) {
-                const name =
-                  animation instanceof CSSAnimation
-                    ? animation.animationName
-                    : "";
-                if (!name.startsWith("demo-") || name === "demo-dot") continue;
-                animation.pause();
-                animation.currentTime = ((when + 4.2) % 12) * 1000;
-              }
-              const box = document.querySelector(".phone");
-              const head = document.querySelector(".chat-head");
-              if (!box || !head) return [];
-              const inside = box.getBoundingClientRect();
-              const below = head.getBoundingClientRect().bottom;
-              return wanted.map((beat) => {
-                const element = document.querySelector(beat);
-                if (!element) return { beat, shown: false };
-                const place = element.getBoundingClientRect();
-                return {
-                  beat,
-                  shown:
-                    Number(getComputedStyle(element).opacity) > 0.9 &&
-                    place.top >= below - 0.5 &&
-                    place.bottom <= inside.bottom + 0.5,
-                };
-              });
-            },
-            { moment, beats }
-          );
-          expect({ width, height, moment, seen }).toEqual({
-            width,
-            height,
-            moment,
-            seen: beats.map((beat) => ({ beat, shown: true })),
-          });
-        }
-        // As the turn fades (11.2 to 11.8 s), the page fades alone: the ask and the answer under it
-        // stepped out once it opened, so no words show through it (LND15).
-        /* oxlint-disable-next-line eslint/no-await-in-loop -- One size at a time. */
-        const fading = await page.evaluate(() => {
-          for (const animation of document.getAnimations()) {
-            const name =
-              animation instanceof CSSAnimation ? animation.animationName : "";
-            if (!name.startsWith("demo-") || name === "demo-dot") continue;
-            animation.pause();
-            animation.currentTime = ((11.5 + 4.2) % 12) * 1000;
-          }
-          const [made, ask, answer] = [
-            ".made",
-            ".say.you",
-            ".thread > .say.agent:not(.card)",
-          ].map(
-            (selector) =>
-              Math.round(
-                Number(
-                  getComputedStyle(
-                    document.querySelector(selector) ?? document.body
-                  ).opacity
-                ) * 100
-              ) / 100
-          );
-          return {
-            page: (made ?? 0) > 0.05,
-            ask: ask ?? 1,
-            answer: answer ?? 1,
-          };
-        });
-        expect({ width, height, fading }).toEqual({
+        const { context, facts } = await at(width, height);
+        expect({
           width,
           height,
-          fading: { page: true, ask: 0, answer: 0 },
+          live: facts.live,
+          passing: facts.passing,
+          answerInside: facts.replyBottom <= facts.phoneBottom,
+          madeInside: facts.madeBottom <= facts.phoneBottom + 0.5,
+        }).toEqual({
+          width,
+          height,
+          live: false,
+          passing: ["none", "none"],
+          answerInside: true,
+          madeInside: true,
         });
         /* oxlint-disable-next-line eslint/no-await-in-loop -- One size at a time. */
         await context.close();
       }
+    },
+    120_000
+  );
+
+  // With motion the script keeps the turn's time (eighteen seconds, in tenths of a second): the
+  // page's clock is the test's here, so each moment is reached by running it on.
+  it.skipIf(!haveChromium)(
+    "plays the example chat's parts in order: the ask, the work, the answer, what it made, and the video playing",
+    async () => {
+      if (!browser) throw new Error("No Chromium.");
+      const context = await browser.newContext({
+        viewport: { width: 1440, height: 900 },
+      });
+      const page = await context.newPage();
+      await page.clock.install();
+      await page.goto(`${origin}/`, { waitUntil: "load" });
+      await page.waitForFunction(() =>
+        document.querySelector(".demo")?.classList.contains("live")
+      );
+      const state = () =>
+        page.evaluate(() => {
+          const has = (selector: string, name: string) =>
+            document.querySelector(selector)?.classList.contains(name) ?? false;
+          return {
+            ask: has(".msg.mine", "in"),
+            work: has(".msg:has(.steps)", "in"),
+            done: document.querySelectorAll(".steps li.done").length,
+            answer: has(".msg:has(.answer)", "in"),
+            made: has(".msg:has(.made)", "in"),
+            playing: has(".clip", "playing"),
+          };
+        });
+      // It starts at its last frame, 1.6 seconds before the turn ends: the work has left, its
+      // three steps done.
+      await page.clock.runFor(300);
+      expect(await state()).toEqual({
+        ask: true,
+        work: false,
+        done: 3,
+        answer: true,
+        made: true,
+        playing: true,
+      });
+      // The turn ends and the next begins: nothing yet, then the ask.
+      await page.clock.runFor(1500);
+      expect(await state()).toMatchObject({ ask: false, made: false });
+      await page.clock.runFor(500);
+      expect(await state()).toMatchObject({ ask: true, work: false });
+      // About five seconds in: the work shows, its first step done.
+      await page.clock.runFor(4500);
+      expect(await state()).toMatchObject({
+        ask: true,
+        work: true,
+        done: 1,
+        answer: false,
+      });
+      // About ten and a half seconds in: the work has left, the answer and what it made are there.
+      await page.clock.runFor(5500);
+      expect(await state()).toMatchObject({
+        work: false,
+        answer: true,
+        made: true,
+        playing: false,
+      });
+      // About twelve seconds in: the video plays where it lies.
+      await page.clock.runFor(1500);
+      expect(await state()).toMatchObject({ made: true, playing: true });
+      await context.close();
+    },
+    120_000
+  );
+
+  it.skipIf(!haveChromium)(
+    "keeps a chapter's words on screen while its photographs pass, marks the one on screen, and shows the action at the foot between the hero's and the closing's",
+    async () => {
+      if (!browser) throw new Error("No Chromium.");
+      const context = await browser.newContext({
+        viewport: { width: 1440, height: 900 },
+      });
+      const page = await context.newPage();
+      await page.goto(`${origin}/`, { waitUntil: "load" });
+      const seen = () =>
+        page.evaluate(() => {
+          const chapter = document.querySelector(".chapter");
+          const telling = chapter?.querySelector(".telling");
+          return {
+            docked: document.documentElement.classList.contains("docked"),
+            sticks: telling ? getComputedStyle(telling).position : "",
+            wordsTop: Math.round(telling?.getBoundingClientRect().top ?? -1),
+            headBottom: Math.round(
+              document.querySelector(".top")?.getBoundingClientRect().bottom ??
+                0
+            ),
+            marked: [...(chapter?.querySelectorAll(".points li.on") ?? [])].map(
+              (point) =>
+                point instanceof HTMLElement ? (point.dataset.point ?? "") : ""
+            ),
+          };
+        });
+      // At the top: the hero's own action is on screen, so the one at the foot is not shown.
+      expect((await seen()).docked).toBe(false);
+      // The first chapter's second photograph in the middle of the screen: the words have stayed
+      // under the header, the second line is marked, and the action waits at the foot.
+      await page.evaluate(() => {
+        const shot = document.querySelector('[data-shot="data"]');
+        if (shot)
+          window.scrollTo({
+            top:
+              window.scrollY +
+              shot.getBoundingClientRect().top -
+              (window.innerHeight - shot.getBoundingClientRect().height) / 2,
+            behavior: "instant",
+          });
+      });
+      await page.waitForFunction(
+        () =>
+          document.documentElement.classList.contains("docked") &&
+          document.querySelector('.points li.on[data-point="data"]') !== null
+      );
+      const middle = await seen();
+      expect(middle.sticks).toBe("sticky");
+      expect(middle.wordsTop).toBeGreaterThanOrEqual(middle.headBottom);
+      expect(middle.wordsTop).toBeLessThan(middle.headBottom + 120);
+      expect(middle.marked).toEqual(["data"]);
+      // At the foot of the page the closing's own action is on screen, so the one at the foot
+      // steps back.
+      await page.evaluate(() => {
+        window.scrollTo({
+          top: document.documentElement.scrollHeight,
+          behavior: "instant",
+        });
+      });
+      await page.waitForFunction(
+        () => !document.documentElement.classList.contains("docked")
+      );
+      await context.close();
+      // On a phone the words are not held: one column, read down.
+      const phone = await browser.newContext({
+        viewport: { width: 390, height: 844 },
+        isMobile: true,
+        hasTouch: true,
+      });
+      const small = await phone.newPage();
+      await small.goto(`${origin}/`, { waitUntil: "load" });
+      expect(
+        await small.evaluate(() => {
+          const telling = document.querySelector(".telling");
+          return telling ? getComputedStyle(telling).position : "";
+        })
+      ).toBe("static");
+      await phone.close();
     },
     120_000
   );

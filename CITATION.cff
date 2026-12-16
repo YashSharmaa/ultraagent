@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using these metadata."
+title: UltraAgent
+type: software
+abstract: >-
+  A self-hosted AI agent for your work that you message in a chat app. It sorts your inbox, finds
+  time on your calendar, writes documents and decks, researches in the background and browses with
+  a real browser, and it asks before anything it can't undo.
+authors:
+  - family-names: Sharma
+    given-names: Yash
+  - family-names: Oberoi
+    given-names: Dhruv
+repository-code: "https://github.com/YashSharmaa/ultraagent"
+url: "https://ultraagenthq.com"
+license: PolyForm-Noncommercial-1.0.0
+keywords:
+  - ai-agent
+  - self-hosted
+  - source-available
+  - telegram
+  - typescript
+date-released: "2026-12-16"

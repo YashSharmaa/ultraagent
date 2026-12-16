@@ -736,9 +736,21 @@ retention.waitlist.kept	A sealed number, a country, a time and a short fingerpri
 retention.work_desk.basis	So a card's buttons and a draft's yes can be used, and no longer (finding 145).
 retention.work_desk.kept	A card on an email it listed for you (who sent it, the subject and one line of theirs) and a draft it wrote: 48 hours. Disconnecting that account deletes them at once.
 siteCopy.action	Get the code
-siteCopy.demo.ask	Compare three CRMs for our five-person sales team: price, Gmail sync and setup time.
+siteCopy.close.body	It runs on your own server, with your own keys. Every vendor sits behind a switch that stays off until you turn it on. The code is public, and free for personal use.
+siteCopy.close.business	For a business licence, write to hello@ultraagenthq.com.
+siteCopy.close.title	Yours to run.
+siteCopy.demo.ask	Friday's site photos and my voice note. Make Monday's client update.
+siteCopy.demo.attached.0	6 photos
+siteCopy.demo.attached.1	Voice note, 0:48
+siteCopy.demo.deck.detail	12 slides
+siteCopy.demo.deck.kind	Deck
+siteCopy.demo.deck.lines.0	Frame up to level four
+siteCopy.demo.deck.lines.1	Two days ahead of plan
+siteCopy.demo.deck.lines.2	Glazing starts Monday
+siteCopy.demo.deck.title	Riverside site, week 6
 siteCopy.demo.label	An example chat with {{name}}
-siteCopy.demo.note	An example chat. The names and prices are made up.
+siteCopy.demo.note	An example chat. The names and figures are made up.
+siteCopy.demo.onIt	On it.
 siteCopy.demo.pageHead.0	
 siteCopy.demo.pageHead.1	Northwind
 siteCopy.demo.pageHead.2	Fieldnote
@@ -757,7 +769,17 @@ siteCopy.demo.pageRows.2.1	A day
 siteCopy.demo.pageRows.2.2	2 hours
 siteCopy.demo.pageRows.2.3	A week
 siteCopy.demo.pageTitle	Three CRMs for a team of five
-siteCopy.demo.reply	Done. Side by side, on one page. Two of the three sync with Gmail.
+siteCopy.demo.reply	Done. A 12-slide deck and a 32-second video.
+siteCopy.demo.steps.0	Read 6 photos and the note
+siteCopy.demo.steps.1	Wrote 12 slides
+siteCopy.demo.steps.2	Cut a 32-second video
+siteCopy.demo.video.captions.0	Week six at Riverside.
+siteCopy.demo.video.captions.1	The frame is up to level four.
+siteCopy.demo.video.captions.2	Glazing starts on Monday.
+siteCopy.demo.video.detail	0:32
+siteCopy.demo.video.kind	Video
+siteCopy.demo.video.madeWithAi	Made with AI
+siteCopy.demo.video.posterAlt	A building going up, with scaffolding and a crane.
 siteCopy.description	{{name}} is an AI agent for your work that you message. It works your inbox and calendar, writes documents and slides, looks things up, helps with everyday things too, and forgets anything you ask it to. Its code is public on GitHub, free for personal use.
 siteCopy.enterprise	Contact us for enterprise
 siteCopy.enterpriseShort	Enterprise
@@ -815,8 +837,46 @@ siteCopy.robotsNote.0	{{name}}'s public pages. Search engines, AI search and ass
 siteCopy.robotsNote.1	These pages are our own words, so AI crawlers may learn from them. What people tell {{name}} is never used for training, and none of it is here.
 siteCopy.shareAlt	{{name}}'s name beside its mascot, a soft white and orange U with its dot floating above.
 siteCopy.startNote	Opens the code on GitHub.
+siteCopy.story.chapters.0.body	Research that would eat your afternoon runs in the background while you get on. A second model checks every claim against what was read before the answer reaches you.
+siteCopy.story.chapters.0.id	long-work
+siteCopy.story.chapters.0.shots.0.alt	A phone in a hand, showing a chat with {{name}}. The person asks it to compare three CRMs for a five-person sales team. It answers that two of the three sync with Gmail, with a page titled Three CRMs for a team of five.
+siteCopy.story.chapters.0.shots.0.caption	One question in. A comparison out, on a page of its own.
+siteCopy.story.chapters.0.shots.0.id	research
+siteCopy.story.chapters.0.shots.0.point	Research, checked claim by claim
+siteCopy.story.chapters.0.shots.1.alt	A phone in a hand, showing a chat with {{name}}. The person sends an orders file and asks what is driving the refunds. It answers that refunds were 4.1% of orders and 61% of them are one product, with a small bar chart titled Refunds by product.
+siteCopy.story.chapters.0.shots.1.caption	Send it a file. It runs the numbers in a sealed machine with no network.
+siteCopy.story.chapters.0.shots.1.id	data
+siteCopy.story.chapters.0.shots.1.point	Your files, worked on in a sealed machine
+siteCopy.story.chapters.0.title	Hand it the long work.
+siteCopy.story.chapters.1.body	Decks, documents, sheets and PDFs come back as files in the chat. Give it your photos and it cuts a short captioned video, labelled as made with AI.
+siteCopy.story.chapters.1.id	finished
+siteCopy.story.chapters.1.shots.0.alt	A phone in a hand on a building site, showing a chat with {{name}}. The person sends Friday's site photos and a voice note and asks for Monday's client update. It answers with a 12-slide deck and a 32-second video labelled Made with AI.
+siteCopy.story.chapters.1.shots.0.caption	Photos and a voice note in. A deck and a short video out.
+siteCopy.story.chapters.1.shots.0.id	deck-video
+siteCopy.story.chapters.1.title	It sends back the finished thing.
+siteCopy.story.chapters.2.body	Connect your mail and calendar. It sorts what came in, drafts the replies, finds the hour and reminds you when it matters.
+siteCopy.story.chapters.2.id	week
+siteCopy.story.chapters.2.shots.0.alt	A phone in a hand beside a cup of coffee, showing a chat with {{name}}. It says three emails need the person today and all three replies are drafted, and that Thursday 10 to 11 is free for the board deck. The person says to hold it, and it sets a reminder about an invoice for Friday at 9.
+siteCopy.story.chapters.2.shots.0.caption	The morning's mail sorted, three replies drafted and an hour found.
+siteCopy.story.chapters.2.shots.0.id	week
+siteCopy.story.chapters.2.title	It runs your inbox and your week.
+siteCopy.story.chapters.3.body	An email, a booking and a payment each stop and ask first, with the recipient and the amount in front of you. What it did goes on a ledger you can read.
+siteCopy.story.chapters.3.id	yes
+siteCopy.story.chapters.3.shots.0.alt	A phone in a hand by a window at dusk, showing a chat with {{name}}. It says a reply to Dana is drafted with the revised quote, $18,400, and that nothing is sent until the person says so. The person says to send it, and it answers that it is sent.
+siteCopy.story.chapters.3.shots.0.caption	A drafted reply waits for one word from you.
+siteCopy.story.chapters.3.shots.0.id	approve
+siteCopy.story.chapters.3.title	It asks before anything it can't undo.
+siteCopy.story.picturesNote	The photographs are illustrations made with AI. The chats in them are examples, and every name and figure is made up.
 siteCopy.title	{{name}}: an AI agent for your work
 siteCopy.updated	Updated
+siteCopy.whatItIs.body	{{name}} is an AI agent for your work that you message in a chat app, with no app to install. It sorts your inbox, finds time on your calendar, researches in the background, browses with a real browser, and makes documents, decks and short videos. It asks before anything it can't undo: an email, a booking, a payment. You run it yourself, from the public code.
+siteCopy.whatItIs.questions.0.answer	Yes, for personal and other noncommercial use, under the PolyForm Noncommercial License 1.0.0. A business needs a licence: write to hello@ultraagenthq.com.
+siteCopy.whatItIs.questions.0.question	Is it free?
+siteCopy.whatItIs.questions.1.answer	A server of your own that runs Docker, and your own keys for the model and the services you connect. Everything starts switched off.
+siteCopy.whatItIs.questions.1.question	What does it need to run?
+siteCopy.whatItIs.questions.2.answer	Telegram today. The code holds other channels too, each behind a provider account of its own.
+siteCopy.whatItIs.questions.2.question	Which chat apps does it work in?
+siteCopy.whatItIs.title	What is {{name}}?
 termsPage.body.0	{{name}} is an AI agent, not a person. It can get things wrong, and it is not a doctor, lawyer or financial adviser.
 termsPage.body.1	You have to be 18 or older to use {{name}}. If it learns you are not, it stops.
 termsPage.body.2	You may not use {{name}} for work for a clinic, hospital or health plan, or for anyone who handles patient information for them, and you may not send it other people's medical records. {{name}} is for people looking after themselves.

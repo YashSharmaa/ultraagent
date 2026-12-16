@@ -2503,7 +2503,8 @@ export const landingSite = {
   // last changed, set by hand, never the build's date: a sitemap's date is trusted only while it is
   // accurate (SEO3). Every page's words changed on 2026-12-16, when the code went public and the
   // waitlist, the Trust page and the Terms page left the site; that day the home page became the
-  // hero alone, and About and Questions left too (OSS7).
+  // hero alone, and About and Questions left too (OSS7); later that day it took the story under
+  // the hero (OSS8).
   sitePages: [
     { path: "/", file: "index.html", updated: "2026-12-16" },
     { path: "/privacy", file: "privacy.html", updated: "2026-12-16" },

@@ -430,15 +430,50 @@ export const siteCopy = {
     "Free for personal use",
   ],
   action: "Get the code",
-  // The hero's visual is the product at work (LND2, lessons L2 and L4): one short chat that loops,
-  // a message in, the work, the one answer and the page it made opening. Every name and number in
-  // it is made up and the page says so; what it shows is what the tools do today: web search with
-  // make_page, the comparison on a page of its own (About's list, `capabilities`).
+  // The hero's visual is the product at work (LND2, lessons L2 and L4; OSS8, the founder,
+  // 2026-12-16: "think complex business usecase, video generation for presentation"): one chat that
+  // plays a real piece of work for someone at work, photos and a voice note in, a deck and a short
+  // video out. Every name and figure in it is made up and the page says so; what it shows is what
+  // the tools do today: a voice note read as words, `make_document`'s deck, and `make_video`, their
+  // photos as a short captioned video that says it was made with AI (at most 12 photos and 60
+  // seconds, `madeVideo`), after the short line a long job sends first.
   demo: {
     label: "An example chat with {{name}}",
-    note: "An example chat. The names and prices are made up.",
-    ask: "Compare three CRMs for our five-person sales team: price, Gmail sync and setup time.",
-    reply: "Done. Side by side, on one page. Two of the three sync with Gmail.",
+    note: "An example chat. The names and figures are made up.",
+    ask: "Friday's site photos and my voice note. Make Monday's client update.",
+    attached: ["6 photos", "Voice note, 0:48"],
+    onIt: "On it.",
+    // The work, as three plain steps that tick while it runs and fold away when the answer comes.
+    steps: [
+      "Read 6 photos and the note",
+      "Wrote 12 slides",
+      "Cut a 32-second video",
+    ],
+    reply: "Done. A 12-slide deck and a 32-second video.",
+    deck: {
+      title: "Riverside site, week 6",
+      lines: [
+        "Frame up to level four",
+        "Two days ahead of plan",
+        "Glazing starts Monday",
+      ],
+      kind: "Deck",
+      detail: "12 slides",
+    },
+    // The video's captions are the narration's own words, two short lines at most
+    // (`madeVideo.captions`), and "Made with AI" is what the tool burns into the corner (VS3).
+    video: {
+      kind: "Video",
+      detail: "0:32",
+      madeWithAi: "Made with AI",
+      captions: [
+        "Week six at Riverside.",
+        "The frame is up to level four.",
+        "Glazing starts on Monday.",
+      ],
+      posterAlt: "A building going up, with scaffolding and a crane.",
+    },
+    // The comparison the first photograph shows, and the still `pnpm site:outputs` draws from it.
     pageTitle: "Three CRMs for a team of five",
     pageNote: "A page made for you",
     pageHead: ["", "Northwind", "Fieldnote", "Pipeway"],
@@ -448,7 +483,117 @@ export const siteCopy = {
       ["Set up in", "A day", "2 hours", "A week"],
     ],
   },
-  // Not on the page since the hero alone (OSS7, 2026-12-16); kept with its stills and
+  // Below the hero since OSS8 (the founder, 2026-12-16: "think complex business usecase ... use
+  // openai env to generate such images ... good scroll animation"): four chapters, each a heading
+  // and one plain paragraph that stay put while its photographs pass, then what it is in plain
+  // words, and the closing. Every sentence is one the code makes true: research and
+  // long jobs run in the background and a judge checks their claims (README, "Works in the
+  // background"); the code machine has no network (HX21); `make_document` and `make_video`;
+  // inbox-triage, mail-draft-reply, calendar-find-times, calendar-create-event and
+  // schedules-create; sending, every calendar write, booking and paying always ask (`always:
+  // true`), and the audit ledger records what a tool did. The photographs are illustrations made
+  // with the image model the product itself uses, of example chats with made-up names and
+  // figures, and the page says both (`picturesNote`).
+  story: {
+    chapters: [
+      {
+        id: "long-work",
+        title: "Hand it the long work.",
+        body: "Research that would eat your afternoon runs in the background while you get on. A second model checks every claim against what was read before the answer reaches you.",
+        shots: [
+          {
+            id: "research",
+            point: "Research, checked claim by claim",
+            caption: "One question in. A comparison out, on a page of its own.",
+            alt: "A phone in a hand, showing a chat with {{name}}. The person asks it to compare three CRMs for a five-person sales team. It answers that two of the three sync with Gmail, with a page titled Three CRMs for a team of five.",
+          },
+          {
+            id: "data",
+            point: "Your files, worked on in a sealed machine",
+            caption:
+              "Send it a file. It runs the numbers in a sealed machine with no network.",
+            alt: "A phone in a hand, showing a chat with {{name}}. The person sends an orders file and asks what is driving the refunds. It answers that refunds were 4.1% of orders and 61% of them are one product, with a small bar chart titled Refunds by product.",
+          },
+        ],
+      },
+      {
+        id: "finished",
+        title: "It sends back the finished thing.",
+        body: "Decks, documents, sheets and PDFs come back as files in the chat. Give it your photos and it cuts a short captioned video, labelled as made with AI.",
+        shots: [
+          {
+            id: "deck-video",
+            caption:
+              "Photos and a voice note in. A deck and a short video out.",
+            alt: "A phone in a hand on a building site, showing a chat with {{name}}. The person sends Friday's site photos and a voice note and asks for Monday's client update. It answers with a 12-slide deck and a 32-second video labelled Made with AI.",
+          },
+        ],
+      },
+      {
+        id: "week",
+        title: "It runs your inbox and your week.",
+        body: "Connect your mail and calendar. It sorts what came in, drafts the replies, finds the hour and reminds you when it matters.",
+        shots: [
+          {
+            id: "week",
+            caption:
+              "The morning's mail sorted, three replies drafted and an hour found.",
+            alt: "A phone in a hand beside a cup of coffee, showing a chat with {{name}}. It says three emails need the person today and all three replies are drafted, and that Thursday 10 to 11 is free for the board deck. The person says to hold it, and it sets a reminder about an invoice for Friday at 9.",
+          },
+        ],
+      },
+      {
+        id: "yes",
+        // Never "before it sends anything": an email always asks, but a person's own words to
+        // someone they message go at once, behind an undo (README).
+        title: "It asks before anything it can't undo.",
+        body: "An email, a booking and a payment each stop and ask first, with the recipient and the amount in front of you. What it did goes on a ledger you can read.",
+        shots: [
+          {
+            id: "approve",
+            caption: "A drafted reply waits for one word from you.",
+            alt: "A phone in a hand by a window at dusk, showing a chat with {{name}}. It says a reply to Dana is drafted with the revised quote, $18,400, and that nothing is sent until the person says so. The person says to send it, and it answers that it is sent.",
+          },
+        ],
+      },
+    ],
+    picturesNote:
+      "The photographs are illustrations made with AI. The chats in them are examples, and every name and figure is made up.",
+  },
+  // What it is, in plain words, for a person, a search engine or an assistant that reads the page
+  // for someone (OSS12; the founder asked for search and agent search, 2026-12-16): one paragraph
+  // that defines it, then three short questions. Each answer is the README's and the licence's:
+  // the tools of `capabilities`; PolyForm Noncommercial 1.0.0; `compose.yaml` and "everything
+  // starts off"; Telegram today, and the channels the code holds that are not open, which the
+  // page does not name (SEO6).
+  whatItIs: {
+    title: "What is {{name}}?",
+    body: "{{name}} is an AI agent for your work that you message in a chat app, with no app to install. It sorts your inbox, finds time on your calendar, researches in the background, browses with a real browser, and makes documents, decks and short videos. It asks before anything it can't undo: an email, a booking, a payment. You run it yourself, from the public code.",
+    questions: [
+      {
+        question: "Is it free?",
+        answer:
+          "Yes, for personal and other noncommercial use, under the PolyForm Noncommercial License 1.0.0. A business needs a licence: write to hello@ultraagenthq.com.",
+      },
+      {
+        question: "What does it need to run?",
+        answer:
+          "A server of your own that runs Docker, and your own keys for the model and the services you connect. Everything starts switched off.",
+      },
+      {
+        question: "Which chat apps does it work in?",
+        answer:
+          "Telegram today. The code holds other channels too, each behind a provider account of its own.",
+      },
+    ],
+  },
+  // The closing (OSS8): how people get it, in the three facts' own words, and the one action again.
+  close: {
+    title: "Yours to run.",
+    body: "It runs on your own server, with your own keys. Every vendor sits behind a switch that stays off until you turn it on. The code is public, and free for personal use.",
+    business: "For a business licence, write to hello@ultraagenthq.com.",
+  },
+  // Not on the page since the hero alone (OSS7, 2026-12-16), nor since the photographs of OSS8; kept with its stills and
   // `pnpm site:outputs` for when the founders want them back.
   // What it hands back (LND3, LND10, the plan's real outputs): three things it makes today, each a
   // still the product's own renderer drew from made-up input (`pnpm site:outputs`): the comparison

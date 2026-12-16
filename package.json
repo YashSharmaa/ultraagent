@@ -2,7 +2,7 @@
   "name": "ultraagent",
   "version": "0.0.0",
   "private": true,
-  "description": "A personal AI agent people text, with no app. Self-hosted: see docs/deployment.md.",
+  "description": "An AI agent for your work that you message. Self-hosted, and free for personal use: see docs/deployment.md.",
   "license": "PolyForm-Noncommercial-1.0.0",
   "type": "module",
   "engines": {

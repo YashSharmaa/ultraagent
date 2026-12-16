@@ -15,7 +15,11 @@
  * code is public and the hosted beta is gone: the action and the header lead to the repository
  * (`landingSite.repository`), the foot to its licence, Privacy is a short notice of its own
  * (`siteCopy.pages.privacy`), and the site holds no form, sends nothing and links to nothing on the
- * app's old address. Trust and Terms are no longer built.
+ * app's old address. Trust and Terms are no longer built. Since OSS8 the page tells a short story
+ * below the hero: four chapters from `siteCopy.story`, each with its photographs (`site/src/shots`,
+ * illustrations made with the image model the product uses; `provenance.json` there says how), then
+ * the closing. A photograph is fetched only as the reader reaches it, so the photographs have a
+ * budget of their own, apart from the first paint's.
  *
  *   pnpm site:build                     build into site/dist
  *   pnpm site:build --out <folder>      build somewhere else (a preview)
@@ -49,6 +53,9 @@ const { values } = parseArgs({
 });
 const out = values.out;
 const firstPaintBudget = 200 * 1024;
+// Every photograph of the story at its largest size and its phone size together: none is part of
+// the first paint, since each is fetched lazily, at the one size the screen needs.
+const photographsBudget = 800 * 1024;
 /**
  * The site's own ground, as `site/src/style.css` sets `--ground` (OSS7): the colour a browser
  * paints its bars with. `tests/site/build.test.ts` holds the two equal.
@@ -101,18 +108,112 @@ if (!markPath || !markDot)
   throw new Error("public/brand/mark.svg: no path or circle");
 const markSvg = `<svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="${markPath}"/><circle ${markDot}/></svg>`;
 
-// The hero's example chat (LND2): the page it made, as a table with its headings, drawn by the
-// style sheet.
+// The hero's example chat (LND2, OSS8): photos and a voice note in, the work as three steps that
+// tick, then a deck and a short video. Each part carries the moment of the turn it arrives at
+// (`data-at`, in milliseconds), which the page's script reads; without the script every part
+// stands as the last frame.
 const { demo } = siteCopy;
-const [corner, ...columns] = demo.pageHead;
-const demoTable = [
-  `<thead><tr><td>${words(corner)}</td>${columns.map((column) => `<th scope="col">${words(column)}</th>`).join("")}</tr></thead>`,
-  `<tbody>${demo.pageRows
+const demoAttached = demo.attached
+  .map((item) => `<span class="chip">${words(item)}</span>`)
+  .join("");
+const stepMoments = [4300, 6100, 8200];
+const demoSteps = demo.steps
+  .map(
+    (step, index) =>
+      `<li data-at="${String(stepMoments[index] ?? 8200)}" data-as="done">${words(step)}</li>`
+  )
+  .join("");
+const demoDeckLines = demo.deck.lines
+  .map((line) => `<li>${words(line)}</li>`)
+  .join("");
+const demoCaptions = demo.video.captions
+  .map((line) => `<i>${words(line)}</i>`)
+  .join("");
+const playSvg =
+  '<svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 1.5v9l7.5-4.5z"/></svg>';
+
+// The photographs (OSS8): each in two widths, three by four, named `<shot>-<width>.webp`. Their
+// addresses carry a stamp of their own bytes, so a changed picture is seen at once and an
+// unchanged one stays cached.
+const pictureFolder = join(source, "shots");
+const posterFile = join(source, "demo/poster.webp");
+const pictureFiles = readdirSync(pictureFolder)
+  .filter((file) => file.endsWith(".webp"))
+  .toSorted();
+const pictureWidths = [640, 1024];
+const pictureStampHash = createHash("sha256");
+for (const file of pictureFiles)
+  pictureStampHash.update(readFileSync(join(pictureFolder, file)));
+pictureStampHash.update(readFileSync(posterFile));
+const pictureStamp = pictureStampHash.digest("hex").slice(0, 10);
+const pictureUrl = (path: string) => `${path}?v=${pictureStamp}`;
+// On a computer a photograph is its column, 34rem at most; on a phone, the screen less its gutters.
+const pictureSizes = "(min-width: 56rem) 34rem, 100vw";
+
+function photograph(shot: { id: string; alt: string; caption: string }) {
+  for (const width of pictureWidths)
+    if (!pictureFiles.includes(`${shot.id}-${String(width)}.webp`))
+      throw new Error(
+        `site/src/shots: no ${shot.id}-${String(width)}.webp for the story`
+      );
+  const largest = Math.max(...pictureWidths);
+  const sources = pictureWidths
     .map(
-      ([row, ...cells]) =>
-        `<tr><th scope="row">${words(row)}</th>${cells.map((cell) => `<td>${words(cell)}</td>`).join("")}</tr>`
+      (width) =>
+        `${pictureUrl(`/shots/${shot.id}-${String(width)}.webp`)} ${String(width)}w`
     )
-    .join("")}</tbody>`,
+    .join(", ");
+  return [
+    `<figure class="shot" data-shot="${shot.id}">`,
+    `<div class="frame"><img src="${pictureUrl(`/shots/${shot.id}-${String(largest)}.webp`)}" srcset="${sources}" sizes="${pictureSizes}" width="${String(largest)}" height="${String(Math.round((largest * 4) / 3))}" alt="${words(shot.alt)}" loading="lazy" decoding="async" /></div>`,
+    `<figcaption>${words(shot.caption)}</figcaption>`,
+    "</figure>",
+  ].join("");
+}
+
+// The story below the hero: a chapter is a heading and one paragraph that stay put on a computer
+// while its photographs pass; where it has more than one, a short list names each, and the script
+// marks the one on screen.
+const story = siteCopy.story.chapters
+  .map((chapter) => {
+    const points =
+      chapter.shots.length > 1
+        ? `<ul class="points">${chapter.shots
+            .map((shot) =>
+              "point" in shot
+                ? `<li data-point="${shot.id}">${words(shot.point)}</li>`
+                : ""
+            )
+            .join("")}</ul>`
+        : "";
+    return [
+      `<section class="chapter" data-chapter aria-labelledby="chapter-${chapter.id}">`,
+      '<div class="telling">',
+      `<h2 id="chapter-${chapter.id}">${words(chapter.title)}</h2>`,
+      `<p>${words(chapter.body)}</p>`,
+      points,
+      "</div>",
+      `<div class="shots">${chapter.shots.map((shot) => photograph(shot)).join("")}</div>`,
+      "</section>",
+    ].join("");
+  })
+  .join("\n");
+
+// What it is, in plain words (OSS12): one defining paragraph and three short questions, as a
+// description list, each address in an answer a link.
+const whatItIs = [
+  '<section class="what" aria-labelledby="what-title">',
+  `<h2 id="what-title">${words(siteCopy.whatItIs.title)}</h2>`,
+  '<div class="what-words">',
+  `<p>${words(siteCopy.whatItIs.body)}</p>`,
+  `<dl class="asked">${siteCopy.whatItIs.questions
+    .map(
+      ({ question, answer }) =>
+        `<div><dt>${words(question)}</dt><dd>${linkedWords(answer)}</dd></div>`
+    )
+    .join("")}</dl>`,
+  "</div>",
+  "</section>",
 ].join("");
 
 // Search (decisions SEO1 to SEO12). Every page's canonical address is the site's own origin and
@@ -163,6 +264,8 @@ const jsonLd = JSON.stringify({
       name,
       description,
       codeRepository: landingSite.repository,
+      programmingLanguage: "TypeScript",
+      runtimePlatform: "Node.js",
       license: landingSite.licence,
       author: { "@id": `${homeUrl}#organization` },
     },
@@ -248,10 +351,27 @@ const html = render("index.html", {
   facts: siteCopy.facts.map((fact) => `<li>${words(fact)}</li>`).join(""),
   demoNote: words(demo.note),
   demoAsk: words(demo.ask),
+  demoAttached,
+  demoOnIt: words(demo.onIt),
+  demoSteps,
   demoReply: words(demo.reply),
-  demoPageTitle: words(demo.pageTitle),
-  demoPageNote: words(demo.pageNote),
-  demoTable,
+  demoDeckTitle: words(demo.deck.title),
+  demoDeckLines,
+  demoDeckKind: words(demo.deck.kind),
+  demoDeckDetail: words(demo.deck.detail),
+  demoVideoKind: words(demo.video.kind),
+  demoVideoDetail: words(demo.video.detail),
+  demoMadeWithAi: words(demo.video.madeWithAi),
+  demoCaptions,
+  demoPoster: pictureUrl("/demo/poster.webp"),
+  demoPosterAlt: words(demo.video.posterAlt),
+  playSvg,
+  story,
+  whatItIs,
+  closeTitle: words(siteCopy.close.title),
+  closeBody: words(siteCopy.close.body),
+  closeBusiness: linkedWords(siteCopy.close.business),
+  picturesNote: words(siteCopy.story.picturesNote),
 });
 
 // The page an unknown address answers with: Cloudflare Pages serves a top-level 404.html with a
@@ -370,6 +490,12 @@ writeFileSync(
     2
   )}\n`
 );
+// The story's photographs and the example video's poster, as they are (OSS8).
+mkdirSync(join(out, "shots"), { recursive: true });
+mkdirSync(join(out, "demo"), { recursive: true });
+for (const file of pictureFiles)
+  copyFileSync(join(pictureFolder, file), join(out, "shots", file));
+copyFileSync(posterFile, join(out, "demo/poster.webp"));
 // The one script is TypeScript, checked with the rest of the repository; the browser gets it with
 // the types stripped and nothing else changed. It imports nothing.
 writeFileSync(
@@ -539,22 +665,33 @@ const offPaint = new Set([
 ]);
 const lines: string[] = [];
 let firstPaint = 0;
+let photographs = 0;
 for (const path of filesUnder(out).toSorted()) {
   const at = relative(out, path);
   const bytes = sent(path);
   lines.push(`${String(bytes).padStart(8)}  ${at}`);
   if (at.startsWith("brand/") || offPaint.has(at)) continue;
+  // A photograph of the story is fetched as the reader reaches it, never with the first paint.
+  if (at.startsWith("shots/")) {
+    photographs += bytes;
+    continue;
+  }
   firstPaint += bytes;
 }
 const kb = (bytes: number) => `${(bytes / 1024).toFixed(1)} KB`;
 process.stdout.write(
   `${lines.join("\n")}\n` +
-    `${kb(firstPaint)} first paint (budget ${kb(firstPaintBudget)})\n`
+    `${kb(firstPaint)} first paint (budget ${kb(firstPaintBudget)})\n` +
+    `${kb(photographs)} photographs, each fetched as it is reached (budget ${kb(photographsBudget)})\n`
 );
 process.stdout.write(
   `site: ${name} -> ${relative(root, out) || out}, the code at ${landingSite.repository}\n`
 );
 if (firstPaint > firstPaintBudget) {
   process.stderr.write("site: the first paint is over its 200 KB budget\n");
+  process.exitCode = 1;
+}
+if (photographs > photographsBudget) {
+  process.stderr.write("site: the photographs are over their 800 KB budget\n");
   process.exitCode = 1;
 }

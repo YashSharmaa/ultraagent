@@ -333,7 +333,7 @@ The plush is the brand's mascot (LND2, LND3): small, warm, and still. Its pictur
 
 ## The landing site
 
-Since 2026-12-16 (OSS7, the founder: "just hero section is enough for landing page ... keeping it light theme ... show only valuables") the landing site (`site/src/`, built by `pnpm site:build`) is one hero screen in a light, neutral, high-contrast system of its own, in `site/src/style.css`, which carries its own faces and tokens and none of `world.css`. Mode: Persuade. Light only (`data-theme="light"`, `color-scheme: light`).
+Since 2026-12-16 (OSS7, the founder: "just hero section is enough for landing page ... keeping it light theme ... show only valuables") the landing site (`site/src/`, built by `pnpm site:build`) is in a light, neutral, high-contrast system of its own, in `site/src/style.css`, which carries its own faces and tokens and none of `world.css`. Since later that day (OSS8 to OSS12, the founder: "think complex business usecase ... chat should have some contrast ... good scroll animation") the hero is the first screen and the page tells a short story under it. Mode: Persuade. Light only (`data-theme="light"`, `color-scheme: light`).
 
 ### Tokens
 
@@ -341,24 +341,30 @@ Since 2026-12-16 (OSS7, the founder: "just hero section is enough for landing pa
 | ------------------- | ---------------------------------------------------------- | ---------------------------------------------------------- |
 | `--ground`          | `#F6F6F6`                                                  | the page, and the browser's bars (`theme-color`)           |
 | `--sheet`           | `#FFFFFF`                                                  | the example chat and the page it made                      |
-| `--ink`             | `#111111`                                                  | words, the button, the person's own bubble                 |
+| `--ink`             | `#111111`                                                  | words, the button                                          |
 | `--ink-2`           | `#3B3B3B`                                                  | the lede and reading prose (10.4:1 on the ground)          |
 | `--muted`           | `#6F6F6F`                                                  | the facts, captions, the colophon (4.7:1 on the ground)    |
 | `--line`            | `#DDDDDD`                                                  | every hairline: under the header, over the colophon, rules |
-| `--amber`           | `#FFB81C`                                                  | the one accent: the button's arrow and the mark's dot only |
+| `--amber`           | `#FFB81C`                                                  | the one accent: the mark's dot, the action's arrow, and    |
+|                     |                                                            | the person's own side of a chat (ink words on it, 11.6:1)  |
+| `--bubble`          | `#F1F1F1`                                                  | the agent's side of a chat                                 |
 | `--display-face`    | Ultra Display                                              | the h1; a condensed face may replace it here alone         |
 | `--display-weight`  | 500                                                        | the h1's weight                                            |
 | `--display-stretch` | 100%                                                       | the h1's width                                             |
 | `--mono`            | `ui-monospace, SFMono-Regular, Menlo, Consolas, monospace` | small labels: uppercase, tracked 0.08em; no font file      |
-| `--radius`          | 4px                                                        | the button and inner sheets; the chat's frame 6px at most  |
+| `--radius`          | 4px                                                        | the button and inner sheets; a photograph's frame 6px      |
 
-Body is Ultra Text. The headline is `clamp(3rem, 7.2vw, 7rem)`, line-height 0.98, tracking -0.04em, balanced. No glow, gradient, glass, shadow, cream or orange.
+Body is Ultra Text. The headline is `clamp(3rem, 7.2vw, 7rem)`, line-height 0.98, tracking -0.04em, balanced; a chapter's heading is `clamp(2rem, 1.25rem + 3vw, 3.5rem)` and the closing's `clamp(2.5rem, 1rem + 6vw, 6rem)`, both in the display voice. No glow, gradient, glass, cream or orange. Shadow in two places only, each with an offset and a soft blur: under the example chat's phone, and under the action at the foot of the screen. The phone and its bubbles are round, as the photographs show a phone (1.75rem and 1rem); everything else keeps its sharp corners.
 
 ### The screen
 
 - **Header:** the mark (its dot in amber) and the name in capitals, left; right, exactly two plain links, "GitHub" with GitHub's mark (no star count, no badge, no pill) and "Contact us for enterprise", a mail to the hello address with its subject filled in, which reads "Enterprise" under 36rem. Under 375 wide the mark alone keeps the name. One hairline under it.
-- **Hero:** left, the founder's h1, one lede, the one black button "Get the code" (white words, amber arrow, 4px radius) to the repository, and three facts in the mono voice with thin rules between them, which turn into a short ruled list wherever their column is under 36rem (a container query, never a wrapped line with a rule at its start). Right on a computer, under the words on a phone: the example chat, flat (a white sheet, a 1px hairline, 6px corners, no shadow), its face the mark in ink, its typing dots muted, the loop of twelve seconds kept and calm, still at its last frame without a script or under reduced motion, with its caption.
+- **Hero:** left, the founder's h1, one lede, the one black button "Get the code" (white words, amber arrow, 4px radius) to the repository, and three facts in the mono voice with thin rules between them, which turn into a short ruled list wherever their column is under 36rem (a container query, never a wrapped line with a rule at its start). Right on a computer, under the words on a phone: the example chat, drawn as the photographs show it (a white phone, a 1px hairline, a soft shadow), its face the mark in ink, the person's bubble amber and the agent's grey, kept to the foot of the phone as a chat is. One story of eighteen seconds: photos and a voice note in, "On it.", three steps that tick, then a deck's first slide and a short video whose bar runs and whose captions follow. Still at its last frame without a script or under reduced motion, with its caption. On a computer the hero is the first screen, less a little, so the story shows under it.
+- **Story:** four chapters under hairlines. From 48rem a chapter is two columns: its heading and one paragraph on the left, which stay under the header, and its photographs on the right (three by four, 6px corners, each no taller than the screen has room for), with a caption under each. A chapter with two photographs names each in a short ruled list, and the one on screen is in ink with an amber square. On a phone, one column.
+- **What it is:** a heading that asks, one paragraph that defines it by name, and three short questions under hairlines.
+- **Closing:** "Yours to run." in the display voice, the plain paragraph, the action again and one line about a business licence. Then one small muted sentence saying what the photographs are.
+- **The action at the foot:** the black button again, fixed at the foot of the screen in the middle, shown only between the hero's own and the closing's.
 - **Colophon:** one small muted line at the foot of the screen: "Made by Yash Sharma and Dhruv Oberoi", then Licence and Privacy.
 - **Pages:** Home, Privacy (the same header and colophon, plain prose in a 40rem column) and the 404. `/about`, `/questions`, `/terms` and `/trust` go on by the build's `_redirects`.
-- **Motion:** the words and the chat rise once on arrival (900 ms, the settle curve), by nothing under reduced motion.
-- **Don't:** eyebrow chips, pulsing status dots, soft rounded cards, cards inside cards, rows of the same icon tile, numbered section labels, a side-tab border, beige with a serif, or a second accent.
+- **Motion:** the words and the chat rise once on arrival (900 ms, the settle curve), by nothing under reduced motion. The page's one authored movement is the scroll: where a browser ties an animation to it, a photograph opens from its foot and settles as it comes up the screen, and its caption follows; elsewhere the photographs stand.
+- **Don't:** eyebrow chips, pulsing status dots, soft rounded cards as the page's structure, cards inside cards, rows of the same icon tile, numbered section labels, a side-tab border, beige with a serif, a second accent, or a photograph that is not said to be an illustration.

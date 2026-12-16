@@ -14,9 +14,11 @@
 No app to install. It lives in your chat, does the long work in the background,<br />
 and asks before anything it can't undo.
 
-[Website](https://ultraagenthq.com) · [Run it](#run-it) · [Before you run it](#before-you-run-it) · [How it's built](#how-its-built) · [Licence](#licence)
+[Website](https://ultraagenthq.com) · [Run it](#run-it) · [Before you run it](#before-you-run-it) · [How it's built](#how-its-built) · [Questions](#questions) · [Licence](#licence)
 
 </div>
+
+UltraAgent is a self-hosted, source-available AI agent for your work that you message in a chat app (Telegram today). It sorts your inbox, finds time on your calendar, writes documents and decks, makes short videos from your photos, researches in the background and browses with a real browser, and it asks before anything it can't undo. It is free for personal use under the PolyForm Noncommercial License 1.0.0.
 
 > [!NOTE]
 > UltraAgent was built by two of us and run as a private beta until December 2026. We no longer host it. The code is here instead, free for personal use: you run it yourself, on your own server, with your own keys.
@@ -115,9 +117,27 @@ UltraAgent acts for people: it reads mail, browses, sends messages and runs code
 | [Security](SECURITY.md)              | How to report a problem privately             |
 | [Changelog](CHANGELOG.md)            | What changed                                  |
 
+## Questions
+
+### Is UltraAgent open source?
+
+Not in the OSI sense. It is source-available: the code is public, and free for personal and other noncommercial use under the PolyForm Noncommercial License 1.0.0. Commercial use needs a licence from us.
+
+### What does it need to run?
+
+A server of your own with Docker, Node 24, pnpm 11 and Postgres, and your own keys for the model and the services you connect. Everything starts switched off: see [Run it](#run-it) and [Before you run it](#before-you-run-it).
+
+### Which chat apps does it work in?
+
+Telegram today. iMessage and WhatsApp channels are in the code; each needs its own provider account.
+
+### Can I use it at work, or in a product?
+
+For yourself, yes. Inside a business, for customers or in a paid product, write to [hello@ultraagenthq.com](mailto:hello@ultraagenthq.com) first: that needs a licence.
+
 ## Licence
 
-UltraAgent is free for personal and other noncommercial use under the [PolyForm Noncommercial License 1.0.0](LICENSE).
+UltraAgent is free for personal and other noncommercial use under the [PolyForm Noncommercial License 1.0.0](LICENSE) (SPDX: `PolyForm-Noncommercial-1.0.0`).
 
 **Commercial use needs a licence from us.** That covers using it inside a business, offering it to customers, or building it into a paid product or service. Write to [hello@ultraagenthq.com](mailto:hello@ultraagenthq.com) and tell us what you have in mind.
 

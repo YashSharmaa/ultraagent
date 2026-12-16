@@ -3531,15 +3531,39 @@ export const statementMap = {
       "the outcome the page leads with; the plain sentence under it says what it is",
   },
   "siteCopy.lede": { fact: ["capabilities"] },
-  // The example chat (LND2): labelled made up on the page, and the work it shows is `capabilities`'
-  // web search with make_page.
+  // The example chat (LND2, OSS8): labelled made up on the page, and the work it shows is
+  // `capabilities`' make_document (a deck, from photos and a voice note read as words) and
+  // make_video (their photos as a short captioned video that says it was made with AI).
   "siteCopy.demo.note": { other: "says the example chat is made up" },
   "siteCopy.demo.ask": { fact: ["capabilities"] },
+  "siteCopy.demo.onIt": {
+    other: "the short line a long job sends first, before its one answer",
+  },
   "siteCopy.demo.reply": { fact: ["capabilities"] },
+  "siteCopy.demo.video.madeWithAi": {
+    other:
+      "the label make_video burns into a made video's corner (VS3), shown on the example's video",
+  },
   "siteCopy.demo.pageTitle": { other: demoExample },
   "siteCopy.demo.pageNote": { fact: ["capabilities"] },
   ...Object.fromEntries(
     [
+      "attached.0",
+      "attached.1",
+      "steps.0",
+      "steps.1",
+      "steps.2",
+      "deck.lines.0",
+      "deck.lines.1",
+      "deck.lines.2",
+      "deck.kind",
+      "deck.detail",
+      "video.kind",
+      "video.detail",
+      "video.captions.0",
+      "video.captions.1",
+      "video.captions.2",
+      "video.posterAlt",
       "pageHead.0",
       "pageHead.1",
       "pageHead.2",
@@ -3549,6 +3573,112 @@ export const statementMap = {
       ),
     ].map((key) => [`siteCopy.demo.${key}`, { other: demoExample }])
   ),
+  // The story under the hero (OSS8). A chapter's heading leads; the paragraph under it says what
+  // runs. The photographs are illustrations of made-up example chats, and the page says so.
+  ...Object.fromEntries(
+    [
+      "chapters.0.id",
+      "chapters.0.shots.0.id",
+      "chapters.0.shots.1.id",
+      "chapters.1.id",
+      "chapters.1.shots.0.id",
+      "chapters.2.id",
+      "chapters.2.shots.0.id",
+      "chapters.3.id",
+      "chapters.3.shots.0.id",
+    ].map((key) => [
+      `siteCopy.story.${key}`,
+      { other: "a name the page's markup uses, never shown" },
+    ])
+  ),
+  ...Object.fromEntries(
+    [
+      "chapters.0.shots.0.alt",
+      "chapters.0.shots.1.alt",
+      "chapters.1.shots.0.alt",
+      "chapters.2.shots.0.alt",
+      "chapters.3.shots.0.alt",
+    ].map((key) => [
+      `siteCopy.story.${key}`,
+      {
+        other:
+          "what a photograph shows: an illustration of a made-up example chat, said to be one on the page (OSS8)",
+      },
+    ])
+  ),
+  ...Object.fromEntries(
+    [
+      "chapters.0.title",
+      "chapters.1.title",
+      "chapters.2.title",
+      "chapters.3.title",
+    ].map((key) => [
+      `siteCopy.story.${key}`,
+      {
+        other:
+          "a chapter's heading; the paragraph under it says what the code does",
+      },
+    ])
+  ),
+  "siteCopy.story.chapters.0.body": {
+    other:
+      "how research runs: web_search and run_browser in a background job, whose claims a judge checks against what was read (README, 'Works in the background'; docs/architecture.md)",
+  },
+  "siteCopy.story.chapters.0.shots.0.point": {
+    other:
+      "names the first photograph: research whose claims a judge checks against what was read (README, 'Works in the background')",
+  },
+  "siteCopy.story.chapters.0.shots.0.caption": { fact: ["capabilities"] },
+  "siteCopy.story.chapters.0.shots.1.point": {
+    other:
+      "names the second photograph: run_code on the files a person sends, in the code machine, its network denied at every status (HX21)",
+  },
+  "siteCopy.story.chapters.0.shots.1.caption": {
+    other:
+      "the code machine: run_code on the files a person sends, its network denied at every status (HX21)",
+  },
+  "siteCopy.story.chapters.1.body": { fact: ["capabilities"] },
+  "siteCopy.story.chapters.1.shots.0.caption": { fact: ["capabilities"] },
+  "siteCopy.story.chapters.2.body": { fact: ["capabilities"] },
+  "siteCopy.story.chapters.2.shots.0.caption": { fact: ["capabilities"] },
+  // Its last sentence is the audit ledger: an irreversible tool cannot reach the framework without
+  // a row on it (AGENTS.md, "Control plane"), which whoever runs the code reads with `pnpm ctl`.
+  "siteCopy.story.chapters.3.body": {
+    fact: ["alwaysAsks", "googleWritesAsk"],
+  },
+  "siteCopy.story.chapters.3.shots.0.caption": { fact: ["googleWritesAsk"] },
+  "siteCopy.story.picturesNote": {
+    other:
+      "says what the photographs are: illustrations made with AI, of example chats whose names and figures are made up (site/src/shots/provenance.json)",
+  },
+  // What it is, in plain words (OSS12): its tools are `capabilities`', and what always asks.
+  "siteCopy.whatItIs.body": {
+    fact: ["capabilities", "alwaysAsks", "googleWritesAsk"],
+  },
+  "siteCopy.whatItIs.questions.0.answer": {
+    other:
+      "the code's licence, PolyForm Noncommercial 1.0.0: free for personal and other noncommercial use, and the founders' hello address for a business licence",
+  },
+  "siteCopy.whatItIs.questions.1.answer": {
+    other:
+      "how the published code is run: from compose.yaml on a host the person owns, with the keys the deployment supplies, every feature and vendor off until it is turned on (docs/deployment.md, config/features.ts)",
+  },
+  "siteCopy.whatItIs.questions.2.answer": {
+    other:
+      "where it talks: Telegram, and the other channels the code holds, each behind a provider account of its own (README)",
+  },
+  "siteCopy.close.title": {
+    other:
+      "the closing's heading; the paragraph under it says how the code is run",
+  },
+  "siteCopy.close.body": {
+    other:
+      "how the published code is run and built: from compose.yaml on a host the person owns, through adapters whose keys the deployment supplies, every vendor behind a switch that is off until it is turned on (the layer law, config/features.ts), under PolyForm Noncommercial 1.0.0",
+  },
+  "siteCopy.close.business": {
+    other:
+      "a contact line: the founders' hello address, for a business licence (PolyForm Noncommercial 1.0.0)",
+  },
   // What it hands back (LND3): each a file or message the code makes today.
   "siteCopy.outputs.note": { fact: ["outputsFromOwnCode"] },
   "siteCopy.outputs.page.caption": {

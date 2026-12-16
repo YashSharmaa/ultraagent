@@ -56,44 +56,134 @@
   <body>
     <div class="page">
       {{header}}
-      <main class="hero">
-        <div class="intro">
-          <h1 class="headline">{{headline}}</h1>
-          <p class="lede">{{lede}}</p>
-          <a class="act" href="{{repositoryUrl}}" aria-describedby="start-note"
-            ><span>{{action}}</span>{{arrowSvg}}</a
-          >
-          <span class="sr" id="start-note">{{startNote}}</span>
-          <ul class="facts">
-            {{facts}}
-          </ul>
-        </div>
-        <figure class="demo" data-demo aria-labelledby="demo-note">
-          <div class="phone">
-            <div class="chat-head">
-              <span class="face" aria-hidden="true">{{markSvg}}</span
-              ><span class="who">{{name}}</span>
-            </div>
-            <ol class="thread">
-              <li class="say you">{{demoAsk}}</li>
-              <li class="typing" aria-hidden="true"><i></i><i></i><i></i></li>
-              <li class="say agent">{{demoReply}}</li>
-              <li class="say agent card" aria-hidden="true">
-                <span class="card-title">{{demoPageTitle}}</span
-                ><span class="card-note">{{demoPageNote}}</span>
-              </li>
-              <li class="made">
-                <p class="made-title">{{demoPageTitle}}</p>
-                <table>
-                  {{demoTable}}
-                </table>
-              </li>
-            </ol>
+      <main>
+        <section class="hero">
+          <div class="intro">
+            <h1 class="headline">{{headline}}</h1>
+            <p class="lede">{{lede}}</p>
+            <a
+              class="act"
+              href="{{repositoryUrl}}"
+              aria-describedby="start-note"
+              ><span>{{action}}</span>{{arrowSvg}}</a
+            >
+            <span class="sr" id="start-note">{{startNote}}</span>
+            <ul class="facts">
+              {{facts}}
+            </ul>
           </div>
-          <figcaption id="demo-note">{{demoNote}}</figcaption>
-        </figure>
+          <figure
+            class="demo"
+            data-demo
+            data-turn="18000"
+            aria-labelledby="demo-note"
+          >
+            <div class="phone">
+              <div class="chat-head">
+                <span class="face" aria-hidden="true">{{markSvg}}</span
+                ><span class="who">{{name}}</span>
+              </div>
+              <ol class="thread">
+                <li class="msg mine" data-at="400">
+                  <div class="fold">
+                    <p class="say you">
+                      <span class="files">{{demoAttached}}</span
+                      ><span class="ask">{{demoAsk}}</span>
+                    </p>
+                  </div>
+                </li>
+                <li
+                  class="msg passing"
+                  data-at="1500"
+                  data-until="2300"
+                  aria-hidden="true"
+                >
+                  <div class="fold">
+                    <p class="say agent typing"><i></i><i></i><i></i></p>
+                  </div>
+                </li>
+                <li class="msg" data-at="2300">
+                  <div class="fold"><p class="say agent">{{demoOnIt}}</p></div>
+                </li>
+                <li
+                  class="msg passing"
+                  data-at="3100"
+                  data-until="9000"
+                  aria-hidden="true"
+                >
+                  <div class="fold">
+                    <ul class="steps">
+                      {{demoSteps}}
+                    </ul>
+                  </div>
+                </li>
+                <li class="msg" data-at="9100">
+                  <div class="fold">
+                    <p class="say agent answer">{{demoReply}}</p>
+                  </div>
+                </li>
+                <li class="msg" data-at="9900">
+                  <div class="fold">
+                    <div class="made">
+                      <div class="deck">
+                        <div class="slide">
+                          <p class="slide-title">{{demoDeckTitle}}</p>
+                          <ul class="slide-lines">
+                            {{demoDeckLines}}
+                          </ul>
+                        </div>
+                        <p class="file">
+                          <b>{{demoDeckKind}}</b><span>{{demoDeckDetail}}</span>
+                        </p>
+                      </div>
+                      <div class="clip" data-at="11000" data-as="playing">
+                        <div class="screen">
+                          <img
+                            src="{{demoPoster}}"
+                            alt="{{demoPosterAlt}}"
+                            width="200"
+                            height="356"
+                            decoding="async"
+                          />
+                          <span class="tag">{{demoMadeWithAi}}</span>
+                          <span class="play" aria-hidden="true"
+                            >{{playSvg}}</span
+                          >
+                          <span class="captions" aria-hidden="true"
+                            >{{demoCaptions}}</span
+                          >
+                          <span class="bar" aria-hidden="true"><i></i></span>
+                        </div>
+                        <p class="file">
+                          <b>{{demoVideoKind}}</b
+                          ><span>{{demoVideoDetail}}</span>
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </li>
+              </ol>
+            </div>
+            <figcaption id="demo-note">{{demoNote}}</figcaption>
+          </figure>
+        </section>
+        {{story}} {{whatItIs}}
+        <section class="close" aria-labelledby="close-title">
+          <h2 id="close-title">{{closeTitle}}</h2>
+          <div class="close-words">
+            <p>{{closeBody}}</p>
+            <a class="act" href="{{repositoryUrl}}"
+              ><span>{{action}}</span>{{arrowSvg}}</a
+            >
+            <p class="business">{{closeBusiness}}</p>
+          </div>
+        </section>
+        <p class="pictures">{{picturesNote}}</p>
       </main>
       {{colophon}}
     </div>
+    <a class="dock" href="{{repositoryUrl}}" data-dock
+      ><span>{{action}}</span>{{arrowSvg}}</a
+    >
   </body>
 </html>

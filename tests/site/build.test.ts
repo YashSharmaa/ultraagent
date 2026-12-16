@@ -311,12 +311,14 @@ describe("the site's build, for search and agents", () => {
       );
     expect(texts.length).toBeGreaterThan(10);
     expect(texts.filter((file) => retired.test(read(file)))).toEqual([]);
-    // The first paint is the hero's own files alone: none of the new pages or crawl files count.
+    // The first paint is the hero's own files alone: none of the new pages or crawl files count,
+    // and no photograph of the story, which is fetched only as the reader reaches it (OSS8).
     const paint = [
       "index.html",
       "style.css",
       "site.js",
       "icon.svg",
+      "demo/poster.webp",
       "fonts/ultra-display.woff2",
       "fonts/ultra-text.woff2",
     ].reduce((sum, file) => {
@@ -332,11 +334,27 @@ describe("the site's build, for search and agents", () => {
     expect(existsSync(join(out, "plush.js"))).toBe(false);
   });
 
-  it("holds the page to one budget, the first paint, since a phone takes nothing more (cold audit 345)", () => {
-    // A second "whole page on a phone" budget measured the same bytes as the first paint.
-    expect(printed.match(/\(budget /gu) ?? []).toHaveLength(1);
+  it("holds the page to two budgets: the first paint, and the story's photographs apart from it (cold audit 345, OSS8)", () => {
+    // A second "whole page on a phone" budget measured the same bytes as the first paint, so there
+    // is none; the photographs are lazy, and are counted on their own.
+    expect(printed.match(/\(budget /gu) ?? []).toHaveLength(2);
     expect(printed).toMatch(/ KB first paint \(budget 200\.0 KB\)/u);
+    expect(printed).toMatch(
+      / KB photographs, each fetched as it is reached \(budget 800\.0 KB\)/u
+    );
     expect(printed).not.toMatch(/on a phone, the whole page/u);
+    const photographs = filesUnder(join(out, "shots")).reduce((sum, path) => {
+      const raw = readFileSync(path);
+      return sum + Math.min(raw.length, gzipSync(raw, { level: 9 }).length);
+    }, 0);
+    expect(photographs).toBeLessThan(800 * 1024);
+    // Every photograph is lazy: the hero's own picture, the example video's poster, is the one
+    // that is not.
+    const html = read("index.html");
+    const pictures = html.match(/<img\b[^>]*>/gu) ?? [];
+    expect(pictures.filter((tag) => !tag.includes('loading="lazy"'))).toEqual([
+      expect.stringContaining('src="/demo/poster.webp?v='),
+    ]);
   });
 
   it("writes the same home-screen manifest the web app serves (cold audit copy-public-13)", async () => {
@@ -406,8 +424,9 @@ const enterpriseMail = `mailto:${contacts.hello}?subject=UltraAgent%20for%20ente
 // The founder chose option 1 on 2026-11-20 (the UI round's ruling R9): an agent for your work that
 // also does the everyday. Since 2026-12-16 the code is public and the one action is "Get the code",
 // to the repository (the founder: "no longer waitlist or anything, just like the open source landing
-// pages are"), and the page is the hero alone (OSS7: "just hero section is enough for landing
-// page"). Each moment is a tool that runs, held by the trust guard's `capabilities` fact.
+// pages are"). The page was the hero alone for an evening (OSS7), and since OSS8 tells a short
+// story under it (the founder, the same day: "think complex business usecase ... good scroll
+// animation"). Each moment is a tool that runs, held by the trust guard's `capabilities` fact.
 describe("the work-first words (SITE-1, ruling R9; the growth plan's hero, LND1; the code, 2026-12-16)", () => {
   it("leads with an outcome for work, then one plain sentence, and has Get the code as the one action", () => {
     const html = read("index.html");
@@ -422,7 +441,8 @@ describe("the work-first words (SITE-1, ruling R9; the growth plan's hero, LND1;
     expect(between(html, '<p class="lede">')).toBe(
       "An AI agent that sorts your inbox, finds time on your calendar and writes your documents. You run it yourself: the code is public, and free for personal use."
     );
-    const hero = /<main class="hero">[\s\S]*?<\/main>/u.exec(html)?.[0] ?? "";
+    const hero =
+      /<section class="hero">[\s\S]*?<\/section>/u.exec(html)?.[0] ?? "";
     expect(plain(hero)).not.toMatch(/telegram|imessage|whatsapp/iu);
     // One pill in the hero, the action, a plain link to the repository.
     expect(hero.match(/class="act"/gu)).toHaveLength(1);
@@ -452,22 +472,46 @@ describe("the work-first words (SITE-1, ruling R9; the growth plan's hero, LND1;
     expect(html).not.toMatch(/class="(?:assure|seats|google-use|licence)"/u);
   });
 
-  // The hero's visual is the product at work (LND2, lessons L2 and L4): one example chat, said to
-  // be made up, its every part in the page from the start so a still frame tells the whole story.
+  // The hero's visual is the product at work (LND2, lessons L2 and L4; OSS8): one example chat,
+  // said to be made up, its every part in the page from the start so a still frame tells the whole
+  // story: photos and a voice note in, a deck and a short video out.
   it("shows one example chat as the hero's visual, labelled made up, with the mark as its face", () => {
     const html = read("index.html");
     const demo =
-      /<figure class="demo"[\s\S]*?<\/figure>/u.exec(html)?.[0] ?? "";
+      /<figure\s+class="demo"[\s\S]*?<\/figure>/u.exec(html)?.[0] ?? "";
     const { demo: words } = siteCopy;
-    for (const line of [words.ask, words.reply, words.pageTitle, words.note])
+    for (const line of [
+      words.ask,
+      ...words.attached,
+      words.onIt,
+      ...words.steps,
+      words.reply,
+      words.deck.title,
+      ...words.deck.lines,
+      words.video.madeWithAi,
+      ...words.video.captions,
+      words.note,
+    ])
       expect(plain(demo)).toContain(plain(asBuilt(line)));
     expect(demo).toContain(`<figcaption id="demo-note">${asBuilt(words.note)}`);
-    // The chat's face is the mark, drawn flat in ink (OSS7); no picture anywhere on the page.
+    // The chat's face is the mark, drawn flat in ink (OSS7).
     expect(demo).toMatch(
       /<span class="face" aria-hidden="true"><svg viewBox="0 0 32 32"/u
     );
-    expect(html).not.toMatch(/<img\b/u);
-    expect(demo).toMatch(/<th scope="col">/u);
+    // Its one picture is the made video's poster, with words for a reader that cannot see it and
+    // its size said, so nothing moves when it arrives.
+    expect(demo.match(/<img\b/gu)).toHaveLength(1);
+    expect(demo).toMatch(
+      /<img\s+src="\/demo\/poster\.webp\?v=[0-9a-f]{10}"\s+alt="[^"]+"\s+width="200"\s+height="356"/u
+    );
+    // What only passes through the story (the dots, the steps) is hidden from a screen reader, and
+    // from the still.
+    expect(demo.match(/class="msg passing"/gu)).toHaveLength(2);
+    expect(
+      (demo.match(/<li\s+class="msg passing"[^>]*>/gu) ?? []).every((tag) =>
+        tag.includes('aria-hidden="true"')
+      )
+    ).toBe(true);
     // No plush art, canvas, WebGL, video or carousel anywhere on the page.
     expect(html).not.toMatch(
       /<canvas|<video|still-[sl]\.webp|data-plush|carousel/u
@@ -480,31 +524,135 @@ describe("the work-first words (SITE-1, ruling R9; the growth plan's hero, LND1;
   });
 
   it("plays the chat only with a script, never under reduced motion, and pauses it off screen", () => {
+    const html = read("index.html");
     const css = read("style.css");
     const script = read("site.js");
-    // The story runs only on `.playing`, which the script sets; without it the last frame stands.
+    // The story runs only on `.live`, which the script sets; without it the last frame stands,
+    // and what only passes through is not in it.
     expect(css).toMatch(
-      /\.demo\.playing \.you \{\s*animation-name: demo-ask;/u
+      /\.demo\.live \.msg:not\(\.in\) \{\s*grid-template-rows: 0fr;/u
     );
-    expect(css).toMatch(/\.demo\.paused \*,\s*\.demo\.held \*/u);
+    expect(css).toMatch(
+      /\.demo:not\(\.live\) \.passing \{\s*display: none;\s*\}/u
+    );
     expect(script).toContain("IntersectionObserver");
     expect(script).toContain("prefers-reduced-motion: reduce");
     expect(script).toContain("visibilitychange");
-    // One story, at a readable pace: twelve seconds a turn, never a carousel of slides.
-    expect(css).toMatch(/animation-duration: 12s;/u);
+    // One story, at a readable pace: eighteen seconds a turn, never a carousel of slides. Its
+    // parts arrive in the order they are written, each at its own moment inside the turn.
+    expect(html).toMatch(/data-turn="18000"/u);
+    const demo =
+      /<figure\s+class="demo"[\s\S]*?<\/figure>/u.exec(html)?.[0] ?? "";
+    const moments = all(demo, /data-at="(\d+)"/gu).map(Number);
+    expect(moments.length).toBeGreaterThan(6);
+    expect(moments).toEqual(moments.toSorted((a, b) => a - b));
+    expect(Math.max(...moments)).toBeLessThan(18_000);
   });
 
-  it("is the hero alone: one h1, nothing below the hero but the line at the foot (OSS7)", () => {
+  // OSS8 (the founder, 2026-12-16): under the hero, four chapters, each a heading and one plain
+  // paragraph with its photographs, then the closing, the note on what the photographs are, and
+  // the one line at the foot.
+  it("tells the story under the hero: four chapters with their photographs, the closing, and the line at the foot (OSS8)", () => {
     const html = read("index.html");
     expect(html.match(/<h1\b/gu)).toHaveLength(1);
-    // The page's body: the header, the hero, and the colophon, in that order, and nothing else.
     const body =
-      /<div class="page">([\s\S]*)<\/div>\s*<\/body>/u.exec(html)?.[1] ?? "";
+      /<div class="page">([\s\S]*)<\/div>\s*<a class="dock"/u.exec(html)?.[1] ??
+      "";
     expect(all(body, /<(header|main|footer|section|aside)\b/gu)).toEqual([
       "header",
       "main",
+      "section",
+      ...siteCopy.story.chapters.map(() => "section"),
+      "section",
+      "section",
       "footer",
     ]);
+    // Each chapter: its heading, its paragraph, and a photograph for each of its shots, with
+    // words for a reader that cannot see it, its size said, two widths, and fetched lazily.
+    const chapters =
+      html.match(/<section class="chapter"[\s\S]*?<\/section>/gu) ?? [];
+    expect(chapters).toHaveLength(siteCopy.story.chapters.length);
+    for (const [index, chapter] of siteCopy.story.chapters.entries()) {
+      const built = chapters[index] ?? "";
+      expect(between(built, `<h2 id="chapter-${chapter.id}">`)).toBe(
+        asBuilt(chapter.title)
+      );
+      expect(plain(built)).toContain(plain(asBuilt(chapter.body)));
+      expect(all(built, /<figure class="shot" data-shot="([^"]+)"/gu)).toEqual(
+        chapter.shots.map((shot) => shot.id)
+      );
+      for (const shot of chapter.shots) {
+        expect(built).toContain(`<img src="/shots/${shot.id}-1024.webp?v=`);
+        expect(built).toMatch(
+          new RegExp(
+            `srcset="/shots/${shot.id}-640\\.webp\\?v=[0-9a-f]{10} 640w, /shots/${shot.id}-1024\\.webp\\?v=[0-9a-f]{10} 1024w"`,
+            "u"
+          )
+        );
+        expect(built).toContain(`alt="${asBuilt(shot.alt)}"`);
+        expect(built).toContain(
+          `<figcaption>${asBuilt(shot.caption)}</figcaption>`
+        );
+        for (const width of [640, 1024])
+          expect(
+            existsSync(join(out, "shots", `${shot.id}-${String(width)}.webp`))
+          ).toBe(true);
+      }
+      // A chapter with two photographs names each; one with a single photograph has no list.
+      expect(all(built, /<li data-point="([^"]+)"/gu)).toEqual(
+        chapter.shots.length > 1 ? chapter.shots.map((shot) => shot.id) : []
+      );
+    }
+    expect(html.match(/width="1024" height="1365"/gu)).toHaveLength(
+      siteCopy.story.chapters.reduce(
+        (count, chapter) => count + chapter.shots.length,
+        0
+      )
+    );
+    // What it is, in plain words, for a person, a search engine or an assistant (OSS12): the one
+    // paragraph that defines it by name, then each question with its answer.
+    const what =
+      /<section class="what"[\s\S]*?<\/section>/u.exec(html)?.[0] ?? "";
+    expect(between(what, '<h2 id="what-title">')).toBe(
+      asBuilt(siteCopy.whatItIs.title)
+    );
+    expect(plain(what)).toContain(plain(asBuilt(siteCopy.whatItIs.body)));
+    expect(siteCopy.whatItIs.body).toMatch(
+      /^\{\{name\}\} is an AI agent for your work/u
+    );
+    expect(all(what, /<dt>([^<]*)<\/dt>/gu)).toEqual(
+      siteCopy.whatItIs.questions.map(({ question }) => asBuilt(question))
+    );
+    for (const { answer } of siteCopy.whatItIs.questions)
+      expect(plain(what)).toContain(plain(asBuilt(answer)));
+    expect(what).toContain(helloLink);
+    expect(html.indexOf('<section class="what"')).toBeGreaterThan(
+      html.lastIndexOf('<section class="chapter"')
+    );
+    expect(html.indexOf('<section class="what"')).toBeLessThan(
+      html.indexOf('<section class="close"')
+    );
+    // The closing: its heading, its words, the action again, and the hello address as a link.
+    const close =
+      /<section class="close"[\s\S]*?<\/section>/u.exec(html)?.[0] ?? "";
+    expect(between(close, '<h2 id="close-title">')).toBe(
+      asBuilt(siteCopy.close.title)
+    );
+    expect(plain(close)).toContain(plain(asBuilt(siteCopy.close.body)));
+    expect(close).toMatch(
+      /<a class="act" href="https:\/\/github\.com\/YashSharmaa\/ultraagent"\s*><span>Get the code<\/span>/u
+    );
+    expect(close).toContain(helloLink);
+    // What the photographs are, said once, in plain words, after the story.
+    expect(html).toContain(
+      `<p class="pictures">${asBuilt(siteCopy.story.picturesNote)}</p>`
+    );
+    expect(siteCopy.story.picturesNote).toMatch(/made with AI/u);
+    expect(siteCopy.story.picturesNote).toMatch(/made up/u);
+    // The action once more, for the foot of the screen, after the page: a plain link.
+    expect(html).toMatch(
+      /<a class="dock" href="https:\/\/github\.com\/YashSharmaa\/ultraagent" data-dock\s*><span>Get the code<\/span>/u
+    );
     expect(html).not.toMatch(
       /class="(?:outputs|promises|made-list|foot|glow|seats)"/u
     );
@@ -521,6 +669,30 @@ describe("the work-first words (SITE-1, ruling R9; the growth plan's hero, LND1;
     expect(plain(html)).not.toMatch(
       /testimonial|\d+\s*(?:users|customers|teams)\b/iu
     );
+  });
+
+  it("says how each photograph was made, beside it in the source", () => {
+    const provenance = z
+      .object({
+        made: z.string(),
+        how: z.string(),
+        model: z.string(),
+        pictures: z.record(z.string(), z.string()),
+      })
+      .parse(
+        JSON.parse(readFileSync("site/src/shots/provenance.json", "utf8"))
+      );
+    expect(provenance.how).toMatch(/made up/u);
+    expect(Object.keys(provenance.pictures).toSorted()).toEqual(
+      [
+        ...siteCopy.story.chapters.flatMap((chapter) =>
+          chapter.shots.map((shot) => shot.id)
+        ),
+        "demo/poster",
+      ].toSorted()
+    );
+    // The record stays in the source: the built site carries the pictures alone.
+    expect(existsSync(join(out, "shots", "provenance.json"))).toBe(false);
   });
 
   it("calls it an agent for your work, never a personal one, wherever the site says what it is", () => {
@@ -816,7 +988,7 @@ describe("a site that sends nothing (2026-12-16)", () => {
       }).toEqual({ file, found: null });
   });
 
-  it("ships a script that only plays the example chat: it sends nothing and stores nothing", () => {
+  it("ships a script that only plays the example chat and follows the scroll: it sends nothing and stores nothing", () => {
     const script = read("site.js");
     expect(script).not.toMatch(
       /fetch\(|XMLHttpRequest|sendBeacon|WebSocket|EventSource|document\.cookie|localStorage|sessionStorage|indexedDB|\.submit\(/u

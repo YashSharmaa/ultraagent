@@ -1,8 +1,9 @@
-/* The landing site (OSS7, the founder, 2026-12-16): one hero screen in a light, neutral system.
-   Near-white ground, near-black ink, hairlines, sharp corners, a lot of air and one amber accent,
-   used twice: the arrow in the one button and the dot of the mark. Light only, whatever the
-   system says. The site carries its own faces and tokens; DESIGN.md, "The landing site", is the
-   record. */
+/* The landing site (OSS7 and OSS8, the founder, 2026-12-16): a light, neutral system. Near-white
+   ground, near-black ink, hairlines, sharp corners, a lot of air and one amber accent, which marks
+   three things: the dot of the mark, the arrow in the action, and the person's own side of a chat.
+   Under the hero the page tells four short chapters, each a heading that stays put on a computer
+   while its photographs pass, then the closing. Light only, whatever the system says. The site
+   carries its own faces and tokens; DESIGN.md, "The landing site", is the record. */
 
 @font-face {
   font-family: "Ultra Display";
@@ -37,6 +38,10 @@
   --line: #dddddd;
   --amber: #ffb81c;
   --press: #2b2b2b;
+  /* The agent's side of a chat, as the photographs show it. */
+  --bubble: #f1f1f1;
+  /* The header's height, which whatever sticks under it stands clear of. */
+  --head: 4rem;
   /* The display voice as three values, so a condensed face can take its place without touching
      the layout. */
   --display-face: "Ultra Display", ui-sans-serif, system-ui, sans-serif;
@@ -62,6 +67,7 @@ html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
   background: var(--ground);
+  scrollbar-color: #c4c4c4 var(--ground);
 }
 
 body {
@@ -93,6 +99,10 @@ figure {
   margin: 0;
 }
 
+img {
+  max-width: 100%;
+}
+
 ul,
 ol {
   padding: 0;
@@ -121,7 +131,7 @@ a {
   white-space: nowrap;
 }
 
-/* One screen: the header, the hero, and the one line at the foot. */
+/* The page: the header, the hero's screen, the story under it, and the one line at the foot. */
 .page {
   display: grid;
   grid-template-rows: auto 1fr auto;
@@ -129,14 +139,19 @@ a {
   padding: env(safe-area-inset-top) var(--gutter) 0;
 }
 
-/* The header: the mark and the name, then exactly two plain links, over one hairline. */
+/* The header: the mark and the name, then exactly two plain links, over one hairline. It stays at
+   the top of the screen as the story passes under it. */
 .top {
+  position: sticky;
+  top: 0;
+  z-index: 20;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  min-height: 4rem;
+  min-height: var(--head);
   border-bottom: 1px solid var(--line);
+  background: var(--ground);
 }
 
 .mark {
@@ -332,14 +347,14 @@ a {
   }
 }
 
-/* The example chat: the product doing one piece of work, drawn flat. One box of a fixed height;
-   every part of the story is in it from the start and only fades and slides inside it, so nothing
-   on the page moves as it plays. Without a script, and under reduced motion, it stands at its last
-   frame. */
+/* The example chat: the product doing one piece of work, in a phone drawn as the photographs show
+   it. One box of a fixed height; the thread is kept to its foot, as a chat is, so each part
+   unfolds under the last and nothing around the box moves. Without a script, and under reduced
+   motion, it stands at its last frame: the ask, the answer, and what it made. */
 .demo {
-  --demo-height: 29rem;
+  --demo-height: 31rem;
   width: 100%;
-  max-width: 26rem;
+  max-width: 25rem;
   animation: rise 900ms var(--settle) 220ms both;
 }
 
@@ -350,15 +365,18 @@ a {
   height: var(--demo-height);
   overflow: hidden;
   border: 1px solid var(--line);
-  border-radius: 6px;
+  border-radius: 1.75rem;
   background: var(--sheet);
+  box-shadow:
+    0 1px 2px rgb(17 17 17 / 0.04),
+    0 28px 56px -28px rgb(17 17 17 / 0.24);
 }
 
 .chat-head {
   display: flex;
   align-items: center;
   gap: 0.625rem;
-  padding: 0.75rem 1rem;
+  padding: 0.875rem 1.125rem;
   border-bottom: 1px solid var(--line);
 }
 
@@ -366,18 +384,15 @@ a {
 .face {
   display: grid;
   place-items: center;
-  width: 2rem;
-  height: 2rem;
+  width: 1.5rem;
+  height: 1.5rem;
   flex: none;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: var(--ground);
   color: var(--ink);
 }
 
 .face svg {
-  width: 1.125rem;
-  height: 1.125rem;
+  width: 1.375rem;
+  height: 1.375rem;
   overflow: visible;
 }
 
@@ -386,51 +401,94 @@ a {
 }
 
 .who {
-  font-size: 0.875rem;
-  font-weight: 600;
+  font-size: 0.9375rem;
+  font-weight: 620;
 }
 
+/* The thread, kept to the foot of the phone; what no longer fits leaves under the header, softly. */
 .thread {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  align-content: start;
-  align-items: start;
-  gap: 0.5rem;
-  padding: 1rem;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 0;
+  padding: 0 1rem 1rem;
+  overflow: hidden;
   font-size: 0.875rem;
   line-height: 1.4;
+  mask-image: linear-gradient(to bottom, transparent, #000 1.25rem);
+  transition: opacity 500ms var(--state);
+}
+
+/* One part of the story. It unfolds from no height to its own, so the parts above it rise as they
+   would in a chat. */
+.msg {
+  display: grid;
+  grid-template-rows: 1fr;
+  transition:
+    grid-template-rows 520ms var(--settle),
+    opacity 320ms var(--state),
+    translate 520ms var(--settle);
+}
+
+.fold {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.fold > * {
+  margin-top: 0.5rem;
+}
+
+.mine .fold {
+  align-items: flex-end;
 }
 
 .say {
   max-width: 86%;
-  padding: 0.5625rem 0.75rem;
-  border-radius: 6px;
+  padding: 0.5625rem 0.8125rem;
+  border-radius: 1rem;
   text-wrap: pretty;
 }
 
-/* What you sent, in ink, as a chat app sets your own side; the agent's side is the ground. */
+/* What you sent, in the accent, as a chat app sets your own side; the agent's side is quiet. */
 .say.you {
-  grid-area: 1 / 1;
-  justify-self: end;
-  background: var(--ink);
-  color: #ffffff;
+  display: grid;
+  gap: 0.4375rem;
+  border-bottom-right-radius: 0.3125rem;
+  background: var(--amber);
+  color: var(--ink);
 }
 
 .say.agent {
-  justify-self: start;
-  background: var(--ground);
+  border-bottom-left-radius: 0.3125rem;
+  background: var(--bubble);
 }
 
-/* While it works, three dots in the answer's own place. */
-.typing {
-  grid-area: 2 / 1;
-  justify-self: start;
+/* What came with the ask: its photos and the voice note, as two plain chips. */
+.files {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3125rem;
+}
+
+.chip {
+  padding: 0.125rem 0.5rem;
+  border-radius: 0.375rem;
+  background: rgb(255 255 255 / 0.72);
+  font-size: 0.75rem;
+  font-weight: 560;
+  white-space: nowrap;
+}
+
+/* While it starts, three dots in the answer's own place. */
+.say.typing {
   display: flex;
   gap: 0.25rem;
   padding: 0.75rem 0.875rem;
-  border-radius: 6px;
-  background: var(--ground);
-  opacity: 0;
 }
 
 .typing i {
@@ -440,175 +498,271 @@ a {
   background: var(--muted);
 }
 
-.thread > .say.agent:not(.card) {
-  grid-area: 2 / 1;
-}
-
-/* The answer's link: the page it made, before it opens. Once the page is open the card has become
-   it, so the last frame (and the still) shows the page and not the card under it. */
-.say.card {
+/* The work as it goes: three plain steps, each filled in as it is done. */
+.steps {
   display: grid;
-  gap: 0.125rem;
-  min-width: 62%;
+  gap: 0.3125rem;
+  min-width: 72%;
+  padding: 0.625rem 0.8125rem;
   border: 1px solid var(--line);
-  background: var(--sheet);
-  opacity: 0;
-}
-
-.card-title {
-  font-weight: 600;
-}
-
-.card-note {
-  color: var(--muted);
-  font-size: 0.75rem;
-}
-
-/* The page it made, opening in the card's own place: the two share one cell of the thread, which
-   is as tall as the page from the start, so nothing moves as it opens. */
-.thread > .card,
-.made {
-  grid-area: 3 / 1;
-}
-
-.made {
-  align-self: start;
-  padding: 0.875rem 1rem 0.625rem;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: var(--sheet);
-  transform-origin: 20% 0%;
-}
-
-.made-title {
-  font-size: 0.9375rem;
-  font-weight: 600;
-}
-
-.made table {
-  width: 100%;
-  margin-top: 0.625rem;
-  border-collapse: collapse;
-  font-size: 0.75rem;
-  font-variant-numeric: tabular-nums;
-}
-
-.made th,
-.made td {
-  padding: 0.4375rem 0.25rem;
-  border-top: 1px solid var(--line);
-  text-align: left;
-}
-
-.made thead th,
-.made thead td {
-  border-top: 0;
-  font-weight: 600;
-}
-
-.made tbody th {
-  color: var(--ink-2);
-  font-weight: 420;
-}
-
-.demo figcaption {
-  margin-top: 0.75rem;
+  border-radius: 1rem;
+  border-bottom-left-radius: 0.3125rem;
   color: var(--muted);
   font-size: 0.8125rem;
 }
 
-/* The story, 12 seconds a turn, calm: the ask, the work, the answer, its link, a tap, the page
-   opening, a long hold, and a quiet fade before the next turn. It starts at the hold, so the first
-   frame a script shows is the last frame without one. */
-.demo.playing :is(.you, .typing, .say.agent, .made, .made tr) {
-  animation-duration: 12s;
-  animation-iteration-count: infinite;
-  animation-fill-mode: both;
-  animation-delay: -7.8s;
-  animation-timing-function: linear;
+.steps li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: color 240ms var(--state);
 }
 
-.demo.playing .you {
-  animation-name: demo-ask;
+.steps li::before {
+  width: 0.4375rem;
+  height: 0.4375rem;
+  flex: none;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+  content: "";
+  transition: background-color 240ms var(--state);
 }
 
-.demo.playing .typing {
-  animation-name: demo-typing;
+.steps li.done {
+  color: var(--ink);
 }
 
-.demo.playing .typing i {
+.steps li.done::before {
+  background: var(--ink);
+}
+
+/* What it made: the deck's first slide and the video, each a file in the chat. */
+.made {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.5rem;
+  width: 100%;
+}
+
+.deck,
+.clip {
+  display: grid;
+  gap: 0.4375rem;
+  padding: 0.4375rem 0.4375rem 0.5rem;
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  background: var(--sheet);
+}
+
+.slide {
+  position: relative;
+  display: grid;
+  align-content: space-between;
+  height: 9rem;
+  padding: 0.75rem;
+  overflow: hidden;
+  border-radius: 0.375rem;
+  background: var(--ground);
+}
+
+/* The slide's one mark of colour, cut across its corner. */
+.slide::after {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 34%;
+  background: var(--amber);
+  clip-path: polygon(72% 0, 100% 0, 100% 100%, 0 100%);
+  content: "";
+}
+
+.slide-title {
+  max-width: 9rem;
+  font-family: var(--display-face);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.slide-lines {
+  display: grid;
+  gap: 0.1875rem;
+  max-width: 70%;
+  color: var(--ink-2);
+  font-size: 0.625rem;
+  line-height: 1.3;
+}
+
+.screen {
+  position: relative;
+  height: 9rem;
+  aspect-ratio: 9 / 16;
+  overflow: hidden;
+  border-radius: 0.375rem;
+  background: #c9d3dc;
+}
+
+.screen img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* What the tool burns into a made video's corner. */
+.tag {
+  position: absolute;
+  top: 0.25rem;
+  left: 0.25rem;
+  padding: 0.0625rem 0.25rem;
+  border-radius: 0.1875rem;
+  background: rgb(17 17 17 / 0.72);
+  color: #ffffff;
+  font-size: 0.5rem;
+  font-weight: 560;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.play {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  margin: auto;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.92);
+  transition:
+    opacity 240ms var(--state),
+    scale 240ms var(--state);
+}
+
+.play svg {
+  width: 0.75rem;
+  height: 0.75rem;
+  fill: var(--ink);
+  translate: 0.0625rem 0;
+}
+
+.captions {
+  position: absolute;
+  right: 0.25rem;
+  bottom: 0.5625rem;
+  left: 0.25rem;
+  display: grid;
+}
+
+.captions i {
+  grid-area: 1 / 1;
+  justify-self: center;
+  padding: 0.0625rem 0.25rem;
+  border-radius: 0.125rem;
+  background: rgb(17 17 17 / 0.78);
+  color: #ffffff;
+  font-size: 0.5rem;
+  font-style: normal;
+  line-height: 1.3;
+  text-align: center;
+  opacity: 0;
+}
+
+.bar {
+  position: absolute;
+  inset: auto 0 0;
+  height: 0.1875rem;
+  background: rgb(255 255 255 / 0.4);
+}
+
+.bar i {
+  display: block;
+  height: 100%;
+  background: var(--amber);
+  scale: 0 1;
+  transform-origin: left;
+}
+
+.file {
+  display: flex;
+  align-items: baseline;
+  gap: 0.375rem;
+  padding-inline: 0.125rem;
+  font-size: 0.75rem;
+  white-space: nowrap;
+}
+
+.file b {
+  font-weight: 600;
+}
+
+.file span {
+  color: var(--muted);
+}
+
+.demo figcaption {
+  margin-top: 0.875rem;
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
+/* The still: what only passes through the story (the dots, the steps) is not in it. */
+.demo:not(.live) .passing {
+  display: none;
+}
+
+/* The story, eighteen seconds a turn, which the script keeps the time of: it gives each part
+   `in` at its own moment, each step `done`, and the video `playing`, and takes them back as the
+   turn ends. It starts at the last frame, so a script's first frame is the frame without one. */
+.demo.live .msg:not(.in) {
+  grid-template-rows: 0fr;
+  opacity: 0;
+  translate: 0 calc(var(--travel) * 0.5rem);
+}
+
+.demo.live.ending .thread {
+  opacity: 0;
+}
+
+.demo.live .typing i {
   animation: demo-dot 900ms ease-in-out infinite both;
 }
 
-.demo.playing .typing i:nth-child(2) {
+.demo.live .typing i:nth-child(2) {
   animation-delay: 150ms;
 }
 
-.demo.playing .typing i:nth-child(3) {
+.demo.live .typing i:nth-child(3) {
   animation-delay: 300ms;
 }
 
-.demo.playing .say.agent:not(.card) {
-  animation-name: demo-reply;
+/* The step it is on breathes; the ones done are filled. */
+.demo.live .steps li:not(.done)::before {
+  animation: demo-dot 900ms ease-in-out infinite both;
 }
 
-.demo.playing .card {
-  animation-name: demo-card;
+/* The video plays where it lies: its button steps back, its bar runs, its captions follow the
+   narration, two short lines at most. */
+.clip.playing .play {
+  opacity: 0;
+  scale: 0.8;
 }
 
-.demo.playing .made {
-  animation-name: demo-page;
+.clip.playing .bar i {
+  animation: clip-run 4500ms linear both;
 }
 
-.demo.playing .made tbody tr:nth-child(1) {
-  animation-name: demo-row-1;
+.clip.playing .captions i {
+  animation: clip-line 1500ms var(--state) both;
 }
 
-.demo.playing .made tbody tr:nth-child(2) {
-  animation-name: demo-row-2;
+.clip.playing .captions i:nth-child(2) {
+  animation-delay: 1500ms;
 }
 
-.demo.playing .made tbody tr:nth-child(3) {
-  animation-name: demo-row-3;
-}
-
-.demo.paused *,
-.demo.held * {
-  animation-play-state: paused !important;
-}
-
-@keyframes demo-ask {
-  0%,
-  4% {
-    opacity: 0;
-    transform: translate3d(0, 0.5rem, 0);
-    animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
-  }
-  9%,
-  93% {
-    opacity: 1;
-    transform: none;
-    animation-timing-function: cubic-bezier(0.4, 0, 1, 1);
-  }
-  98%,
-  100% {
-    opacity: 0;
-  }
-}
-
-@keyframes demo-typing {
-  0%,
-  12% {
-    opacity: 0;
-  }
-  14%,
-  35% {
-    opacity: 1;
-  }
-  37%,
-  100% {
-    opacity: 0;
-  }
+.clip.playing .captions i:nth-child(3) {
+  animation-delay: 3000ms;
 }
 
 @keyframes demo-dot {
@@ -621,140 +775,316 @@ a {
   }
 }
 
-@keyframes demo-reply {
-  0%,
-  36% {
-    opacity: 0;
-    transform: translate3d(0, 0.375rem, 0);
-    animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
-  }
-  40%,
-  93% {
-    opacity: 1;
-    transform: none;
-    animation-timing-function: cubic-bezier(0.4, 0, 1, 1);
-  }
-  98%,
-  100% {
-    opacity: 0;
+@keyframes clip-run {
+  to {
+    scale: 1 1;
   }
 }
 
-@keyframes demo-card {
+@keyframes clip-line {
   0%,
-  42% {
-    opacity: 0;
-    transform: translate3d(0, 0.375rem, 0);
-    animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
-  }
-  46%,
-  50% {
-    opacity: 1;
-    transform: none;
-    background: #ffffff;
-  }
-  52% {
-    transform: scale(0.98);
-    background: #f6f6f6;
-  }
-  55% {
-    opacity: 1;
-    transform: none;
-    background: #ffffff;
-  }
-  60%,
   100% {
     opacity: 0;
   }
-}
-
-@keyframes demo-page {
-  0%,
-  54% {
-    opacity: 0;
-    transform: scale(0.96);
-    animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
-  }
-  60%,
-  93% {
-    opacity: 1;
-    transform: none;
-    animation-timing-function: cubic-bezier(0.4, 0, 1, 1);
-  }
-  98%,
-  100% {
-    opacity: 0;
-  }
-}
-
-/* A phone on its side, where the page opens over the thread (LND15): the ask and the answer
-   leave once the page covers them, and come back with the next turn. */
-@keyframes demo-ask-under {
-  0%,
-  4% {
-    opacity: 0;
-    transform: translate3d(0, 0.5rem, 0);
-    animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
-  }
-  9%,
-  60% {
-    opacity: 1;
-    transform: none;
-  }
-  62%,
-  100% {
-    opacity: 0;
-  }
-}
-
-@keyframes demo-reply-under {
-  0%,
-  36% {
-    opacity: 0;
-    transform: translate3d(0, 0.375rem, 0);
-    animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
-  }
-  40%,
-  60% {
-    opacity: 1;
-    transform: none;
-  }
-  62%,
-  100% {
-    opacity: 0;
-  }
-}
-
-@keyframes demo-row-1 {
-  0%,
-  58% {
-    opacity: 0;
-  }
-  61%,
-  100% {
+  12%,
+  88% {
     opacity: 1;
   }
 }
 
-@keyframes demo-row-2 {
-  0%,
-  60% {
-    opacity: 0;
-  }
-  63%,
-  100% {
-    opacity: 1;
+/* The story under the hero: four chapters. A chapter is a heading and one paragraph, then its
+   photographs; on a computer the words stay put under the header while the photographs pass. */
+.chapter {
+  --shot: min(34rem, max(18rem, (100svh - var(--head) - 6rem) * 0.75));
+  display: grid;
+  gap: 2rem;
+  padding-block: clamp(3rem, 9svh, 6.5rem);
+  border-top: 1px solid var(--line);
+}
+
+.telling h2,
+.what h2,
+.close h2 {
+  font-family: var(--display-face);
+  font-weight: var(--display-weight);
+  font-stretch: var(--display-stretch);
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.telling h2,
+.what h2 {
+  font-size: clamp(2rem, 1.25rem + 3vw, 3.5rem);
+  line-height: 1;
+}
+
+.telling p,
+.what-words > p,
+.close-words p:first-child {
+  max-width: 30rem;
+  margin-top: 1.25rem;
+  color: var(--ink-2);
+  font-size: clamp(1.0625rem, 0.98rem + 0.4vw, 1.25rem);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+/* A chapter with two photographs names each; with the script, the one on screen is in ink and
+   carries the accent, the other waits. */
+.points {
+  max-width: 26rem;
+  margin-top: 2rem;
+  font-size: 0.9375rem;
+}
+
+.points li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  padding-block: 0.75rem;
+  border-top: 1px solid var(--line);
+  transition: color 320ms var(--state);
+}
+
+.points li::before {
+  width: 0.375rem;
+  height: 0.375rem;
+  flex: none;
+  background: var(--ink);
+  content: "";
+  translate: 0 -0.125rem;
+  transition: background-color 320ms var(--state);
+}
+
+.tracking .points li {
+  color: var(--muted);
+}
+
+.tracking .points li::before {
+  background: var(--line);
+}
+
+.tracking .points li.on {
+  color: var(--ink);
+}
+
+.tracking .points li.on::before {
+  background: var(--amber);
+}
+
+.shots {
+  display: grid;
+  gap: clamp(2.5rem, 8svh, 6rem);
+}
+
+.frame {
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  border-radius: 6px;
+  background: #e6e6e6;
+}
+
+.frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.shot figcaption {
+  max-width: 28rem;
+  margin-top: 0.875rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+  text-wrap: pretty;
+}
+
+/* The page's one authored movement, where a browser ties an animation to the scroll: a photograph
+   opens from its foot and settles as it comes up the screen, and its caption follows. Everywhere
+   else, and under reduced motion, the photographs simply stand. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .frame {
+      animation: frame-open linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 85%;
+    }
+
+    .frame img {
+      animation: frame-settle linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 42%;
+    }
+
+    .shot figcaption {
+      animation: caption-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 20% entry 100%;
+    }
   }
 }
 
-@keyframes demo-row-3 {
-  0%,
-  62% {
-    opacity: 0;
+@keyframes frame-open {
+  from {
+    clip-path: inset(22% 7% 0 7% round 6px);
   }
-  65%,
-  100% {
-    opacity: 1;
+  to {
+    clip-path: inset(0 round 6px);
+  }
+}
+
+@keyframes frame-settle {
+  from {
+    scale: 1.14;
+  }
+  to {
+    scale: 1;
+  }
+}
+
+@keyframes caption-rise {
+  from {
+    opacity: 0.001;
+    translate: 0 0.75rem;
+  }
+}
+
+/* What it is, in plain words: one paragraph, then three short questions under hairlines. */
+.what {
+  display: grid;
+  gap: 1.5rem;
+  padding-block: clamp(3rem, 9svh, 6.5rem);
+  border-top: 1px solid var(--line);
+}
+
+.what-words > p {
+  margin-top: 0;
+}
+
+.asked {
+  max-width: 30rem;
+  margin: 2rem 0 0;
+}
+
+.asked div {
+  padding-block: 1rem;
+  border-top: 1px solid var(--line);
+}
+
+.asked dt {
+  font-weight: 600;
+}
+
+.asked dd {
+  margin: 0.25rem 0 0;
+  color: var(--ink-2);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.asked a {
+  color: var(--ink);
+  text-decoration-color: var(--line);
+  transition: text-decoration-color 160ms var(--state);
+}
+
+.asked a:hover {
+  text-decoration-color: currentColor;
+}
+
+/* The closing: how people get it, and the one action again. */
+.close {
+  display: grid;
+  gap: 1.5rem;
+  padding-block: clamp(3.5rem, 11svh, 8rem);
+  border-top: 1px solid var(--line);
+}
+
+.close h2 {
+  font-size: clamp(2.5rem, 1rem + 6vw, 6rem);
+  line-height: 0.98;
+  letter-spacing: -0.04em;
+}
+
+.close-words p:first-child {
+  margin-top: 0;
+}
+
+.business {
+  margin-top: 1.25rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.business a {
+  color: var(--ink);
+  text-decoration-color: var(--line);
+  transition: text-decoration-color 160ms var(--state);
+}
+
+.business a:hover {
+  text-decoration-color: currentColor;
+}
+
+/* What the photographs are, said once, plainly. */
+.pictures {
+  padding-bottom: 1.25rem;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  text-wrap: pretty;
+}
+
+/* The action again, at the foot of the screen, once the hero's own has left it and until the
+   closing's arrives: the script says when. Without the script it never shows. */
+.dock {
+  position: fixed;
+  bottom: max(1.25rem, env(safe-area-inset-bottom));
+  left: 50%;
+  z-index: 30;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  height: 3rem;
+  padding: 0 1.125rem 0 1.375rem;
+  border-radius: var(--radius);
+  background: var(--ink);
+  box-shadow: 0 14px 32px -14px rgb(17 17 17 / 0.5);
+  color: #ffffff;
+  font-size: 0.9375rem;
+  font-weight: 560;
+  text-decoration: none;
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  translate: -50% calc(var(--travel) * 0.75rem);
+  transition:
+    opacity 240ms var(--state),
+    translate 420ms var(--settle),
+    visibility 0s linear 240ms,
+    background-color 160ms var(--state);
+  touch-action: manipulation;
+}
+
+.docked .dock {
+  opacity: 1;
+  visibility: visible;
+  translate: -50% 0;
+  transition-delay: 0s;
+}
+
+.dock svg {
+  width: 1.125rem;
+  height: 1.125rem;
+  fill: none;
+  stroke: var(--amber);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@media (hover: hover) {
+  .dock:hover {
+    background: var(--press);
   }
 }
 
@@ -792,17 +1122,46 @@ a {
   color: var(--ink);
 }
 
-/* A computer: the words on the left, the chat on the right, in one screen. */
+/* The hero: the words, the one button and three plain facts; the example chat beside them. On a
+   computer it is the first screen, less a little, so the story's first heading shows under it. */
 @media (min-width: 56rem) and (min-height: 30.01rem) {
   .hero {
-    grid-template-columns: minmax(0, 1fr) minmax(20rem, 24rem);
+    grid-template-columns: minmax(0, 1fr) minmax(20rem, 25rem);
     align-items: center;
     column-gap: clamp(2rem, 4vw, 4.5rem);
+    min-height: calc(100svh - var(--head) - 5.5rem);
   }
 
   .demo {
-    --demo-height: clamp(24rem, 100svh - 15rem, 28rem);
+    --demo-height: clamp(24rem, 100svh - 16rem, 32rem);
     justify-self: end;
+  }
+
+  .close {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 30rem);
+    align-items: end;
+    column-gap: clamp(3rem, 8vw, 8rem);
+  }
+
+  .what {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 30rem);
+    align-items: start;
+    column-gap: clamp(3rem, 8vw, 8rem);
+  }
+}
+
+/* From a tablet up: a chapter's words on the left, staying put under the header, and its
+   photographs on the right, each no taller than the screen has room for. */
+@media (min-width: 48rem) {
+  .chapter {
+    grid-template-columns: minmax(0, 1fr) var(--shot);
+    align-items: start;
+    column-gap: clamp(2.5rem, 8vw, 8rem);
+  }
+
+  .telling {
+    position: sticky;
+    top: calc(var(--head) + clamp(1rem, 9svh, 5.5rem));
   }
 }
 
@@ -816,7 +1175,7 @@ a {
     margin-top: 1.25rem;
   }
 
-  .act {
+  .hero .act {
     margin-top: 1.5rem;
   }
 }
@@ -840,18 +1199,23 @@ a {
   }
 }
 
-/* The smallest phones: the mark alone keeps the name, so both links fit beside it. */
+/* The smallest phones: the mark alone keeps the name, so both links fit beside it; the deck's
+   slide gives its lines up so the two files still sit side by side. */
 @media (max-width: 23.43rem) {
   .wordmark {
+    display: none;
+  }
+
+  .slide-lines {
     display: none;
   }
 }
 
 /* A phone on its side: two columns of its own. The words and the action on the left, inside the
-   first screen; the chat on the right, the page it made opening over the thread. */
+   first screen; the chat on the right, as much of its foot as the screen has room for. */
 @media (max-height: 30rem) and (orientation: landscape) {
-  .top {
-    min-height: 3rem;
+  :root {
+    --head: 3rem;
   }
 
   .hero {
@@ -872,7 +1236,7 @@ a {
     line-height: 1.4;
   }
 
-  .act {
+  .hero .act {
     height: 2.75rem;
     margin-top: 1rem;
   }
@@ -891,8 +1255,7 @@ a {
   }
 
   .thread {
-    gap: 0.375rem;
-    padding: 0.625rem 0.75rem;
+    padding: 0 0.75rem 0.625rem;
     font-size: 0.8125rem;
   }
 
@@ -900,23 +1263,17 @@ a {
     padding: 0.4375rem 0.6875rem;
   }
 
-  .demo.playing .you {
-    animation-name: demo-ask-under;
+  .slide,
+  .screen {
+    height: 6.5rem;
   }
 
-  .demo.playing .say.agent:not(.card) {
-    animation-name: demo-reply-under;
+  .tag {
+    font-size: 0.4375rem;
   }
 
-  .made {
-    grid-row: 1 / 4;
-    padding: 0.75rem 0.875rem 0.5rem;
-    transform-origin: 20% 100%;
-  }
-
-  .made th,
-  .made td {
-    padding-block: 0.3125rem;
+  .slide-lines {
+    display: none;
   }
 }
 
@@ -930,7 +1287,7 @@ a {
     font-size: 0.8125rem;
   }
 
-  .act {
+  .hero .act {
     margin-top: 0.75rem;
   }
 }

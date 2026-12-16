@@ -1,0 +1,14 @@
+{
+  "made": "2026-12-16",
+  "how": "Each photograph is an illustration made with the image model the product's own image adapter uses (adapters/image/openai-image), from a written description of the scene and the exact words of an example chat. Nobody in them exists, and every name and figure in the chats is made up. Each was read against its description before it was kept: every word on the screen is the word that was asked for.",
+  "model": "gpt-image-2.6-flare",
+  "size": "1024x1536, cropped to three by four and saved as WebP at 1024 and 640 wide",
+  "pictures": {
+    "research": "A hand holding a phone at a desk: a chat that compares three CRMs and links a page made for the person.",
+    "data": "A hand holding a phone in a warehouse office: a chat that reads an orders file and answers with a small bar chart.",
+    "deck-video": "A hand holding a phone on a building site: a chat that turns site photos and a voice note into a deck and a short video.",
+    "week": "A hand holding a phone by a cup of coffee: a chat that sorts the morning's mail, finds an hour and sets a reminder.",
+    "approve": "A hand holding a phone by a window at dusk: a chat where a drafted reply waits for the person's word.",
+    "demo/poster": "A building going up, with scaffolding and a crane: the poster of the example chat's video."
+  }
+}

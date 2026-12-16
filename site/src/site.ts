@@ -1,24 +1,61 @@
-// The landing page's one script (LND2). The page reads, works and links without it, and then the
-// example chat stands still at its last frame: the answer given and the page it made open. With
-// it, the chat plays its one short story on a loop (a message in, the work, the answer, the page
-// opening), only while it is on screen and the tab is in front, and never under reduced motion.
-// Every frame of the loop is the same box: the parts of the story only fade and slide inside it,
-// so nothing around it ever moves. It sends nothing anywhere and stores nothing.
+// The landing page's one script (LND2, OSS8). The page reads, works and links without it: the
+// example chat stands at its last frame (the ask, the answer and what it made), every photograph
+// stands in its place, and the action is in the hero and in the closing. With it, three things
+// move, and none under reduced motion where it would only be motion: the chat plays its one story
+// on a loop, only while it is on screen and the tab is in front; a chapter with two photographs
+// marks the one on screen; and the action waits at the foot of the screen between the hero's and
+// the closing's. It sends nothing anywhere and stores nothing.
 
-const demo = document.querySelector<HTMLElement>("[data-demo]");
 const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
 
+// The example chat. Each part carries the moment of the turn it arrives at (`data-at`, in
+// milliseconds), the moment it leaves if it only passes through (`data-until`), and the class it
+// takes (`data-as`, `in` unless it says). The turn's clock stands still while the chat is off
+// screen, the tab is behind another, or a pointer rests on it.
+const demo = document.querySelector<HTMLElement>("[data-demo]");
 if (demo) {
+  const turn = Number(demo.dataset.turn ?? "18000");
+  const pace = 100;
+  const beats = Array.from(
+    demo.querySelectorAll<HTMLElement>("[data-at]"),
+    (element) => ({
+      element,
+      from: Number(element.dataset.at),
+      until: Number(element.dataset.until ?? turn),
+      name: element.dataset.as ?? "in",
+    })
+  );
+  // It starts at the hold, so the first frame the script shows is the last frame without one.
+  let clock = turn - 1600;
   let onScreen = false;
-  // Playing is the loop's own clock; paused holds it where it is, so it never jumps back.
+  let held = false;
+  let timer = 0;
+  const draw = () => {
+    for (const beat of beats)
+      beat.element.classList.toggle(
+        beat.name,
+        clock >= beat.from && clock < beat.until
+      );
+    demo.classList.toggle("ending", clock >= turn - 900);
+  };
   const sync = () => {
-    if (reduce.matches) {
-      demo.classList.remove("playing", "paused");
-      return;
+    const live = !reduce.matches;
+    demo.classList.toggle("live", live);
+    if (!live) {
+      for (const beat of beats) beat.element.classList.remove(beat.name);
+      demo.classList.remove("ending");
     }
-    const run = onScreen && !document.hidden;
-    if (run) demo.classList.add("playing");
-    demo.classList.toggle("paused", !run);
+    const run = live && onScreen && !document.hidden && !held;
+    if (run && timer === 0) {
+      draw();
+      timer = window.setInterval(() => {
+        clock = (clock + pace) % turn;
+        draw();
+      }, pace);
+    } else if (!run && timer !== 0) {
+      window.clearInterval(timer);
+      timer = 0;
+    }
   };
   new IntersectionObserver(
     (entries) => {
@@ -31,9 +68,66 @@ if (demo) {
   reduce.addEventListener("change", sync);
   // Someone reading it under the pointer holds it still until they move on.
   demo.addEventListener("pointerenter", (event) => {
-    if (event.pointerType === "mouse") demo.classList.add("held");
+    held = event.pointerType === "mouse";
+    sync();
   });
   demo.addEventListener("pointerleave", () => {
-    demo.classList.remove("held");
+    held = false;
+    sync();
   });
+}
+
+// A chapter with two photographs: the line that names the one most on screen is marked.
+for (const chapter of document.querySelectorAll<HTMLElement>(
+  "[data-chapter]"
+)) {
+  const points = Array.from(
+    chapter.querySelectorAll<HTMLElement>("[data-point]")
+  );
+  if (points.length < 2) continue;
+  chapter.classList.add("tracking");
+  const share = new Map<string, number>();
+  const mark = () => {
+    let most = -1;
+    let first = points[0]?.dataset.point ?? "";
+    for (const [shot, ratio] of share)
+      if (ratio > most) {
+        most = ratio;
+        first = shot;
+      }
+    for (const point of points)
+      point.classList.toggle("on", point.dataset.point === first);
+  };
+  const watch = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries)
+        if (entry.target instanceof HTMLElement)
+          share.set(entry.target.dataset.shot ?? "", entry.intersectionRatio);
+      mark();
+    },
+    { threshold: [0, 0.2, 0.4, 0.6, 0.8, 1] }
+  );
+  for (const shot of chapter.querySelectorAll("[data-shot]"))
+    watch.observe(shot);
+  mark();
+}
+
+// The action at the foot of the screen: shown once the page has moved and neither the hero's
+// action nor the closing's is on screen.
+const acts = Array.from(document.querySelectorAll("main .act"));
+if (document.querySelector("[data-dock]") && acts.length > 0) {
+  const onScreen = new Set<Element>();
+  const place = () => {
+    document.documentElement.classList.toggle(
+      "docked",
+      onScreen.size === 0 && window.scrollY > 8
+    );
+  };
+  const watch = new IntersectionObserver((entries) => {
+    for (const entry of entries)
+      if (entry.isIntersecting) onScreen.add(entry.target);
+      else onScreen.delete(entry.target);
+    place();
+  });
+  for (const act of acts) watch.observe(act);
 }
